@@ -1,0 +1,289 @@
+"""
+Wait Wut?! original background music + sound effects, made entirely in code.
+
+Everything here is synthesized from math (no samples, no loops from libraries),
+so the output is original audio the channel owns: no licence to track and
+nothing for Content ID to match.
+
+Usage:
+  python music/compose.py --seconds 10 --drop 4.0 --seed 7 --out public/audio/music.wav
+  python music/compose.py --sfx --hits 4.0,5.73 --seconds 10 --out public/audio/sfx.wav
+
+--seed changes key, chord progression, tempo and melody, so every video can
+get its own track.
+"""
+
+import argparse
+import wave
+
+import numpy as np
+from scipy.signal import butter, sosfilt
+
+SR = 44100
+
+
+# ---------------------------------------------------------------- utils
+def midi_hz(n):
+    return 440.0 * 2 ** ((n - 69) / 12)
+
+
+def lowpass(x, hz, order=2):
+    sos = butter(order, hz, btype="low", fs=SR, output="sos")
+    return sosfilt(sos, x)
+
+
+def highpass(x, hz, order=2):
+    sos = butter(order, hz, btype="high", fs=SR, output="sos")
+    return sosfilt(sos, x)
+
+
+def bandpass(x, lo, hi, order=2):
+    sos = butter(order, [lo, hi], btype="band", fs=SR, output="sos")
+    return sosfilt(sos, x)
+
+
+def env_adsr(n, a, d, s, r):
+    a, d, r = int(a * SR), int(d * SR), int(r * SR)
+    sus = max(n - a - d - r, 0)
+    e = np.concatenate(
+        [
+            np.linspace(0, 1, a, endpoint=False),
+            np.linspace(1, s, d, endpoint=False),
+            np.full(sus, s),
+            np.linspace(s, 0, r),
+        ]
+    )
+    return np.pad(e, (0, max(0, n - len(e))))[:n]
+
+
+def place(buf, sig, t):
+    i = int(t * SR)
+    if i >= len(buf):
+        return
+    j = min(len(buf), i + len(sig))
+    buf[i:j] += sig[: j - i]
+
+
+def write_wav(path, stereo):
+    stereo = np.clip(stereo, -1, 1)
+    data = (stereo * 32767).astype(np.int16)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(data.tobytes())
+
+
+# ---------------------------------------------------------------- instruments
+def pluck(freq, dur, bright=0.6, rng=None):
+    """Karplus-Strong plucked string: warm, guitar/harp-like."""
+    n = int(dur * SR)
+    period = int(SR / freq)
+    noise = (rng.random(period) * 2 - 1) if rng is not None else np.random.uniform(-1, 1, period)
+    buf = lowpass(noise, 2000 + 6000 * bright).tolist()
+    out = np.zeros(n)
+    decay = 0.996
+    for i in range(n):
+        k = i % period
+        cur = buf[k]
+        out[i] = cur
+        buf[k] = decay * 0.5 * (cur + buf[(k + 1) % period])
+    out = out / (np.max(np.abs(out)) + 1e-9)
+    return out * env_adsr(n, 0.002, 0.05, 0.7, min(0.3, dur * 0.5))
+
+
+def pad(freqs, dur):
+    """Soft detuned saw pad, low-passed."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    sig = np.zeros(n)
+    for f in freqs:
+        for det in (-0.12, 0.0, 0.12):
+            ff = f * 2 ** (det / 12)
+            sig += 2 * ((t * ff) % 1) - 1
+    sig /= len(freqs) * 3
+    sig = lowpass(sig, 1400)
+    return sig * env_adsr(n, 0.35, 0.3, 0.8, 0.5)
+
+
+def bass(freq, dur):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    sig = np.sin(2 * np.pi * freq * t) + 0.25 * np.sin(4 * np.pi * freq * t)
+    return sig * env_adsr(n, 0.005, 0.12, 0.6, 0.08)
+
+
+def kick():
+    n = int(0.35 * SR)
+    t = np.arange(n) / SR
+    f = 45 + 110 * np.exp(-t * 28)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return np.sin(ph) * np.exp(-t * 9)
+
+
+def hat(rng, open_=False):
+    n = int((0.18 if open_ else 0.05) * SR)
+    t = np.arange(n) / SR
+    s = highpass(rng.uniform(-1, 1, n), 7000)
+    return s * np.exp(-t * (18 if open_ else 70))
+
+
+def clap(rng):
+    n = int(0.25 * SR)
+    t = np.arange(n) / SR
+    s = bandpass(rng.uniform(-1, 1, n), 900, 3500)
+    e = np.exp(-t * 22) + 0.6 * np.exp(-((t - 0.012) ** 2) / 1e-5)
+    return s * e
+
+
+# ---------------------------------------------------------------- music
+SCALES = {
+    "major": [0, 2, 4, 5, 7, 9, 11],
+    "minor": [0, 2, 3, 5, 7, 8, 10],
+}
+PROGS = {
+    "major": [[0, 4, 5, 3], [0, 5, 3, 4], [3, 4, 0, 5], [0, 3, 5, 4]],
+    "minor": [[0, 5, 2, 6], [0, 3, 6, 5], [5, 6, 0, 0], [0, 6, 5, 6]],
+}
+
+
+def chord(scale, root_midi, degree, octave=0):
+    notes = []
+    for k in (0, 2, 4):
+        idx = degree + k
+        notes.append(root_midi + 12 * octave + scale[idx % 7] + 12 * (idx // 7))
+    return notes
+
+
+def compose(seconds, drop, seed):
+    rng = np.random.default_rng(seed)
+    mode = ["major", "minor"][seed % 2]
+    scale = SCALES[mode]
+    key = 57 + int(rng.integers(0, 7))  # A3..D#4
+    prog = PROGS[mode][int(rng.integers(0, 4))]
+    bpm = float(rng.choice([96, 100, 104, 108]))
+    beat = 60 / bpm
+    bar = beat * 4
+
+    n = int((seconds + 1.5) * SR)
+    L = {k: np.zeros(n) for k in ("pad", "pluck", "bass", "kick", "hat", "clap")}
+
+    bars = int(np.ceil((seconds + 1) / bar))
+    arp_pat = [0, 1, 2, 1, 0, 2, 1, 2]  # which chord tone each 8th note plays
+    for b in range(bars):
+        t0 = b * bar
+        deg = prog[b % len(prog)]
+        ch = chord(scale, key, deg)
+        place(L["pad"], pad([midi_hz(x) for x in ch], bar + 0.4), t0)
+        # pluck arpeggio, an octave up, with a little variation per bar
+        for i in range(8):
+            tone = ch[arp_pat[(i + b) % 8]] + 12
+            if rng.random() < 0.12:
+                tone += 12
+            place(L["pluck"], pluck(midi_hz(tone), beat * 0.9, rng=rng), t0 + i * beat / 2)
+        # beat section only after the drop
+        for q in range(4):
+            tq = t0 + q * beat
+            if tq >= drop:
+                if q in (0, 2) or (q == 3 and rng.random() < 0.3):
+                    place(L["kick"], kick(), tq)
+                if q in (1, 3):
+                    place(L["clap"], clap(rng), tq)
+                place(L["bass"], bass(midi_hz(ch[0] - 24), beat * 0.9), tq)
+            # hats everywhere (quiet before the drop)
+            for h in (0, 0.5):
+                place(L["hat"], hat(rng, open_=(h == 0.5 and q == 3)) * (1 if tq >= drop else 0.45), tq + h * beat)
+
+    # sidechain: duck the pad/pluck/bass under each kick for that "pumping" feel
+    duck = np.ones(n)
+    kick_env = np.abs(L["kick"])
+    kick_env = lowpass(kick_env, 20)
+    duck -= np.clip(kick_env * 3, 0, 0.55)
+
+    mix = (
+        0.32 * L["pad"] * duck
+        + 0.42 * L["pluck"] * duck
+        + 0.55 * L["bass"] * duck
+        + 0.85 * L["kick"]
+        + 0.16 * L["hat"]
+        + 0.22 * L["clap"]
+    )
+    # pre-drop filter: muffled before, opens up at the drop
+    pre = lowpass(mix, 900)
+    t = np.arange(n) / SR
+    open_amt = np.clip((t - (drop - 0.25)) / 0.25, 0, 1)
+    mix = pre * (1 - open_amt) + mix * open_amt
+
+    # gentle stereo: delay pluck slightly to one side
+    d = int(0.012 * SR)
+    left = mix + 0.1 * np.roll(L["pluck"], d) * duck
+    right = mix + 0.1 * np.roll(L["pluck"], -d) * duck
+    st = np.stack([left, right], axis=1)[: int(seconds * SR)]
+
+    # soft clip + level to roughly -16 dBFS RMS (sits under a voiceover)
+    st = np.tanh(st * 1.4)
+    rms = np.sqrt(np.mean(st**2))
+    st *= 10 ** (-16 / 20) / max(rms, 1e-6)
+    # fade in/out
+    f_in, f_out = int(0.05 * SR), int(0.8 * SR)
+    st[:f_in] *= np.linspace(0, 1, f_in)[:, None]
+    st[-f_out:] *= np.linspace(1, 0, f_out)[:, None]
+    meta = dict(mode=mode, key=key, bpm=bpm, prog=prog)
+    return st, meta
+
+
+# ---------------------------------------------------------------- sfx
+def whoosh(rng, dur=0.6):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    noise = rng.uniform(-1, 1, n)
+    out = np.zeros(n)
+    # sweep a band-pass upward by processing in short blocks
+    blk = 512
+    for i in range(0, n, blk):
+        p = i / n
+        lo = 300 + 3000 * p
+        seg = bandpass(noise[max(0, i - 2048) : i + blk], lo, lo * 2.2)[-min(blk, n - i) :]
+        out[i : i + len(seg)] = seg
+    e = np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 2
+    return out * e
+
+
+def impact():
+    n = int(0.9 * SR)
+    t = np.arange(n) / SR
+    f = 38 + 70 * np.exp(-t * 12)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return np.sin(ph) * np.exp(-t * 4.5)
+
+
+def make_sfx(seconds, hits, seed):
+    rng = np.random.default_rng(seed + 1000)
+    n = int(seconds * SR)
+    buf = np.zeros(n)
+    for k, h in enumerate(hits):
+        w = whoosh(rng, 0.55)
+        place(buf, 0.9 * w, max(0, h - 0.5))
+        if k == 0:
+            place(buf, 1.0 * impact(), h)
+    buf = np.tanh(buf * 1.2) * 0.6
+    return np.stack([buf, buf], axis=1)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seconds", type=float, default=10)
+    ap.add_argument("--drop", type=float, default=4.0)
+    ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--sfx", action="store_true")
+    ap.add_argument("--hits", type=str, default="")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    if a.sfx:
+        hits = [float(x) for x in a.hits.split(",") if x]
+        write_wav(a.out, make_sfx(a.seconds, hits, a.seed))
+        print("sfx", a.out, hits)
+    else:
+        st, meta = compose(a.seconds, a.drop, a.seed)
+        write_wav(a.out, st)
+        print("music", a.out, meta)
