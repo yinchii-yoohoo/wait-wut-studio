@@ -4,12 +4,35 @@
   "seconds": 10,
   "voice": "af_heart",
   "speed": 1.05,
-  "voiceSamples": ["am_michael", "am_puck", "bf_emma"],
-  "lines": [
-    { "at": 0.15, "say": "Why do plane windows have a tiny hole?" },
-    { "at": 4.0, "say": "Wait... what?!" },
-    { "at": 5.9, "say": "It's not one window. It's three." }
+  "voiceSamples": [
+    "am_michael",
+    "am_puck",
+    "bf_emma"
   ],
-  "music": { "seed": 7, "drop": 4.0, "volume": 0.32 },
-  "sfx": { "hits": [4.0, 5.73] }
+  "lines": [
+    {
+      "at": 0.15,
+      "say": "Why do plane windows have a tiny hole?"
+    },
+    {
+      "at": 4.0,
+      "say": "Wait... what?!"
+    },
+    {
+      "at": 5.9,
+      "say": "It's not one window. It's three."
+    }
+  ],
+  "music": {
+    "seed": 7,
+    "drop": 4.0,
+    "volume": 0.32
+  },
+  "sfx": {
+    "hits": [
+      4.0,
+      5.73
+    ]
+  },
+  "note": "first voice test"
 }
