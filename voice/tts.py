@@ -76,19 +76,25 @@ def layout(job, durations):
     return out, total
 
 
-def whisper_words(wav_path):
+def whisper_words(mono44k):
+    """Word times from faster-whisper. Takes the voice as a 44.1 kHz array
+    (passed as 16 kHz float32, so no audio-file decoding is needed).
+    Any problem here falls back to evenly spread word times."""
     try:
         from faster_whisper import WhisperModel
-    except ImportError:
-        print("faster-whisper not installed: spreading word times evenly")
+
+        audio16 = resample(mono44k, SR_OUT, 16000).astype(np.float32)
+        model = WhisperModel("base.en", device="cpu", compute_type="int8")
+        segs, _ = model.transcribe(audio16, word_timestamps=True, language="en", vad_filter=False)
+        res = []
+        for s in segs:
+            for w in s.words:
+                res.append({"text": w.word.strip(), "start": w.start, "end": w.end})
+        print(f"whisper heard {len(res)} words")
+        return res
+    except Exception as e:  # noqa: BLE001
+        print("whisper unavailable, spreading word times evenly:", repr(e))
         return None
-    model = WhisperModel("base.en", device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(wav_path, word_timestamps=True, language="en", vad_filter=False)
-    res = []
-    for s in segs:
-        for w in s.words:
-            res.append({"text": w.word.strip(), "start": w.start, "end": w.end})
-    return res
 
 
 def align(line_text, start, end, heard):
@@ -140,7 +146,7 @@ def main():
         buf *= 10 ** (-16 / 20) / max(rms, 1e-6)
         buf = np.tanh(buf * 1.1) / np.tanh(1.1)
         write_wav(wav_out, buf)
-        heard = whisper_words(wav_out)
+        heard = whisper_words(buf)
 
     timeline = {"seconds": total, "lines": []}
     for l, (start, end) in zip(lines, spans):
