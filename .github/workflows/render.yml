@@ -103,7 +103,7 @@ jobs:
           retention-days: 14
 
       - name: On failure, publish logs to the ci-logs branch
-        if: failure()
+        if: failure() || cancelled()
         run: |
           git config user.name "wait-wut-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
