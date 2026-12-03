@@ -8,5 +8,5 @@ out
 
 # generated per job
 public/audio/
-models/
+/models/
 renders/
