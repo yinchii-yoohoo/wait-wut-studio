@@ -14,6 +14,22 @@ told like a friend sharing a story with a friend (never an expert lecturing).
    `music/compose.py` (original music + SFX made in code) -> Remotion render ->
    loudness to -14 LUFS.
 
+## Storytelling rules (from owner feedback on the first batch)
+- Tell it to a friend who knows NOTHING about the topic. Open in the everyday
+  world, then zoom in: plane flying -> cabin -> window; kid playing -> brick;
+  today's mouse -> time rewinds -> 1964; car at the pump -> dashboard.
+- One idea per shot, and show the familiar thing before the detail.
+- Before rendering, send the owner a storyboard: 5-6 preview stills with the
+  line under each. Render only after he approves (renders take 15-20 min).
+- People who are credited (inventors etc.): documentary-style credit card with
+  name, role, year. Do not pull photos of real people from the web; leave a
+  photo slot only if the owner supplies a photo he has rights to.
+- Look: light and friendly (cream / sky-blue backgrounds), navy text.
+  Brand orange #FF4F28 is only 2.9:1 on cream, so orange TEXT uses #D63A14
+  (4.2:1); bright orange stays for shapes and fills. Check contrast.
+- 3D models: prefer CC0 libraries (Poly Haven, Kenney, Quaternius) over
+  box-built objects. Keep the licence noted in public/models/LICENSES.md.
+
 ## Rules
 - Format: 1080x1920, 30 fps, 9:16. Hook in the first second, a "Wait… Wut?!"
   beat at the reveal, comment-bait question at the end.
