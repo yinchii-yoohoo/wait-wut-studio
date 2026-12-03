@@ -14,7 +14,7 @@ import {
 } from "remotion";
 import * as THREE from "three";
 import { C, FONT, fontsLoaded } from "../brand/brand";
-import { Captions } from "./Captions";
+import { Captions, stroke } from "./Captions";
 import { Outro } from "./Outro";
 import { Pose, projectToScreen } from "./three";
 import { Timeline, beatOf, prog } from "./timeline";
@@ -31,7 +31,7 @@ export const metadataFromTimeline: CalculateMetadataFunction<ExplainerProps> = (
   durationInFrames: Math.ceil(props.timeline.seconds * 30),
 });
 
-export const SHADOW = "0 6px 30px rgba(14,21,48,0.6), 0 2px 6px rgba(14,21,48,0.7)";
+export const SHADOW = stroke(8);
 
 /** Hook lines; wrap words in [brackets] to colour them orange. */
 const Marked: React.FC<{ text: string }> = ({ text }) => (

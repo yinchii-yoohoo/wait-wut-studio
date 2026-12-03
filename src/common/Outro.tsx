@@ -12,9 +12,9 @@ export const Outro: React.FC<{ t: number; start: number; question: [string, stri
   const s1 = spring({ frame: Math.round((t - start - 1.3) * fps), fps, config: { damping: 12, stiffness: 170 } });
   const s2 = spring({ frame: Math.round((t - start - 1.8) * fps), fps, config: { damping: 12, stiffness: 170 } });
   return (
-    <AbsoluteFill style={{ backgroundColor: `rgba(14,21,48,${0.92 * bg})`, alignItems: "center", justifyContent: "center" }}>
+    <AbsoluteFill style={{ backgroundColor: `rgba(244,241,236,${0.96 * bg})`, alignItems: "center", justifyContent: "center" }}>
       <div style={{ transform: `scale(${0.7 + 0.3 * s1})`, opacity: s1, textAlign: "center", fontFamily: FONT, fontWeight: 700 }}>
-        <div style={{ fontSize: 200, lineHeight: 0.9, color: C.offWhite }}>
+        <div style={{ fontSize: 200, lineHeight: 0.9, color: C.midnight }}>
           Wait
           <br />
           Wut<span style={{ color: C.orange }}>?!</span>
@@ -25,8 +25,8 @@ export const Outro: React.FC<{ t: number; start: number; question: [string, stri
           marginTop: 90,
           transform: `translateY(${(1 - s2) * 30}px)`,
           opacity: s2,
-          background: C.offWhite,
-          color: C.midnight,
+          background: C.midnight,
+          color: C.offWhite,
           fontFamily: FONT,
           fontWeight: 700,
           fontSize: 66,
@@ -49,11 +49,11 @@ export const Outro: React.FC<{ t: number; start: number; question: [string, stri
             height: 0,
             borderLeft: "26px solid transparent",
             borderRight: "26px solid transparent",
-            borderTop: `30px solid ${C.offWhite}`,
+            borderTop: `30px solid ${C.midnight}`,
           }}
         />
       </div>
-      <div style={{ marginTop: 60, opacity: s2, fontFamily: FONT, fontWeight: 600, fontSize: 44, color: C.blush }}>
+      <div style={{ marginTop: 60, opacity: s2, fontFamily: FONT, fontWeight: 600, fontSize: 44, color: C.midnight }}>
         Tell us in the comments
       </div>
     </AbsoluteFill>

@@ -207,7 +207,7 @@ export const Pane: React.FC<{
   );
 };
 
-export const Wall: React.FC<{ opacity: number; z: number }> = ({ opacity, z }) => {
+export const Wall: React.FC<{ opacity: number; z: number; color?: string }> = ({ opacity, z, color = "#24345F" }) => {
   const geo = useMemo(() => {
     const outer = new THREE.Shape();
     outer.moveTo(-7, -9);
@@ -228,7 +228,7 @@ export const Wall: React.FC<{ opacity: number; z: number }> = ({ opacity, z }) =
   return (
     <mesh geometry={geo} position={[0, 0, z]} visible={opacity > 0.02}>
       <meshStandardMaterial
-        color="#24345F"
+        color={color}
         roughness={0.45}
         transparent
         opacity={opacity}

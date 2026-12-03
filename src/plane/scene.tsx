@@ -79,7 +79,7 @@ const CameraRig: React.FC<{ b: Beats }> = ({ b }) => {
 };
 
 // ---------- pressure arrows pushing on the outer pane ----------
-const Arrows: React.FC<{ t: number; b: Beats; L: ReturnType<typeof paneLayout> }> = ({ t, b, L }) => {
+export const Arrows: React.FC<{ t: number; b: Beats; L: ReturnType<typeof paneLayout> }> = ({ t, b, L }) => {
   const on = Math.min(prog(t, b.outer + 0.6, b.outer + 1.1), 1 - prog(t, b.hole + 0.6, b.hole + 1.2));
   const items = useMemo(
     () => new Array(12).fill(0).map((_, i) => ({ x: ((i % 4) - 1.5) * 0.32, y: (Math.floor(i / 4) - 1) * 0.55, o: rand(i + 400) })),
@@ -104,7 +104,7 @@ const Arrows: React.FC<{ t: number; b: Beats; L: ReturnType<typeof paneLayout> }
 };
 
 // ---------- air flowing through the hole ----------
-const HoleFlow: React.FC<{ t: number; b: Beats; L: ReturnType<typeof paneLayout> }> = ({ t, b, L }) => {
+export const HoleFlow: React.FC<{ t: number; b: Beats; L: ReturnType<typeof paneLayout> }> = ({ t, b, L }) => {
   const on = Math.min(prog(t, b.hole + 1.6, b.hole + 2.1), 1 - prog(t, b.moisture - 0.2, b.moisture + 0.3));
   const items = useMemo(
     () =>
@@ -143,7 +143,7 @@ const HoleFlow: React.FC<{ t: number; b: Beats; L: ReturnType<typeof paneLayout>
 };
 
 // ---------- fog in the gap, then droplets leaving through the hole ----------
-const Fog: React.FC<{ t: number; b: Beats; L: ReturnType<typeof paneLayout> }> = ({ t, b, L }) => {
+export const Fog: React.FC<{ t: number; b: Beats; L: ReturnType<typeof paneLayout> }> = ({ t, b, L }) => {
   const fogIn = prog(t, b.moisture + 0.4, b.moisture + 1.2);
   const fogOut = prog(t, b.moisture + 1.8, b.acrylic - 0.1);
   const amount = fogIn * (1 - fogOut);
@@ -182,7 +182,7 @@ const Fog: React.FC<{ t: number; b: Beats; L: ReturnType<typeof paneLayout> }> =
 };
 
 // ---------- scratches appearing on the inner pane ----------
-const Scratches: React.FC<{ t: number; b: Beats; L: ReturnType<typeof paneLayout> }> = ({ t, b, L }) => {
+export const Scratches: React.FC<{ t: number; b: Beats; L: ReturnType<typeof paneLayout> }> = ({ t, b, L }) => {
   const draw = prog(t, b.scratch + 0.6, b.scratch + 1.4);
   const hide = prog(t, b.outer - 0.2, b.outer + 0.3);
   const lines = [

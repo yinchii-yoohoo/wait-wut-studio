@@ -125,6 +125,7 @@ export const SceneCanvas: React.FC<{ pose: (t: number) => Pose; children: React.
     <ThreeCanvas
       width={width}
       height={height}
+      flat
       style={{ backgroundColor: C.midnight }}
       camera={{ fov: 40, position: [0, 0, 10], near: 0.05, far: 200 }}
     >

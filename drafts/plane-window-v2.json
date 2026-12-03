@@ -1,0 +1,132 @@
+{
+  "id": "plane-window-v2",
+  "composition": "PlaneWindow2",
+  "voice": "af_heart",
+  "speed": 1.05,
+  "gap": 0.3,
+  "lines": [
+    {
+      "id": "hook",
+      "say": "Why do plane windows have a tiny hole?",
+      "captions": false
+    },
+    {
+      "id": "look",
+      "say": "Next time you fly, look closely at your window. There's a tiny hole in it.",
+      "pos": "top",
+      "emph": [
+        "tiny",
+        "hole"
+      ]
+    },
+    {
+      "id": "notMistake",
+      "say": "It's not a crack. And it's not a mistake.",
+      "pos": "top",
+      "emph": [
+        "crack.",
+        "mistake."
+      ]
+    },
+    {
+      "id": "sting",
+      "say": "Wait... what?!",
+      "pre": 0.2,
+      "gap": 0.5,
+      "captions": false,
+      "pitchAfterPause": 2,
+      "tailGain": 1
+    },
+    {
+      "id": "three",
+      "say": "Most airliner windows have three panes.",
+      "pos": "top",
+      "emph": [
+        "three"
+      ]
+    },
+    {
+      "id": "scratch",
+      "say": "The one you can touch is just a scratch guard.",
+      "pos": "top",
+      "emph": [
+        "scratch",
+        "guard."
+      ]
+    },
+    {
+      "id": "outer",
+      "say": "The outer pane is the real hero. It holds back the cabin pressure.",
+      "pos": "top",
+      "emph": [
+        "hero.",
+        "pressure."
+      ]
+    },
+    {
+      "id": "hole",
+      "say": "The hole sits in the middle pane. Air flows through it, so the pressure lands on the outer pane, and the middle one waits as a backup.",
+      "pos": "top",
+      "emph": [
+        "hole",
+        "outer",
+        "backup."
+      ]
+    },
+    {
+      "id": "moisture",
+      "say": "Bonus: it lets moisture out, so your window doesn't fog up.",
+      "pos": "top",
+      "emph": [
+        "Bonus:",
+        "fog"
+      ]
+    },
+    {
+      "id": "acrylic",
+      "say": "Oh, and it's not even glass. It's acrylic.",
+      "pos": "top",
+      "emph": [
+        "glass.",
+        "acrylic."
+      ]
+    },
+    {
+      "id": "outro",
+      "say": "Next flight, look for the hole. Did you know it was there?",
+      "pre": 0.2,
+      "captions": false
+    }
+  ],
+  "music": {
+    "seed": 11,
+    "drop": {
+      "beat": "sting"
+    },
+    "volume": 0.3
+  },
+  "sfx": {
+    "hits": [
+      {
+        "beat": "sting"
+      },
+      {
+        "beat": "sting",
+        "offset": 0.9
+      },
+      {
+        "beat": "acrylic"
+      },
+      {
+        "beat": "outro"
+      }
+    ]
+  },
+  "sources": [
+    "Gizmodo, 'Why Is There A Hole In Airplane Windows?' (interview with Marlowe Moncur, Director of Technology, GKN Aerospace; Boeing 737 maintenance manual diagrams): https://gizmodo.com/why-is-there-a-hole-in-airplane-windows-1703660371",
+    "The Points Guy, 'What are airplane windows made of?' (quotes GKN Aerospace): https://thepointsguy.com/airline/what-are-airplane-windows-made-of",
+    "Fortune, 'Here's the perfectly logical reason airplane windows have holes' (citing pilot Mark Vanhoenacker, Slate): https://fortune.com/2015/06/01/airplane-window-holes/",
+    "AirHelp, 'Airplane window hole': https://www.airhelp.com/en-int/blog/airplane-window-hole/",
+    "GlobalAir, 'Why do airplane windows have tiny holes?': https://www.globalair.com/articles/why-do-airplane-windows-have-tiny-holes?id=11063"
+  ]
+}

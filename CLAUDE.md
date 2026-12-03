@@ -59,6 +59,10 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 - Preview stills before pushing: `FRAMES="60,300" RENDER_FLAGS="--browser-executable=$(which google-chrome) --is-production=false" python scripts/run_job.py jobs/<id>.json --estimate`
 - Line ids `sting` and `outro` are special (sting art "Wait… What?!" + end card). The line right after the hook ends the hook title.
 - No shaded bands at the top/bottom of the frame: the video is one piece.
+- Draft jobs live in `drafts/` (not watched by GitHub). Move a job into `jobs/` only after the
+  owner approves the storyboard; that push starts the render.
+- New reusable parts: `src/common/env.tsx` (DaySky, Clouds, HoloEnv, HoloShape),
+  `src/common/airliner.tsx` (stylised airliner). Reference build: `src/plane2/PlaneWindow2.tsx`.
 
 ## Voice settings
 - Voice `af_heart`, speed 1.05. The "Wait... what?!" line always uses

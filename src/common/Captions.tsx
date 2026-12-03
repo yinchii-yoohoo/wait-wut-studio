@@ -30,7 +30,7 @@ const pagesOf = (words: Word[]) => {
   return pages;
 };
 
-const stroke = (px: number) => {
+export const stroke = (px: number) => {
   const s: string[] = [];
   for (let a = 0; a < 16; a++) {
     const r = (a / 16) * Math.PI * 2;
@@ -39,7 +39,7 @@ const stroke = (px: number) => {
   s.push(`0 10px 24px rgba(14,21,48,0.55)`);
   return s.join(",");
 };
-const STROKE = stroke(7);
+export const STROKE = stroke(7);
 
 const CaptionPage: React.FC<{ line: Line; page: Word[]; t: number }> = ({ line, page, t }) => {
   const { fps } = useVideoConfig();
