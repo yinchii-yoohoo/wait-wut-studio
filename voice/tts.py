@@ -112,17 +112,19 @@ def align(line_text, start, end, heard):
     return spread_words(line_text, start, end)
 
 
-def split_at_pause(a, min_gap=0.06):
-    """Index of the middle of the longest quiet gap (e.g. between "Wait..." and "what?!")."""
+def split_at_pause(a, min_gap=0.03):
+    """Index in the middle of the longest quiet run inside the line
+    (between "Wait..." and "what?!"). Looks only in the middle 15-85%."""
     win = int(0.01 * SR_OUT)
     n = len(a) // win
-    if n < 3:
+    if n < 5:
         return None
     env = np.array([np.sqrt(np.mean(a[i * win:(i + 1) * win] ** 2)) for i in range(n)])
-    quiet = env < max(env) * 0.04
+    quiet = env < max(env) * 0.08
+    lo, hi = int(n * 0.15), int(n * 0.85)
     best, cur, start, best_start = 0, 0, 0, 0
-    for i, q in enumerate(quiet):
-        if q and 0 < i < n - 1:
+    for i in range(lo, hi):
+        if quiet[i]:
             if cur == 0:
                 start = i
             cur += 1
@@ -131,7 +133,9 @@ def split_at_pause(a, min_gap=0.06):
         else:
             cur = 0
     if best * 0.01 < min_gap:
+        print("  no pause found to split the line")
         return None
+    print(f"  split at {(best_start + best // 2) * 0.01:.2f}s (pause {best * 10} ms)")
     return (best_start + best // 2) * win
 
 
