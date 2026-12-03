@@ -36,6 +36,11 @@ timeline_path = f"public/audio/{jid}-timeline.json"
 # 1. voice + timeline
 run([sys.executable, "voice/tts.py", job_path, f"public/{voice}", timeline_path] + (["--estimate"] if estimate else []))
 timeline = json.load(open(timeline_path))
+if job.get("audioOnly"):
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"public/{voice}", "-c:a", "aac", "-b:a", "160k",
+         f"renders/{jid}.m4a"])
+    print("done (audio only)")
+    sys.exit(0)
 beats = {l["id"]: l["start"] for l in timeline["lines"] if l.get("id")}
 seconds = timeline["seconds"]
 

@@ -112,6 +112,26 @@ def align(line_text, start, end, heard):
     return spread_words(line_text, start, end)
 
 
+def apply_fx(a, line):
+    """Per-line delivery tweaks, mainly for the excited "Wait... what?!" beat.
+    pitch: semitones up (raises pitch and quickens it, like an excited voice)
+    gain: dB louder than the other lines
+    echo: short slap-back echo for drama"""
+    st = line.get("pitch", 0)
+    if st:
+        f = 2 ** (st / 12)
+        a = np.interp(np.arange(0, len(a) - 1, f), np.arange(len(a)), a)
+    if line.get("gain"):
+        a = a * 10 ** (line["gain"] / 20)
+    if line.get("echo"):
+        out = np.concatenate([a, np.zeros(int(0.5 * SR_OUT))])
+        for delay, level in ((0.11, 0.32), (0.22, 0.16)):
+            d = int(delay * SR_OUT)
+            out[d : d + len(a)] += a * level
+        a = out
+    return a
+
+
 def main():
     job_path, wav_out, timeline_out = sys.argv[1], sys.argv[2], sys.argv[3]
     estimate = "--estimate" in sys.argv
@@ -128,9 +148,9 @@ def main():
         voice, speed = job["voice"], job.get("speed", 1.0)
         audios = []
         for l in lines:
-            samples, sr = kokoro.create(l["say"], voice=voice, speed=speed, lang="en-us")
-            audios.append(resample(np.asarray(samples, dtype=np.float64), sr, SR_OUT))
-        durations = [len(a) / SR_OUT for a in audios]
+            samples, sr = kokoro.create(l["say"], voice=voice, speed=l.get("speed", speed), lang="en-us")
+            audios.append(apply_fx(resample(np.asarray(samples, dtype=np.float64), sr, SR_OUT), l))
+        durations = [len(a) / SR_OUT - (0.5 if l.get("echo") else 0) for a, l in zip(audios, lines)]
 
     spans, total = layout(job, durations)
 
