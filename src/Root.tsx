@@ -3,6 +3,7 @@ import { PlaneWindow, planeWindowMetadata } from "./plane/PlaneWindow";
 import defaultTimeline from "./plane/default-timeline.json";
 import { Timeline } from "./common/timeline";
 import { TestHook } from "./test/TestHook";
+import { StyleTest } from "./style/StyleTest";
 import { ExplainerProps, metadataFromTimeline } from "./common/Explainer";
 import { FuelArrow } from "./fuel/FuelArrow";
 import fuelTimeline from "./fuel/default-timeline.json";
@@ -14,6 +15,7 @@ import legoTimeline from "./lego/default-timeline.json";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="StyleTest" component={StyleTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ look: "light" as "light" | "holo" }} />
       <Composition
         id="FuelArrow"
         component={FuelArrow}

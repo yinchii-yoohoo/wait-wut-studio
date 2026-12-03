@@ -14,6 +14,8 @@ told like a friend sharing a story with a friend (never an expert lecturing).
    `music/compose.py` (original music + SFX made in code) -> Remotion render ->
    loudness to -14 LUFS.
 
+## Visual style: read docs/STYLE.md first (owner's references in docs/style/refs/)
+
 ## Storytelling rules (from owner feedback on the first batch)
 - Tell it to a friend who knows NOTHING about the topic. Open in the everyday
   world, then zoom in: plane flying -> cabin -> window; kid playing -> brick;
@@ -54,7 +56,8 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 - Shared parts: `src/common/three.tsx` (camera moves, studio, projection, rounded boxes),
   `src/common/Explainer.tsx`, `src/common/Captions.tsx`, `src/common/Outro.tsx`.
 - Preview stills before pushing: `FRAMES="60,300" RENDER_FLAGS="--browser-executable=$(which google-chrome) --is-production=false" python scripts/run_job.py jobs/<id>.json --estimate`
-- Line ids `sting` and `outro` are special (sting art + end card). The line right after the hook ends the hook title.
+- Line ids `sting` and `outro` are special (sting art "Wait… What?!" + end card). The line right after the hook ends the hook title.
+- No shaded bands at the top/bottom of the frame: the video is one piece.
 
 ## Voice settings
 - Voice `af_heart`, speed 1.05. The "Wait... what?!" line always uses
