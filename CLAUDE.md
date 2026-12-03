@@ -42,7 +42,7 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 
 ## Voice settings
 - Voice `af_heart`, speed 1.05. The "Wait... what?!" line always uses
-  `"speed": 1.15, "pitch": 2, "gain": 2, "echo": true` (owner's pick: variant 2), `"pre": 0.2, "gap": 0.5`.
+  `"speed": 1.15, "pitch": 2, "gain": 2, "echo": true` (variant 2, chosen by default; the owner can pick another), `"pre": 0.2, "gap": 0.5`.
 
 ## Rendering in the cloud workspace (not GitHub)
 Remotion's own browser and the Kokoro model can't be downloaded there, so
