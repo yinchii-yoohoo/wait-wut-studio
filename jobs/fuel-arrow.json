@@ -1,0 +1,98 @@
+{
+  "id": "fuel-arrow",
+  "composition": "FuelArrow",
+  "voice": "af_heart",
+  "speed": 1.05,
+  "gap": 0.3,
+  "lines": [
+    {
+      "id": "hook",
+      "say": "Which side is your fuel cap on?",
+      "captions": false
+    },
+    {
+      "id": "notOne",
+      "say": "Most people hop out and check. But your car has been telling you this whole time.",
+      "pos": "top",
+      "emph": [
+        "whole",
+        "time."
+      ]
+    },
+    {
+      "id": "sting",
+      "say": "Wait... what?!",
+      "pre": 0.2,
+      "gap": 0.5,
+      "captions": false,
+      "speed": 1.15,
+      "pitch": 2,
+      "gain": 2,
+      "echo": true
+    },
+    {
+      "id": "arrow",
+      "say": "See the tiny arrow next to the fuel pump icon? It points to the side your fuel cap is on.",
+      "pos": "top",
+      "emph": [
+        "arrow",
+        "side"
+      ]
+    },
+    {
+      "id": "hose",
+      "say": "Careful though. The hose on the pump icon doesn't count. It can point either way.",
+      "pos": "top",
+      "emph": [
+        "doesn't",
+        "count."
+      ]
+    },
+    {
+      "id": "inventor",
+      "say": "The idea is credited to a Ford designer named Jim Moylan, back in 1986.",
+      "pos": "top",
+      "emph": [
+        "Jim",
+        "Moylan,"
+      ]
+    },
+    {
+      "id": "outro",
+      "say": "Go check your dashboard. Which way does yours point?",
+      "pre": 0.2,
+      "captions": false
+    }
+  ],
+  "music": {
+    "seed": 23,
+    "drop": {
+      "beat": "sting"
+    },
+    "volume": 0.3
+  },
+  "sfx": {
+    "hits": [
+      {
+        "beat": "sting"
+      },
+      {
+        "beat": "arrow",
+        "offset": 2.4
+      },
+      {
+        "beat": "inventor"
+      },
+      {
+        "beat": "outro"
+      }
+    ]
+  },
+  "sources": [
+    "Mazda owner's manual, Fuel Gauge ('The direction of the arrow indicates that the fuel-filler lid is on the left side'): https://www.mazdausa.com/static/manuals/2025/mx-5/contents/65661000.html",
+    "Snopes, 'Fuel Icon Foolery' (the pump-hose side is not consistent; the small triangle is): https://www.snopes.com/autos/techno/icon.asp",
+    "Motor1, 'What That Little Arrow Next To The Fuel Gauge Actually Means': https://www.motor1.com/features/804101/what-fuel-gauge-arrow-means/",
+    "The Drive, 'The Moylan Arrow Is One of Ford's Best Contributions to Car Design': https://www.thedrive.com/news/the-moylan-arrow-is-one-of-fords-best-contributions-to-car-design",
+    "Business Today, 'Why fuel tank arrows exist on your dashboard' (Ford designer Jim Moylan, 1986): https://www.businesstoday.in/latest/trends/photo/did-you-know-why-fuel-tank-arrows-exist-on-your-dashboard-540593-2026-07-02"
+  ]
+}

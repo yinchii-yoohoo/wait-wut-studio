@@ -1,0 +1,534 @@
+{
+ "seconds": 37.02,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "What was the first computer mouse made of?",
+   "start": 0.2,
+   "end": 3.413,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "What",
+     "start": 0.2,
+     "end": 0.547
+    },
+    {
+     "text": "was",
+     "start": 0.547,
+     "end": 0.808
+    },
+    {
+     "text": "the",
+     "start": 0.808,
+     "end": 1.068
+    },
+    {
+     "text": "first",
+     "start": 1.068,
+     "end": 1.503
+    },
+    {
+     "text": "computer",
+     "start": 1.503,
+     "end": 2.197
+    },
+    {
+     "text": "mouse",
+     "start": 2.197,
+     "end": 2.631
+    },
+    {
+     "text": "made",
+     "start": 2.631,
+     "end": 2.979
+    },
+    {
+     "text": "of?",
+     "start": 2.979,
+     "end": 3.413
+    }
+   ]
+  },
+  {
+   "id": "notOne",
+   "say": "Not plastic. Not metal.",
+   "start": 3.713,
+   "end": 5.444,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "plastic.",
+    "metal."
+   ],
+   "words": [
+    {
+     "text": "Not",
+     "start": 3.713,
+     "end": 3.929
+    },
+    {
+     "text": "plastic.",
+     "start": 3.929,
+     "end": 4.651
+    },
+    {
+     "text": "Not",
+     "start": 4.651,
+     "end": 4.867
+    },
+    {
+     "text": "metal.",
+     "start": 4.867,
+     "end": 5.444
+    }
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "Wait... what?!",
+   "start": 5.944,
+   "end": 6.935,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Wait...",
+     "start": 5.944,
+     "end": 6.44
+    },
+    {
+     "text": "what?!",
+     "start": 6.44,
+     "end": 6.935
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "say": "Wood! A carved wooden block, built in 1964.",
+   "start": 7.435,
+   "end": 10.648,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "Wood!",
+    "1964."
+   ],
+   "words": [
+    {
+     "text": "Wood!",
+     "start": 7.435,
+     "end": 7.958
+    },
+    {
+     "text": "A",
+     "start": 7.958,
+     "end": 8.108
+    },
+    {
+     "text": "carved",
+     "start": 8.108,
+     "end": 8.556
+    },
+    {
+     "text": "wooden",
+     "start": 8.556,
+     "end": 9.004
+    },
+    {
+     "text": "block,",
+     "start": 9.004,
+     "end": 9.602
+    },
+    {
+     "text": "built",
+     "start": 9.602,
+     "end": 9.976
+    },
+    {
+     "text": "in",
+     "start": 9.976,
+     "end": 10.125
+    },
+    {
+     "text": "1964.",
+     "start": 10.125,
+     "end": 10.648
+    }
+   ]
+  },
+  {
+   "id": "wheels",
+   "say": "Underneath, two metal wheels at right angles. One tracked side to side, the other up and down.",
+   "start": 10.948,
+   "end": 17.494,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "two",
+    "wheels"
+   ],
+   "words": [
+    {
+     "text": "Underneath,",
+     "start": 10.948,
+     "end": 11.938
+    },
+    {
+     "text": "two",
+     "start": 11.938,
+     "end": 12.166
+    },
+    {
+     "text": "metal",
+     "start": 12.166,
+     "end": 12.547
+    },
+    {
+     "text": "wheels",
+     "start": 12.547,
+     "end": 13.003
+    },
+    {
+     "text": "at",
+     "start": 13.003,
+     "end": 13.156
+    },
+    {
+     "text": "right",
+     "start": 13.156,
+     "end": 13.536
+    },
+    {
+     "text": "angles.",
+     "start": 13.536,
+     "end": 14.221
+    },
+    {
+     "text": "One",
+     "start": 14.221,
+     "end": 14.45
+    },
+    {
+     "text": "tracked",
+     "start": 14.45,
+     "end": 14.982
+    },
+    {
+     "text": "side",
+     "start": 14.982,
+     "end": 15.287
+    },
+    {
+     "text": "to",
+     "start": 15.287,
+     "end": 15.439
+    },
+    {
+     "text": "side,",
+     "start": 15.439,
+     "end": 15.972
+    },
+    {
+     "text": "the",
+     "start": 15.972,
+     "end": 16.2
+    },
+    {
+     "text": "other",
+     "start": 16.2,
+     "end": 16.581
+    },
+    {
+     "text": "up",
+     "start": 16.581,
+     "end": 16.733
+    },
+    {
+     "text": "and",
+     "start": 16.733,
+     "end": 16.962
+    },
+    {
+     "text": "down.",
+     "start": 16.962,
+     "end": 17.494
+    }
+   ]
+  },
+  {
+   "id": "button",
+   "say": "And on top? Just one button.",
+   "start": 17.794,
+   "end": 20.267,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "one",
+    "button."
+   ],
+   "words": [
+    {
+     "text": "And",
+     "start": 17.794,
+     "end": 18.069
+    },
+    {
+     "text": "on",
+     "start": 18.069,
+     "end": 18.252
+    },
+    {
+     "text": "top?",
+     "start": 18.252,
+     "end": 18.802
+    },
+    {
+     "text": "Just",
+     "start": 18.802,
+     "end": 19.168
+    },
+    {
+     "text": "one",
+     "start": 19.168,
+     "end": 19.443
+    },
+    {
+     "text": "button.",
+     "start": 19.443,
+     "end": 20.267
+    }
+   ]
+  },
+  {
+   "id": "who",
+   "say": "Doug Engelbart came up with the idea, and engineer Bill English built it.",
+   "start": 20.567,
+   "end": 25.631,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "Doug",
+    "Engelbart",
+    "Bill",
+    "English"
+   ],
+   "words": [
+    {
+     "text": "Doug",
+     "start": 20.567,
+     "end": 20.878
+    },
+    {
+     "text": "Engelbart",
+     "start": 20.878,
+     "end": 21.58
+    },
+    {
+     "text": "came",
+     "start": 21.58,
+     "end": 21.891
+    },
+    {
+     "text": "up",
+     "start": 21.891,
+     "end": 22.047
+    },
+    {
+     "text": "with",
+     "start": 22.047,
+     "end": 22.359
+    },
+    {
+     "text": "the",
+     "start": 22.359,
+     "end": 22.593
+    },
+    {
+     "text": "idea,",
+     "start": 22.593,
+     "end": 23.138
+    },
+    {
+     "text": "and",
+     "start": 23.138,
+     "end": 23.372
+    },
+    {
+     "text": "engineer",
+     "start": 23.372,
+     "end": 23.995
+    },
+    {
+     "text": "Bill",
+     "start": 23.995,
+     "end": 24.307
+    },
+    {
+     "text": "English",
+     "start": 24.307,
+     "end": 24.852
+    },
+    {
+     "text": "built",
+     "start": 24.852,
+     "end": 25.242
+    },
+    {
+     "text": "it.",
+     "start": 25.242,
+     "end": 25.631
+    }
+   ]
+  },
+  {
+   "id": "demo",
+   "say": "The public first saw it in 1968. Today, billions of mice later, it still looks surprisingly familiar.",
+   "start": 25.931,
+   "end": 32.478,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "1968.",
+    "familiar."
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 25.931,
+     "end": 26.143
+    },
+    {
+     "text": "public",
+     "start": 26.143,
+     "end": 26.565
+    },
+    {
+     "text": "first",
+     "start": 26.565,
+     "end": 26.917
+    },
+    {
+     "text": "saw",
+     "start": 26.917,
+     "end": 27.128
+    },
+    {
+     "text": "it",
+     "start": 27.128,
+     "end": 27.269
+    },
+    {
+     "text": "in",
+     "start": 27.269,
+     "end": 27.41
+    },
+    {
+     "text": "1968.",
+     "start": 27.41,
+     "end": 27.902
+    },
+    {
+     "text": "Today,",
+     "start": 27.902,
+     "end": 28.466
+    },
+    {
+     "text": "billions",
+     "start": 28.466,
+     "end": 29.029
+    },
+    {
+     "text": "of",
+     "start": 29.029,
+     "end": 29.169
+    },
+    {
+     "text": "mice",
+     "start": 29.169,
+     "end": 29.451
+    },
+    {
+     "text": "later,",
+     "start": 29.451,
+     "end": 30.014
+    },
+    {
+     "text": "it",
+     "start": 30.014,
+     "end": 30.155
+    },
+    {
+     "text": "still",
+     "start": 30.155,
+     "end": 30.507
+    },
+    {
+     "text": "looks",
+     "start": 30.507,
+     "end": 30.859
+    },
+    {
+     "text": "surprisingly",
+     "start": 30.859,
+     "end": 31.703
+    },
+    {
+     "text": "familiar.",
+     "start": 31.703,
+     "end": 32.478
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "say": "What's the oldest gadget you still use?",
+   "start": 32.978,
+   "end": 35.82,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "What's",
+     "start": 32.978,
+     "end": 33.465
+    },
+    {
+     "text": "the",
+     "start": 33.465,
+     "end": 33.709
+    },
+    {
+     "text": "oldest",
+     "start": 33.709,
+     "end": 34.196
+    },
+    {
+     "text": "gadget",
+     "start": 34.196,
+     "end": 34.683
+    },
+    {
+     "text": "you",
+     "start": 34.683,
+     "end": 34.927
+    },
+    {
+     "text": "still",
+     "start": 34.927,
+     "end": 35.333
+    },
+    {
+     "text": "use?",
+     "start": 35.333,
+     "end": 35.82
+    }
+   ]
+  }
+ ]
+}

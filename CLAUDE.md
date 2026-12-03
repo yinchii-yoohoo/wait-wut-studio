@@ -28,6 +28,22 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 - Remotion skills are in `.claude/skills` (3D rules: `remotion-markup/3d.md`).
   Animate only from `useCurrentFrame()`; never `useFrame()`.
 
+## Making a new topic video (the library)
+- Copy the pattern of `src/fuel/FuelArrow.tsx`, `src/mouse/WoodenMouse.tsx` or `src/lego/Lego1958.tsx`:
+  a beats() map from line ids, a pose() camera chain (`chainCamera`), a 3D scene inside
+  `<SceneCanvas>` + `<Studio>`, then wrap it in `<Explainer>` (hook title with [orange] words,
+  sting, captions, pinned labels, FactCards, outro question, audio). Register it in `src/Root.tsx`
+  with `metadataFromTimeline` and a `default-timeline.json` made by
+  `python voice/tts.py jobs/<id>.json - src/<dir>/default-timeline.json --estimate`.
+- Shared parts: `src/common/three.tsx` (camera moves, studio, projection, rounded boxes),
+  `src/common/Explainer.tsx`, `src/common/Captions.tsx`, `src/common/Outro.tsx`.
+- Preview stills before pushing: `FRAMES="60,300" RENDER_FLAGS="--browser-executable=$(which google-chrome) --is-production=false" python scripts/run_job.py jobs/<id>.json --estimate`
+- Line ids `sting` and `outro` are special (sting art + end card). The line right after the hook ends the hook title.
+
+## Voice settings
+- Voice `af_heart`, speed 1.05. The "Wait... what?!" line always uses
+  `"speed": 1.15, "pitch": 2, "gain": 2, "echo": true` (owner's pick: variant 2), `"pre": 0.2, "gap": 0.5`.
+
 ## Rendering in the cloud workspace (not GitHub)
 Remotion's own browser and the Kokoro model can't be downloaded there, so
 preview renders use the installed Chrome and skip the voice:

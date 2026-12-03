@@ -24,7 +24,11 @@
       "say": "Wait... what?!",
       "pre": 0.2,
       "gap": 0.5,
-      "captions": false
+      "captions": false,
+      "speed": 1.15,
+      "pitch": 2,
+      "gain": 2,
+      "echo": true
     },
     {
       "id": "three",
@@ -118,6 +122,5 @@
     "Fortune, 'Here's the perfectly logical reason airplane windows have holes' (citing pilot Mark Vanhoenacker, Slate): https://fortune.com/2015/06/01/airplane-window-holes/",
     "AirHelp, 'Airplane window hole': https://www.airhelp.com/en-int/blog/airplane-window-hole/",
     "GlobalAir, 'Why do airplane windows have tiny holes?': https://www.globalair.com/articles/why-do-airplane-windows-have-tiny-holes?id=11063"
-  ],
-  "note": "render 2"
+  ]
 }

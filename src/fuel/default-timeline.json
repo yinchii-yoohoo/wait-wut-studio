@@ -1,0 +1,509 @@
+{
+ "seconds": 36.29,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Which side is your fuel cap on?",
+   "start": 0.2,
+   "end": 3.043,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Which",
+     "start": 0.2,
+     "end": 0.726
+    },
+    {
+     "text": "side",
+     "start": 0.726,
+     "end": 1.148
+    },
+    {
+     "text": "is",
+     "start": 1.148,
+     "end": 1.358
+    },
+    {
+     "text": "your",
+     "start": 1.358,
+     "end": 1.779
+    },
+    {
+     "text": "fuel",
+     "start": 1.779,
+     "end": 2.2
+    },
+    {
+     "text": "cap",
+     "start": 2.2,
+     "end": 2.516
+    },
+    {
+     "text": "on?",
+     "start": 2.516,
+     "end": 3.043
+    }
+   ]
+  },
+  {
+   "id": "notOne",
+   "say": "Most people hop out and check. But your car has been telling you this whole time.",
+   "start": 3.343,
+   "end": 9.519,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "whole",
+    "time."
+   ],
+   "words": [
+    {
+     "text": "Most",
+     "start": 3.343,
+     "end": 3.696
+    },
+    {
+     "text": "people",
+     "start": 3.696,
+     "end": 4.225
+    },
+    {
+     "text": "hop",
+     "start": 4.225,
+     "end": 4.49
+    },
+    {
+     "text": "out",
+     "start": 4.49,
+     "end": 4.754
+    },
+    {
+     "text": "and",
+     "start": 4.754,
+     "end": 5.019
+    },
+    {
+     "text": "check.",
+     "start": 5.019,
+     "end": 5.725
+    },
+    {
+     "text": "But",
+     "start": 5.725,
+     "end": 5.989
+    },
+    {
+     "text": "your",
+     "start": 5.989,
+     "end": 6.342
+    },
+    {
+     "text": "car",
+     "start": 6.342,
+     "end": 6.607
+    },
+    {
+     "text": "has",
+     "start": 6.607,
+     "end": 6.872
+    },
+    {
+     "text": "been",
+     "start": 6.872,
+     "end": 7.225
+    },
+    {
+     "text": "telling",
+     "start": 7.225,
+     "end": 7.842
+    },
+    {
+     "text": "you",
+     "start": 7.842,
+     "end": 8.107
+    },
+    {
+     "text": "this",
+     "start": 8.107,
+     "end": 8.46
+    },
+    {
+     "text": "whole",
+     "start": 8.46,
+     "end": 8.901
+    },
+    {
+     "text": "time.",
+     "start": 8.901,
+     "end": 9.519
+    }
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "Wait... what?!",
+   "start": 10.019,
+   "end": 11.009,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Wait...",
+     "start": 10.019,
+     "end": 10.514
+    },
+    {
+     "text": "what?!",
+     "start": 10.514,
+     "end": 11.009
+    }
+   ]
+  },
+  {
+   "id": "arrow",
+   "say": "See the tiny arrow next to the fuel pump icon? It points to the side your fuel cap is on.",
+   "start": 11.509,
+   "end": 19.167,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "arrow",
+    "side"
+   ],
+   "words": [
+    {
+     "text": "See",
+     "start": 11.509,
+     "end": 11.82
+    },
+    {
+     "text": "the",
+     "start": 11.82,
+     "end": 12.13
+    },
+    {
+     "text": "tiny",
+     "start": 12.13,
+     "end": 12.544
+    },
+    {
+     "text": "arrow",
+     "start": 12.544,
+     "end": 13.061
+    },
+    {
+     "text": "next",
+     "start": 13.061,
+     "end": 13.475
+    },
+    {
+     "text": "to",
+     "start": 13.475,
+     "end": 13.682
+    },
+    {
+     "text": "the",
+     "start": 13.682,
+     "end": 13.993
+    },
+    {
+     "text": "fuel",
+     "start": 13.993,
+     "end": 14.407
+    },
+    {
+     "text": "pump",
+     "start": 14.407,
+     "end": 14.821
+    },
+    {
+     "text": "icon?",
+     "start": 14.821,
+     "end": 15.545
+    },
+    {
+     "text": "It",
+     "start": 15.545,
+     "end": 15.752
+    },
+    {
+     "text": "points",
+     "start": 15.752,
+     "end": 16.373
+    },
+    {
+     "text": "to",
+     "start": 16.373,
+     "end": 16.58
+    },
+    {
+     "text": "the",
+     "start": 16.58,
+     "end": 16.89
+    },
+    {
+     "text": "side",
+     "start": 16.89,
+     "end": 17.304
+    },
+    {
+     "text": "your",
+     "start": 17.304,
+     "end": 17.718
+    },
+    {
+     "text": "fuel",
+     "start": 17.718,
+     "end": 18.132
+    },
+    {
+     "text": "cap",
+     "start": 18.132,
+     "end": 18.442
+    },
+    {
+     "text": "is",
+     "start": 18.442,
+     "end": 18.649
+    },
+    {
+     "text": "on.",
+     "start": 18.649,
+     "end": 19.167
+    }
+   ]
+  },
+  {
+   "id": "hose",
+   "say": "Careful though. The hose on the pump icon doesn't count. It can point either way.",
+   "start": 19.467,
+   "end": 25.272,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "doesn't",
+    "count."
+   ],
+   "words": [
+    {
+     "text": "Careful",
+     "start": 19.467,
+     "end": 20.023
+    },
+    {
+     "text": "though.",
+     "start": 20.023,
+     "end": 20.739
+    },
+    {
+     "text": "The",
+     "start": 20.739,
+     "end": 20.978
+    },
+    {
+     "text": "hose",
+     "start": 20.978,
+     "end": 21.296
+    },
+    {
+     "text": "on",
+     "start": 21.296,
+     "end": 21.455
+    },
+    {
+     "text": "the",
+     "start": 21.455,
+     "end": 21.693
+    },
+    {
+     "text": "pump",
+     "start": 21.693,
+     "end": 22.012
+    },
+    {
+     "text": "icon",
+     "start": 22.012,
+     "end": 22.33
+    },
+    {
+     "text": "doesn't",
+     "start": 22.33,
+     "end": 22.886
+    },
+    {
+     "text": "count.",
+     "start": 22.886,
+     "end": 23.523
+    },
+    {
+     "text": "It",
+     "start": 23.523,
+     "end": 23.682
+    },
+    {
+     "text": "can",
+     "start": 23.682,
+     "end": 23.92
+    },
+    {
+     "text": "point",
+     "start": 23.92,
+     "end": 24.318
+    },
+    {
+     "text": "either",
+     "start": 24.318,
+     "end": 24.795
+    },
+    {
+     "text": "way.",
+     "start": 24.795,
+     "end": 25.272
+    }
+   ]
+  },
+  {
+   "id": "inventor",
+   "say": "The idea is credited to a Ford designer named Jim Moylan, back in 1986.",
+   "start": 25.572,
+   "end": 31.007,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "Jim",
+    "Moylan,"
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 25.572,
+     "end": 25.831
+    },
+    {
+     "text": "idea",
+     "start": 25.831,
+     "end": 26.176
+    },
+    {
+     "text": "is",
+     "start": 26.176,
+     "end": 26.349
+    },
+    {
+     "text": "credited",
+     "start": 26.349,
+     "end": 27.039
+    },
+    {
+     "text": "to",
+     "start": 27.039,
+     "end": 27.211
+    },
+    {
+     "text": "a",
+     "start": 27.211,
+     "end": 27.384
+    },
+    {
+     "text": "Ford",
+     "start": 27.384,
+     "end": 27.729
+    },
+    {
+     "text": "designer",
+     "start": 27.729,
+     "end": 28.419
+    },
+    {
+     "text": "named",
+     "start": 28.419,
+     "end": 28.851
+    },
+    {
+     "text": "Jim",
+     "start": 28.851,
+     "end": 29.109
+    },
+    {
+     "text": "Moylan,",
+     "start": 29.109,
+     "end": 29.886
+    },
+    {
+     "text": "back",
+     "start": 29.886,
+     "end": 30.231
+    },
+    {
+     "text": "in",
+     "start": 30.231,
+     "end": 30.403
+    },
+    {
+     "text": "1986.",
+     "start": 30.403,
+     "end": 31.007
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "say": "Go check your dashboard. Which way does yours point?",
+   "start": 31.507,
+   "end": 35.091,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Go",
+     "start": 31.507,
+     "end": 31.657
+    },
+    {
+     "text": "check",
+     "start": 31.657,
+     "end": 32.03
+    },
+    {
+     "text": "your",
+     "start": 32.03,
+     "end": 32.329
+    },
+    {
+     "text": "dashboard.",
+     "start": 32.329,
+     "end": 33.224
+    },
+    {
+     "text": "Which",
+     "start": 33.224,
+     "end": 33.598
+    },
+    {
+     "text": "way",
+     "start": 33.598,
+     "end": 33.822
+    },
+    {
+     "text": "does",
+     "start": 33.822,
+     "end": 34.12
+    },
+    {
+     "text": "yours",
+     "start": 34.12,
+     "end": 34.494
+    },
+    {
+     "text": "point?",
+     "start": 34.494,
+     "end": 35.091
+    }
+   ]
+  }
+ ]
+}

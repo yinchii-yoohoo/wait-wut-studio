@@ -1,0 +1,117 @@
+{
+  "id": "lego-1958",
+  "composition": "Lego1958",
+  "voice": "af_heart",
+  "speed": 1.05,
+  "gap": 0.3,
+  "lines": [
+    {
+      "id": "hook",
+      "say": "Will a LEGO brick from 1958 fit one made today?",
+      "captions": false
+    },
+    {
+      "id": "notOne",
+      "say": "That's almost seventy years apart.",
+      "pos": "top",
+      "emph": [
+        "seventy"
+      ]
+    },
+    {
+      "id": "snap",
+      "say": "Let's try...",
+      "pos": "top",
+      "gap": 0.6
+    },
+    {
+      "id": "sting",
+      "say": "Wait... what?!",
+      "pre": 0.2,
+      "gap": 0.5,
+      "captions": false,
+      "speed": 1.15,
+      "pitch": 2,
+      "gain": 2,
+      "echo": true
+    },
+    {
+      "id": "fits",
+      "say": "It clicks right on.",
+      "pos": "top",
+      "emph": [
+        "clicks"
+      ]
+    },
+    {
+      "id": "tubes",
+      "say": "The secret is underneath. In 1958, LEGO added hollow tubes under the brick.",
+      "pos": "top",
+      "emph": [
+        "tubes"
+      ]
+    },
+    {
+      "id": "clutch",
+      "say": "The tubes grip the studs of the brick below. LEGO calls it clutch power.",
+      "pos": "top",
+      "emph": [
+        "clutch",
+        "power."
+      ]
+    },
+    {
+      "id": "same",
+      "say": "That design has stayed the same ever since, so bricks made decades apart still fit together.",
+      "pos": "top",
+      "emph": [
+        "same",
+        "decades"
+      ]
+    },
+    {
+      "id": "bonus",
+      "say": "Bonus: six classic two by four bricks of one colour can be combined in more than 915 million ways.",
+      "pos": "top",
+      "emph": [
+        "915",
+        "million"
+      ]
+    },
+    {
+      "id": "outro",
+      "say": "What was your first LEGO set?",
+      "pre": 0.2,
+      "captions": false
+    }
+  ],
+  "music": {
+    "seed": 47,
+    "drop": {
+      "beat": "sting"
+    },
+    "volume": 0.3
+  },
+  "sfx": {
+    "hits": [
+      {
+        "beat": "sting"
+      },
+      {
+        "beat": "tubes"
+      },
+      {
+        "beat": "bonus"
+      },
+      {
+        "beat": "outro"
+      }
+    ]
+  },
+  "sources": [
+    "LEGO, 'Celebrating 60 years of LEGO bricks' (the brick we know today was born in 1958; two bricks produced 60 years apart can still fit together; clutch power): https://www.lego.com/da-dk/aboutus/news/2019/october/lego-60th-anniversary",
+    "Wikipedia, History of Lego (1958 bricks improved with hollow tubes in the underside): https://en.wikipedia.org/wiki/History_of_Lego",
+    "Brickset, 'Happy Birthday, LEGO Brick!' (bricks produced today continue to connect with those made in 1958): https://brickset.com/article/33856/happy-birthday-lego-brick!",
+    "MakeTechEasier on the 1958 patent (LEGO: 915,103,765 ways to combine six 2x4 bricks of the same colour; clutch power): https://maketecheasier.com/lego-brick-patent-1958-copenhagen/"
+  ]
+}

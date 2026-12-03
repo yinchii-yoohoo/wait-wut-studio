@@ -1,0 +1,219 @@
+// The shared frame of every Wait Wut?! explainer: 3D scene + hook title +
+// "Wait… Wut?!" sting + word captions + pinned labels + end card + audio.
+import { Audio } from "@remotion/media";
+import React, { useEffect, useState } from "react";
+import {
+  AbsoluteFill,
+  CalculateMetadataFunction,
+  continueRender,
+  delayRender,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+import * as THREE from "three";
+import { C, FONT, fontsLoaded } from "../brand/brand";
+import { Captions } from "./Captions";
+import { Outro } from "./Outro";
+import { Pose, projectToScreen } from "./three";
+import { Timeline, beatOf, prog } from "./timeline";
+
+export type ExplainerProps = {
+  timeline: Timeline;
+  music: string | null;
+  musicVolume?: number;
+  sfx: string | null;
+  voice: string | null;
+};
+
+export const metadataFromTimeline: CalculateMetadataFunction<ExplainerProps> = ({ props }) => ({
+  durationInFrames: Math.ceil(props.timeline.seconds * 30),
+});
+
+export const SHADOW = "0 6px 30px rgba(14,21,48,0.6), 0 2px 6px rgba(14,21,48,0.7)";
+
+/** Hook lines; wrap words in [brackets] to colour them orange. */
+const Marked: React.FC<{ text: string }> = ({ text }) => (
+  <>
+    {text.split(/(\[[^\]]+\])/).map((part, i) =>
+      part.startsWith("[") ? (
+        <span key={i} style={{ color: C.orange }}>
+          {part.slice(1, -1)}
+        </span>
+      ) : (
+        <span key={i}>{part}</span>
+      ),
+    )}
+  </>
+);
+
+export const HookTitle: React.FC<{ t: number; until: number; lines: string[]; top?: number; size?: number }> = ({ t, until, lines, top = 240, size = 86 }) => {
+  const { fps } = useVideoConfig();
+  const s = spring({ frame: Math.round(t * fps) - 2, fps, config: { damping: 12, stiffness: 180 } });
+  const out = 1 - prog(t, until - 0.2, until + 0.05);
+  if (t > until + 0.05) return null;
+  return (
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: top }}>
+      <div
+        style={{
+          transform: `scale(${0.6 + 0.4 * s}) translateY(${(1 - s) * 40}px)`,
+          opacity: Math.min(s, out),
+          fontFamily: FONT,
+          fontWeight: 700,
+          fontSize: size,
+          lineHeight: 1.08,
+          color: C.offWhite,
+          textShadow: SHADOW,
+          textAlign: "center",
+          padding: "0 60px",
+        }}
+      >
+        {lines.map((l, i) => (
+          <div key={i}>
+            <Marked text={l} />
+          </div>
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const Sting: React.FC<{ t: number; at: number }> = ({ t, at }) => {
+  const { fps } = useVideoConfig();
+  const local = t - at;
+  if (local < 0 || local > 1.25) return null;
+  const s = spring({ frame: Math.round(local * fps), fps, config: { damping: 10, stiffness: 200 } });
+  const out = 1 - prog(local, 1.0, 1.25);
+  const flash = Math.max(0, 0.55 - local * 2.2);
+  return (
+    <>
+      <AbsoluteFill style={{ backgroundColor: C.orange, opacity: flash }} />
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+        <div
+          style={{
+            transform: `rotate(-4deg) scale(${0.5 + 0.5 * s})`,
+            opacity: out,
+            fontFamily: FONT,
+            fontWeight: 700,
+            fontSize: 230,
+            lineHeight: 0.92,
+            color: C.offWhite,
+            textShadow: SHADOW,
+            textAlign: "center",
+          }}
+        >
+          Wait…
+          <br />
+          Wut<span style={{ color: C.orange }}>?!</span>
+        </div>
+      </AbsoluteFill>
+    </>
+  );
+};
+
+export type PinnedLabel = {
+  from: number;
+  to: number;
+  text: string;
+  at: (t: number) => THREE.Vector3; // world position of the thing being labelled
+  accent?: boolean;
+};
+
+const LabelView: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = ({ t, pose, l }) => {
+  const o = Math.min(prog(t, l.from, l.from + 0.35), 1 - prog(t, l.to - 0.3, l.to));
+  if (o <= 0) return null;
+  const pt = projectToScreen(pose, l.at(t));
+  if (pt.behind || pt.x < 30 || pt.x > 1050 || pt.y < 380 || pt.y > 1700) return null;
+  const lineLen = 60;
+  const w = l.text.length * 22 + 50;
+  const mode = pt.x + lineLen + w < 1040 ? "right" : pt.x - lineLen - w > 40 ? "left" : "below";
+  const col = l.accent ? C.orange : C.offWhite;
+  const pill: React.CSSProperties = {
+    position: "absolute",
+    opacity: o,
+    fontFamily: FONT,
+    fontWeight: 600,
+    fontSize: 44,
+    color: l.accent ? C.midnight : C.offWhite,
+    background: l.accent ? C.orange : "rgba(14,21,48,0.8)",
+    padding: "8px 22px",
+    borderRadius: 999,
+    whiteSpace: "nowrap",
+  };
+  return (
+    <>
+      <div style={{ position: "absolute", left: pt.x - 9, top: pt.y - 9, width: 18, height: 18, borderRadius: 9, background: col, opacity: o }} />
+      {mode === "below" ? (
+        <>
+          <div style={{ position: "absolute", left: pt.x - 2, top: pt.y, width: 4, height: lineLen * o, background: col, opacity: o }} />
+          <div style={{ ...pill, left: Math.min(Math.max(40, pt.x - w / 2), 1040 - w), top: pt.y + lineLen }}>{l.text}</div>
+        </>
+      ) : (
+        <>
+          <div style={{ position: "absolute", left: mode === "left" ? pt.x - lineLen * o : pt.x, top: pt.y - 2, width: lineLen * o, height: 4, background: col, opacity: o }} />
+          <div style={{ ...pill, left: mode === "left" ? pt.x - lineLen - w : pt.x + lineLen, top: pt.y - 34 }}>{l.text}</div>
+        </>
+      )}
+    </>
+  );
+};
+
+/** A big 2D fact card (for years, names, numbers). */
+export const FactCard: React.FC<{ t: number; from: number; to: number; big: string; small: string; top?: number; bigSize?: number }> = ({ t, from, to, big, small, top = 1180, bigSize = 190 }) => {
+  const { fps } = useVideoConfig();
+  if (t < from || t > to) return null;
+  const s = spring({ frame: Math.round((t - from) * fps), fps, config: { damping: 12, stiffness: 170 } });
+  const out = 1 - prog(t, to - 0.3, to);
+  return (
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: top }}>
+      <div style={{ opacity: Math.min(s, out), transform: `scale(${0.7 + 0.3 * s})`, textAlign: "center", fontFamily: FONT }}>
+        <div style={{ fontWeight: 700, fontSize: bigSize, lineHeight: 1, color: C.orange, textShadow: SHADOW }}>{big}</div>
+        <div style={{ fontWeight: 600, fontSize: 54, lineHeight: 1.15, color: C.offWhite, textShadow: SHADOW, marginTop: 10, maxWidth: 880, marginLeft: "auto", marginRight: "auto" }}>{small}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const Explainer: React.FC<
+  ExplainerProps & {
+    scene: React.ReactNode;
+    pose: (t: number) => Pose;
+    hook: string[];
+    question: [string, string];
+    labels?: PinnedLabel[];
+    extras?: (t: number) => React.ReactNode;
+  }
+> = ({ timeline, music, musicVolume = 0.3, sfx, voice, scene, pose, hook, question, labels = [], extras }) => {
+  const [handle] = useState(() => delayRender("fonts"));
+  useEffect(() => {
+    fontsLoaded.then(() => continueRender(handle));
+  }, [handle]);
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const second = timeline.lines[1]?.start ?? Infinity;
+  const p = pose(t);
+  return (
+    <AbsoluteFill>
+      {scene}
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(14,21,48,0.7) 0%, rgba(14,21,48,0.25) 20%, rgba(14,21,48,0) 32%, rgba(14,21,48,0) 72%, rgba(14,21,48,0.45) 100%)",
+        }}
+      />
+      {labels.map((l, i) => (
+        <LabelView key={i} t={t} pose={p} l={l} />
+      ))}
+      {extras ? extras(t) : null}
+      <HookTitle t={t} until={second} lines={hook} />
+      <Sting t={t} at={beatOf(timeline, "sting")} />
+      <Captions timeline={timeline} />
+      <Outro t={t} start={beatOf(timeline, "outro")} question={question} />
+      {music ? <Audio src={staticFile(music)} volume={musicVolume} /> : null}
+      {sfx ? <Audio src={staticFile(sfx)} volume={0.9} /> : null}
+      {voice ? <Audio src={staticFile(voice)} volume={1} /> : null}
+    </AbsoluteFill>
+  );
+};
