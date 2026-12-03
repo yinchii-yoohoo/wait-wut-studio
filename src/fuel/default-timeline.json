@@ -49,7 +49,7 @@
   },
   {
    "id": "notOne",
-   "say": "Most people hop out and check. But your car has been telling you this whole time.",
+   "say": "Most people hop out and check. But most cars have been telling you this whole time.",
    "start": 3.343,
    "end": 9.519,
    "pos": "top",
@@ -62,81 +62,81 @@
     {
      "text": "Most",
      "start": 3.343,
-     "end": 3.696
+     "end": 3.686
     },
     {
      "text": "people",
-     "start": 3.696,
-     "end": 4.225
+     "start": 3.686,
+     "end": 4.2
     },
     {
      "text": "hop",
-     "start": 4.225,
-     "end": 4.49
+     "start": 4.2,
+     "end": 4.458
     },
     {
      "text": "out",
-     "start": 4.49,
-     "end": 4.754
+     "start": 4.458,
+     "end": 4.715
     },
     {
      "text": "and",
-     "start": 4.754,
-     "end": 5.019
+     "start": 4.715,
+     "end": 4.972
     },
     {
      "text": "check.",
-     "start": 5.019,
-     "end": 5.725
+     "start": 4.972,
+     "end": 5.659
     },
     {
      "text": "But",
-     "start": 5.725,
-     "end": 5.989
+     "start": 5.659,
+     "end": 5.916
     },
     {
-     "text": "your",
-     "start": 5.989,
-     "end": 6.342
+     "text": "most",
+     "start": 5.916,
+     "end": 6.259
     },
     {
-     "text": "car",
-     "start": 6.342,
-     "end": 6.607
+     "text": "cars",
+     "start": 6.259,
+     "end": 6.602
     },
     {
-     "text": "has",
-     "start": 6.607,
-     "end": 6.872
+     "text": "have",
+     "start": 6.602,
+     "end": 6.945
     },
     {
      "text": "been",
-     "start": 6.872,
-     "end": 7.225
+     "start": 6.945,
+     "end": 7.288
     },
     {
      "text": "telling",
-     "start": 7.225,
-     "end": 7.842
+     "start": 7.288,
+     "end": 7.889
     },
     {
      "text": "you",
-     "start": 7.842,
-     "end": 8.107
+     "start": 7.889,
+     "end": 8.146
     },
     {
      "text": "this",
-     "start": 8.107,
-     "end": 8.46
+     "start": 8.146,
+     "end": 8.489
     },
     {
      "text": "whole",
-     "start": 8.46,
-     "end": 8.901
+     "start": 8.489,
+     "end": 8.918
     },
     {
      "text": "time.",
-     "start": 8.901,
+     "start": 8.918,
      "end": 9.519
     }
    ]
