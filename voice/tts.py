@@ -1,23 +1,30 @@
 """
-AI voiceover with Kokoro (open model, Apache-2.0 licence: free for commercial use).
+AI voiceover with Kokoro (open model, Apache-2.0 licence: free for commercial use)
+plus word timings for captions.
 
-Reads a job file and writes one voice track where each line starts at its
-"at" time (seconds), so the voice lines up with the animation.
+Two ways to time lines:
+  - "at": fixed start time in seconds (used by short fixed-timeline jobs)
+  - no "at": lines follow each other, with "gap" seconds after each line
+    (default 0.3) and optional "pre" seconds before it.
 
-  python voice/tts.py jobs/test-voice.json public/audio/voice.wav
+  python voice/tts.py jobs/x.json public/audio/x-voice.wav public/audio/x-timeline.json
+  python voice/tts.py jobs/x.json - public/audio/x-timeline.json --estimate   # no audio, for previews
 
-Needs the model files (downloaded by the GitHub workflow):
-  models/kokoro-v1.0.onnx, models/voices-v1.0.bin
+Word timings come from faster-whisper (run on GitHub). The script text is the
+source of truth for the words; whisper only supplies when each word is said.
+If whisper is missing or disagrees, word times are spread across the line.
 """
 
 import json
+import re
 import sys
 import wave
 
 import numpy as np
-from kokoro_onnx import Kokoro
 
 SR_OUT = 44100
+LEAD = 0.2  # silence before the first line
+TAIL = 1.2  # room after the last line
 
 
 def resample(x, sr_in, sr_out):
@@ -37,48 +44,138 @@ def write_wav(path, mono):
         w.writeframes(data.tobytes())
 
 
-def speak(kokoro, text, voice, speed):
-    samples, sr = kokoro.create(text, voice=voice, speed=speed, lang="en-us")
-    return resample(np.asarray(samples, dtype=np.float64), sr, SR_OUT)
+def words_of(text):
+    return [w for w in re.findall(r"\S+", text)]
 
 
-def build_track(job, kokoro, voice=None):
-    voice = voice or job["voice"]
-    speed = job.get("speed", 1.0)
-    total = job["seconds"]
-    buf = np.zeros(int(total * SR_OUT))
-    report = []
+def norm(w):
+    return re.sub(r"[^a-z0-9']", "", w.lower())
+
+
+def spread_words(text, start, end):
+    """Spread word times across a line, weighted by word length."""
+    ws = words_of(text)
+    weights = np.array([max(2, len(norm(w))) + (3 if re.search(r"[.,!?…]$", w) else 0) for w in ws], float)
+    edges = start + (end - start) * np.concatenate([[0], np.cumsum(weights) / weights.sum()])
+    return [{"text": w, "start": round(edges[i], 3), "end": round(edges[i + 1], 3)} for i, w in enumerate(ws)]
+
+
+def layout(job, durations):
+    """Start/end for every line."""
+    out = []
+    t = LEAD
+    for line, dur in zip(job["lines"], durations):
+        if "at" in line:
+            start = line["at"]
+        else:
+            start = t + line.get("pre", 0)
+        end = start + dur
+        out.append((start, end))
+        t = end + line.get("gap", job.get("gap", 0.3))
+    total = job.get("seconds") or round(out[-1][1] + TAIL, 2)
+    return out, total
+
+
+def whisper_words(wav_path):
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        print("faster-whisper not installed: spreading word times evenly")
+        return None
+    model = WhisperModel("base.en", device="cpu", compute_type="int8")
+    segs, _ = model.transcribe(wav_path, word_timestamps=True, language="en", vad_filter=False)
+    res = []
+    for s in segs:
+        for w in s.words:
+            res.append({"text": w.word.strip(), "start": w.start, "end": w.end})
+    return res
+
+
+def align(line_text, start, end, heard):
+    """Use whisper times for the script's own words when they line up."""
+    script = words_of(line_text)
+    if heard is None:
+        return spread_words(line_text, start, end)
+    inside = [w for w in heard if w["start"] >= start - 0.25 and w["end"] <= end + 0.35]
+    if len(inside) == len(script):
+        return [
+            {"text": s, "start": round(h["start"], 3), "end": round(h["end"], 3)}
+            for s, h in zip(script, inside)
+        ]
+    print(f"  whisper heard {len(inside)} words, script has {len(script)}: spreading -> {line_text!r}")
+    return spread_words(line_text, start, end)
+
+
+def main():
+    job_path, wav_out, timeline_out = sys.argv[1], sys.argv[2], sys.argv[3]
+    estimate = "--estimate" in sys.argv
+    job = json.load(open(job_path))
     lines = job["lines"]
-    for i, line in enumerate(lines):
-        audio = speak(kokoro, line["say"], voice, speed)
-        start = int(line["at"] * SR_OUT)
-        dur = len(audio) / SR_OUT
-        nxt = lines[i + 1]["at"] if i + 1 < len(lines) else total
-        overrun = line["at"] + dur - nxt
-        report.append({"say": line["say"], "at": line["at"], "seconds": round(dur, 2), "overrun": round(max(0, overrun), 2)})
-        end = min(len(buf), start + len(audio))
-        buf[start:end] += audio[: end - start]
-    # level: about -16 dBFS RMS on the speech parts
-    speech = buf[np.abs(buf) > 1e-4]
-    rms = np.sqrt(np.mean(speech**2)) if len(speech) else 1
-    buf *= 10 ** (-16 / 20) / max(rms, 1e-6)
-    buf = np.tanh(buf * 1.1) / np.tanh(1.1)
-    return buf, report
+
+    if estimate:
+        audios = None
+        durations = [len(words_of(l["say"])) / 2.7 + 0.25 for l in lines]
+    else:
+        from kokoro_onnx import Kokoro
+
+        kokoro = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")
+        voice, speed = job["voice"], job.get("speed", 1.0)
+        audios = []
+        for l in lines:
+            samples, sr = kokoro.create(l["say"], voice=voice, speed=speed, lang="en-us")
+            audios.append(resample(np.asarray(samples, dtype=np.float64), sr, SR_OUT))
+        durations = [len(a) / SR_OUT for a in audios]
+
+    spans, total = layout(job, durations)
+
+    heard = None
+    if audios is not None:
+        buf = np.zeros(int(total * SR_OUT))
+        for a, (start, _) in zip(audios, spans):
+            i = int(start * SR_OUT)
+            j = min(len(buf), i + len(a))
+            buf[i:j] += a[: j - i]
+        speech = buf[np.abs(buf) > 1e-4]
+        rms = np.sqrt(np.mean(speech**2)) if len(speech) else 1
+        buf *= 10 ** (-16 / 20) / max(rms, 1e-6)
+        buf = np.tanh(buf * 1.1) / np.tanh(1.1)
+        write_wav(wav_out, buf)
+        heard = whisper_words(wav_out)
+
+    timeline = {"seconds": total, "lines": []}
+    for l, (start, end) in zip(lines, spans):
+        timeline["lines"].append(
+            {
+                "id": l.get("id", ""),
+                "say": l["say"],
+                "start": round(start, 3),
+                "end": round(end, 3),
+                "pos": l.get("pos", "top"),
+                "captions": l.get("captions", True),
+                "emph": l.get("emph", []),
+                "words": align(l["say"], start, end, heard),
+            }
+        )
+    json.dump(timeline, open(timeline_out, "w"), indent=1)
+    for tl in timeline["lines"]:
+        print(f"{tl['start']:6.2f}-{tl['end']:6.2f}  {tl['id']:<10} {tl['say']}")
+    print("total", total)
+
+    # optional: same lines in other voices, to choose by ear
+    if audios is not None:
+        from kokoro_onnx import Kokoro  # noqa
+
+        for v in job.get("voiceSamples", []):
+            sample = []
+            for l in lines:
+                s, sr = kokoro.create(l["say"], voice=v, speed=job.get("speed", 1.0), lang="en-us")
+                sample.append(resample(np.asarray(s, dtype=np.float64), sr, SR_OUT))
+                sample.append(np.zeros(int(0.3 * SR_OUT)))
+            mono = np.concatenate(sample)
+            mono *= 10 ** (-16 / 20) / max(np.sqrt(np.mean(mono[np.abs(mono) > 1e-4] ** 2)), 1e-6)
+            write_wav(wav_out.replace(".wav", f"-{v}.wav"), np.clip(mono, -1, 1))
+            print("sample", v)
 
 
 if __name__ == "__main__":
-    job_path, out_path = sys.argv[1], sys.argv[2]
-    job = json.load(open(job_path))
-    kokoro = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")
-    track, report = build_track(job, kokoro)
-    write_wav(out_path, track)
-    print(json.dumps(report, indent=2))
-    bad = [r for r in report if r["overrun"] > 0.05]
-    if bad:
-        print("WARNING: these lines run into the next one:", bad)
-
-    # optional: same lines in other voices, so the voice can be chosen by ear
-    for v in job.get("voiceSamples", []):
-        t, _ = build_track(job, kokoro, voice=v)
-        write_wav(out_path.replace(".wav", f"-{v}.wav"), t)
-        print("sample", v)
+    main()

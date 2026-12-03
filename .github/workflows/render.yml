@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Which jobs to render
         id: pick
@@ -38,7 +38,12 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "jobs=${{ github.event.inputs.job }}" >> "$GITHUB_OUTPUT"
           else
-            CHANGED=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'jobs/*.json' 2>/dev/null || ls jobs/*.json)
+            BEFORE="${{ github.event.before }}"
+            if git cat-file -e "$BEFORE" 2>/dev/null; then
+              CHANGED=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'jobs/*.json')
+            else
+              CHANGED=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'jobs/*.json' 2>/dev/null || ls jobs/*.json)
+            fi
             [ -z "$CHANGED" ] && CHANGED=$(ls jobs/*.json)
             echo "jobs=$(echo $CHANGED | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
           fi

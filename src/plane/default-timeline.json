@@ -1,0 +1,676 @@
+{
+ "seconds": 47.2,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Why do plane windows have a tiny hole?",
+   "start": 0.2,
+   "end": 3.413,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Why",
+     "start": 0.2,
+     "end": 0.483
+    },
+    {
+     "text": "do",
+     "start": 0.483,
+     "end": 0.672
+    },
+    {
+     "text": "plane",
+     "start": 0.672,
+     "end": 1.145
+    },
+    {
+     "text": "windows",
+     "start": 1.145,
+     "end": 1.806
+    },
+    {
+     "text": "have",
+     "start": 1.806,
+     "end": 2.184
+    },
+    {
+     "text": "a",
+     "start": 2.184,
+     "end": 2.373
+    },
+    {
+     "text": "tiny",
+     "start": 2.373,
+     "end": 2.751
+    },
+    {
+     "text": "hole?",
+     "start": 2.751,
+     "end": 3.413
+    }
+   ]
+  },
+  {
+   "id": "notOne",
+   "say": "It's not a mistake. And it's not one window either.",
+   "start": 3.713,
+   "end": 7.667,
+   "pos": "lower",
+   "captions": true,
+   "emph": [
+    "mistake.",
+    "one"
+   ],
+   "words": [
+    {
+     "text": "It's",
+     "start": 3.713,
+     "end": 4.049
+    },
+    {
+     "text": "not",
+     "start": 4.049,
+     "end": 4.302
+    },
+    {
+     "text": "a",
+     "start": 4.302,
+     "end": 4.47
+    },
+    {
+     "text": "mistake.",
+     "start": 4.47,
+     "end": 5.311
+    },
+    {
+     "text": "And",
+     "start": 5.311,
+     "end": 5.564
+    },
+    {
+     "text": "it's",
+     "start": 5.564,
+     "end": 5.9
+    },
+    {
+     "text": "not",
+     "start": 5.9,
+     "end": 6.152
+    },
+    {
+     "text": "one",
+     "start": 6.152,
+     "end": 6.405
+    },
+    {
+     "text": "window",
+     "start": 6.405,
+     "end": 6.91
+    },
+    {
+     "text": "either.",
+     "start": 6.91,
+     "end": 7.667
+    }
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "Wait... what?!",
+   "start": 8.167,
+   "end": 9.157,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Wait...",
+     "start": 8.167,
+     "end": 8.662
+    },
+    {
+     "text": "what?!",
+     "start": 8.662,
+     "end": 9.157
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "say": "Most airliner windows have three panes.",
+   "start": 9.657,
+   "end": 12.13,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "three"
+   ],
+   "words": [
+    {
+     "text": "Most",
+     "start": 9.657,
+     "end": 9.932
+    },
+    {
+     "text": "airliner",
+     "start": 9.932,
+     "end": 10.481
+    },
+    {
+     "text": "windows",
+     "start": 10.481,
+     "end": 10.962
+    },
+    {
+     "text": "have",
+     "start": 10.962,
+     "end": 11.237
+    },
+    {
+     "text": "three",
+     "start": 11.237,
+     "end": 11.58
+    },
+    {
+     "text": "panes.",
+     "start": 11.58,
+     "end": 12.13
+    }
+   ]
+  },
+  {
+   "id": "scratch",
+   "say": "The one you can touch is just a scratch guard.",
+   "start": 12.43,
+   "end": 16.383,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "scratch",
+    "guard."
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 12.43,
+     "end": 12.726
+    },
+    {
+     "text": "one",
+     "start": 12.726,
+     "end": 13.023
+    },
+    {
+     "text": "you",
+     "start": 13.023,
+     "end": 13.319
+    },
+    {
+     "text": "can",
+     "start": 13.319,
+     "end": 13.616
+    },
+    {
+     "text": "touch",
+     "start": 13.616,
+     "end": 14.11
+    },
+    {
+     "text": "is",
+     "start": 14.11,
+     "end": 14.308
+    },
+    {
+     "text": "just",
+     "start": 14.308,
+     "end": 14.703
+    },
+    {
+     "text": "a",
+     "start": 14.703,
+     "end": 14.901
+    },
+    {
+     "text": "scratch",
+     "start": 14.901,
+     "end": 15.593
+    },
+    {
+     "text": "guard.",
+     "start": 15.593,
+     "end": 16.383
+    }
+   ]
+  },
+  {
+   "id": "outer",
+   "say": "The outer pane is the real hero. It holds back the cabin pressure.",
+   "start": 16.683,
+   "end": 21.748,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "hero.",
+    "pressure."
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 16.683,
+     "end": 16.945
+    },
+    {
+     "text": "outer",
+     "start": 16.945,
+     "end": 17.382
+    },
+    {
+     "text": "pane",
+     "start": 17.382,
+     "end": 17.731
+    },
+    {
+     "text": "is",
+     "start": 17.731,
+     "end": 17.906
+    },
+    {
+     "text": "the",
+     "start": 17.906,
+     "end": 18.168
+    },
+    {
+     "text": "real",
+     "start": 18.168,
+     "end": 18.517
+    },
+    {
+     "text": "hero.",
+     "start": 18.517,
+     "end": 19.128
+    },
+    {
+     "text": "It",
+     "start": 19.128,
+     "end": 19.303
+    },
+    {
+     "text": "holds",
+     "start": 19.303,
+     "end": 19.74
+    },
+    {
+     "text": "back",
+     "start": 19.74,
+     "end": 20.089
+    },
+    {
+     "text": "the",
+     "start": 20.089,
+     "end": 20.351
+    },
+    {
+     "text": "cabin",
+     "start": 20.351,
+     "end": 20.788
+    },
+    {
+     "text": "pressure.",
+     "start": 20.788,
+     "end": 21.748
+    }
+   ]
+  },
+  {
+   "id": "hole",
+   "say": "The hole sits in the middle pane. Cabin air flows through it, so the pressure lands on the outer pane, and the middle one waits as a backup.",
+   "start": 22.048,
+   "end": 32.669,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "hole",
+    "outer",
+    "backup."
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 22.048,
+     "end": 22.309
+    },
+    {
+     "text": "hole",
+     "start": 22.309,
+     "end": 22.658
+    },
+    {
+     "text": "sits",
+     "start": 22.658,
+     "end": 23.006
+    },
+    {
+     "text": "in",
+     "start": 23.006,
+     "end": 23.18
+    },
+    {
+     "text": "the",
+     "start": 23.18,
+     "end": 23.441
+    },
+    {
+     "text": "middle",
+     "start": 23.441,
+     "end": 23.963
+    },
+    {
+     "text": "pane.",
+     "start": 23.963,
+     "end": 24.573
+    },
+    {
+     "text": "Cabin",
+     "start": 24.573,
+     "end": 25.008
+    },
+    {
+     "text": "air",
+     "start": 25.008,
+     "end": 25.269
+    },
+    {
+     "text": "flows",
+     "start": 25.269,
+     "end": 25.704
+    },
+    {
+     "text": "through",
+     "start": 25.704,
+     "end": 26.314
+    },
+    {
+     "text": "it,",
+     "start": 26.314,
+     "end": 26.749
+    },
+    {
+     "text": "so",
+     "start": 26.749,
+     "end": 26.923
+    },
+    {
+     "text": "the",
+     "start": 26.923,
+     "end": 27.184
+    },
+    {
+     "text": "pressure",
+     "start": 27.184,
+     "end": 27.881
+    },
+    {
+     "text": "lands",
+     "start": 27.881,
+     "end": 28.316
+    },
+    {
+     "text": "on",
+     "start": 28.316,
+     "end": 28.49
+    },
+    {
+     "text": "the",
+     "start": 28.49,
+     "end": 28.751
+    },
+    {
+     "text": "outer",
+     "start": 28.751,
+     "end": 29.186
+    },
+    {
+     "text": "pane,",
+     "start": 29.186,
+     "end": 29.796
+    },
+    {
+     "text": "and",
+     "start": 29.796,
+     "end": 30.057
+    },
+    {
+     "text": "the",
+     "start": 30.057,
+     "end": 30.318
+    },
+    {
+     "text": "middle",
+     "start": 30.318,
+     "end": 30.84
+    },
+    {
+     "text": "one",
+     "start": 30.84,
+     "end": 31.102
+    },
+    {
+     "text": "waits",
+     "start": 31.102,
+     "end": 31.537
+    },
+    {
+     "text": "as",
+     "start": 31.537,
+     "end": 31.711
+    },
+    {
+     "text": "a",
+     "start": 31.711,
+     "end": 31.885
+    },
+    {
+     "text": "backup.",
+     "start": 31.885,
+     "end": 32.669
+    }
+   ]
+  },
+  {
+   "id": "moisture",
+   "say": "Bonus: it lets moisture out, so your window doesn't fog up.",
+   "start": 32.969,
+   "end": 37.293,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "Bonus:",
+    "fog"
+   ],
+   "words": [
+    {
+     "text": "Bonus:",
+     "start": 32.969,
+     "end": 33.384
+    },
+    {
+     "text": "it",
+     "start": 33.384,
+     "end": 33.551
+    },
+    {
+     "text": "lets",
+     "start": 33.551,
+     "end": 33.883
+    },
+    {
+     "text": "moisture",
+     "start": 33.883,
+     "end": 34.548
+    },
+    {
+     "text": "out,",
+     "start": 34.548,
+     "end": 35.047
+    },
+    {
+     "text": "so",
+     "start": 35.047,
+     "end": 35.214
+    },
+    {
+     "text": "your",
+     "start": 35.214,
+     "end": 35.546
+    },
+    {
+     "text": "window",
+     "start": 35.546,
+     "end": 36.045
+    },
+    {
+     "text": "doesn't",
+     "start": 36.045,
+     "end": 36.627
+    },
+    {
+     "text": "fog",
+     "start": 36.627,
+     "end": 36.877
+    },
+    {
+     "text": "up.",
+     "start": 36.877,
+     "end": 37.293
+    }
+   ]
+  },
+  {
+   "id": "acrylic",
+   "say": "Oh, and it's not even glass. It's acrylic.",
+   "start": 37.593,
+   "end": 40.806,
+   "pos": "lower",
+   "captions": true,
+   "emph": [
+    "glass.",
+    "acrylic."
+   ],
+   "words": [
+    {
+     "text": "Oh,",
+     "start": 37.593,
+     "end": 37.984
+    },
+    {
+     "text": "and",
+     "start": 37.984,
+     "end": 38.22
+    },
+    {
+     "text": "it's",
+     "start": 38.22,
+     "end": 38.533
+    },
+    {
+     "text": "not",
+     "start": 38.533,
+     "end": 38.768
+    },
+    {
+     "text": "even",
+     "start": 38.768,
+     "end": 39.082
+    },
+    {
+     "text": "glass.",
+     "start": 39.082,
+     "end": 39.708
+    },
+    {
+     "text": "It's",
+     "start": 39.708,
+     "end": 40.022
+    },
+    {
+     "text": "acrylic.",
+     "start": 40.022,
+     "end": 40.806
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "say": "Next flight, look for the hole. Did you know it was there?",
+   "start": 41.306,
+   "end": 46.0,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Next",
+     "start": 41.306,
+     "end": 41.66
+    },
+    {
+     "text": "flight,",
+     "start": 41.66,
+     "end": 42.457
+    },
+    {
+     "text": "look",
+     "start": 42.457,
+     "end": 42.811
+    },
+    {
+     "text": "for",
+     "start": 42.811,
+     "end": 43.077
+    },
+    {
+     "text": "the",
+     "start": 43.077,
+     "end": 43.343
+    },
+    {
+     "text": "hole.",
+     "start": 43.343,
+     "end": 43.963
+    },
+    {
+     "text": "Did",
+     "start": 43.963,
+     "end": 44.229
+    },
+    {
+     "text": "you",
+     "start": 44.229,
+     "end": 44.494
+    },
+    {
+     "text": "know",
+     "start": 44.494,
+     "end": 44.849
+    },
+    {
+     "text": "it",
+     "start": 44.849,
+     "end": 45.026
+    },
+    {
+     "text": "was",
+     "start": 45.026,
+     "end": 45.291
+    },
+    {
+     "text": "there?",
+     "start": 45.291,
+     "end": 46.0
+    }
+   ]
+  }
+ ]
+}

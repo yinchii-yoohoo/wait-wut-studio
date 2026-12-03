@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { C } from "../brand/brand";
 
 // ---------- helpers ----------
-const roundedRect = (w: number, h: number, r: number) => {
+export const roundedRect = (w: number, h: number, r: number) => {
   const s = new THREE.Shape();
   const x = -w / 2;
   const y = -h / 2;
@@ -29,7 +29,7 @@ const clampOpts = {
 } as const;
 
 // pseudo-random but deterministic
-const rand = (i: number) => {
+export const rand = (i: number) => {
   const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
   return x - Math.floor(x);
 };
@@ -98,7 +98,7 @@ const CameraRig: React.FC = () => {
 };
 
 // ---------- sky + clouds behind the window ----------
-const Sky: React.FC = () => {
+export const Sky: React.FC = () => {
   const frame = useCurrentFrame();
   const geo = useMemo(() => {
     const g = new THREE.PlaneGeometry(60, 60, 1, 40);
@@ -162,18 +162,19 @@ const Sky: React.FC = () => {
 };
 
 // ---------- the window itself ----------
-const W = 1.45;
-const H = 2.05;
-const R = 0.68;
-const HOLE_Y = -0.74;
+export const W = 1.45;
+export const H = 2.05;
+export const R = 0.68;
+export const HOLE_Y = -0.74;
 
-const Pane: React.FC<{
+export const Pane: React.FC<{
   p: THREE.Vector3;
   scale: number;
   highlight?: number;
+  glow?: number;
   opacity: number;
   children?: React.ReactNode;
-}> = ({ p, scale, highlight = 0, opacity, children }) => {
+}> = ({ p, scale, highlight = 0, glow = 0, opacity, children }) => {
   const shape = useMemo(() => roundedRect(W * scale, H * scale, R * scale), [scale]);
   const fill = useMemo(() => new THREE.ShapeGeometry(shape, 24), [shape]);
   const rim = useMemo(() => {
@@ -181,15 +182,17 @@ const Pane: React.FC<{
     ring.holes.push(shape as unknown as THREE.Path);
     return new THREE.ShapeGeometry(ring, 32);
   }, [shape, scale]);
-  const rimColor = new THREE.Color(C.offWhite).lerp(new THREE.Color(C.orange), highlight);
+  const rimColor = new THREE.Color(C.offWhite).lerp(new THREE.Color(C.orange), Math.max(highlight, glow));
 
   return (
     <group position={p}>
       <mesh geometry={fill}>
         <meshStandardMaterial
-          color={C.offWhite}
+          color={glow > 0 ? new THREE.Color(C.offWhite).lerp(new THREE.Color(C.orange), glow * 0.8) : C.offWhite}
+          emissive={C.orange}
+          emissiveIntensity={glow * 0.9}
           transparent
-          opacity={opacity}
+          opacity={opacity + glow * 0.35}
           roughness={0.05}
           metalness={0.1}
           side={THREE.DoubleSide}
@@ -204,7 +207,7 @@ const Pane: React.FC<{
   );
 };
 
-const Wall: React.FC<{ opacity: number; z: number }> = ({ opacity, z }) => {
+export const Wall: React.FC<{ opacity: number; z: number }> = ({ opacity, z }) => {
   const geo = useMemo(() => {
     const outer = new THREE.Shape();
     outer.moveTo(-7, -9);
@@ -234,7 +237,7 @@ const Wall: React.FC<{ opacity: number; z: number }> = ({ opacity, z }) => {
   );
 };
 
-const Hole: React.FC<{ pulse: number; glow: number }> = ({ pulse, glow }) => (
+export const Hole: React.FC<{ pulse: number; glow: number }> = ({ pulse, glow }) => (
   <group position={[0, HOLE_Y, 0.002]}>
     <mesh>
       <circleGeometry args={[0.032, 24]} />
@@ -251,7 +254,7 @@ const Hole: React.FC<{ pulse: number; glow: number }> = ({ pulse, glow }) => (
   </group>
 );
 
-const Particles: React.FC = () => {
+export const Particles: React.FC = () => {
   const frame = useCurrentFrame();
   const items = useMemo(
     () =>
