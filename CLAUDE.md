@@ -68,6 +68,17 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 - New reusable parts: `src/common/env.tsx` (DaySky, Clouds, HoloEnv, HoloShape),
   `src/common/airliner.tsx` (stylised airliner). Reference build: `src/plane2/PlaneWindow2.tsx`.
 
+## Blender (hero models only)
+- MCP for Blender runs on the owner's MacBook (Blender 5.3, add-on enabled, server on
+  localhost:9876, telemetry off). Tools appear as `blender__*` only while his Mac, the Claude
+  app and Blender are open.
+- Use it for big reusable models (airliner, car, mouse); small one-off props stay in code.
+- Workflow: model in Blender -> save `.blend` + export `.glb` to `~/WaitWut-3D/models/` on his
+  Mac (folder granted to Claude) -> stage it into the repo `public/models/` -> load with
+  `useGLTF` in Remotion. GitHub renders never need the Mac.
+- Keep it stylised (animation-only rule): no Poly Haven/Sketchfab downloads, no AI 3D/image/video
+  generators (all switched off in the add-on).
+
 ## Voice settings
 - Voice `af_heart`, speed 1.05. The "Wait... what?!" line always uses
   `"pitchAfterPause": 2, "tailGain": 1, "pre": 0.2, "gap": 0.5` (owner's pick, option 1).
