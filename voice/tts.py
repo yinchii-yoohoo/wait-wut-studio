@@ -112,7 +112,41 @@ def align(line_text, start, end, heard):
     return spread_words(line_text, start, end)
 
 
+def split_at_pause(a, min_gap=0.06):
+    """Index of the middle of the longest quiet gap (e.g. between "Wait..." and "what?!")."""
+    win = int(0.01 * SR_OUT)
+    n = len(a) // win
+    if n < 3:
+        return None
+    env = np.array([np.sqrt(np.mean(a[i * win:(i + 1) * win] ** 2)) for i in range(n)])
+    quiet = env < max(env) * 0.04
+    best, cur, start, best_start = 0, 0, 0, 0
+    for i, q in enumerate(quiet):
+        if q and 0 < i < n - 1:
+            if cur == 0:
+                start = i
+            cur += 1
+            if cur > best:
+                best, best_start = cur, start
+        else:
+            cur = 0
+    if best * 0.01 < min_gap:
+        return None
+    return (best_start + best // 2) * win
+
+
 def apply_fx(a, line):
+    # raise only the part after the first pause ("what?!"), keeping "Wait..." as is
+    st2 = line.get("pitchAfterPause", 0)
+    if st2:
+        k = split_at_pause(a)
+        if k is not None:
+            head, tail = a[:k], a[k:]
+            f = 2 ** (st2 / 12)
+            tail = np.interp(np.arange(0, len(tail) - 1, f), np.arange(len(tail)), tail)
+            if line.get("tailGain"):
+                tail = tail * 10 ** (line["tailGain"] / 20)
+            a = np.concatenate([head, tail])
     """Per-line delivery tweaks, mainly for the excited "Wait... what?!" beat.
     pitch: semitones up (raises pitch and quickens it, like an excited voice)
     gain: dB louder than the other lines

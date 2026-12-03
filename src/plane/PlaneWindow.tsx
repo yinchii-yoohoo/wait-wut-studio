@@ -98,7 +98,7 @@ const Sting: React.FC<{ t: number; b: Beats }> = ({ t, b }) => {
         >
           Wait…
           <br />
-          Wut<span style={{ color: C.orange }}>?!</span>
+          What<span style={{ color: C.orange }}>?!</span>
         </div>
       </AbsoluteFill>
     </>
@@ -191,13 +191,7 @@ export const PlaneWindow: React.FC<PlaneWindowProps> = ({ timeline, music, music
   return (
     <AbsoluteFill>
       <PlaneScene b={b} />
-      {/* soft shade at the top and bottom so text always reads */}
-      <AbsoluteFill
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(14,21,48,0.7) 0%, rgba(14,21,48,0.25) 20%, rgba(14,21,48,0) 32%, rgba(14,21,48,0) 72%, rgba(14,21,48,0.45) 100%)",
-        }}
-      />
+      
       <Label t={t} b={b} from={b.scratch + 0.2} to={b.hole + 0.2} text="inner pane" which="inner" anchor={[0.25, -0.98]} />
       <Label t={t} b={b} from={b.outer + 0.2} to={b.hole + 0.2} text="outer pane" which="outer" anchor={[W_HALF, 0.35]} accent={t < b.hole} />
       <Label t={t} b={b} from={b.hole + 0.3} to={labelsEnd} text="the hole · middle pane" which="middle" anchor={[0, -0.74]} accent />

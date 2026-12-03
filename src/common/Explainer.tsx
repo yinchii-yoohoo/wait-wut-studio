@@ -105,7 +105,7 @@ export const Sting: React.FC<{ t: number; at: number }> = ({ t, at }) => {
         >
           Wait…
           <br />
-          Wut<span style={{ color: C.orange }}>?!</span>
+          What<span style={{ color: C.orange }}>?!</span>
         </div>
       </AbsoluteFill>
     </>
@@ -197,12 +197,6 @@ export const Explainer: React.FC<
   return (
     <AbsoluteFill>
       {scene}
-      <AbsoluteFill
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(14,21,48,0.7) 0%, rgba(14,21,48,0.25) 20%, rgba(14,21,48,0) 32%, rgba(14,21,48,0) 72%, rgba(14,21,48,0.45) 100%)",
-        }}
-      />
       {labels.map((l, i) => (
         <LabelView key={i} t={t} pose={p} l={l} />
       ))}
