@@ -49,7 +49,7 @@ told like a friend sharing a story with a friend (never an expert lecturing).
   colorize passes; it does not apply to 3D models.
 - Airliner detail (doors, window surrounds, cheatline, panel seams, flap lines) is painted on
   canvas textures in `src/common/airliner.tsx`; clouds are noise-textured billboard puffs.
-  Animate only from `useCurrentFrame()`; never `useFrame()`.
+- Animate only from `useCurrentFrame()`; never `useFrame()`.
 
 ## Making a new topic video (the library)
 - Copy the pattern of `src/fuel/FuelArrow.tsx`, `src/mouse/WoodenMouse.tsx` or `src/lego/Lego1958.tsx`:
