@@ -18,15 +18,15 @@ first batch (3 Dec 2026) and his two reference images in `docs/style/refs/`
 5. **Put it back together** as the real object, then the end-card question.
 - Time jumps (e.g. today's mouse -> 1964) use a rewind / time-machine effect.
 
-## Realism
-- Things that exist must look like the real thing: real proportions, real
-  materials. Prefer real models over shapes built from boxes.
-- Model sources, in order: Smithsonian Open Access (CC0 scans of real
-  historical objects), Poly Haven (CC0, realistic models + HDRI lighting),
-  Sketchfab Creative Commons models (credit the author in the description),
-  Kenney / Quaternius (CC0, stylised fillers such as people).
-- Record every model and its licence/credit in `public/models/LICENSES.md`.
-- When building from scratch, use real dimensions and note the source.
+## Realism (owner decision 3 Dec: animation only, suitable for all ages)
+- No real-world assets: no photos, footage, 3D scans or photoreal models.
+  Everything is animated / stylised 3D (clean, friendly, toy-like quality).
+- Things that exist must still be recognisable: real proportions and the
+  real shape language (an airliner looks like an airliner), rendered in the
+  stylised look. Use real dimensions and note the source.
+- Models: build in code, or stylised CC0 packs (Kenney, Quaternius) for
+  people, kids, props. Record every model and its licence in
+  `public/models/LICENSES.md`.
 - Real people (inventors): documentary credit card with name, role, year.
   No photos of real people pulled from the web.
 
@@ -50,5 +50,9 @@ first batch (3 Dec 2026) and his two reference images in `docs/style/refs/`
   Render on GitHub only after he approves.
 
 ## Decisions
-- Blueprint colour scheme: _pending look test_
-- Sting pitch for "what": _pending voice test_
+- Explain mode: **B, hologram** (deep blue #0B1A3A, cyan wireframe #7FD8FF,
+  glow, grid, orange for the part that matters). Used only for the
+  break-apart / explain beats; the rest of the video is daylight.
+- Sting voice: **option 1**: "Wait... what?!" with `"pitchAfterPause": 2,
+  "tailGain": 1` at normal speed (1.05), no echo. Owner says it's not yet what
+  he imagined, so revisit if a better voice tool appears.

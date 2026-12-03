@@ -29,8 +29,9 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 - Look: light and friendly (cream / sky-blue backgrounds), navy text.
   Brand orange #FF4F28 is only 2.9:1 on cream, so orange TEXT uses #D63A14
   (4.2:1); bright orange stays for shapes and fills. Check contrast.
-- 3D models: prefer CC0 libraries (Poly Haven, Kenney, Quaternius) over
-  box-built objects. Keep the licence noted in public/models/LICENSES.md.
+- Animation only (all ages): no photos, footage, scans or photoreal assets.
+  Stylised 3D built in code or CC0 packs (Kenney, Quaternius); licences in
+  public/models/LICENSES.md.
 
 ## Rules
 - Format: 1080x1920, 30 fps, 9:16. Hook in the first second, a "Wait… Wut?!"
@@ -61,7 +62,7 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 
 ## Voice settings
 - Voice `af_heart`, speed 1.05. The "Wait... what?!" line always uses
-  `"speed": 1.15, "pitch": 2, "gain": 2, "echo": true` (variant 2, chosen by default; the owner can pick another), `"pre": 0.2, "gap": 0.5`.
+  `"pitchAfterPause": 2, "tailGain": 1, "pre": 0.2, "gap": 0.5` (owner's pick, option 1).
 
 ## Rendering in the cloud workspace (not GitHub)
 Remotion's own browser and the Kokoro model can't be downloaded there, so
