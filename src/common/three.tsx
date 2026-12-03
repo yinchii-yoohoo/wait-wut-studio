@@ -4,6 +4,7 @@ import { ThreeCanvas } from "@remotion/three";
 import React, { useMemo } from "react";
 import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { C } from "../brand/brand";
 import { prog } from "./timeline";
 
@@ -119,6 +120,21 @@ export const Studio: React.FC<{ floorY?: number; glow?: string }> = ({ floorY = 
   );
 };
 
+/** Soft studio reflections from a procedural room (no photo HDRI), plus clipping support. */
+const EnvLight: React.FC<{ intensity?: number }> = ({ intensity = 0.4 }) => {
+  const { gl, scene } = useThree();
+  const env = useMemo(() => {
+    const pmrem = new THREE.PMREMGenerator(gl);
+    const tex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    return tex;
+  }, [gl]);
+  gl.localClippingEnabled = true;
+  scene.environment = env;
+  (scene as unknown as { environmentIntensity: number }).environmentIntensity = intensity;
+  return null;
+};
+
 export const SceneCanvas: React.FC<{ pose: (t: number) => Pose; children: React.ReactNode }> = ({ pose, children }) => {
   const { width, height } = useVideoConfig();
   return (
@@ -130,6 +146,7 @@ export const SceneCanvas: React.FC<{ pose: (t: number) => Pose; children: React.
       camera={{ fov: 40, position: [0, 0, 10], near: 0.05, far: 200 }}
     >
       <CameraRig pose={pose} />
+      <EnvLight />
       {children}
     </ThreeCanvas>
   );

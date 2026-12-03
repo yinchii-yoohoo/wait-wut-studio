@@ -51,8 +51,8 @@ const planeWorld = (local: THREE.Vector3) => local.clone().applyEuler(new THREE.
 
 // ---------------- cameras ----------------
 const extPose = (b: B) => (t: number): Pose => {
-  const win = planeWorld(V(AIRLINER.windowXs[WIN], AIRLINER.windowY, R + 0.75 - 0.75));
-  const winOut = planeWorld(V(AIRLINER.windowXs[WIN], AIRLINER.windowY, 1.2));
+  const win = planeWorld(V(AIRLINER.windowXs[WIN], AIRLINER.windowY, AIRLINER.radius));
+  const winOut = planeWorld(V(AIRLINER.windowXs[WIN], AIRLINER.windowY, AIRLINER.radius + 0.45));
   if (t < b.cutOut) {
     const moves: Move[] = [
       { from: 0, to: 1.0, pos: V(10, 3.6, 20), target: V(0.2, -0.3, 0), ease: Easing.bezier(0.22, 1, 0.36, 1) },

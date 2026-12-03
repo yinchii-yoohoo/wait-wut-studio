@@ -55,8 +55,8 @@ export const DaySky: React.FC<{ opacity?: number; sunDir?: THREE.Vector3 }> = ({
       <sprite position={sun} scale={[40, 40, 1]}>
         <spriteMaterial map={tex} color="#FFF6D8" transparent opacity={0.9 * opacity} depthWrite={false} />
       </sprite>
-      <hemisphereLight args={["#DDF0FF", "#9FB8D0", 1.1 * opacity]} />
-      <directionalLight position={sunDir.clone().multiplyScalar(10)} intensity={1.6 * opacity} color="#FFF4E0" />
+      <hemisphereLight args={["#DDF0FF", "#8EA6C2", 0.55 * opacity]} />
+      <directionalLight position={sunDir.clone().multiplyScalar(10)} intensity={2.3 * opacity} color="#FFF1DA" />
     </group>
   );
 };
@@ -93,7 +93,7 @@ export const Clouds: React.FC<{
             {new Array(c.puffs).fill(0).map((_, k) => (
               <mesh key={k} position={[(k - c.puffs / 2) * 0.62, Math.sin(k * 1.7 + i) * 0.18 + (k % 2 ? 0.25 : 0), (rand(i * 9 + k) - 0.5) * 0.5]} scale={0.6 + rand(i * 5 + k) * 0.45}>
                 <sphereGeometry args={[1, 20, 14]} />
-                <meshStandardMaterial color="#FFFFFF" roughness={1} emissive="#DCEBFA" emissiveIntensity={0.25} transparent={opacity < 1} opacity={opacity} />
+                <meshStandardMaterial color="#FFFFFF" roughness={1} emissive="#DCEBFA" emissiveIntensity={0.06} transparent={opacity < 1} opacity={opacity} />
               </mesh>
             ))}
           </group>

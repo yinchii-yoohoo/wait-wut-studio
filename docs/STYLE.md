@@ -45,6 +45,20 @@ first batch (3 Dec 2026) and his two reference images in `docs/style/refs/`
 - On-screen sting text reads **"Wait… What?!"** (the brand name "Wait Wut?!"
   stays on the logo and end card).
 
+## Quality toolkit (adopted 3 Dec 2026)
+- Skills in `.claude/skills`: Remotion (official), three.js (CloudAI-X, MIT), R3F
+  post-processing / lighting / materials / loaders / geometry (EnzeD, MIT).
+- Build real-proportion models in code (see `src/common/airliner.tsx`: lofted
+  airfoil wings, lathe nacelles, real A320 ratios) instead of boxes.
+- Light every scene with the soft procedural studio environment
+  (`EnvLight` in `three.tsx`) + a warm key light; no tone mapping (`flat`).
+- Lessons borrowed from the vox-explainer / title-sequence-3d skills
+  (charlie947/motion-graphics-skills, MIT): the opening line promises the
+  payoff; every shot moves in depth; one steady camera move per shot; sound
+  on every new shot; voice always sits on top of the music.
+- Phase 2 option: Blender (via the Blender MCP on the owner's Mac) to model
+  hero assets, exported as GLB into `public/models/` and animated here.
+
 ## Process
 - Storyboard first: 5-6 stills with the line under each, sent to the owner.
   Render on GitHub only after he approves.
