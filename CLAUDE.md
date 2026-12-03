@@ -44,7 +44,11 @@ told like a friend sharing a story with a friend (never an expert lecturing).
   everything is owned and cross-posts to all platforms without claims.
 - Brand colours in `src/brand/brand.ts`. Video font: Fredoka (OFL). The logo
   font is Canva-licensed, so the logo itself is used as an image.
-- Remotion skills are in `.claude/skills` (3D rules: `remotion-markup/3d.md`).
+- Remotion skills are in `.claude/skills` (3D rules: `remotion-markup/3d.md`). For the 2D layer
+  (hook title, captions, fact cards, labels, end card) use the `impeccable` skill's polish/typeset/
+  colorize passes; it does not apply to 3D models.
+- Airliner detail (doors, window surrounds, cheatline, panel seams, flap lines) is painted on
+  canvas textures in `src/common/airliner.tsx`; clouds are noise-textured billboard puffs.
   Animate only from `useCurrentFrame()`; never `useFrame()`.
 
 ## Making a new topic video (the library)
