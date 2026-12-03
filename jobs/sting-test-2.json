@@ -1,0 +1,76 @@
+{
+  "id": "sting-test-2",
+  "composition": "PlaneWindow",
+  "audioOnly": true,
+  "voice": "af_heart",
+  "speed": 1.05,
+  "lines": [
+    {
+      "say": "Number one.",
+      "gap": 0.5
+    },
+    {
+      "say": "Wait... what?",
+      "speed": 1.1,
+      "pitch": 4,
+      "gain": 2,
+      "gap": 1.4
+    },
+    {
+      "say": "Number two.",
+      "gap": 0.5
+    },
+    {
+      "say": "Wait, what?",
+      "speed": 1.1,
+      "pitch": 5,
+      "gain": 2,
+      "gap": 1.4
+    },
+    {
+      "say": "Number three.",
+      "gap": 0.5
+    },
+    {
+      "say": "Wait... whaaat?",
+      "speed": 1.1,
+      "pitch": 4,
+      "gain": 2,
+      "gap": 1.4
+    },
+    {
+      "say": "Number four.",
+      "gap": 0.5
+    },
+    {
+      "say": "Wait... what?",
+      "speed": 1.05,
+      "pitch": 6,
+      "gain": 3,
+      "echo": true,
+      "gap": 1.4
+    },
+    {
+      "say": "Number five.",
+      "gap": 0.5
+    },
+    {
+      "say": "Wait, wait... what?",
+      "speed": 1.2,
+      "pitch": 5,
+      "gain": 2,
+      "gap": 1.4
+    },
+    {
+      "say": "Number six.",
+      "gap": 0.5
+    },
+    {
+      "say": "Waaait... what?",
+      "speed": 1.1,
+      "pitch": 5,
+      "gain": 2,
+      "gap": 1.4
+    }
+  ]
+}
