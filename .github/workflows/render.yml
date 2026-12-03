@@ -91,6 +91,8 @@ jobs:
           exec > >(tee -a logs/5-render.log) 2>&1
           for J in ${{ steps.pick.outputs.jobs }}; do
             python scripts/run_job.py "$J"
+            ID=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "$J")
+            bash scripts/publish.sh "$ID"
           done
 
       - name: Keep files for download (Actions tab)
@@ -99,27 +101,6 @@ jobs:
           name: renders
           path: renders/
           retention-days: 14
-
-      - name: Publish to the renders branch
-        run: |
-          git config user.name "wait-wut-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git fetch --depth=1 origin renders:renders 2>/dev/null; then
-            echo "renders branch exists"
-          else
-            EMPTY=$(git hash-object -t tree /dev/null)
-            git branch renders $(git commit-tree "$EMPTY" -m "renders branch")
-          fi
-          git worktree add /tmp/pub renders
-          for J in ${{ steps.pick.outputs.jobs }}; do
-            ID=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "$J")
-            mkdir -p "/tmp/pub/$ID"
-            cp renders/"$ID"* "/tmp/pub/$ID/"
-          done
-          cd /tmp/pub
-          git add -A
-          git commit -m "render: ${{ steps.pick.outputs.jobs }}" || echo "nothing new"
-          git push origin renders
 
       - name: On failure, publish logs to the ci-logs branch
         if: failure()
