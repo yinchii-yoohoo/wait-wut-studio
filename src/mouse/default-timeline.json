@@ -387,7 +387,7 @@
   },
   {
    "id": "demo",
-   "say": "The public first saw it in 1968. Today, billions of mice later, it still looks surprisingly familiar.",
+   "say": "The public first saw it in 1968. And almost sixty years later, it still looks surprisingly familiar.",
    "start": 25.931,
    "end": 32.478,
    "pos": "top",
@@ -400,86 +400,86 @@
     {
      "text": "The",
      "start": 25.931,
-     "end": 26.143
+     "end": 26.15
     },
     {
      "text": "public",
-     "start": 26.143,
-     "end": 26.565
+     "start": 26.15,
+     "end": 26.586
     },
     {
      "text": "first",
-     "start": 26.565,
-     "end": 26.917
+     "start": 26.586,
+     "end": 26.95
     },
     {
      "text": "saw",
-     "start": 26.917,
-     "end": 27.128
+     "start": 26.95,
+     "end": 27.168
     },
     {
      "text": "it",
-     "start": 27.128,
-     "end": 27.269
+     "start": 27.168,
+     "end": 27.313
     },
     {
      "text": "in",
-     "start": 27.269,
-     "end": 27.41
+     "start": 27.313,
+     "end": 27.459
     },
     {
      "text": "1968.",
-     "start": 27.41,
-     "end": 27.902
+     "start": 27.459,
+     "end": 27.968
     },
     {
-     "text": "Today,",
-     "start": 27.902,
-     "end": 28.466
+     "text": "And",
+     "start": 27.968,
+     "end": 28.186
     },
     {
-     "text": "billions",
-     "start": 28.466,
-     "end": 29.029
+     "text": "almost",
+     "start": 28.186,
+     "end": 28.623
     },
     {
-     "text": "of",
-     "start": 29.029,
-     "end": 29.169
+     "text": "sixty",
+     "start": 28.623,
+     "end": 28.986
     },
     {
-     "text": "mice",
-     "start": 29.169,
-     "end": 29.451
+     "text": "years",
+     "start": 28.986,
+     "end": 29.35
     },
     {
      "text": "later,",
-     "start": 29.451,
-     "end": 30.014
+     "start": 29.35,
+     "end": 29.932
     },
     {
      "text": "it",
-     "start": 30.014,
-     "end": 30.155
+     "start": 29.932,
+     "end": 30.077
     },
     {
      "text": "still",
-     "start": 30.155,
-     "end": 30.507
+     "start": 30.077,
+     "end": 30.441
     },
     {
      "text": "looks",
-     "start": 30.507,
-     "end": 30.859
+     "start": 30.441,
+     "end": 30.805
     },
     {
      "text": "surprisingly",
-     "start": 30.859,
-     "end": 31.703
+     "start": 30.805,
+     "end": 31.678
     },
     {
      "text": "familiar.",
-     "start": 31.703,
+     "start": 31.678,
      "end": 32.478
     }
    ]
