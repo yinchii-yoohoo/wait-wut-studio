@@ -4,7 +4,8 @@ import { AirplaneControls, AirplaneLayers, BlenderAirplane } from "../common/air
 import { Clouds, DaySky } from "../common/env";
 import { SceneCanvas, V } from "../common/three";
 
-// Test views for the Blender airplane: 0 exterior, 1 landing config, 2 cutaway, 3 engine cutaway, 4 tail
+// Test views for the Blender airplane: 0 exterior, 1 landing config, 2 cutaway, 3 engine cutaway, 4 tail,
+// 5 gear/doors, 6 photo-matched nose, 7 cockpit glazing, 8 wing root
 export const AirplaneTest: React.FC<{ view: number }> = ({ view }) => {
   const poses = [
     { pos: V(9, 2.6, 15), target: V(0.4, -0.4, 0), fov: 40 },
@@ -14,7 +15,8 @@ export const AirplaneTest: React.FC<{ view: number }> = ({ view }) => {
     { pos: V(-1.5, 2.2, 6.5), target: V(-5.6, 0.9, 0.5), fov: 40 },
     { pos: V(4, -2.5, 9), target: V(1, -1.2, 0.5), fov: 40 },
     { pos: V(13.3, 0.4, -2.4), target: V(4.2, -0.35, 1.8), fov: 40 },
-    { pos: V(8.1, 0.45, 0.55), target: V(5.55, 0.15, 2.3), fov: 40 },
+    { pos: V(8.7, 0.55, 0.35), target: V(6.15, 0.25, 2.1), fov: 40 },
+    { pos: V(4.8, -0.5, -0.5), target: V(2.45, -0.35, 0.2), fov: 40 },
   ];
   const controls: AirplaneControls[] = [
     {},
@@ -25,12 +27,14 @@ export const AirplaneTest: React.FC<{ view: number }> = ({ view }) => {
     { gear: 0, gearDoors: 1, doors: 1, fanCowls: 1 },
     {},
     {},
+    {},
   ];
   const layers: AirplaneLayers[] = [
     {},
     {},
     { Exterior: false, Details: false, Doors: false, EngineCowls: false },
     { EngineCowls: false },
+    {},
     {},
     {},
     {},

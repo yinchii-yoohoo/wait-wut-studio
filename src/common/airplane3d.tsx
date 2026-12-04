@@ -42,7 +42,7 @@ export type AirplaneControls = {
 };
 
 const COWLS = /^(IntakeCowl|IntakeLip|FanCowl|ReverserDoor|ExhaustNozzle|CoreCowl)/;
-const DECALS: Record<string, number> = { Doors: 1, WindowGaskets: 1, Cheatline: 1, Windows: 2, Window_Hero: 2, CockpitWindows: 2 };
+const DECALS: Record<string, number> = { Doors: 1, WindowGaskets: 1, Cheatline: 1, CockpitWindowFrames: 1, Windows: 2, Window_Hero: 2, CockpitWindows: 2 };
 
 const layerOf = (() => {
   const map = new Map<string, string>();

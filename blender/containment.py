@@ -13,11 +13,13 @@ def wing_clamp(p, margin=0.015, k=0.92):
     q = Vector((lx - xcc * c, p.y, min(max(p.z, zc - t), zc + t)))
     return q, (q - p).length
 def fin_clamp(p, margin=0.01):
-    FB, FH = 1.0, 6.79
-    s = min(max((p.z - FB) / FH, 0.0), 1.0)
-    lx = -9.2 - TAN(41) * FH * s; c = 7.0 - 4.75 * s
+    # v3 fin planform (traced from the reference): LE 31.63 + 0.847 (z - 4.07), TE 35.39 + 0.238 (z - 2.06), tip 7.94
+    z = min(max(p.z, 1.35), 7.94)
+    le = 31.63 + 0.847 * (z - 4.07); te = 35.39 + 0.238 * (z - 2.06); c = te - le
+    lx = L_NOSE - le
     xc = min(max((lx - p.x) / c, 0.012), 0.988)
-    t = max(naca_t(xc, 0.115 - 0.02 * s) * c * 0.92 - margin, 0.004)
+    tc = 0.11 - 0.02 * min(max((z - 2.0) / 6.0, 0.0), 1.0)
+    t = max(naca_t(xc, tc) * c * 0.92 - margin, 0.004)
     q = Vector((lx - xc * c, min(max(p.y, -t), t), p.z))
     return q, (q - p).length
 def ths_clamp(p, margin=0.01):
