@@ -1,5 +1,5 @@
 // Hero models built in Blender (MCP for Blender on the owner's Mac) and exported
-// as glTF into public/models/. Source file: blender/wait-wut-models.blend.
+// as glTF into public/models/. Source files: blender/Airplane.blend, blender/Cabin Window.blend (airliner.glb is the retired first model).
 // Blender is Z-up in metres; glTF is Y-up, so Blender's right side (-Y) becomes
 // +Z here, which matches the code-built airliner (nose +x, hero side +z).
 import React, { useMemo } from "react";

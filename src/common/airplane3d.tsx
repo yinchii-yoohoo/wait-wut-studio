@@ -1,4 +1,4 @@
-// The detailed A320-class "Airplane" built in Blender (blender/wait-wut-models.blend,
+// The detailed A320-class "Airplane" built in Blender (blender/Airplane.blend,
 // scene "Airplane"), exported to public/models/airplane.glb.
 // Every movable part hangs off a "Hinge_*" node whose local X axis is the real hinge
 // line, so a deflection is just a rotation about that axis. Layers can be hidden for

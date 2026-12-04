@@ -76,6 +76,16 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 - Workflow: model in Blender -> save `.blend` + export `.glb` to `~/WaitWut-3D/models/` on his
   Mac (folder granted to Claude) -> stage it into the repo `public/models/` -> load with
   `useGLTF` in Remotion. GitHub renders never need the Mac.
+- One object = one Blender file named after the object (owner's rule), e.g. `Airplane.blend`,
+  `Cabin Window.blend`, next `Hatchback Car.blend`, `Computer Mouse.blend`, `Wooden Mouse 1964.blend`,
+  `Toy Brick 1958.blend`. Scene and top collection carry the same name; the glb is the kebab-case
+  version (`hatchback-car.glb`). Copies of every .blend go in `blender/`.
+- Each hero model is built to real dimensions and checked against an owner-approved side/top
+  reference: ortho render in Blender laid over the reference, outlines must coincide (see the
+  Airplane v3 notes). Real products: keep the proportions, never the brand (no logos, badges,
+  grilles or lamp graphics of a real maker); our own colours.
+- Car reference (proportions only): `docs/style/refs/hatchback-car-side.png` (a current compact
+  premium hatchback; published size 4361 x 1800 x 1459 mm, wheelbase 2670 mm, 19 in wheels).
 - Keep it stylised (animation-only rule): no Poly Haven/Sketchfab downloads, no AI 3D/image/video
   generators (all switched off in the add-on).
 
@@ -100,8 +110,8 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 - HARD RULE (owner): nothing inside may cross the skin. After any interior change run the Blender text
   block `containment.py` -> `enforce()` (clamps every interior vertex into its fuselage / wing / tail
   envelope) and check `enforce(apply=False)` returns (0, 0, 0.0, '') before exporting.
-- Rebuild/extend in Blender: text blocks inside the .blend (`a320_lib.py`, `pose_airplane.py`,
-  `export_airplane.py`, `containment.py`); copies in `blender/`.
+- Rebuild/extend in Blender: open `Airplane.blend`; text blocks inside it (`a320_lib.py`, `a320_v3.py`,
+  `pose_airplane.py`, `export_airplane.py`, `containment.py`); copies in `blender/`.
 
 ## Voice settings
 - Voice `af_heart`, speed 1.05. The "Wait... what?!" line always uses
