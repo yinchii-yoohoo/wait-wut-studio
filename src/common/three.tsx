@@ -181,3 +181,83 @@ export const roundedBoxGeometry = (W: number, H: number, d: number, r: number, s
   g.translate(0, 0, -(d - r * 2) / 2);
   return g;
 };
+
+// ---------------- smooth camera paths ----------------
+// chainCamera stops dead between moves (each move eases in and out on its own), which reads as
+// stop-and-go. smoothCamera turns the same moves into one continuous path: back-to-back moves
+// flow into each other with no stop (cubic Hermite, Catmull-Rom tangents in time), moves after a
+// pause start and stop with zero acceleration (smootherstep), and a faint "float" keeps the
+// camera alive while it holds. Labels stay pinned because they read the same pose function.
+export type Key = { t: number; pos: THREE.Vector3; target: THREE.Vector3; hold?: boolean; ease?: (n: number) => number; v?: THREE.Vector3 };
+const smootherstep = (s: number) => s * s * s * (s * (s * 6 - 15) + 10);
+const hermite = (a: THREE.Vector3, b: THREE.Vector3, ma: THREE.Vector3, mb: THREE.Vector3, h: number, s: number) => {
+  const s2 = s * s, s3 = s2 * s;
+  return a.clone().multiplyScalar(2 * s3 - 3 * s2 + 1)
+    .add(ma.clone().multiplyScalar(h * (s3 - 2 * s2 + s)))
+    .add(b.clone().multiplyScalar(-2 * s3 + 3 * s2))
+    .add(mb.clone().multiplyScalar(h * (s3 - s2)));
+};
+export const keysPose = (t: number, keys: Key[]): { pos: THREE.Vector3; target: THREE.Vector3 } => {
+  if (t <= keys[0].t) return { pos: keys[0].pos.clone(), target: keys[0].target.clone() };
+  const n = keys.length;
+  if (t >= keys[n - 1].t) return { pos: keys[n - 1].pos.clone(), target: keys[n - 1].target.clone() };
+  let i = 0;
+  while (i < n - 2 && t >= keys[i + 1].t) i++;
+  const a = keys[i], b = keys[i + 1], h = b.t - a.t;
+  const tan = (k: number, f: "pos" | "target") => {
+    const K = keys[k];
+    if (f === "pos" && K.v) return K.v.clone();
+    if (K.hold || k === 0 || k === n - 1) return new THREE.Vector3();
+    return keys[k + 1][f].clone().sub(keys[k - 1][f]).divideScalar(keys[k + 1].t - keys[k - 1].t);
+  };
+  const s = (t - a.t) / h;
+  const both = (a.hold || i === 0) && (b.hold || i + 1 === n - 1) && !a.v;
+  if (both) {
+    const e = (b.ease ?? smootherstep)(s);
+    return { pos: a.pos.clone().lerp(b.pos, e), target: a.target.clone().lerp(b.target, e) };
+  }
+  return { pos: hermite(a.pos, b.pos, tan(i, "pos"), tan(i + 1, "pos"), h, s), target: hermite(a.target, b.target, tan(i, "target"), tan(i + 1, "target"), h, s) };
+};
+/** Moves -> continuous path. Moves closer than `join` seconds flow into each other. */
+export const movesToKeys = (start: Pose, moves: Move[], join = 0.35): Key[] => {
+  const keys: Key[] = [{ t: -1e6, pos: start.pos.clone(), target: start.target.clone(), hold: true }];
+  let last = -1e6;
+  for (const m of moves) {
+    const prev = keys[keys.length - 1];
+    if (m.from - last > join) keys.push({ t: m.from, pos: prev.pos.clone(), target: prev.target.clone(), hold: true });
+    keys.push({ t: m.to, pos: m.pos.clone(), target: m.target.clone(), ease: m.ease });
+    last = m.to;
+  }
+  keys[keys.length - 1].hold = true;
+  // a key is a stop when the next move starts after a pause
+  for (let k = 1; k < keys.length - 1; k++) if (keys[k + 1].hold && keys[k + 1].t - keys[k].t > 1e-6 && keys[k + 1].pos.equals(keys[k].pos)) keys[k].hold = true;
+  return keys;
+};
+/** Gentle float: under 1% of the camera distance, smooth in time. */
+export const float = (p: { pos: THREE.Vector3; target: THREE.Vector3 }, t: number, amount = 1) => {
+  const d = p.pos.distanceTo(p.target);
+  const k = 0.0045 * d * amount;
+  p.pos.x += Math.sin(t * 0.61) * k;
+  p.pos.y += Math.sin(t * 0.43 + 1.3) * k * 0.8;
+  p.pos.lerp(p.target, 0.006 * amount * (1 + Math.sin(t * 0.27)));
+  return p;
+};
+export const smoothCamera = (t: number, start: Pose, moves: Move[], opts: { shakeAt?: number; float?: number; join?: number } = {}): Pose => {
+  const p = float(keysPose(t, movesToKeys(start, moves, opts.join)), t, opts.float ?? 1);
+  if (opts.shakeAt !== undefined) {
+    const sh = interpolate(t, [opts.shakeAt, opts.shakeAt + 0.1, opts.shakeAt + 0.8], [0, 0.1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    p.pos.x += Math.sin(t * 61) * sh;
+    p.pos.y += Math.cos(t * 83) * sh;
+  }
+  return { pos: p.pos, target: p.target, fov: start.fov ?? 40 };
+};
+/** Log-distance zoom: constant perceived zoom speed (each frame grows the subject by the same %). */
+export const logZoom = (focus: THREE.Vector3, from: THREE.Vector3, toDist: number, toDir: THREE.Vector3, u: number, align = 1.3) => {
+  const off = from.clone().sub(focus);
+  const d0 = off.length();
+  const dir0 = off.normalize();
+  const a = smootherstep(Math.min(1, u * align));
+  const dir = dir0.clone().lerp(toDir.clone().normalize(), a).normalize();
+  const d = Math.exp(Math.log(d0) + (Math.log(toDist) - Math.log(d0)) * u);
+  return focus.clone().add(dir.multiplyScalar(d));
+};
