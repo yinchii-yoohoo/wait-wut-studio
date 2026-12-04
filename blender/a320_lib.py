@@ -1,11 +1,5 @@
 # A320 build library for Blender (run inside Blender via MCP for Blender).
 # Units: metres. Axes: nose +X, left wing +Y, up +Z. Fuselage centre line z = 0.
-# Ground (gear extended, static) is at z = GROUND.
-# Published data used (Airbus AC A320 rev Jun 2024 + airbus.com): length 37.57,
-# fuselage 3.95 wide / 4.14 tall, span 35.80 with sharklets, height 11.76,
-# wheelbase 12.64, track 7.59, MLG twin spacing 0.927, NLG tyre 30x8.8R15,
-# MLG tyre 46x17R20, doors (from nose): fwd cargo 8.16, overwing exit 14.43,
-# aft cargo 22.69, aft passenger door 29.64; window 22.9 x 31.2 cm; frame pitch 21 in.
 import bpy, bmesh, math
 from mathutils import Vector, Matrix
 
@@ -17,7 +11,6 @@ FRAME = 0.5334
 def from_nose(d):
     return L_NOSE - d
 
-# ---------------------------------------------------------------- materials
 def srgb(h):
     h = h.lstrip('#'); c = [int(h[i:i+2], 16) / 255 for i in (0, 2, 4)]
     return tuple(((x + 0.055) / 1.055) ** 2.4 if x > 0.04045 else x / 12.92 for x in c)
@@ -53,7 +46,7 @@ def materials():
         "tyre": mat("Rubber_Tyre", "1E2026", 0.85),
         "hub": mat("Metal_Hub", "A9AFB8", 0.3, 0.8),
         "gearwell": mat("Gear_Well", "6D7682", 0.6),
-        "struct": mat("Structure_Primer", "7FA77A", 0.55),     # zinc-chromate green
+        "struct": mat("Structure_Primer", "7FA77A", 0.55),
         "struct2": mat("Structure_Alu", "B9C0C9", 0.45, 0.5),
         "fuel": mat("Fuel_Tank", "F2B544", 0.5, 0, 0, 0.45),
         "hyd": mat("Hydraulic_Actuator", "3E6FB5", 0.4, 0.4),
@@ -69,7 +62,6 @@ def materials():
 def M(name):
     return bpy.data.materials[name]
 
-# ---------------------------------------------------------------- collections
 def coll(name, parent=None):
     c = bpy.data.collections.get(name)
     if not c:
@@ -96,17 +88,11 @@ def mesh_obj(name, bm, mats, c, smooth=True, parent=None):
         o.parent = parent
     return o
 
-def clear(names_prefix=None, collection=None):
-    for o in list(bpy.data.objects):
-        if collection and collection not in [c.name for c in o.users_collection]:
-            continue
-        if names_prefix and not o.name.startswith(names_prefix):
-            continue
+def wipe(c):
+    for o in list(c.all_objects):
         bpy.data.objects.remove(o, do_unlink=True)
 
-# ---------------------------------------------------------------- fuselage
 def fus(x):
-    """(scale, centre-line z) of the fuselage cross-section at station x"""
     if x > CYL_F:
         k = (x - CYL_F) / (L_NOSE - CYL_F)
         s = max(0.0, 1 - k ** 2.15) ** 0.5
@@ -117,8 +103,7 @@ def fus(x):
     return 1.0, 0.0
 
 def surf(x, z, side, off=0.0):
-    """point on the fuselage skin at station x, height z, on side +1 (left) / -1 (right)"""
-    s, zc = fus(x)
+    s, zc = fus(x); s = max(s, 0.0004)
     u = max(-0.999, min(0.999, (z - zc) / (RZ * s)))
     y = side * RY * s * math.sqrt(1 - u * u)
     ny, nz = y / (RY * s) ** 2, (z - zc) / (RZ * s) ** 2
@@ -126,7 +111,6 @@ def surf(x, z, side, off=0.0):
     return Vector((x, y + off * ny / l, z + off * nz / l))
 
 def rrect(w, h, r, n=6, step=0.04):
-    """rounded rectangle outline, densified so it follows a curved skin"""
     r = min(r, w / 2 - 1e-4, h / 2 - 1e-4)
     corners = []
     for cx, cy, a0 in ((w/2-r, h/2-r, 0), (-w/2+r, h/2-r, 90), (-w/2+r, -h/2+r, 180), (w/2-r, -h/2+r, 270)):
@@ -141,7 +125,6 @@ def rrect(w, h, r, n=6, step=0.04):
     return pts
 
 def skin_patch(bm, outline, cx, cz, side, off, grid=6):
-    """filled patch following the skin: concentric rings from the outline to the centre"""
     rings = []
     for g in range(grid, 0, -1):
         f = g / grid
@@ -166,7 +149,6 @@ def skin_ring(bm, outer, inner, cx, cz, side, off):
         q = (A[i], A[j], B[j], B[i])
         bm.faces.new(q if side < 0 else tuple(reversed(q)))
 
-# ---------------------------------------------------------------- aerofoils
 def naca_t(x, t):
     x = max(0.0, min(1.0, x))
     return 5 * t * (0.2969 * math.sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4)
@@ -175,13 +157,9 @@ def camber_z(x, c):
     return c * 4 * x * (1 - x)
 
 def chord_pts(xa, xb, n):
-    """cosine-spaced chord stations between xa and xb"""
     return [xa + (xb - xa) * (1 - math.cos(math.pi * i / n)) / 2 for i in range(n + 1)]
 
 def part_loft(name, sec_fn, s_list, xa_fn, xb_fn, thick_fn, camber, mats, c, vertical=False, n=18, gap=0.0, parent=None, edge_band=None):
-    """lofted aerofoil piece covering chord fraction [xa, xb] between spanwise stations.
-    sec_fn(s) -> (le_x, y_or_height, z_base, chord). Cut faces are flat (like a real
-    surface split). If xa==0 the leading edge is rounded; if xb==1 the trailing edge closes."""
     bm = bmesh.new(); rings = []
     for s in s_list:
         lx, sy, sz, ch = sec_fn(s)
@@ -190,10 +168,8 @@ def part_loft(name, sec_fn, s_list, xa_fn, xb_fn, thick_fn, camber, mats, c, ver
         xs = chord_pts(xa, xb, n)
         up = [(x, camber_z(x, camber) + naca_t(x, t)) for x in xs]
         lo = [(x, camber_z(x, camber) - naca_t(x, t)) for x in reversed(xs)]
-        if xa < 1e-6:
-            lo = lo[:-1]           # shared leading-edge point
-        if xb > 1 - 1e-6:
-            lo = lo[1:]            # shared trailing-edge point
+        # keep the same point count on every section (pieces can change cut along the span);
+        # coincident points at a closed leading/trailing edge just make zero-width faces
         ring = []
         for (xc, zc) in up + lo:
             px = lx - xc * ch
@@ -214,8 +190,6 @@ def part_loft(name, sec_fn, s_list, xa_fn, xb_fn, thick_fn, camber, mats, c, ver
     return mesh_obj(name, bm, mats, c, parent=parent)
 
 def hinge(name, p0, p1, up, c, props=None, parent=None):
-    """an empty on the hinge line: local X = hinge axis (p0->p1), local Z ~ up.
-    Animate a surface by rotating this empty about its local X."""
     p0, p1 = Vector(p0), Vector(p1)
     x = (p1 - p0).normalized()
     z = Vector(up); z = (z - x * z.dot(x)).normalized()
@@ -233,13 +207,13 @@ def hinge(name, p0, p1, up, c, props=None, parent=None):
     return e
 
 def attach(child, parent):
+    bpy.context.view_layer.update()
     mw = child.matrix_world.copy()
     child.parent = parent
     child.matrix_world = mw
     return child
 
-def lathe(name, prof, mats, c, seg=64, smooth=True, parent=None, axis='X'):
-    """prof: list of (x, r); revolves around the X axis"""
+def lathe(name, prof, mats, c, seg=64, smooth=True, parent=None):
     bm = bmesh.new(); rings = []
     for (x, r) in prof:
         rings.append([bm.verts.new((x, r * math.cos(2 * math.pi * j / seg), r * math.sin(2 * math.pi * j / seg))) for j in range(seg)])
@@ -276,13 +250,11 @@ def box(name, center, size, mats, c, bevel=0.0, parent=None, rot=(0, 0, 0)):
     if parent: attach(o, parent)
     return o
 
-# ---------------------------------------------------------------- planform
 TAN = lambda d: math.tan(math.radians(d))
 WING = dict(y_root=1.97, x_le_root=6.05, z_root=-1.25, c_root=5.95, y_kink=6.3, c_kink=3.85,
             y_tip=17.05, c_tip=1.5, sweep_le=27.0, dihedral=5.1)
 
 def wing_sec(s, side=1):
-    """s: 0 at the fuselage side, 1 at the tip (before the sharklet)"""
     W = WING
     y = W["y_root"] + (W["y_tip"] - W["y_root"]) * s
     x_le = W["x_le_root"] - TAN(W["sweep_le"]) * (y - W["y_root"])
@@ -303,3 +275,126 @@ wing_thick = lambda s: 0.152 - 0.042 * s
 
 def stations(s0, s1, n):
     return [s0 + (s1 - s0) * i / n for i in range(n + 1)]
+
+def surf_a(x, th, off=0.0):
+    """skin point by angle round the body (0 = top, +90 = left, -90 = right)"""
+    s, zc = fus(x); s = max(s, 0.0004); a = math.radians(th)
+    y = math.sin(a) * RY * s; z = zc + math.cos(a) * RZ * s
+    ny, nz = y / (RY * s) ** 2, (z - zc) / (RZ * s) ** 2; l = math.hypot(ny, nz) or 1
+    return Vector((x, y + off * ny / l, z + off * nz / l))
+
+def harden(o, angle=40.0):
+    """keep smooth shading on curves but crisp edges where faces meet at a sharp angle"""
+    if o.type != 'MESH': return
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    lim = math.radians(angle)
+    sharp = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle(0) > lim]
+    sharp += [e for e in bm.edges if len(e.link_faces) != 2]
+    bmesh.ops.split_edges(bm, edges=list(set(sharp)))
+    bm.to_mesh(o.data); bm.free()
+
+def shell(name, outer, inner, mats, c, a0=0.0, a1=360.0, seg=72, parent=None):
+    full = abs(a1 - a0) >= 359.9
+    n = seg if full else max(8, int(seg * abs(a1 - a0) / 360))
+    angs = [math.radians(a0 + (a1 - a0) * j / n) for j in range(n if full else n + 1)]
+    bm = bmesh.new()
+    def ring(prof):
+        return [[bm.verts.new((x, r * math.sin(a), r * math.cos(a))) for a in angs] for (x, r) in prof]
+    loop = ring(outer) + ring(list(reversed(inner)))
+    J = len(angs)
+    for i in range(len(loop)):
+        a, b = loop[i], loop[(i + 1) % len(loop)]
+        for j in range(J if full else J - 1):
+            jn = (j + 1) % J
+            bm.faces.new((a[j], a[jn], b[jn], b[j]))
+    if not full:
+        bm.faces.new([r[0] for r in loop]); bm.faces.new([r[-1] for r in reversed(loop)])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return mesh_obj(name, bm, mats, c, parent=parent)
+
+# ---- fuselage v2: profile curves measured from side-on A320 photos (d = metres from nose tip)
+def pchip(xs, ys):
+    n = len(xs); h = [xs[i + 1] - xs[i] for i in range(n - 1)]
+    dl = [(ys[i + 1] - ys[i]) / h[i] for i in range(n - 1)]
+    m = [0.0] * n
+    m[0], m[-1] = dl[0], dl[-1]
+    for i in range(1, n - 1):
+        if dl[i - 1] * dl[i] <= 0: m[i] = 0.0
+        else:
+            w1, w2 = 2 * h[i] + h[i - 1], h[i] + 2 * h[i - 1]
+            m[i] = (w1 + w2) / (w1 / dl[i - 1] + w2 / dl[i])
+    def f(x):
+        if x <= xs[0]: return ys[0]
+        if x >= xs[-1]: return ys[-1]
+        i = max(k for k in range(n - 1) if xs[k] <= x)
+        t = (x - xs[i]) / h[i]
+        h00, h10, h01, h11 = 2*t**3 - 3*t**2 + 1, t**3 - 2*t**2 + t, -2*t**3 + 3*t**2, t**3 - t**2
+        return h00 * ys[i] + h10 * h[i] * m[i] + h01 * ys[i + 1] + h11 * h[i] * m[i + 1]
+    return f
+LEN = 37.57
+TOP = pchip([0, 0.12, 0.35, 0.65, 1.42, 2.05, 3.44, 4.84, 6.47, 31.0, 31.93, 34.39, 36.5, 37.57],
+            [-0.38, -0.12, 0.16, 0.41, 0.77, 1.15, 1.69, 1.94, 2.07, 2.07, 2.05, 1.54, 1.10, 0.86])
+BOT = pchip([0, 0.06, 0.19, 0.65, 1.58, 2.6, 3.6, 5.0, 6.6, 24.6, 25.59, 29.11, 31.58, 34.39, 36.5, 37.57],
+            [-0.38, -0.62, -0.80, -1.09, -1.30, -1.56, -1.78, -1.98, -2.07, -2.07, -2.01, -1.63, -1.04, -0.38, 0.15, 0.44])
+HW = pchip([0, 0.06, 0.19, 0.65, 1.4, 2.05, 3.44, 4.84, 6.47, 25.6, 29.0, 31.5, 34.4, 36.5, 37.57],
+           [0.0, 0.32, 0.56, 0.95, 1.35, 1.58, 1.83, 1.94, 1.975, 1.975, 1.78, 1.45, 0.95, 0.50, 0.22])
+def dims(x):
+    d = min(max(L_NOSE - x, 0.0), LEN)
+    zt, zb, hw = TOP(d), BOT(d), HW(d)
+    return max(hw, 1e-4), max((zt - zb) / 2, 1e-4), (zt + zb) / 2
+def fus(x):
+    ry, rz, zc = dims(x)
+    return rz / RZ, zc
+def surf(x, z, side, off=0.0):
+    ry, rz, zc = dims(x)
+    u = max(-0.999, min(0.999, (z - zc) / rz))
+    y = side * ry * math.sqrt(1 - u * u)
+    ny, nz = y / ry ** 2, (z - zc) / rz ** 2
+    l = math.hypot(ny, nz) or 1
+    return Vector((x, y + off * ny / l, z + off * nz / l))
+def surf_a(x, th, off=0.0):
+    ry, rz, zc = dims(x); a = math.radians(th)
+    y = math.sin(a) * ry; z = zc + math.cos(a) * rz
+    ny, nz = y / ry ** 2, (z - zc) / rz ** 2; l = math.hypot(ny, nz) or 1
+    return Vector((x, y + off * ny / l, z + off * nz / l))
+def inside_fus(p, margin=0.0):
+    ry, rz, zc = dims(p.x)
+    ry, rz = ry - margin, rz - margin
+    if ry <= 0 or rz <= 0: return False
+    return (p.y / ry) ** 2 + ((p.z - zc) / rz) ** 2 <= 1.0
+def clamp_fus(p, margin=0.04):
+    ry, rz, zc = dims(p.x)
+    ry, rz = max(ry - margin, 0.01), max(rz - margin, 0.01)
+    k = (p.y / ry) ** 2 + ((p.z - zc) / rz) ** 2
+    if k <= 1.0: return p
+    s = 1 / math.sqrt(k)
+    return Vector((p.x, p.y * s, zc + (p.z - zc) * s))
+def chaikin(poly, it=3):
+    for _ in range(it):
+        out = []
+        for i in range(len(poly)):
+            a, b = poly[i], poly[(i + 1) % len(poly)]
+            out += [(0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]), (0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1])]
+        poly = out
+    return poly
+def densify(poly, step=0.05):
+    out = []
+    for i in range(len(poly)):
+        a, b = poly[i], poly[(i + 1) % len(poly)]
+        n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / step))
+        out += [(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n) for k in range(n)]
+    return out
+
+def box2(name, center, size, mats, c, bevel=0.0, parent=None, rot=(0, 0, 0)):
+    """box without operators (works in any context)"""
+    from mathutils import Euler
+    bm = bmesh.new(); g = bmesh.ops.create_cube(bm, size=1.0)
+    bmesh.ops.scale(bm, vec=size, verts=g["verts"])
+    bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=Euler(rot).to_matrix(), verts=g["verts"])
+    bmesh.ops.translate(bm, vec=center, verts=g["verts"])
+    o = mesh_obj(name, bm, mats, c, smooth=False)
+    if bevel:
+        bv = o.modifiers.new("bevel", 'BEVEL'); bv.width = bevel; bv.segments = 3
+    if parent: attach(o, parent)
+    return o
+box = box2
