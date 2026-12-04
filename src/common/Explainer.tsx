@@ -14,7 +14,7 @@ import {
 } from "remotion";
 import * as THREE from "three";
 import { C, FONT, fontsLoaded } from "../brand/brand";
-import { Captions, stroke } from "./Captions";
+import { Captions, SAFE, stroke } from "./Captions";
 import { Outro } from "./Outro";
 import { Pose, projectToScreen } from "./three";
 import { Timeline, beatOf, prog } from "./timeline";
@@ -48,7 +48,7 @@ const Marked: React.FC<{ text: string }> = ({ text }) => (
   </>
 );
 
-export const HookTitle: React.FC<{ t: number; until: number; lines: string[]; top?: number; size?: number }> = ({ t, until, lines, top = 240, size = 86 }) => {
+export const HookTitle: React.FC<{ t: number; until: number; lines: string[]; top?: number; size?: number }> = ({ t, until, lines, top = SAFE.top, size = 86 }) => {
   const { fps } = useVideoConfig();
   const s = spring({ frame: Math.round(t * fps) - 2, fps, config: { damping: 12, stiffness: 180 } });
   const out = 1 - prog(t, until - 0.2, until + 0.05);
@@ -127,7 +127,7 @@ const LabelView: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = ({ t, pos
   if (pt.behind || pt.x < 30 || pt.x > 1050 || pt.y < 380 || pt.y > 1700) return null;
   const lineLen = 60;
   const w = l.text.length * 22 + 50;
-  const mode = pt.x + lineLen + w < 1040 ? "right" : pt.x - lineLen - w > 40 ? "left" : "below";
+  const mode = pt.x + lineLen + w < SAFE.right ? "right" : pt.x - lineLen - w > SAFE.left ? "left" : "below";
   const col = l.accent ? C.orange : C.offWhite;
   const pill: React.CSSProperties = {
     position: "absolute",
@@ -147,7 +147,7 @@ const LabelView: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = ({ t, pos
       {mode === "below" ? (
         <>
           <div style={{ position: "absolute", left: pt.x - 2, top: pt.y, width: 4, height: lineLen * o, background: col, opacity: o }} />
-          <div style={{ ...pill, left: Math.min(Math.max(40, pt.x - w / 2), 1040 - w), top: pt.y + lineLen }}>{l.text}</div>
+          <div style={{ ...pill, left: Math.min(Math.max(SAFE.left, pt.x - w / 2), SAFE.right - w), top: pt.y + lineLen }}>{l.text}</div>
         </>
       ) : (
         <>
@@ -160,7 +160,7 @@ const LabelView: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = ({ t, pos
 };
 
 /** A big 2D fact card (for years, names, numbers). */
-export const FactCard: React.FC<{ t: number; from: number; to: number; big: string; small: string; top?: number; bigSize?: number }> = ({ t, from, to, big, small, top = 1180, bigSize = 190 }) => {
+export const FactCard: React.FC<{ t: number; from: number; to: number; big: string; small: string; top?: number; bigSize?: number }> = ({ t, from, to, big, small, top = 1120, bigSize = 190 }) => {
   const { fps } = useVideoConfig();
   if (t < from || t > to) return null;
   const s = spring({ frame: Math.round((t - from) * fps), fps, config: { damping: 12, stiffness: 170 } });
@@ -204,7 +204,7 @@ export const Explainer: React.FC<
       <HookTitle t={t} until={second} lines={hook} />
       <Sting t={t} at={beatOf(timeline, "sting")} />
       <Captions timeline={timeline} />
-      <Outro t={t} start={beatOf(timeline, "outro")} question={question} />
+      <Outro t={t} start={beatOf(timeline, "outro")} end={timeline.lines.find((l) => l.id === "outro")?.end ?? timeline.seconds} question={question} />
       {music ? <Audio src={staticFile(music)} volume={musicVolume} /> : null}
       {sfx ? <Audio src={staticFile(sfx)} volume={0.9} /> : null}
       {voice ? <Audio src={staticFile(voice)} volume={1} /> : null}

@@ -36,6 +36,18 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 ## Rules
 - Format: 1080x1920, 30 fps, 9:16. Hook in the first second, a "Wait… Wut?!"
   beat at the reveal, comment-bait question at the end.
+- Safe area (owner, 5 Dec, after testing on the apps): no text above y 340 or below y 1480,
+  nothing right of x 960 (TikTok buttons). `SAFE` in `src/common/Captions.tsx` drives the hook
+  title, captions and labels; keep new text inside it.
+- Ending: the voiced question, then the end card holds silently with "+ Follow for more"
+  (no voice; `END_HOLD` 2.6 s in `voice/tts.py`, `Outro` in `src/common/Outro.tsx`).
+- Cover: every video gets a cover from the one template `src/common/Cover.tsx` (light 3D scene of
+  the subject, the question in big Fredoka at the top with orange key words, an orange-ringed zoom
+  bubble on the answer detail, the Wait Wut?! badge at the bottom; all inside the centre 3:4
+  crop y 240-1680). Register `<Still id="<Name>Cover">` and add `"cover": "<Name>Cover"` to the job;
+  CI writes `renders/<id>/<id>-cover.png`. Example: `src/plane2/Cover.tsx`.
+- Post package per video (`packages/<id>.md`): English only (no Thai post), titles, captions and
+  hashtags per platform (Facebook/Instagram Reels, YouTube Shorts, TikTok) plus the posting setup.
 - Facts: only facts checked against a primary source or two independent
   reliable sources. No leaks or rumours. Keep a source list per video.
 - Visuals: 3D motion graphics built in code (Remotion + three.js). No footage

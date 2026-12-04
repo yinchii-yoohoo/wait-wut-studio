@@ -4,12 +4,15 @@ import { C, FONT } from "../brand/brand";
 import { CaptionPos, Line, Timeline, Word } from "./timeline";
 
 // Where captions sit. Chosen per line so they never cover the thing the
-// 3D camera is looking at. Lower stays above the platforms' bottom UI.
+// 3D camera is looking at. All inside the platforms' safe area (owner feedback
+// 5 Dec: text sat too close to the top): Reels covers about the top 270 px,
+// TikTok about the bottom 320-480 px and the right 120 px.
+export const SAFE = { top: 340, bottom: 1480, left: 70, right: 960 };
 const POS_Y: Record<CaptionPos, number> = {
-  top: 270,
-  upper: 520,
+  top: SAFE.top,
+  upper: 580,
   center: 860,
-  lower: 1440,
+  lower: 1290,
 };
 
 const MAX_WORDS = 4;

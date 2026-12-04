@@ -135,8 +135,9 @@ const EnvLight: React.FC<{ intensity?: number }> = ({ intensity = 0.4 }) => {
   return null;
 };
 
-export const SceneCanvas: React.FC<{ pose: (t: number) => Pose; children: React.ReactNode }> = ({ pose, children }) => {
-  const { width, height } = useVideoConfig();
+export const SceneCanvas: React.FC<{ pose: (t: number) => Pose; children: React.ReactNode; size?: [number, number] }> = ({ pose, children, size }) => {
+  const cfg = useVideoConfig();
+  const [width, height] = size ?? [cfg.width, cfg.height];
   return (
     <ThreeCanvas
       width={width}

@@ -14,8 +14,8 @@ import { Timeline, beatOf, endOf, prog } from "../common/timeline";
 import { Arrows, Beats as OldBeats, Fog, HoleFlow, Scratches, paneLayout } from "../plane/scene";
 import { H, HOLE_Y, R, W, roundedRect } from "../test/WindowScene";
 
-type B = Record<"hook" | "look" | "lookEnd" | "notMistake" | "sting" | "three" | "scratch" | "outer" | "hole" | "moisture" | "acrylic" | "outro" | "end" | "cutIn" | "cutOut", number>;
-const beats = (tl: Timeline): B => {
+export type B = Record<"hook" | "look" | "lookEnd" | "notMistake" | "sting" | "three" | "scratch" | "outer" | "hole" | "moisture" | "acrylic" | "outro" | "end" | "cutIn" | "cutOut", number>;
+export const beats = (tl: Timeline): B => {
   const look = beatOf(tl, "look");
   const outro = beatOf(tl, "outro");
   return {
@@ -64,7 +64,7 @@ const planeWorld = (local: THREE.Vector3, t = 0, b?: B) => {
 // hero window on the Blender airplane (right side, faces the camera): glass sits at the skin
 // half-width for the window height (1.874 m) plus its lift off the skin
 const WIN_R = 1.894 / M_PER_UNIT;
-const winAt = (t: number, b: B) => planeWorld(V(AIRPLANE.heroX, AIRPLANE.windowY, WIN_R), t, b);
+export const winAt = (t: number, b: B) => planeWorld(V(AIRPLANE.heroX, AIRPLANE.windowY, WIN_R), t, b);
 const WIN_N = planeWorld(V(0, 0.3, 0.95).normalize());
 
 // cross-fade windows (s) around the two cuts
@@ -104,7 +104,7 @@ const extPose = (b: B) => {
   };
 };
 
-const intPose = (b: B) => {
+export const intPose = (b: B) => {
   const start: Pose = { pos: V(1.25, 0.05, 5.4), target: V(-0.25, -0.25, 0), fov: 40 };
   const moves: Move[] = [
     // arrive already moving in (matches the dolly through the glass), settle on the hole
@@ -140,7 +140,7 @@ const posePlane = (b: B) => {
 };
 
 // ---------------- exterior ----------------
-const Exterior: React.FC<{ t: number; b: B }> = ({ t, b }) => {
+export const Exterior: React.FC<{ t: number; b: B }> = ({ t, b }) => {
   const glow = prog(t, b.look + 0.4, b.look + 1.0) * (0.6 + 0.4 * Math.sin(t * 8)) * (1 - prog(t, b.cutIn - 0.6, b.cutIn));
   const o = bob(t, b);
   return (
@@ -209,7 +209,7 @@ const Debris: React.FC<{ t: number; b: B }> = ({ t, b }) => {
   );
 };
 
-const Interior: React.FC<{ t: number; b: B }> = ({ t, b }) => {
+export const Interior: React.FC<{ t: number; b: B }> = ({ t, b }) => {
   const h = holoAt(t, b);
   const e = explodeAt(t, b);
   const L = paneLayout(e);

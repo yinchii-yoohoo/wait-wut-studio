@@ -25,6 +25,7 @@ import numpy as np
 SR_OUT = 44100
 LEAD = 0.2  # silence before the first line
 TAIL = 1.2  # room after the last line
+END_HOLD = 2.6  # silent end card hold with "Follow for more" (owner, 5 Dec)
 
 
 def resample(x, sr_in, sr_out):
@@ -72,7 +73,7 @@ def layout(job, durations):
         end = start + dur
         out.append((start, end))
         t = end + line.get("gap", job.get("gap", 0.3))
-    total = job.get("seconds") or round(out[-1][1] + TAIL, 2)
+    total = job.get("seconds") or round(out[-1][1] + TAIL + (END_HOLD if out and job.get("lines", [{}])[-1].get("id") == "outro" else 0), 2)
     return out, total
 
 

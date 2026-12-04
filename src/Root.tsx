@@ -1,4 +1,5 @@
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
+import { PlaneWindowCover } from "./plane2/Cover";
 import { PlaneWindow, planeWindowMetadata } from "./plane/PlaneWindow";
 import defaultTimeline from "./plane/default-timeline.json";
 import { Timeline } from "./common/timeline";
@@ -29,6 +30,7 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={metadataFromTimeline}
         defaultProps={{ timeline: plane2Timeline as Timeline, music: null, musicVolume: 0.3, sfx: null, voice: null } satisfies ExplainerProps}
       />
+      <Still id="PlaneWindowCover" component={PlaneWindowCover} width={1080} height={1920} />
       <Composition id="AirlinerTest" component={AirlinerTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="AirplaneTest" component={AirplaneTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="StyleTest" component={StyleTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ look: "light" as "light" | "holo" }} />

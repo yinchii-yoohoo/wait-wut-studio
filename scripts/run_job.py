@@ -91,7 +91,11 @@ final = f"renders/{jid}.mp4"
 run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-c:v", "copy",
      "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", final])
 
-# 6. sources travel with the video
+# 6. cover (one template for every video: src/common/Cover.tsx), rendered as a still
+if job.get("cover"):
+    run(["npx", "remotion", "still", job["cover"], f"renders/{jid}-cover.png", "--gl=swangle", *flags])
+
+# 7. sources travel with the video
 if job.get("sources"):
     with open(f"renders/{jid}-sources.md", "w") as f:
         f.write(f"# Sources for {jid}\n\n")
