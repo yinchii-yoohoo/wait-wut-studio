@@ -79,6 +79,21 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 - Keep it stylised (animation-only rule): no Poly Haven/Sketchfab downloads, no AI 3D/image/video
   generators (all switched off in the add-on).
 
+## The Airplane model (A320-class, use this for anything aviation)
+- `src/common/airplane3d.tsx` -> `<BlenderAirplane layers={...} controls={...} glow fanSpin />`, file
+  `public/models/airplane.glb` (parts list: `airplane-parts.json`, windows/doors: `airplane-meta.json`).
+- Built to Airbus AC A320 numbers (length 37.57, span 35.80, height 11.76, wheelbase 12.64, track 7.59,
+  door stations, 22.9 x 31.2 cm windows at 21 in pitch). Livery is ours, not a real airline.
+- Layers (hide for cutaways): Exterior, Doors, ControlSurfaces, LandingGear, EngineCowls, EngineCore,
+  Structure (frames, stringers, floor, spars, 27 ribs/wing, fuel tanks, bulkheads), Cabin (seats, bins,
+  galleys, lavs, LD3 containers), Cockpit (seats, sidesticks, displays, pedestal, avionics bay), Systems
+  (servo actuators, flap tracks/screw jacks, slat tracks, THS screw jack, APU).
+- Controls: flaps, slats, spoilers, aileron, elevator, rudder, ths, gear, gearDoors, doors, reversers,
+  fanCowls. Each moves on a `Hinge_*` node (rotate about local X). Per wing: 5 slats, 2 flaps,
+  1 aileron, 5 spoilers; THS + 2 elevators; 1 rudder. Sign rules are in the component.
+- Rebuild/extend in Blender: text blocks inside the .blend (`a320_lib.py`, `pose_airplane.py`,
+  `export_airplane.py`); copy of the library in `blender/a320_lib.py`.
+
 ## Voice settings
 - Voice `af_heart`, speed 1.05. The "Wait... what?!" line always uses
   `"pitchAfterPause": 2, "tailGain": 1, "pre": 0.2, "gap": 0.5` (owner's pick, option 1).

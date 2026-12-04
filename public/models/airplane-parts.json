@@ -1,0 +1,1384 @@
+{
+ "model": "Airbus A320-class (stylised livery), metres, Blender Z-up nose +X; glTF Y-up",
+ "layers": {
+  "Exterior": [
+   "APU_Exhaust",
+   "APU_IntakeDoor",
+   "BellyFairing",
+   "CargoDoor_Aft_R_Seam",
+   "CargoDoor_Bulk_R_Seam",
+   "CargoDoor_Fwd_R_Seam",
+   "Cheatline",
+   "CockpitWindows",
+   "Door_1_L_Seam",
+   "Door_1_R_Seam",
+   "Door_4_L_Seam",
+   "Door_4_R_Seam",
+   "DorsalFin",
+   "Exit_OW_Aft_L_Seam",
+   "Exit_OW_Aft_R_Seam",
+   "Exit_OW_Fwd_L_Seam",
+   "Exit_OW_Fwd_R_Seam",
+   "Fin",
+   "FlapTrackFairing_1_L",
+   "FlapTrackFairing_1_R",
+   "FlapTrackFairing_2_L",
+   "FlapTrackFairing_2_R",
+   "FlapTrackFairing_3_L",
+   "FlapTrackFairing_3_R",
+   "FlapTrackFairing_4_L",
+   "FlapTrackFairing_4_R",
+   "Fuselage",
+   "NavLight_L",
+   "NavLight_R",
+   "Sharklet_L",
+   "Sharklet_R",
+   "Stabiliser_L",
+   "Stabiliser_R",
+   "WheelWell_L",
+   "WheelWell_R",
+   "WindowGaskets",
+   "Window_Hero",
+   "Windows",
+   "Wing_L",
+   "Wing_R"
+  ],
+  "ControlSurfaces": [
+   "Aileron_L",
+   "Aileron_R",
+   "Elevator_L",
+   "Elevator_R",
+   "Flap_Inner_L",
+   "Flap_Inner_R",
+   "Flap_Outer_L",
+   "Flap_Outer_R",
+   "Rudder",
+   "Slat_1_L",
+   "Slat_1_R",
+   "Slat_2_L",
+   "Slat_2_R",
+   "Slat_3_L",
+   "Slat_3_R",
+   "Slat_4_L",
+   "Slat_4_R",
+   "Slat_5_L",
+   "Slat_5_R",
+   "Spoiler_1_L",
+   "Spoiler_1_R",
+   "Spoiler_2_L",
+   "Spoiler_2_R",
+   "Spoiler_3_L",
+   "Spoiler_3_R",
+   "Spoiler_4_L",
+   "Spoiler_4_R",
+   "Spoiler_5_L",
+   "Spoiler_5_R"
+  ],
+  "LandingGear": [
+   "MLG_L_Axle",
+   "MLG_L_Brake1",
+   "MLG_L_Brake2",
+   "MLG_L_LegDoor",
+   "MLG_L_MainFitting",
+   "MLG_L_RetractActuator",
+   "MLG_L_SideBrace",
+   "MLG_L_SlidingTube",
+   "MLG_L_TorqueLinkLower",
+   "MLG_L_TorqueLinkUpper",
+   "MLG_L_Trunnion",
+   "MLG_L_Wheel1_Hub",
+   "MLG_L_Wheel1_Tyre",
+   "MLG_L_Wheel2_Hub",
+   "MLG_L_Wheel2_Tyre",
+   "MLG_R_Axle",
+   "MLG_R_Brake1",
+   "MLG_R_Brake2",
+   "MLG_R_LegDoor",
+   "MLG_R_MainFitting",
+   "MLG_R_RetractActuator",
+   "MLG_R_SideBrace",
+   "MLG_R_SlidingTube",
+   "MLG_R_TorqueLinkLower",
+   "MLG_R_TorqueLinkUpper",
+   "MLG_R_Trunnion",
+   "MLG_R_Wheel1_Hub",
+   "MLG_R_Wheel1_Tyre",
+   "MLG_R_Wheel2_Hub",
+   "MLG_R_Wheel2_Tyre",
+   "NLG_Axle",
+   "NLG_Door_L",
+   "NLG_Door_R",
+   "NLG_DragBrace",
+   "NLG_MainFitting",
+   "NLG_RetractActuator",
+   "NLG_SlidingTube",
+   "NLG_SteeringCollar",
+   "NLG_TaxiLight",
+   "NLG_Trunnion",
+   "NLG_Wheel1_Hub",
+   "NLG_Wheel1_Tyre",
+   "NLG_Wheel2_Hub",
+   "NLG_Wheel2_Tyre"
+  ],
+  "Doors": [
+   "CargoDoor_Aft_R",
+   "CargoDoor_Bulk_R",
+   "CargoDoor_Fwd_R",
+   "Door_1_L",
+   "Door_1_L_Handle",
+   "Door_1_L_Window",
+   "Door_1_R",
+   "Door_1_R_Handle",
+   "Door_1_R_Window",
+   "Door_4_L",
+   "Door_4_L_Handle",
+   "Door_4_L_Window",
+   "Door_4_R",
+   "Door_4_R_Handle",
+   "Door_4_R_Window",
+   "Exit_OW_Aft_L",
+   "Exit_OW_Aft_R",
+   "Exit_OW_Fwd_L",
+   "Exit_OW_Fwd_R"
+  ],
+  "Engines": [
+   "BoosterStage_1_L",
+   "BoosterStage_1_R",
+   "BoosterStage_2_L",
+   "BoosterStage_2_R",
+   "BoosterStage_3_L",
+   "BoosterStage_3_R",
+   "BoosterStage_4_L",
+   "BoosterStage_4_R",
+   "Booster_L",
+   "Booster_R",
+   "Combustor_L",
+   "Combustor_R",
+   "CoreCowl_L",
+   "CoreCowl_R",
+   "ExhaustNozzle_L",
+   "ExhaustNozzle_R",
+   "ExhaustPlug_L",
+   "ExhaustPlug_R",
+   "FanBlades_L",
+   "FanBlades_R",
+   "FanCowlL_L",
+   "FanCowlL_R",
+   "FanCowlR_L",
+   "FanCowlR_R",
+   "FanHub_L",
+   "FanHub_R",
+   "HPCStage_1_L",
+   "HPCStage_1_R",
+   "HPCStage_2_L",
+   "HPCStage_2_R",
+   "HPCStage_3_L",
+   "HPCStage_3_R",
+   "HPCStage_4_L",
+   "HPCStage_4_R",
+   "HPCStage_5_L",
+   "HPCStage_5_R",
+   "HPCStage_6_L",
+   "HPCStage_6_R",
+   "HPCStage_7_L",
+   "HPCStage_7_R",
+   "HPCStage_8_L",
+   "HPCStage_8_R",
+   "HPCStage_9_L",
+   "HPCStage_9_R",
+   "HPCompressor_L",
+   "HPCompressor_R",
+   "HPTBlades_L",
+   "HPTBlades_R",
+   "HPTurbine_L",
+   "HPTurbine_R",
+   "IntakeCowl_L",
+   "IntakeCowl_R",
+   "IntakeLip_L",
+   "IntakeLip_R",
+   "LPShaft_L",
+   "LPShaft_R",
+   "LPTStage_1_L",
+   "LPTStage_1_R",
+   "LPTStage_2_L",
+   "LPTStage_2_R",
+   "LPTStage_3_L",
+   "LPTStage_3_R",
+   "LPTStage_4_L",
+   "LPTStage_4_R",
+   "LPTurbine_L",
+   "LPTurbine_R",
+   "OutletGuideVanes_L",
+   "OutletGuideVanes_R",
+   "Pylon_L",
+   "Pylon_R",
+   "ReverserDoor_1_L",
+   "ReverserDoor_1_R",
+   "ReverserDoor_2_L",
+   "ReverserDoor_2_R",
+   "ReverserDoor_3_L",
+   "ReverserDoor_3_R",
+   "ReverserDoor_4_L",
+   "ReverserDoor_4_R",
+   "Spinner_L",
+   "Spinner_R"
+  ],
+  "Structure": [
+   "CabinFloor",
+   "CargoFloor_Aft",
+   "CargoFloor_Fwd",
+   "CentreWingBox",
+   "FloorBeams",
+   "Frames",
+   "FrontSpar_L",
+   "FrontSpar_R",
+   "FuelTank_Centre",
+   "FuelTank_Inner_L",
+   "FuelTank_Inner_R",
+   "FuelTank_Outer_L",
+   "FuelTank_Outer_R",
+   "KeelBeam",
+   "PressureBulkhead_Aft",
+   "PressureBulkhead_Fwd",
+   "RearSpar_L",
+   "RearSpar_R",
+   "Ribs_L",
+   "Ribs_R",
+   "Stringers",
+   "VentSurgeTank_L",
+   "VentSurgeTank_R"
+  ],
+  "Cabin": [
+   "AisleCarpet",
+   "CeilingPanels",
+   "Container_LD3_Aft1",
+   "Container_LD3_Aft2",
+   "Container_LD3_Aft3",
+   "Container_LD3_Aft4",
+   "Container_LD3_Fwd1",
+   "Container_LD3_Fwd2",
+   "Container_LD3_Fwd3",
+   "Galley_Aft",
+   "Galley_Fwd",
+   "Lavatory_Aft_L",
+   "Lavatory_Aft_R",
+   "Lavatory_Fwd",
+   "OverheadBinSeams_L",
+   "OverheadBinSeams_R",
+   "OverheadBins_L",
+   "OverheadBins_R"
+  ],
+  "Cockpit": [
+   "AvionicsRackR_1",
+   "AvionicsRackR_2",
+   "AvionicsRackR_3",
+   "AvionicsRackR_4",
+   "AvionicsRack_1",
+   "AvionicsRack_2",
+   "AvionicsRack_3",
+   "AvionicsRack_4",
+   "CentrePedestal",
+   "Cockpit_Bulkhead",
+   "Cockpit_Door",
+   "Cockpit_Floor",
+   "Display_ECAM_Lower",
+   "Display_ECAM_Upper",
+   "Display_ND_Captain",
+   "Display_ND_FirstOfficer",
+   "Display_PFD_Captain",
+   "Display_PFD_FirstOfficer",
+   "Glareshield_FCU",
+   "MainInstrumentPanel",
+   "OverheadPanel",
+   "PilotSeat_Captain_Back",
+   "PilotSeat_Captain_Base",
+   "PilotSeat_Captain_Cushion",
+   "PilotSeat_FirstOfficer_Back",
+   "PilotSeat_FirstOfficer_Base",
+   "PilotSeat_FirstOfficer_Cushion",
+   "RudderPedal_Captain_1",
+   "RudderPedal_Captain_2",
+   "RudderPedal_FirstOfficer_1",
+   "RudderPedal_FirstOfficer_2",
+   "SideConsole_Captain",
+   "SideConsole_FirstOfficer",
+   "SidestickGrip_Captain",
+   "SidestickGrip_FirstOfficer",
+   "Sidestick_Captain",
+   "Sidestick_FirstOfficer",
+   "ThrustLever_1",
+   "ThrustLever_2"
+  ],
+  "Systems": [
+   "APU",
+   "APU_ExhaustDuct",
+   "FlapScrewJack1_L",
+   "FlapScrewJack1_R",
+   "FlapScrewJack2_L",
+   "FlapScrewJack2_R",
+   "FlapScrewJack3_L",
+   "FlapScrewJack3_R",
+   "FlapScrewJack4_L",
+   "FlapScrewJack4_R",
+   "FlapTrack1_L",
+   "FlapTrack1_R",
+   "FlapTrack2_L",
+   "FlapTrack2_R",
+   "FlapTrack3_L",
+   "FlapTrack3_R",
+   "FlapTrack4_L",
+   "FlapTrack4_R",
+   "Servo_Aileron1_L",
+   "Servo_Aileron1_R",
+   "Servo_Aileron2_L",
+   "Servo_Aileron2_R",
+   "Servo_Elevator1_L",
+   "Servo_Elevator1_R",
+   "Servo_Elevator2_L",
+   "Servo_Elevator2_R",
+   "Servo_Rudder1",
+   "Servo_Rudder2",
+   "Servo_Rudder3",
+   "Servo_Spoiler1_L",
+   "Servo_Spoiler1_R",
+   "Servo_Spoiler2_L",
+   "Servo_Spoiler2_R",
+   "Servo_Spoiler3_L",
+   "Servo_Spoiler3_R",
+   "Servo_Spoiler4_L",
+   "Servo_Spoiler4_R",
+   "Servo_Spoiler5_L",
+   "Servo_Spoiler5_R",
+   "SlatTracks_1_L",
+   "SlatTracks_1_R",
+   "SlatTracks_2_L",
+   "SlatTracks_2_R",
+   "SlatTracks_3_L",
+   "SlatTracks_3_R",
+   "SlatTracks_4_L",
+   "SlatTracks_4_R",
+   "SlatTracks_5_L",
+   "SlatTracks_5_R",
+   "THS_ScrewJack",
+   "THS_TrimMotor"
+  ],
+  "Rigs": []
+ },
+ "hinges": [
+  {
+   "name": "Hinge_Door_1_L",
+   "kind": "door",
+   "open_deg": 100,
+   "q0": [
+    0.5594388842582703,
+    -0.4324675500392914,
+    -0.43246766924858093,
+    -0.5594387054443359
+   ],
+   "children": [
+    "Door_1_L"
+   ]
+  },
+  {
+   "name": "Hinge_Door_1_R",
+   "kind": "door",
+   "open_deg": 100,
+   "q0": [
+    0.5594388842582703,
+    0.4324675500392914,
+    -0.43246766924858093,
+    0.5594387054443359
+   ],
+   "children": [
+    "Door_1_R"
+   ]
+  },
+  {
+   "name": "Hinge_Door_4_L",
+   "kind": "door",
+   "open_deg": 100,
+   "q0": [
+    0.560005247592926,
+    -0.43173375725746155,
+    -0.4317336976528168,
+    -0.5600054264068604
+   ],
+   "children": [
+    "Door_4_L"
+   ]
+  },
+  {
+   "name": "Hinge_Door_4_R",
+   "kind": "door",
+   "open_deg": 100,
+   "q0": [
+    0.560005247592926,
+    0.43173375725746155,
+    -0.4317336976528168,
+    0.5600054264068604
+   ],
+   "children": [
+    "Door_4_R"
+   ]
+  },
+  {
+   "name": "Hinge_Exit_OW_Fwd_L",
+   "kind": "door",
+   "open_deg": 110,
+   "q0": [
+    5.338508302088485e-08,
+    5.338507591545749e-08,
+    0.7071067690849304,
+    0.7071067690849304
+   ],
+   "children": [
+    "Exit_OW_Fwd_L"
+   ]
+  },
+  {
+   "name": "Hinge_Exit_OW_Fwd_R",
+   "kind": "door",
+   "open_deg": 110,
+   "q0": [
+    5.338508302088485e-08,
+    -5.338507591545749e-08,
+    -0.7071067690849304,
+    0.7071067690849304
+   ],
+   "children": [
+    "Exit_OW_Fwd_R"
+   ]
+  },
+  {
+   "name": "Hinge_Exit_OW_Aft_L",
+   "kind": "door",
+   "open_deg": 110,
+   "q0": [
+    5.338508302088485e-08,
+    5.338507591545749e-08,
+    0.7071067690849304,
+    0.7071067690849304
+   ],
+   "children": [
+    "Exit_OW_Aft_L"
+   ]
+  },
+  {
+   "name": "Hinge_Exit_OW_Aft_R",
+   "kind": "door",
+   "open_deg": 110,
+   "q0": [
+    5.338508302088485e-08,
+    -5.338507591545749e-08,
+    -0.7071067690849304,
+    0.7071067690849304
+   ],
+   "children": [
+    "Exit_OW_Aft_R"
+   ]
+  },
+  {
+   "name": "Hinge_CargoDoor_Fwd_R",
+   "kind": "door",
+   "open_deg": 110,
+   "q0": [
+    5.338508302088485e-08,
+    -5.338507591545749e-08,
+    -0.7071067690849304,
+    0.7071067690849304
+   ],
+   "children": [
+    "CargoDoor_Fwd_R"
+   ]
+  },
+  {
+   "name": "Hinge_CargoDoor_Aft_R",
+   "kind": "door",
+   "open_deg": 110,
+   "q0": [
+    5.338508302088485e-08,
+    -5.338507591545749e-08,
+    -0.7071067690849304,
+    0.7071067690849304
+   ],
+   "children": [
+    "CargoDoor_Aft_R"
+   ]
+  },
+  {
+   "name": "Hinge_CargoDoor_Bulk_R",
+   "kind": "door",
+   "open_deg": 110,
+   "q0": [
+    5.338508302088485e-08,
+    -5.338507591545749e-08,
+    -0.7071067690849304,
+    0.7071067690849304
+   ],
+   "children": [
+    "CargoDoor_Bulk_R"
+   ]
+  },
+  {
+   "name": "Hinge_Slat_1_L",
+   "kind": "slat",
+   "number": 1,
+   "side": "L",
+   "deploy_deg": -22,
+   "q0": [
+    0.5924719572067261,
+    0.07084442675113678,
+    -0.05241711810231209,
+    0.8007562160491943
+   ],
+   "children": [
+    "Slat_1_L"
+   ]
+  },
+  {
+   "name": "Hinge_Slat_2_L",
+   "kind": "slat",
+   "number": 2,
+   "side": "L",
+   "deploy_deg": -22,
+   "q0": [
+    0.5532957315444946,
+    0.05081598833203316,
+    -0.03384466469287872,
+    0.8307443857192993
+   ],
+   "children": [
+    "Slat_2_L"
+   ]
+  },
+  {
+   "name": "Hinge_Slat_3_L",
+   "kind": "slat",
+   "number": 3,
+   "side": "L",
+   "deploy_deg": -22,
+   "q0": [
+    0.5532957315444946,
+    0.05081598833203316,
+    -0.033844660967588425,
+    0.8307443857192993
+   ],
+   "children": [
+    "Slat_3_L"
+   ]
+  },
+  {
+   "name": "Hinge_Slat_4_L",
+   "kind": "slat",
+   "number": 4,
+   "side": "L",
+   "deploy_deg": -22,
+   "q0": [
+    0.5532957911491394,
+    0.05081597715616226,
+    -0.03384466841816902,
+    0.8307442665100098
+   ],
+   "children": [
+    "Slat_4_L"
+   ]
+  },
+  {
+   "name": "Hinge_Slat_5_L",
+   "kind": "slat",
+   "number": 5,
+   "side": "L",
+   "deploy_deg": -22,
+   "q0": [
+    0.5532957911491394,
+    0.050815973430871964,
+    -0.03384466469287872,
+    0.8307442665100098
+   ],
+   "children": [
+    "Slat_5_L"
+   ]
+  },
+  {
+   "name": "Hinge_Flap_Inner_L",
+   "kind": "flap",
+   "side": "L",
+   "full_deg": 35,
+   "q0": [
+    0.6305490732192993,
+    0.08407542109489441,
+    -0.06898397207260132,
+    0.7684923410415649
+   ],
+   "children": [
+    "Flap_Inner_L"
+   ]
+  },
+  {
+   "name": "Hinge_Flap_Outer_L",
+   "kind": "flap",
+   "side": "L",
+   "full_deg": 35,
+   "q0": [
+    0.5701256990432739,
+    0.057604167610406876,
+    -0.040121544152498245,
+    0.8185528516769409
+   ],
+   "children": [
+    "Flap_Outer_L"
+   ]
+  },
+  {
+   "name": "Hinge_Aileron_L",
+   "kind": "aileron",
+   "side": "L",
+   "range_deg": [
+    -25,
+    25
+   ],
+   "q0": [
+    0.5805667638778687,
+    0.03303966671228409,
+    -0.023587964475154877,
+    0.8131999969482422
+   ],
+   "children": [
+    "Aileron_L"
+   ]
+  },
+  {
+   "name": "Hinge_Spoiler_1_L",
+   "kind": "spoiler",
+   "number": 1,
+   "side": "L",
+   "max_deg": 50,
+   "roles": "ground",
+   "q0": [
+    0.6197385191917419,
+    0.017406193539500237,
+    -0.013750617392361164,
+    0.7844948172569275
+   ],
+   "children": [
+    "Spoiler_1_L"
+   ]
+  },
+  {
+   "name": "Hinge_Spoiler_2_L",
+   "kind": "spoiler",
+   "number": 2,
+   "side": "L",
+   "max_deg": 50,
+   "roles": "speedbrake+roll+ground",
+   "q0": [
+    0.5649532079696655,
+    0.0263814777135849,
+    -0.018076706677675247,
+    0.8245030045509338
+   ],
+   "children": [
+    "Spoiler_2_L"
+   ]
+  },
+  {
+   "name": "Hinge_Spoiler_3_L",
+   "kind": "spoiler",
+   "number": 3,
+   "side": "L",
+   "max_deg": 50,
+   "roles": "speedbrake+roll+ground",
+   "q0": [
+    0.5649462938308716,
+    0.026695044711232185,
+    -0.018291564658284187,
+    0.824492871761322
+   ],
+   "children": [
+    "Spoiler_3_L"
+   ]
+  },
+  {
+   "name": "Hinge_Spoiler_4_L",
+   "kind": "spoiler",
+   "number": 4,
+   "side": "L",
+   "max_deg": 50,
+   "roles": "speedbrake+roll+ground",
+   "q0": [
+    0.5649393200874329,
+    0.02700859308242798,
+    -0.018506407737731934,
+    0.8244826793670654
+   ],
+   "children": [
+    "Spoiler_4_L"
+   ]
+  },
+  {
+   "name": "Hinge_Spoiler_5_L",
+   "kind": "spoiler",
+   "number": 5,
+   "side": "L",
+   "max_deg": 50,
+   "roles": "roll+ground",
+   "q0": [
+    0.5649322867393494,
+    0.027322102338075638,
+    -0.01872122846543789,
+    0.8244723081588745
+   ],
+   "children": [
+    "Spoiler_5_L"
+   ]
+  },
+  {
+   "name": "Hinge_Slat_1_R",
+   "kind": "slat",
+   "number": 1,
+   "side": "R",
+   "deploy_deg": 22,
+   "q0": [
+    0.5924719572067261,
+    -0.07084442675113678,
+    -0.05241711810231209,
+    -0.8007562160491943
+   ],
+   "children": [
+    "Slat_1_R"
+   ]
+  },
+  {
+   "name": "Hinge_Slat_2_R",
+   "kind": "slat",
+   "number": 2,
+   "side": "R",
+   "deploy_deg": 22,
+   "q0": [
+    0.5532957315444946,
+    -0.05081598833203316,
+    -0.03384466469287872,
+    -0.8307443857192993
+   ],
+   "children": [
+    "Slat_2_R"
+   ]
+  },
+  {
+   "name": "Hinge_Slat_3_R",
+   "kind": "slat",
+   "number": 3,
+   "side": "R",
+   "deploy_deg": 22,
+   "q0": [
+    0.5532957315444946,
+    -0.05081598833203316,
+    -0.033844660967588425,
+    -0.8307443857192993
+   ],
+   "children": [
+    "Slat_3_R"
+   ]
+  },
+  {
+   "name": "Hinge_Slat_4_R",
+   "kind": "slat",
+   "number": 4,
+   "side": "R",
+   "deploy_deg": 22,
+   "q0": [
+    0.5532957911491394,
+    -0.05081597715616226,
+    -0.03384466841816902,
+    -0.8307442665100098
+   ],
+   "children": [
+    "Slat_4_R"
+   ]
+  },
+  {
+   "name": "Hinge_Slat_5_R",
+   "kind": "slat",
+   "number": 5,
+   "side": "R",
+   "deploy_deg": 22,
+   "q0": [
+    0.5532957911491394,
+    -0.050815973430871964,
+    -0.03384466469287872,
+    -0.8307442665100098
+   ],
+   "children": [
+    "Slat_5_R"
+   ]
+  },
+  {
+   "name": "Hinge_Flap_Inner_R",
+   "kind": "flap",
+   "side": "R",
+   "full_deg": -35,
+   "q0": [
+    0.6305490732192993,
+    -0.08407542109489441,
+    -0.06898397207260132,
+    -0.7684923410415649
+   ],
+   "children": [
+    "Flap_Inner_R"
+   ]
+  },
+  {
+   "name": "Hinge_Flap_Outer_R",
+   "kind": "flap",
+   "side": "R",
+   "full_deg": -35,
+   "q0": [
+    0.5701256990432739,
+    -0.057604167610406876,
+    -0.040121544152498245,
+    -0.8185528516769409
+   ],
+   "children": [
+    "Flap_Outer_R"
+   ]
+  },
+  {
+   "name": "Hinge_Aileron_R",
+   "kind": "aileron",
+   "side": "R",
+   "range_deg": [
+    -25,
+    25
+   ],
+   "q0": [
+    0.5805667638778687,
+    -0.03303966671228409,
+    -0.023587964475154877,
+    -0.8131999969482422
+   ],
+   "children": [
+    "Aileron_R"
+   ]
+  },
+  {
+   "name": "Hinge_Spoiler_1_R",
+   "kind": "spoiler",
+   "number": 1,
+   "side": "R",
+   "max_deg": 50,
+   "roles": "ground",
+   "q0": [
+    0.6197385191917419,
+    -0.017406193539500237,
+    -0.013750617392361164,
+    -0.7844948172569275
+   ],
+   "children": [
+    "Spoiler_1_R"
+   ]
+  },
+  {
+   "name": "Hinge_Spoiler_2_R",
+   "kind": "spoiler",
+   "number": 2,
+   "side": "R",
+   "max_deg": 50,
+   "roles": "speedbrake+roll+ground",
+   "q0": [
+    0.5649532079696655,
+    -0.0263814777135849,
+    -0.018076706677675247,
+    -0.8245030045509338
+   ],
+   "children": [
+    "Spoiler_2_R"
+   ]
+  },
+  {
+   "name": "Hinge_Spoiler_3_R",
+   "kind": "spoiler",
+   "number": 3,
+   "side": "R",
+   "max_deg": 50,
+   "roles": "speedbrake+roll+ground",
+   "q0": [
+    0.5649462938308716,
+    -0.026695044711232185,
+    -0.018291564658284187,
+    -0.824492871761322
+   ],
+   "children": [
+    "Spoiler_3_R"
+   ]
+  },
+  {
+   "name": "Hinge_Spoiler_4_R",
+   "kind": "spoiler",
+   "number": 4,
+   "side": "R",
+   "max_deg": 50,
+   "roles": "speedbrake+roll+ground",
+   "q0": [
+    0.5649393200874329,
+    -0.02700859308242798,
+    -0.018506407737731934,
+    -0.8244826793670654
+   ],
+   "children": [
+    "Spoiler_4_R"
+   ]
+  },
+  {
+   "name": "Hinge_Spoiler_5_R",
+   "kind": "spoiler",
+   "number": 5,
+   "side": "R",
+   "max_deg": 50,
+   "roles": "roll+ground",
+   "q0": [
+    0.5649322867393494,
+    -0.027322102338075638,
+    -0.01872122846543789,
+    -0.8244723081588745
+   ],
+   "children": [
+    "Spoiler_5_R"
+   ]
+  },
+  {
+   "name": "Hinge_Rudder",
+   "kind": "rudder",
+   "range_deg": [
+    -30,
+    30
+   ],
+   "q0": [
+    0.38837316632270813,
+    -0.3883730173110962,
+    -0.5909031629562378,
+    -0.5909028649330139
+   ],
+   "children": [
+    "Rudder"
+   ]
+  },
+  {
+   "name": "Hinge_THS",
+   "kind": "ths",
+   "range_deg": [
+    -13.5,
+    4.0
+   ],
+   "note": "trims nose up/down; elevators ride on it",
+   "q0": [
+    0.7071068286895752,
+    0.0,
+    0.0,
+    -0.7071067094802856
+   ],
+   "children": [
+    "Stabiliser_L",
+    "Stabiliser_R"
+   ]
+  },
+  {
+   "name": "Hinge_Elevator_L",
+   "kind": "elevator",
+   "side": "L",
+   "range_deg": [
+    -30,
+    17
+   ],
+   "q0": [
+    0.1583789736032486,
+    -0.04909471422433853,
+    -0.007884971797466278,
+    -0.9861255884170532
+   ],
+   "children": [
+    "Elevator_L"
+   ]
+  },
+  {
+   "name": "Hinge_Elevator_R",
+   "kind": "elevator",
+   "side": "R",
+   "range_deg": [
+    -30,
+    17
+   ],
+   "q0": [
+    0.9861255884170532,
+    -0.007884975522756577,
+    -0.04909471794962883,
+    -0.15837906301021576
+   ],
+   "children": [
+    "Elevator_R"
+   ]
+  },
+  {
+   "name": "Engine_L",
+   "kind": "engine",
+   "model": "CFM56-5B class (fan 1.73 m)",
+   "children": [
+    "Booster_L",
+    "BoosterStage_1_L",
+    "BoosterStage_2_L",
+    "BoosterStage_3_L",
+    "BoosterStage_4_L",
+    "Combustor_L",
+    "CoreCowl_L",
+    "ExhaustNozzle_L",
+    "ExhaustPlug_L",
+    "FanBlades_L",
+    "FanHub_L",
+    "HPCompressor_L",
+    "HPCStage_1_L",
+    "HPCStage_2_L",
+    "HPCStage_3_L",
+    "HPCStage_4_L",
+    "HPCStage_5_L",
+    "HPCStage_6_L",
+    "HPCStage_7_L",
+    "HPCStage_8_L",
+    "HPCStage_9_L",
+    "HPTBlades_L",
+    "HPTurbine_L",
+    "IntakeCowl_L",
+    "IntakeLip_L",
+    "LPShaft_L",
+    "LPTStage_1_L",
+    "LPTStage_2_L",
+    "LPTStage_3_L",
+    "LPTStage_4_L",
+    "LPTurbine_L",
+    "OutletGuideVanes_L",
+    "Spinner_L"
+   ]
+  },
+  {
+   "name": "Engine_R",
+   "kind": "engine",
+   "model": "CFM56-5B class (fan 1.73 m)",
+   "children": [
+    "Booster_R",
+    "BoosterStage_1_R",
+    "BoosterStage_2_R",
+    "BoosterStage_3_R",
+    "BoosterStage_4_R",
+    "Combustor_R",
+    "CoreCowl_R",
+    "ExhaustNozzle_R",
+    "ExhaustPlug_R",
+    "FanBlades_R",
+    "FanHub_R",
+    "HPCompressor_R",
+    "HPCStage_1_R",
+    "HPCStage_2_R",
+    "HPCStage_3_R",
+    "HPCStage_4_R",
+    "HPCStage_5_R",
+    "HPCStage_6_R",
+    "HPCStage_7_R",
+    "HPCStage_8_R",
+    "HPCStage_9_R",
+    "HPTBlades_R",
+    "HPTurbine_R",
+    "IntakeCowl_R",
+    "IntakeLip_R",
+    "LPShaft_R",
+    "LPTStage_1_R",
+    "LPTStage_2_R",
+    "LPTStage_3_R",
+    "LPTStage_4_R",
+    "LPTurbine_R",
+    "OutletGuideVanes_R",
+    "Spinner_R"
+   ]
+  },
+  {
+   "name": "Hinge_FanCowlL_L",
+   "kind": "fan_cowl",
+   "open_deg": 55,
+   "q0": [
+    5.338508302088485e-08,
+    5.338507591545749e-08,
+    0.7071067690849304,
+    0.7071067690849304
+   ],
+   "children": [
+    "FanCowlL_L"
+   ]
+  },
+  {
+   "name": "Hinge_FanCowlR_L",
+   "kind": "fan_cowl",
+   "open_deg": 55,
+   "q0": [
+    5.338508302088485e-08,
+    -5.338507591545749e-08,
+    -0.7071067690849304,
+    0.7071067690849304
+   ],
+   "children": [
+    "FanCowlR_L"
+   ]
+  },
+  {
+   "name": "Hinge_Reverser_1_L",
+   "kind": "thrust_reverser_door",
+   "deploy_deg": 30,
+   "q0": [
+    0.6532815098762512,
+    -0.27059808373451233,
+    0.2705981135368347,
+    0.6532814502716064
+   ],
+   "children": [
+    "ReverserDoor_1_L"
+   ]
+  },
+  {
+   "name": "Hinge_Reverser_2_L",
+   "kind": "thrust_reverser_door",
+   "deploy_deg": 30,
+   "q0": [
+    0.2705981433391571,
+    -0.6532814502716064,
+    0.6532814502716064,
+    0.2705981433391571
+   ],
+   "children": [
+    "ReverserDoor_2_L"
+   ]
+  },
+  {
+   "name": "Hinge_Reverser_3_L",
+   "kind": "thrust_reverser_door",
+   "deploy_deg": 30,
+   "q0": [
+    0.2705981433391571,
+    0.6532814502716064,
+    -0.6532814502716064,
+    0.2705981433391571
+   ],
+   "children": [
+    "ReverserDoor_3_L"
+   ]
+  },
+  {
+   "name": "Hinge_Reverser_4_L",
+   "kind": "thrust_reverser_door",
+   "deploy_deg": 30,
+   "q0": [
+    0.6532815098762512,
+    0.27059808373451233,
+    -0.2705981135368347,
+    0.6532814502716064
+   ],
+   "children": [
+    "ReverserDoor_4_L"
+   ]
+  },
+  {
+   "name": "Hinge_FanCowlL_R",
+   "kind": "fan_cowl",
+   "open_deg": 55,
+   "q0": [
+    5.338508302088485e-08,
+    5.338507591545749e-08,
+    0.7071067690849304,
+    0.7071067690849304
+   ],
+   "children": [
+    "FanCowlL_R"
+   ]
+  },
+  {
+   "name": "Hinge_FanCowlR_R",
+   "kind": "fan_cowl",
+   "open_deg": 55,
+   "q0": [
+    5.338508302088485e-08,
+    -5.338507591545749e-08,
+    -0.7071067690849304,
+    0.7071067690849304
+   ],
+   "children": [
+    "FanCowlR_R"
+   ]
+  },
+  {
+   "name": "Hinge_Reverser_1_R",
+   "kind": "thrust_reverser_door",
+   "deploy_deg": 30,
+   "q0": [
+    0.6532815098762512,
+    -0.27059808373451233,
+    0.2705981135368347,
+    0.6532814502716064
+   ],
+   "children": [
+    "ReverserDoor_1_R"
+   ]
+  },
+  {
+   "name": "Hinge_Reverser_2_R",
+   "kind": "thrust_reverser_door",
+   "deploy_deg": 30,
+   "q0": [
+    0.2705981433391571,
+    -0.6532814502716064,
+    0.6532814502716064,
+    0.2705981433391571
+   ],
+   "children": [
+    "ReverserDoor_2_R"
+   ]
+  },
+  {
+   "name": "Hinge_Reverser_3_R",
+   "kind": "thrust_reverser_door",
+   "deploy_deg": 30,
+   "q0": [
+    0.2705981433391571,
+    0.6532814502716064,
+    -0.6532814502716064,
+    0.2705981433391571
+   ],
+   "children": [
+    "ReverserDoor_3_R"
+   ]
+  },
+  {
+   "name": "Hinge_Reverser_4_R",
+   "kind": "thrust_reverser_door",
+   "deploy_deg": 30,
+   "q0": [
+    0.6532815098762512,
+    0.27059808373451233,
+    -0.2705981135368347,
+    0.6532814502716064
+   ],
+   "children": [
+    "ReverserDoor_4_R"
+   ]
+  },
+  {
+   "name": "Hinge_MLG_L",
+   "kind": "main_gear",
+   "side": "L",
+   "retract_deg": 92,
+   "note": "rotates inboard, wheels stow in the belly",
+   "q0": [
+    7.549790126404332e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "children": [
+    "MLG_L_Axle",
+    "MLG_L_Brake1",
+    "MLG_L_Brake2",
+    "MLG_L_LegDoor",
+    "MLG_L_MainFitting",
+    "MLG_L_RetractActuator",
+    "MLG_L_SideBrace",
+    "MLG_L_SlidingTube",
+    "MLG_L_TorqueLinkLower",
+    "MLG_L_TorqueLinkUpper",
+    "MLG_L_Trunnion",
+    "MLG_L_Wheel1_Hub",
+    "MLG_L_Wheel1_Tyre",
+    "MLG_L_Wheel2_Hub",
+    "MLG_L_Wheel2_Tyre"
+   ]
+  },
+  {
+   "name": "Hinge_MLG_R",
+   "kind": "main_gear",
+   "side": "R",
+   "retract_deg": -92,
+   "note": "rotates inboard, wheels stow in the belly",
+   "q0": [
+    7.549790126404332e-08,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "children": [
+    "MLG_R_Axle",
+    "MLG_R_Brake1",
+    "MLG_R_Brake2",
+    "MLG_R_LegDoor",
+    "MLG_R_MainFitting",
+    "MLG_R_RetractActuator",
+    "MLG_R_SideBrace",
+    "MLG_R_SlidingTube",
+    "MLG_R_TorqueLinkLower",
+    "MLG_R_TorqueLinkUpper",
+    "MLG_R_Trunnion",
+    "MLG_R_Wheel1_Hub",
+    "MLG_R_Wheel1_Tyre",
+    "MLG_R_Wheel2_Hub",
+    "MLG_R_Wheel2_Tyre"
+   ]
+  },
+  {
+   "name": "Hinge_NLG",
+   "kind": "nose_gear",
+   "retract_deg": -100,
+   "steer_deg": 75,
+   "note": "rotates forward into the nose; steers up to 75 deg (Airbus AC)",
+   "q0": [
+    0.7071068286895752,
+    0.0,
+    0.0,
+    -0.7071067094802856
+   ],
+   "children": [
+    "NLG_Axle",
+    "NLG_DragBrace",
+    "NLG_MainFitting",
+    "NLG_RetractActuator",
+    "NLG_SlidingTube",
+    "NLG_SteeringCollar",
+    "NLG_TaxiLight",
+    "NLG_Trunnion",
+    "NLG_Wheel1_Hub",
+    "NLG_Wheel1_Tyre",
+    "NLG_Wheel2_Hub",
+    "NLG_Wheel2_Tyre"
+   ]
+  },
+  {
+   "name": "Hinge_NLG_Door_L",
+   "kind": "gear_door",
+   "open_deg": 85,
+   "q0": [
+    0.7071067690849304,
+    -0.7066866755485535,
+    -0.00011696803994709626,
+    -0.024371709674596786
+   ],
+   "children": [
+    "NLG_Door_L"
+   ]
+  },
+  {
+   "name": "Hinge_NLG_Door_R",
+   "kind": "gear_door",
+   "open_deg": -85,
+   "q0": [
+    0.7071067690849304,
+    0.7066866755485535,
+    -0.00011696803994709626,
+    0.024371709674596786
+   ],
+   "children": [
+    "NLG_Door_R"
+   ]
+  }
+ ]
+}

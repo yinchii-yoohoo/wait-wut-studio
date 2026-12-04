@@ -3,6 +3,7 @@
 | File | Source | Licence |
 |---|---|---|
 | airliner.glb | Built for Wait Wut?! in Blender (source: blender/wait-wut-models.blend, scene "Scene") | Own work |
+| airplane.glb | Built for Wait Wut?! in Blender (same .blend, scene "Airplane"), A320-class to Airbus AC dimensions | Own work |
 | cabin-window.glb | Built for Wait Wut?! in Blender (same .blend, scene "CabinWindow") | Own work |
 
 Stylised, no real airline livery, no scanned or photographic textures.
