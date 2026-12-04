@@ -91,8 +91,16 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 - Controls: flaps, slats, spoilers, aileron, elevator, rudder, ths, gear, gearDoors, doors, reversers,
   fanCowls. Each moves on a `Hinge_*` node (rotate about local X). Per wing: 5 slats, 2 flaps,
   1 aileron, 5 spoilers; THS + 2 elevators; 1 rudder. Sign rules are in the component.
+- Fuselage shape = profile curves traced from side-on A320 photos (`blender/a320_profile.py`): blunt nose
+  with the tip ~0.4 m below the centre line, cockpit glazing band z 0.58-1.05 m (windshield, sliding,
+  fixed rear window per side), tail cone sweeping up to the APU exhaust near the centre line.
+- Details layer: 3 pitots, 3 AOA vanes, 2 TAT probes, static-port plates, VHF/ATC/DME/ELT/TCAS/GPS
+  antennas, beacons, landing/tail lights, static wicks, fuel vents, pack inlets, drain masts, wipers.
+- HARD RULE (owner): nothing inside may cross the skin. After any interior change run the Blender text
+  block `containment.py` -> `enforce()` (clamps every interior vertex into its fuselage / wing / tail
+  envelope) and check `enforce(apply=False)` returns (0, 0, 0.0, '') before exporting.
 - Rebuild/extend in Blender: text blocks inside the .blend (`a320_lib.py`, `pose_airplane.py`,
-  `export_airplane.py`); copy of the library in `blender/a320_lib.py`.
+  `export_airplane.py`, `containment.py`); copies in `blender/`.
 
 ## Voice settings
 - Voice `af_heart`, speed 1.05. The "Wait... what?!" line always uses

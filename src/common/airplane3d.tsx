@@ -22,7 +22,7 @@ export const AIRPLANE = {
 };
 
 export type AirplaneLayers = Partial<
-  Record<"Exterior" | "Doors" | "ControlSurfaces" | "LandingGear" | "EngineCowls" | "EngineCore" | "Structure" | "Cabin" | "Cockpit" | "Systems", boolean>
+  Record<"Exterior" | "Details" | "Doors" | "ControlSurfaces" | "LandingGear" | "EngineCowls" | "EngineCore" | "Structure" | "Cabin" | "Cockpit" | "Systems", boolean>
 >;
 
 /** 0..1 unless noted. Signed ones are -1..1. */

@@ -13,6 +13,8 @@ export const AirplaneTest: React.FC<{ view: number }> = ({ view }) => {
     { pos: V(4.3, -0.4, 5.6), target: V(1.9, -0.87, 3.2), fov: 40 },
     { pos: V(-1.5, 2.2, 6.5), target: V(-5.6, 0.9, 0.5), fov: 40 },
     { pos: V(4, -2.5, 9), target: V(1, -1.2, 0.5), fov: 40 },
+    { pos: V(13.3, 0.4, -2.4), target: V(4.2, -0.35, 1.8), fov: 40 },
+    { pos: V(8.1, 0.45, 0.55), target: V(5.55, 0.15, 2.3), fov: 40 },
   ];
   const controls: AirplaneControls[] = [
     {},
@@ -21,12 +23,16 @@ export const AirplaneTest: React.FC<{ view: number }> = ({ view }) => {
     { fanCowls: 0 },
     { rudder: 1, elevator: 1, aileron: 1 },
     { gear: 0, gearDoors: 1, doors: 1, fanCowls: 1 },
+    {},
+    {},
   ];
   const layers: AirplaneLayers[] = [
     {},
     {},
-    { Exterior: false, Doors: false, EngineCowls: false },
+    { Exterior: false, Details: false, Doors: false, EngineCowls: false },
     { EngineCowls: false },
+    {},
+    {},
     {},
     {},
   ];
