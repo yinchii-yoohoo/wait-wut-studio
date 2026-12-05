@@ -1,0 +1,75 @@
+{
+ "units": "metres, Blender Z-up, nose +X, right side -Y (glTF/three: Y-up, nose +X, right side +Z)",
+ "length": 4.361,
+ "width": 1.8,
+ "height": 1.459,
+ "wheelbase": 2.67,
+ "track": 1.561,
+ "axleX": {
+  "front": 1.335,
+  "rear": -1.335
+ },
+ "tyreRadius": 0.3353,
+ "tyre": "235/40 R19",
+ "groundZ": 0.0,
+ "frontX": 2.238,
+ "rearX": -2.127,
+ "fuelDoor": {
+  "side": "right",
+  "center": [
+   -1.466,
+   -0.9,
+   0.945
+  ],
+  "note": "right rear quarter; the gauge arrow points right"
+ },
+ "fuelGaugeArrow": {
+  "position": [
+   0.476,
+   -0.476,
+   1.05
+  ],
+  "points": "right (car -Y)"
+ },
+ "cluster": [
+  0.48,
+  -0.37,
+  1.06
+ ],
+ "drive": "right-hand drive (driver on the car's right, -Y)",
+ "steeringWheel": [
+  0.31,
+  -0.37,
+  0.905
+ ],
+ "hingeOpen": {
+  "Hinge_Door_FL": [
+   -1,
+   68
+  ],
+  "Hinge_Door_RL": [
+   -1,
+   72
+  ],
+  "Hinge_Door_FR": [
+   1,
+   68
+  ],
+  "Hinge_Door_RR": [
+   1,
+   72
+  ],
+  "Hinge_Bonnet": [
+   -1,
+   55
+  ],
+  "Hinge_Tailgate": [
+   1,
+   85
+  ],
+  "Hinge_FuelDoor": [
+   1,
+   88
+  ]
+ }
+}

@@ -125,6 +125,22 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 - Rebuild/extend in Blender: open `Airplane.blend`; text blocks inside it (`a320_lib.py`, `a320_v3.py`,
   `pose_airplane.py`, `export_airplane.py`, `containment.py`); copies in `blender/`.
 
+## The Hatchback Car model (use this for anything car)
+- `src/common/hatchback3d.tsx` -> `<BlenderHatchback layers={...} controls={...} lights arrowGlow paint />`, file
+  `public/models/hatchback-car.glb` (layers/hinges: `hatchback-car-parts.json`, key points: `hatchback-car-meta.json`).
+  Units are METRES (scale it yourself); three axes: nose +x, roof +y, car's right side +z. `HATCHBACK.fuelDoor`,
+  `.fuelGaugeArrow`, `.cluster`, `.steeringWheel` give world points for labels and camera targets.
+- Proportions of a BMW M135i (F70): 4361 x 1800 x 1459, wheelbase 2670, 235/40 R19. Our design details and deep metallic
+  blue paint; no badges or brand graphics. Right-hand drive. Fuel door on the RIGHT rear; the gauge arrow points right.
+- Layers: Body, Doors, Glass, Lamps, Trim, Wheels, Interior_Seats, Interior_Cockpit, Interior_Console, Interior_DoorCards,
+  Interior_Trim, Mech_Fuel (filler cap, pipe, saddle tank). Controls: doorFL/FR/RL/RR, bonnet, tailgate, fuelDoor (0..1),
+  distance (metres driven, rolls the wheels), steer (-1..1). Test views: `HatchbackTest` composition.
+- Known gaps (v5, 5 Dec): front end not yet M135-like (nose tall/flat, no side intakes), plain 5-spoke wheels, no plate/
+  exhausts/diffuser detail, empty engine bay, interior is the simple v1. Keep hero close-ups on the side, rear quarter,
+  fuel door and the gauge until the next model pass. State and plan: project doc `claude/3d-build-handoff.md`.
+- Rebuild in Blender: `Hatchback Car.blend`, run `_build/hatchback_v5.py` then `_build/hatchback_interior.py` (text blocks
+  inside the file, copies in `blender/`); the interior script prints the containment check, which must be (0, 0, 0.0, '').
+
 ## Voice settings
 - Voice `af_heart`, speed 1.05. The "Wait... what?!" line always uses
   `"pitchAfterPause": 2, "tailGain": 1, "pre": 0.2, "gap": 0.5` (owner's pick, option 1).
