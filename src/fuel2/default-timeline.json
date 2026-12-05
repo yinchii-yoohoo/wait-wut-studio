@@ -1,0 +1,751 @@
+{
+ "seconds": 54.79,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Which side is your fuel door on?",
+   "start": 0.2,
+   "end": 3.043,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Which",
+     "start": 0.2,
+     "end": 0.708
+    },
+    {
+     "text": "side",
+     "start": 0.708,
+     "end": 1.114
+    },
+    {
+     "text": "is",
+     "start": 1.114,
+     "end": 1.317
+    },
+    {
+     "text": "your",
+     "start": 1.317,
+     "end": 1.723
+    },
+    {
+     "text": "fuel",
+     "start": 1.723,
+     "end": 2.129
+    },
+    {
+     "text": "door",
+     "start": 2.129,
+     "end": 2.535
+    },
+    {
+     "text": "on?",
+     "start": 2.535,
+     "end": 3.043
+    }
+   ]
+  },
+  {
+   "id": "pump",
+   "say": "You pull up to the pump, and... it's on the wrong side.",
+   "start": 3.343,
+   "end": 8.037,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "wrong",
+    "side."
+   ],
+   "words": [
+    {
+     "text": "You",
+     "start": 3.343,
+     "end": 3.636
+    },
+    {
+     "text": "pull",
+     "start": 3.636,
+     "end": 4.027
+    },
+    {
+     "text": "up",
+     "start": 4.027,
+     "end": 4.223
+    },
+    {
+     "text": "to",
+     "start": 4.223,
+     "end": 4.418
+    },
+    {
+     "text": "the",
+     "start": 4.418,
+     "end": 4.712
+    },
+    {
+     "text": "pump,",
+     "start": 4.712,
+     "end": 5.396
+    },
+    {
+     "text": "and...",
+     "start": 5.396,
+     "end": 5.983
+    },
+    {
+     "text": "it's",
+     "start": 5.983,
+     "end": 6.374
+    },
+    {
+     "text": "on",
+     "start": 6.374,
+     "end": 6.57
+    },
+    {
+     "text": "the",
+     "start": 6.57,
+     "end": 6.863
+    },
+    {
+     "text": "wrong",
+     "start": 6.863,
+     "end": 7.352
+    },
+    {
+     "text": "side.",
+     "start": 7.352,
+     "end": 8.037
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "say": "So you lean out the window to check. Again.",
+   "start": 8.337,
+   "end": 11.92,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "check.",
+    "Again."
+   ],
+   "words": [
+    {
+     "text": "So",
+     "start": 8.337,
+     "end": 8.521
+    },
+    {
+     "text": "you",
+     "start": 8.521,
+     "end": 8.796
+    },
+    {
+     "text": "lean",
+     "start": 8.796,
+     "end": 9.164
+    },
+    {
+     "text": "out",
+     "start": 9.164,
+     "end": 9.44
+    },
+    {
+     "text": "the",
+     "start": 9.44,
+     "end": 9.715
+    },
+    {
+     "text": "window",
+     "start": 9.715,
+     "end": 10.267
+    },
+    {
+     "text": "to",
+     "start": 10.267,
+     "end": 10.45
+    },
+    {
+     "text": "check.",
+     "start": 10.45,
+     "end": 11.185
+    },
+    {
+     "text": "Again.",
+     "start": 11.185,
+     "end": 11.92
+    }
+   ]
+  },
+  {
+   "id": "tell",
+   "say": "But your car has been telling you all along.",
+   "start": 12.22,
+   "end": 15.804,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "telling"
+   ],
+   "words": [
+    {
+     "text": "But",
+     "start": 12.22,
+     "end": 12.503
+    },
+    {
+     "text": "your",
+     "start": 12.503,
+     "end": 12.88
+    },
+    {
+     "text": "car",
+     "start": 12.88,
+     "end": 13.163
+    },
+    {
+     "text": "has",
+     "start": 13.163,
+     "end": 13.446
+    },
+    {
+     "text": "been",
+     "start": 13.446,
+     "end": 13.823
+    },
+    {
+     "text": "telling",
+     "start": 13.823,
+     "end": 14.484
+    },
+    {
+     "text": "you",
+     "start": 14.484,
+     "end": 14.766
+    },
+    {
+     "text": "all",
+     "start": 14.766,
+     "end": 15.049
+    },
+    {
+     "text": "along.",
+     "start": 15.049,
+     "end": 15.804
+    }
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "Wait... what?!",
+   "start": 16.304,
+   "end": 17.294,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Wait...",
+     "start": 16.304,
+     "end": 16.799
+    },
+    {
+     "text": "what?!",
+     "start": 16.799,
+     "end": 17.294
+    }
+   ]
+  },
+  {
+   "id": "gauge",
+   "say": "Look at your fuel gauge. See the tiny arrow next to the pump?",
+   "start": 17.794,
+   "end": 22.859,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "tiny",
+    "arrow"
+   ],
+   "words": [
+    {
+     "text": "Look",
+     "start": 17.794,
+     "end": 18.177
+    },
+    {
+     "text": "at",
+     "start": 18.177,
+     "end": 18.368
+    },
+    {
+     "text": "your",
+     "start": 18.368,
+     "end": 18.75
+    },
+    {
+     "text": "fuel",
+     "start": 18.75,
+     "end": 19.132
+    },
+    {
+     "text": "gauge.",
+     "start": 19.132,
+     "end": 19.897
+    },
+    {
+     "text": "See",
+     "start": 19.897,
+     "end": 20.184
+    },
+    {
+     "text": "the",
+     "start": 20.184,
+     "end": 20.47
+    },
+    {
+     "text": "tiny",
+     "start": 20.47,
+     "end": 20.852
+    },
+    {
+     "text": "arrow",
+     "start": 20.852,
+     "end": 21.33
+    },
+    {
+     "text": "next",
+     "start": 21.33,
+     "end": 21.713
+    },
+    {
+     "text": "to",
+     "start": 21.713,
+     "end": 21.904
+    },
+    {
+     "text": "the",
+     "start": 21.904,
+     "end": 22.19
+    },
+    {
+     "text": "pump?",
+     "start": 22.19,
+     "end": 22.859
+    }
+   ]
+  },
+  {
+   "id": "points",
+   "say": "It points to the side your fuel door is on.",
+   "start": 23.159,
+   "end": 27.113,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "side",
+    "fuel",
+    "door"
+   ],
+   "words": [
+    {
+     "text": "It",
+     "start": 23.159,
+     "end": 23.379
+    },
+    {
+     "text": "points",
+     "start": 23.379,
+     "end": 24.038
+    },
+    {
+     "text": "to",
+     "start": 24.038,
+     "end": 24.258
+    },
+    {
+     "text": "the",
+     "start": 24.258,
+     "end": 24.587
+    },
+    {
+     "text": "side",
+     "start": 24.587,
+     "end": 25.026
+    },
+    {
+     "text": "your",
+     "start": 25.026,
+     "end": 25.466
+    },
+    {
+     "text": "fuel",
+     "start": 25.466,
+     "end": 25.905
+    },
+    {
+     "text": "door",
+     "start": 25.905,
+     "end": 26.344
+    },
+    {
+     "text": "is",
+     "start": 26.344,
+     "end": 26.564
+    },
+    {
+     "text": "on.",
+     "start": 26.564,
+     "end": 27.113
+    }
+   ]
+  },
+  {
+   "id": "hose",
+   "say": "Not the hose on the icon. That one can go either way.",
+   "start": 27.413,
+   "end": 32.107,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "hose",
+    "either"
+   ],
+   "words": [
+    {
+     "text": "Not",
+     "start": 27.413,
+     "end": 27.719
+    },
+    {
+     "text": "the",
+     "start": 27.719,
+     "end": 28.025
+    },
+    {
+     "text": "hose",
+     "start": 28.025,
+     "end": 28.433
+    },
+    {
+     "text": "on",
+     "start": 28.433,
+     "end": 28.638
+    },
+    {
+     "text": "the",
+     "start": 28.638,
+     "end": 28.944
+    },
+    {
+     "text": "icon.",
+     "start": 28.944,
+     "end": 29.658
+    },
+    {
+     "text": "That",
+     "start": 29.658,
+     "end": 30.066
+    },
+    {
+     "text": "one",
+     "start": 30.066,
+     "end": 30.373
+    },
+    {
+     "text": "can",
+     "start": 30.373,
+     "end": 30.679
+    },
+    {
+     "text": "go",
+     "start": 30.679,
+     "end": 30.883
+    },
+    {
+     "text": "either",
+     "start": 30.883,
+     "end": 31.495
+    },
+    {
+     "text": "way.",
+     "start": 31.495,
+     "end": 32.107
+    }
+   ]
+  },
+  {
+   "id": "inventor",
+   "say": "Thank Ford engineer Jim Moylan. In 1986, he got soaked filling up on the wrong side in the rain.",
+   "start": 32.407,
+   "end": 39.694,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "Jim",
+    "Moylan.",
+    "soaked"
+   ],
+   "words": [
+    {
+     "text": "Thank",
+     "start": 32.407,
+     "end": 32.841
+    },
+    {
+     "text": "Ford",
+     "start": 32.841,
+     "end": 33.188
+    },
+    {
+     "text": "engineer",
+     "start": 33.188,
+     "end": 33.882
+    },
+    {
+     "text": "Jim",
+     "start": 33.882,
+     "end": 34.142
+    },
+    {
+     "text": "Moylan.",
+     "start": 34.142,
+     "end": 34.923
+    },
+    {
+     "text": "In",
+     "start": 34.923,
+     "end": 35.097
+    },
+    {
+     "text": "1986,",
+     "start": 35.097,
+     "end": 35.704
+    },
+    {
+     "text": "he",
+     "start": 35.704,
+     "end": 35.877
+    },
+    {
+     "text": "got",
+     "start": 35.877,
+     "end": 36.138
+    },
+    {
+     "text": "soaked",
+     "start": 36.138,
+     "end": 36.658
+    },
+    {
+     "text": "filling",
+     "start": 36.658,
+     "end": 37.265
+    },
+    {
+     "text": "up",
+     "start": 37.265,
+     "end": 37.439
+    },
+    {
+     "text": "on",
+     "start": 37.439,
+     "end": 37.612
+    },
+    {
+     "text": "the",
+     "start": 37.612,
+     "end": 37.873
+    },
+    {
+     "text": "wrong",
+     "start": 37.873,
+     "end": 38.306
+    },
+    {
+     "text": "side",
+     "start": 38.306,
+     "end": 38.653
+    },
+    {
+     "text": "in",
+     "start": 38.653,
+     "end": 38.827
+    },
+    {
+     "text": "the",
+     "start": 38.827,
+     "end": 39.087
+    },
+    {
+     "text": "rain.",
+     "start": 39.087,
+     "end": 39.694
+    }
+   ]
+  },
+  {
+   "id": "first",
+   "say": "Ford's 1989 Escort was one of the first cars to get it. Now it's on almost every car.",
+   "start": 39.994,
+   "end": 46.911,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "1989",
+    "every"
+   ],
+   "words": [
+    {
+     "text": "Ford's",
+     "start": 39.994,
+     "end": 40.571
+    },
+    {
+     "text": "1989",
+     "start": 40.571,
+     "end": 40.955
+    },
+    {
+     "text": "Escort",
+     "start": 40.955,
+     "end": 41.531
+    },
+    {
+     "text": "was",
+     "start": 41.531,
+     "end": 41.82
+    },
+    {
+     "text": "one",
+     "start": 41.82,
+     "end": 42.108
+    },
+    {
+     "text": "of",
+     "start": 42.108,
+     "end": 42.3
+    },
+    {
+     "text": "the",
+     "start": 42.3,
+     "end": 42.588
+    },
+    {
+     "text": "first",
+     "start": 42.588,
+     "end": 43.069
+    },
+    {
+     "text": "cars",
+     "start": 43.069,
+     "end": 43.453
+    },
+    {
+     "text": "to",
+     "start": 43.453,
+     "end": 43.645
+    },
+    {
+     "text": "get",
+     "start": 43.645,
+     "end": 43.933
+    },
+    {
+     "text": "it.",
+     "start": 43.933,
+     "end": 44.413
+    },
+    {
+     "text": "Now",
+     "start": 44.413,
+     "end": 44.702
+    },
+    {
+     "text": "it's",
+     "start": 44.702,
+     "end": 45.086
+    },
+    {
+     "text": "on",
+     "start": 45.086,
+     "end": 45.278
+    },
+    {
+     "text": "almost",
+     "start": 45.278,
+     "end": 45.854
+    },
+    {
+     "text": "every",
+     "start": 45.854,
+     "end": 46.335
+    },
+    {
+     "text": "car.",
+     "start": 46.335,
+     "end": 46.911
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "say": "Go check your dashboard. Which way does yours point?",
+   "start": 47.411,
+   "end": 50.994,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Go",
+     "start": 47.411,
+     "end": 47.56
+    },
+    {
+     "text": "check",
+     "start": 47.56,
+     "end": 47.934
+    },
+    {
+     "text": "your",
+     "start": 47.934,
+     "end": 48.232
+    },
+    {
+     "text": "dashboard.",
+     "start": 48.232,
+     "end": 49.128
+    },
+    {
+     "text": "Which",
+     "start": 49.128,
+     "end": 49.501
+    },
+    {
+     "text": "way",
+     "start": 49.501,
+     "end": 49.725
+    },
+    {
+     "text": "does",
+     "start": 49.725,
+     "end": 50.024
+    },
+    {
+     "text": "yours",
+     "start": 50.024,
+     "end": 50.397
+    },
+    {
+     "text": "point?",
+     "start": 50.397,
+     "end": 50.994
+    }
+   ]
+  }
+ ]
+}

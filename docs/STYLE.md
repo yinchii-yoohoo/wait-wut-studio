@@ -1,6 +1,6 @@
 # Wait Wut?! visual style guide
 
-Every new video follows this. It comes from the owner's feedback on the
+The step-by-step rules live in `docs/GUIDEBOOK.md` (it wins where the two differ). Every new video follows this. It comes from the owner's feedback on the
 first batch (3 Dec 2026) and his two reference images in `docs/style/refs/`
 (reference only; never put them in a video).
 

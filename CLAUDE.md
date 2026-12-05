@@ -14,7 +14,13 @@ told like a friend sharing a story with a friend (never an expert lecturing).
    `music/compose.py` (original music + SFX made in code) -> Remotion render ->
    loudness to -14 LUFS.
 
-## Visual style: read docs/STYLE.md first (owner's references in docs/style/refs/)
+## READ FIRST: docs/GUIDEBOOK.md (every video follows it; reference build plane-window-v3)
+The guidebook locks the approved look and workflow: bright real world -> dolly-through cross-fade
+-> "Wait… What?!" -> hologram / 2D-in-code explain mode -> back to the real world -> end card with a
+silent follow hold. Never the dark `Studio` backdrop, `chainCamera`, or the first-batch files
+(`src/fuel/`, `src/mouse/`, `src/lego/`, `src/plane/`), which the owner rejected.
+
+## Visual style: docs/STYLE.md (owner's references in docs/style/refs/)
 
 ## Storytelling rules (from owner feedback on the first batch)
 - Tell it to a friend who knows NOTHING about the topic. Open in the everyday
@@ -64,13 +70,13 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 - Animate only from `useCurrentFrame()`; never `useFrame()`.
 
 ## Making a new topic video (the library)
-- Copy the pattern of `src/fuel/FuelArrow.tsx`, `src/mouse/WoodenMouse.tsx` or `src/lego/Lego1958.tsx`:
-  a beats() map from line ids, a pose() camera chain (`chainCamera`), a 3D scene inside
-  `<SceneCanvas>` + `<Studio>`, then wrap it in `<Explainer>` (hook title with [orange] words,
-  sting, captions, pinned labels, FactCards, outro question, audio). Register it in `src/Root.tsx`
-  with `metadataFromTimeline` and a `default-timeline.json` made by
-  `python voice/tts.py jobs/<id>.json - src/<dir>/default-timeline.json --estimate`.
-- Shared parts: `src/common/three.tsx` (camera moves, studio, projection, rounded boxes),
+- Follow docs/GUIDEBOOK.md section 11. Copy the structure of `src/plane2/PlaneWindow2.tsx` (reference) or
+  `src/fuel2/FuelArrow2.tsx`: a beats() map from line ids, real-world and explain scenes, cameras from
+  `movesToKeys` + `keysPose` + `float` (+ `logZoom` for zooms), a `Scene` that cross-fades `Layer`s between
+  worlds, wrapped in `<Explainer>` (hook title with [orange] words, sting, captions, pinned labels,
+  FactCards, outro question, audio). Register it in `src/Root.tsx` with `metadataFromTimeline` and a
+  `default-timeline.json` made by `python voice/tts.py drafts/<id>.json - src/<dir>/default-timeline.json --estimate`.
+- Shared parts: `src/common/three.tsx` (smooth camera paths, logZoom, projection, rounded boxes; `Studio` is retired),
   `src/common/Explainer.tsx`, `src/common/Captions.tsx`, `src/common/Outro.tsx`.
 - Preview stills before pushing: `FRAMES="60,300" RENDER_FLAGS="--browser-executable=$(which google-chrome) --is-production=false" python scripts/run_job.py jobs/<id>.json --estimate`
 - Line ids `sting` and `outro` are special (sting art "Wait… What?!" + end card). The line right after the hook ends the hook title.
@@ -126,7 +132,7 @@ told like a friend sharing a story with a friend (never an expert lecturing).
   `pose_airplane.py`, `export_airplane.py`, `containment.py`); copies in `blender/`.
 
 ## The Hatchback Car model (use this for anything car)
-- `src/common/hatchback3d.tsx` -> `<BlenderHatchback layers={...} controls={...} lights arrowGlow paint />`, file
+- `src/common/hatchback3d.tsx` -> `<BlenderHatchback layers={...} controls={...} lights arrowGlow paint holo />`, file
   `public/models/hatchback-car.glb` (layers/hinges: `hatchback-car-parts.json`, key points: `hatchback-car-meta.json`).
   Units are METRES (scale it yourself); three axes: nose +x, roof +y, car's right side +z. `HATCHBACK.fuelDoor`,
   `.fuelGaugeArrow`, `.cluster`, `.steeringWheel` give world points for labels and camera targets.

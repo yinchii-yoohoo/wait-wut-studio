@@ -92,7 +92,9 @@ export const BlenderHatchback: React.FC<{
   arrowGlow?: number;
   /** override the paint colour (default: our deep metallic blue) */
   paint?: string;
-}> = ({ layers = {}, controls = {}, lights = 1, arrowGlow = 0, paint }) => {
+  /** 0..1 hologram "explain mode": see-through blue skin with glowing edges; the fuel parts glow orange */
+  holo?: number;
+}> = ({ layers = {}, controls = {}, lights = 1, arrowGlow = 0, paint, holo = 0 }) => {
   const gltf = useLoader(GLTFLoader, staticFile("models/hatchback-car.glb"));
   const rig = useMemo(() => {
     const scene = gltf.scene.clone(true);
@@ -131,6 +133,39 @@ export const BlenderHatchback: React.FC<{
     });
     return { scene, meshes, hinges, wheels, steers, lamps, paints, wheel: wheel as { o: THREE.Object3D; q0: THREE.Quaternion } | null, arrow: arrow as THREE.MeshStandardMaterial | null };
   }, [gltf]);
+
+  // hologram look, built once on first use: blue see-through fill + edge lines; fuel parts orange
+  const holoRig = useMemo(() => {
+    if (holo <= 0) return null;
+    const fill = new THREE.MeshBasicMaterial({ color: "#2A7FD4", transparent: true, opacity: 0.1, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+    const fuelFill = new THREE.MeshBasicMaterial({ color: "#FF4F28", transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide });
+    const edge = new THREE.LineBasicMaterial({ color: "#7FD8FF", transparent: true, opacity: 0.55, depthWrite: false });
+    const fuelEdge = new THREE.LineBasicMaterial({ color: "#FF8A6A", transparent: true, opacity: 1 });
+    const items: { m: THREE.Mesh; orig: THREE.Material | THREE.Material[]; lines: THREE.LineSegments | null; fuel: boolean }[] = [];
+    for (const { o, layer } of rig.meshes) {
+      const m = o as THREE.Mesh;
+      const fuel = layer === "Mech_Fuel" || /Fuel/i.test(m.name) || /Fuel/i.test(m.parent?.name ?? "");
+      const exterior = ["Body", "Doors", "Glass", "Lamps", "Wheels", "Mech_Fuel"].includes(layer) || fuel;
+      let lines: THREE.LineSegments | null = null;
+      if (exterior) {
+        lines = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 35), fuel ? fuelEdge : edge);
+        lines.visible = false;
+        m.add(lines);
+      }
+      items.push({ m, orig: m.material, lines, fuel });
+    }
+    return { items, fill, fuelFill, edge, fuelEdge };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rig, holo > 0]);
+  if (holoRig) {
+    const on = holo > 0.5;
+    for (const it of holoRig.items) {
+      it.m.material = on ? (it.fuel ? holoRig.fuelFill : holoRig.fill) : it.orig;
+      if (it.lines) it.lines.visible = on;
+    }
+    holoRig.edge.opacity = 0.55 * holo;
+    holoRig.fill.opacity = 0.1 * holo;
+  }
 
   for (const { o, layer } of rig.meshes) o.visible = layers[layer as keyof HatchbackLayers] ?? true;
 
