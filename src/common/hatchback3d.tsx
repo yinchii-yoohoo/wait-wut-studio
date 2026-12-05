@@ -121,6 +121,15 @@ export const BlenderHatchback: React.FC<{
         if (LIGHTS.test(mat.name)) lamps.push({ m: mat, base: mat.emissiveIntensity });
         if (mat.name === "HB_Paint") paints.push(mat);
         if (name === "FuelGauge_Arrow") arrow = mat;
+        // lamp lenses ship with KHR transmission, which makes three.js re-render the whole scene into a
+        // transmission target every frame (about 2x slower in CI's software GL). Plain see-through looks the same here.
+        const tm = mat as THREE.MeshPhysicalMaterial;
+        if (tm.transmission > 0) {
+          tm.transmission = 0;
+          tm.transparent = true;
+          tm.opacity = Math.min(tm.opacity, 0.6);
+          tm.depthWrite = false;
+        }
         if (mat.name.startsWith("HB_Glass")) {
           mat.envMapIntensity = 0.3;
           mat.depthWrite = false;

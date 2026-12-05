@@ -10,6 +10,10 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 2. Pushing a job file to `main` triggers `.github/workflows/render.yml`.
    It renders on GitHub's servers and publishes the MP4 to the `renders`
    branch (`renders/<job id>/`) and as a downloadable artifact.
+   Split render (5 Dec): `prep` (voice, music, props) -> `chunk` matrix (pieces of `CHUNK_FRAMES`
+   frames on parallel machines, muted) -> `finish` (join, Remotion audio-only mix, loudness, cover,
+   publish). The car model is heavy (~5 s/frame on CI), so one machine can't finish in 2 h.
+   Re-run by hand: `gh workflow run render.yml -f job=jobs/<id>.json`. Failed-job logs: `ci-logs` branch.
 3. `scripts/run_job.py` does the work: `voice/tts.py` (Kokoro AI voice) ->
    `music/compose.py` (original music + SFX made in code) -> Remotion render ->
    loudness to -14 LUFS.
