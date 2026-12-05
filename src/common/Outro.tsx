@@ -113,7 +113,7 @@ export const Outro: React.FC<{ t: number; start: number; end?: number; question:
             whiteSpace: "nowrap",
           }}
         >
-          <span style={{ color: "#D63A14" }}>＋</span> Follow / Subscribe
+          <span style={{ color: "#D63A14" }}>+</span> Follow / Subscribe
         </div>
       </div>
       <div style={{ position: "relative", marginTop: 34, opacity: s3, fontFamily: FONT, fontWeight: 700, fontSize: 50, color: "#FFFFFF", textShadow: `0 4px 0 ${C.midnight}40` }}>
