@@ -41,8 +41,8 @@ first batch (3 Dec 2026) and his two reference images in `docs/style/refs/`
 
 ## Layout, ending, cover (owner, 5 Dec)
 - Text stays inside the safe area: y 340-1480, x 70-960 (`SAFE` in Captions.tsx).
-- Ending: voiced comment question, then the end card holds about 2.6 s in silence with an
-  animated "+ Follow for more" button (it flips to "Following ✓").
+- Ending: voiced comment question, then a bright orange end card holds 4 s in silence with a
+  pulsing "+ Follow / Subscribe" button and "for more" (GUIDEBOOK section 8).
 - Cover: one template for every video (`src/common/Cover.tsx`): the subject in a light 3D
   scene, the question big at the top with orange key words, an orange-ringed zoom bubble on
   the detail that answers it, and the navy "Wait Wut?!" badge at the bottom. Key content stays
@@ -51,8 +51,9 @@ first batch (3 Dec 2026) and his two reference images in `docs/style/refs/`
 ## Sound
 - Voice: Kokoro `af_heart`. The sting line keeps the original "Wait..." and
   raises only "what" (`pitchAfterPause`, value per Decisions).
-- On-screen sting text reads **"Wait… What?!"** (the brand name "Wait Wut?!"
-  stays on the logo and end card).
+- On-screen sting text reads **"Wait… Wut?!"** (channel name, owner 5 Dec); the voice still
+  says "Wait... what?!".
+- Subtle background music in every video, ducked under the voice (GUIDEBOOK section 7).
 
 ## Quality toolkit (adopted 3 Dec 2026)
 - Skills in `.claude/skills`: Remotion (official), three.js (CloudAI-X, MIT), R3F

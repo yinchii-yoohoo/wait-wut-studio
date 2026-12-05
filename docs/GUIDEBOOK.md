@@ -21,7 +21,7 @@ detail second.
 | 1 | `hook` | The everyday world (plane in the sky, car at a petrol station, kid playing, a desk) | The question appears on screen in the first second as the hook title, with the key words in [orange]. The voice reads the same question. |
 | 2 | 1–2 everyday lines | The same world, camera moving closer; the subject gets a pinned label | Relatable moment ("you pull up on the wrong side"). |
 | 3 | tease line | Camera starts the zoom into the detail | "But…" / "It's not a mistake." |
-| 4 | `sting` | "Wait… What?!" art over the cut into explain mode | Voice settings are fixed (section 7). |
+| 4 | `sting` | "Wait… Wut?!" art over the cut into explain mode | Voice settings are fixed (section 7). |
 | 5 | 2–4 explain lines | **Explain mode**: hologram blueprint or a 2D insert drawn in code | One idea per line; orange marks the part that matters. |
 | 6 | bonus / history | Back in the real world. An inventor gets a documentary credit card; numbers get a FactCard | Facts need two sources (section 10). |
 | 7 | `outro` | Pull back out, then the end card | A voiced comment question, then the silent follow hold (section 8). |
@@ -42,7 +42,7 @@ There are three looks, used in this order:
    - hologram blueprint: `HoloEnv` (deep blue `#0B1A3A`, grid, specks), cyan lines `#7FD8FF`, blue fill `#2A7FD4`, brand orange for the answer
    - 3D objects go see-through: `HoloShape`, or the model's `holo` prop (`<BlenderHatchback holo={1} />`)
    - **2D inserts** (gauges, icons, dials, diagrams, maps) are drawn in code (SVG inside Remotion) in the same hologram palette. Don't model them in 3D when 2D reads better. Example: `Gauge` in `FuelArrow2.tsx`.
-3. **End card**: cream `#F4F1EC` with navy text (`src/common/Outro.tsx`).
+3. **End card**: bright orange with sun rays, white lockup, navy bubble, pulsing white follow button (`src/common/Outro.tsx`, section 8).
 
 **Never:**
 - the dark studio backdrop (`Studio` in `three.tsx`: dark radial gradient + glowing floor); it's the rejected first-batch look
@@ -114,16 +114,19 @@ Colours: navy `#0E1530`, orange `#FF4F28` (text on cream: `#D63A14`), cream `#F4
 - Kokoro `af_heart`, speed 1.05, gap 0.3 s.
 - The `sting` line is always
   `"say": "Wait... what?!", "pre": 0.2, "gap": 0.5, "pitchAfterPause": 2, "tailGain": 1`.
-  On-screen text reads "Wait… What?!".
-- Music from `music/compose.py` with the drop on the sting; volume 0.3.
+  On-screen text reads **"Wait… Wut?!"** (channel name); the voice still says "Wait... what?!" (owner, 5 Dec).
+- **Subtle background music in every video** (owner, 5 Dec): `music/compose.py` style `soft` (warm pad + pluck,
+  light pulse after the drop on the sting), job `"music": {"seed": N, "drop": {"beat": "sting"}, "volume": 0.35, "style": "soft"}`.
+  `Explainer` ducks it under every voice line (`duckAt`, -45 %) and lets it come up in the gaps and on the end card.
 - SFX hits on the sting, sting +0.9 s, the explain "pop", the history fact, and the outro.
 
 ## 8. Ending
 
-The voiced `outro` asks the comment question. The end card shows the Wait Wut?! lockup, the
-question in a navy bubble and "Tell us in the comments". Then it **holds silently for 2.6 s**
-(`END_HOLD`) while "+ Follow" pops in next to "for more" and flips to "Following ✓". No voice on
-the follow.
+The voiced `outro` asks the comment question. The end card (owner, 5 Dec v2) is **bright orange**
+with slowly turning sun rays: the white Wait Wut?! lockup (navy "?!"), the question in a navy bubble,
+"Tell us in the comments", then a white **"+ Follow / Subscribe"** button with "for more" under it.
+The button **pulses** (heartbeat: two quick pumps every 1.1 s) with white ripple rings. The card
+**holds silently for 4.0 s** (`END_HOLD`); no voice on the follow, music keeps playing softly.
 
 ## 9. Cover (every video)
 

@@ -1,59 +1,59 @@
 {
  "composition": "FuelArrow2",
- "title": "Fuel-gauge arrow \u00b7 storyboard v2 (plane-window-v3 pattern)",
+ "title": "Fuel-gauge arrow · storyboard v2 (plane-window-v3 pattern)",
  "tiles": [
   {
    "frame": 45,
-   "beat": "1 \u00b7 Hook (0-3 s)",
+   "beat": "1 · Hook (0-3 s)",
    "see": "Sunny petrol station, our hatchback rolls in.",
    "line": "Which side is your fuel door on?"
   },
   {
    "frame": 330,
-   "beat": "2 \u00b7 The struggle (3-12 s)",
+   "beat": "2 · The struggle (3-12 s)",
    "see": "Pump on the left, fuel door on the right: it glows.",
-   "line": "You pull up to the pump\u2026 it's on the wrong side. So you lean out to check. Again."
+   "line": "You pull up to the pump… it's on the wrong side. So you lean out to check. Again."
   },
   {
    "frame": 500,
-   "beat": "3 \u00b7 Through the windshield",
+   "beat": "3 · Through the windshield",
    "see": "Camera dives through the glass to the dashboard.",
-   "line": "But your car has been telling you all along. / Wait\u2026 What?!"
+   "line": "But your car has been telling you all along. / Wait… Wut?!"
   },
   {
    "frame": 660,
-   "beat": "4 \u00b7 The gauge (2D, in code)",
+   "beat": "4 · The gauge (2D, in code)",
    "see": "Needle drops, zoom to the pump icon, arrow pulses.",
    "line": "Look at your fuel gauge. See the tiny arrow next to the pump?"
   },
   {
    "frame": 800,
-   "beat": "5 \u00b7 Hologram car",
+   "beat": "5 · Hologram car",
    "see": "The arrow's line lands on the right-side fuel door, which pops open.",
    "line": "It points to the side your fuel door is on."
   },
   {
    "frame": 930,
-   "beat": "6 \u00b7 Don't trust the hose",
+   "beat": "6 · Don't trust the hose",
    "see": "The hose on the icon flips left and right.",
    "line": "Not the hose on the icon. That one can go either way."
   },
   {
    "frame": 1100,
-   "beat": "7 \u00b7 The inventor",
+   "beat": "7 · The inventor",
    "see": "Back at the station in the rain; documentary credit card.",
    "line": "Thank Ford engineer Jim Moylan. In 1986, he got soaked filling up on the wrong side in the rain."
   },
   {
    "frame": 1320,
-   "beat": "8 \u00b7 1989",
+   "beat": "8 · 1989",
    "see": "Sun's back, slow orbit, fact card.",
-   "line": "Ford's 1989 Escort was one of the first cars to get it. Now it's on almost every car."
+   "line": "By 1989, it was showing up in Ford cars. Now it's on almost every car."
   },
   {
    "frame": 1610,
-   "beat": "9 \u00b7 End card",
-   "see": "Question, then a silent \"+ Follow for more\" hold.",
+   "beat": "9 · End card",
+   "see": "Bright orange card: question, then a pulsing \"+ Follow / Subscribe for more\" (silent, 4 s).",
    "line": "Go check your dashboard. Which way does yours point?"
   }
  ]

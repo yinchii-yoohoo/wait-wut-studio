@@ -33,6 +33,18 @@ export const metadataFromTimeline: CalculateMetadataFunction<ExplainerProps> = (
 
 export const SHADOW = stroke(8);
 
+/** Music level (0..1 of musicVolume): ducked under every voice line, full in the gaps and
+ *  on the silent end card. Owner, 5 Dec: subtle background music, always present. */
+export const duckAt = (tl: Timeline, t: number) => {
+  let d = 0;
+  for (const l of tl.lines) {
+    const a = Math.min(1, Math.max(0, (t - (l.start - 0.15)) / 0.15));
+    const b = Math.min(1, Math.max(0, ((l.end + 0.2) - t) / 0.25));
+    d = Math.max(d, Math.min(a, b));
+  }
+  return 1 - 0.45 * d;
+};
+
 /** Hook lines; wrap words in [brackets] to colour them orange. */
 const Marked: React.FC<{ text: string }> = ({ text }) => (
   <>
@@ -105,7 +117,7 @@ export const Sting: React.FC<{ t: number; at: number }> = ({ t, at }) => {
         >
           Wait…
           <br />
-          What<span style={{ color: C.orange }}>?!</span>
+          Wut<span style={{ color: C.orange }}>?!</span>
         </div>
       </AbsoluteFill>
     </>
@@ -184,7 +196,7 @@ export const Explainer: React.FC<
     labels?: PinnedLabel[];
     extras?: (t: number) => React.ReactNode;
   }
-> = ({ timeline, music, musicVolume = 0.3, sfx, voice, scene, pose, hook, question, labels = [], extras }) => {
+> = ({ timeline, music, musicVolume = 0.35, sfx, voice, scene, pose, hook, question, labels = [], extras }) => {
   const [handle] = useState(() => delayRender("fonts"));
   useEffect(() => {
     fontsLoaded.then(() => continueRender(handle));
@@ -205,7 +217,7 @@ export const Explainer: React.FC<
       <Sting t={t} at={beatOf(timeline, "sting")} />
       <Captions timeline={timeline} />
       <Outro t={t} start={beatOf(timeline, "outro")} end={timeline.lines.find((l) => l.id === "outro")?.end ?? timeline.seconds} question={question} />
-      {music ? <Audio src={staticFile(music)} volume={musicVolume} /> : null}
+      {music ? <Audio src={staticFile(music)} volume={(f) => musicVolume * duckAt(timeline, f / fps)} /> : null}
       {sfx ? <Audio src={staticFile(sfx)} volume={0.9} /> : null}
       {voice ? <Audio src={staticFile(voice)} volume={1} /> : null}
     </AbsoluteFill>

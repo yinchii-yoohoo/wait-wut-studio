@@ -56,7 +56,7 @@ def beat_time(spec):
 m = job.get("music", {})
 drop = beat_time(m.get("drop", 0))
 run([sys.executable, "music/compose.py", "--seconds", str(seconds), "--drop", str(drop),
-     "--seed", str(m.get("seed", 1)), "--out", f"public/{music}"])
+     "--seed", str(m.get("seed", 1)), "--style", m.get("style", "soft"), "--out", f"public/{music}"])
 
 # 3. sound effects
 hits = [beat_time(h) for h in job.get("sfx", {}).get("hits", [])]
@@ -68,7 +68,7 @@ if hits:
 props = {
     "timeline": timeline,
     "music": music,
-    "musicVolume": m.get("volume", 0.3),
+    "musicVolume": m.get("volume", 0.35),
     "sfx": sfx if hits else None,
     "voice": None if estimate else voice,
 }

@@ -25,7 +25,7 @@ import numpy as np
 SR_OUT = 44100
 LEAD = 0.2  # silence before the first line
 TAIL = 1.2  # room after the last line
-END_HOLD = 2.6  # silent end card hold with "Follow for more" (owner, 5 Dec)
+END_HOLD = 4.0  # silent end card hold, pulsing "Follow / Subscribe for more" (owner, 5 Dec: longer)
 
 
 def resample(x, sr_in, sr_out):

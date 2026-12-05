@@ -61,7 +61,7 @@ const carX = (t: number, b: B) => interpolate(prog(t, b.hook, b.pump + 1.7, Easi
 const NOZZLE = V(-1.4, 1.05, ISLAND_Z + 0.33);
 const RAIN = (t: number, b: B) => prog(t, b.inventor - 0.1, b.inventor + 0.6) * (1 - prog(t, b.first - 0.3, b.first + 0.6));
 
-const Station: React.FC<{ t: number; b: B }> = ({ t, b }) => {
+export const Station: React.FC<{ t: number; b: B }> = ({ t, b }) => {
   const box = useMemo(() => roundedBoxGeometry(0.8, 1.75, 0.52, 0.08), []);
   const island = useMemo(() => roundedBoxGeometry(9, 1.3, 0.2, 0.06), []);
   const hose = useMemo(() => {
@@ -220,7 +220,8 @@ export const stationPose = (b: B) => {
   // after the cut back outside: rain, then the slow orbit for 1989
   const keys2 = movesToKeys({ pos: V(-1.4, 1.5, 7.2), target: V(-0.6, 0.85, 0), fov: 40 }, [
     { from: b.inventor, to: b.inventor + 3, pos: V(-2.2, 1.25, 4.6), target: V(-1.3, 0.9, 0.4) },
-    { from: b.first - 0.2, to: b.outro + 1.4, pos: V(6.2, 1.9, 6.0), target: V(0.2, 0.75, 0) },
+    { from: b.first - 0.3, to: b.first + 1.4, pos: V(1.6, 2.0, 9.4), target: V(0.0, 0.8, 0) },
+    { from: b.first + 1.4, to: b.outro + 1.4, pos: V(7.4, 2.4, 7.8), target: V(0.0, 0.75, 0) },
   ]);
   return (t: number): Pose => {
     if (t >= cuts(b).toStation - XF) return { ...float(keysPose(t, keys2), t), fov: 40 };
@@ -234,8 +235,8 @@ export const stationPose = (b: B) => {
   };
 };
 export const holoPose = (b: B) => {
-  const moves: Move[] = [{ from: b.points + 0.6, to: b.hose, pos: V(3.2, 3.4, 5.6), target: V(-0.7, 0.6, 0.4) }];
-  const keys = movesToKeys({ pos: V(5.0, 4.6, 6.6), target: V(-0.3, 0.6, 0.2), fov: 40 }, moves);
+  const moves: Move[] = [{ from: b.points + 0.6, to: b.hose, pos: V(4.3, 4.0, 7.1), target: V(-0.4, 0.6, 0.3) }];
+  const keys = movesToKeys({ pos: V(6.3, 5.3, 8.2), target: V(-0.1, 0.55, 0.2), fov: 40 }, moves);
   return (t: number): Pose => ({ ...float(keysPose(t, keys), t), fov: 40 });
 };
 
@@ -243,7 +244,7 @@ export const holoPose = (b: B) => {
 const GX = 540;
 const GY = 1010;
 const GR = 330;
-const PumpIcon: React.FC<{ hoseSide: number; stroke: string }> = ({ hoseSide, stroke }) => (
+export const PumpIcon: React.FC<{ hoseSide: number; stroke: string }> = ({ hoseSide, stroke }) => (
   <g>
     <rect x={-38} y={-52} width={58} height={96} rx={8} fill="none" stroke={stroke} strokeWidth={8} />
     <rect x={-28} y={-40} width={38} height={24} rx={3} fill={stroke} opacity={0.9} />
@@ -417,8 +418,8 @@ const Credit: React.FC<{ t: number; from: number; to: number }> = ({ t, from, to
     <div style={{ position: "absolute", left: SAFE.left + 10, top: 1180, opacity: s, transform: `translateX(${(1 - s) * -40}px)`, fontFamily: FONT, display: "flex" }}>
       <div style={{ width: 14, background: C.orange, borderRadius: 7 }} />
       <div style={{ background: "rgba(244,241,236,0.96)", padding: "22px 34px", borderRadius: "0 26px 26px 0", boxShadow: "0 12px 30px rgba(14,21,48,0.25)" }}>
-        <div style={{ fontSize: 66, fontWeight: 700, color: C.midnight, lineHeight: 1.05 }}>Jim Moylan</div>
-        <div style={{ fontSize: 40, fontWeight: 600, color: C.midnight, opacity: 0.85 }}>Ford interior trim engineer</div>
+        <div style={{ fontSize: 66, fontWeight: 700, color: C.midnight, lineHeight: 1.05 }}>James “Jim” Moylan</div>
+        <div style={{ fontSize: 40, fontWeight: 600, color: C.midnight, opacity: 0.85 }}>Ford engineer</div>
         <div style={{ marginTop: 10, display: "inline-block", background: C.midnight, color: C.offWhite, fontSize: 36, fontWeight: 700, padding: "6px 18px", borderRadius: 20 }}>idea · 1986</div>
       </div>
     </div>
@@ -448,7 +449,7 @@ export const FuelArrow2: React.FC<ExplainerProps> = (props) => {
       extras={(t) => (
         <>
           <Credit t={t} from={b.inventor + 0.3} to={b.first - 0.1} />
-          <FactCard t={t} from={b.first + 0.2} to={b.outro + 0.4} big="1989" small="Ford Escort: one of the first" />
+          <FactCard t={t} from={b.first + 0.2} to={b.outro + 0.4} big="1989" small="First Ford cars get the arrow" top={1190} />
         </>
       )}
     />

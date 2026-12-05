@@ -155,7 +155,7 @@ def chord(scale, root_midi, degree, octave=0):
     return notes
 
 
-def compose(seconds, drop, seed):
+def compose(seconds, drop, seed, style="soft"):
     rng = np.random.default_rng(seed)
     mode = ["major", "minor"][seed % 2]
     scale = SCALES[mode]
@@ -200,16 +200,15 @@ def compose(seconds, drop, seed):
     kick_env = lowpass(kick_env, 20)
     duck -= np.clip(kick_env * 3, 0, 0.55)
 
-    mix = (
-        0.32 * L["pad"] * duck
-        + 0.42 * L["pluck"] * duck
-        + 0.55 * L["bass"] * duck
-        + 0.85 * L["kick"]
-        + 0.16 * L["hat"]
-        + 0.22 * L["clap"]
-    )
-    # pre-drop filter: muffled before, opens up at the drop
-    pre = lowpass(mix, 900)
+    if style == "soft":
+        # subtle bed (owner, 5 Dec): warm pad + pluck carry it, a light pulse after the drop
+        g = dict(pad=0.40, pluck=0.40, bass=0.38, kick=0.40, hat=0.09, clap=0.07)
+        duck = 1 - (1 - duck) * 0.4
+    else:
+        g = dict(pad=0.32, pluck=0.42, bass=0.55, kick=0.85, hat=0.16, clap=0.22)
+    mix = sum(g[k] * L[k] * (duck if k in ("pad", "pluck", "bass") else 1) for k in g)
+    # pre-drop filter: softer before, opens up at the drop
+    pre = lowpass(mix, 1800 if style == "soft" else 900)
     t = np.arange(n) / SR
     open_amt = np.clip((t - (drop - 0.25)) / 0.25, 0, 1)
     mix = pre * (1 - open_amt) + mix * open_amt
@@ -278,12 +277,13 @@ if __name__ == "__main__":
     ap.add_argument("--sfx", action="store_true")
     ap.add_argument("--hits", type=str, default="")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--style", default="soft", choices=["soft", "punchy"])
     a = ap.parse_args()
     if a.sfx:
         hits = [float(x) for x in a.hits.split(",") if x]
         write_wav(a.out, make_sfx(a.seconds, hits, a.seed))
         print("sfx", a.out, hits)
     else:
-        st, meta = compose(a.seconds, a.drop, a.seed)
+        st, meta = compose(a.seconds, a.drop, a.seed, a.style)
         write_wav(a.out, st)
         print("music", a.out, meta)

@@ -16,7 +16,7 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 
 ## READ FIRST: docs/GUIDEBOOK.md (every video follows it; reference build plane-window-v3)
 The guidebook locks the approved look and workflow: bright real world -> dolly-through cross-fade
--> "Wait… What?!" -> hologram / 2D-in-code explain mode -> back to the real world -> end card with a
+-> "Wait… Wut?!" -> hologram / 2D-in-code explain mode -> back to the real world -> end card with a
 silent follow hold. Never the dark `Studio` backdrop, `chainCamera`, or the first-batch files
 (`src/fuel/`, `src/mouse/`, `src/lego/`, `src/plane/`), which the owner rejected.
 
@@ -45,8 +45,9 @@ silent follow hold. Never the dark `Studio` backdrop, `chainCamera`, or the firs
 - Safe area (owner, 5 Dec, after testing on the apps): no text above y 340 or below y 1480,
   nothing right of x 960 (TikTok buttons). `SAFE` in `src/common/Captions.tsx` drives the hook
   title, captions and labels; keep new text inside it.
-- Ending: the voiced question, then the end card holds silently with "+ Follow for more"
-  (no voice; `END_HOLD` 2.6 s in `voice/tts.py`, `Outro` in `src/common/Outro.tsx`).
+- Ending: the voiced question, then the bright orange end card holds silently for 4 s with a pulsing
+  "+ Follow / Subscribe" button, "for more" (no voice; `END_HOLD` 4.0 in `voice/tts.py`, `Outro` in `src/common/Outro.tsx`).
+- Music: subtle background music in every video (`style: soft`, volume 0.35, ducked under the voice).
 - Cover: every video gets a cover from the one template `src/common/Cover.tsx` (light 3D scene of
   the subject, the question in big Fredoka at the top with orange key words, an orange-ringed zoom
   bubble on the answer detail, the Wait Wut?! badge at the bottom; all inside the centre 3:4
@@ -79,7 +80,7 @@ silent follow hold. Never the dark `Studio` backdrop, `chainCamera`, or the firs
 - Shared parts: `src/common/three.tsx` (smooth camera paths, logZoom, projection, rounded boxes; `Studio` is retired),
   `src/common/Explainer.tsx`, `src/common/Captions.tsx`, `src/common/Outro.tsx`.
 - Preview stills before pushing: `FRAMES="60,300" RENDER_FLAGS="--browser-executable=$(which google-chrome) --is-production=false" python scripts/run_job.py jobs/<id>.json --estimate`
-- Line ids `sting` and `outro` are special (sting art "Wait… What?!" + end card). The line right after the hook ends the hook title.
+- Line ids `sting` and `outro` are special (sting art "Wait… Wut?!", voice still says "Wait... what?!" + end card). The line right after the hook ends the hook title.
 - No shaded bands at the top/bottom of the frame: the video is one piece.
 - Draft jobs live in `drafts/` (not watched by GitHub). Move a job into `jobs/` only after the
   owner approves the storyboard; that push starts the render.

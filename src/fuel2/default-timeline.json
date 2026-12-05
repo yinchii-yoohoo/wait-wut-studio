@@ -1,5 +1,5 @@
 {
- "seconds": 54.79,
+ "seconds": 55.08,
  "lines": [
   {
    "id": "hook",
@@ -589,9 +589,9 @@
   },
   {
    "id": "first",
-   "say": "Ford's 1989 Escort was one of the first cars to get it. Now it's on almost every car.",
+   "say": "By 1989, it was showing up in Ford cars. Now it's on almost every car.",
    "start": 39.994,
-   "end": 46.911,
+   "end": 45.8,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -600,150 +600,135 @@
    ],
    "words": [
     {
-     "text": "Ford's",
+     "text": "By",
      "start": 39.994,
-     "end": 40.571
+     "end": 40.182
     },
     {
-     "text": "1989",
-     "start": 40.571,
-     "end": 40.955
+     "text": "1989,",
+     "start": 40.182,
+     "end": 40.837
     },
     {
-     "text": "Escort",
-     "start": 40.955,
-     "end": 41.531
+     "text": "it",
+     "start": 40.837,
+     "end": 41.024
     },
     {
      "text": "was",
-     "start": 41.531,
-     "end": 41.82
+     "start": 41.024,
+     "end": 41.305
     },
     {
-     "text": "one",
-     "start": 41.82,
-     "end": 42.108
+     "text": "showing",
+     "start": 41.305,
+     "end": 41.961
     },
     {
-     "text": "of",
-     "start": 42.108,
-     "end": 42.3
+     "text": "up",
+     "start": 41.961,
+     "end": 42.148
     },
     {
-     "text": "the",
-     "start": 42.3,
-     "end": 42.588
+     "text": "in",
+     "start": 42.148,
+     "end": 42.335
     },
     {
-     "text": "first",
-     "start": 42.588,
-     "end": 43.069
+     "text": "Ford",
+     "start": 42.335,
+     "end": 42.71
     },
     {
-     "text": "cars",
-     "start": 43.069,
-     "end": 43.453
-    },
-    {
-     "text": "to",
-     "start": 43.453,
-     "end": 43.645
-    },
-    {
-     "text": "get",
-     "start": 43.645,
-     "end": 43.933
-    },
-    {
-     "text": "it.",
-     "start": 43.933,
-     "end": 44.413
+     "text": "cars.",
+     "start": 42.71,
+     "end": 43.365
     },
     {
      "text": "Now",
-     "start": 44.413,
-     "end": 44.702
+     "start": 43.365,
+     "end": 43.646
     },
     {
      "text": "it's",
-     "start": 44.702,
-     "end": 45.086
+     "start": 43.646,
+     "end": 44.021
     },
     {
      "text": "on",
-     "start": 45.086,
-     "end": 45.278
+     "start": 44.021,
+     "end": 44.208
     },
     {
      "text": "almost",
-     "start": 45.278,
-     "end": 45.854
+     "start": 44.208,
+     "end": 44.77
     },
     {
      "text": "every",
-     "start": 45.854,
-     "end": 46.335
+     "start": 44.77,
+     "end": 45.238
     },
     {
      "text": "car.",
-     "start": 46.335,
-     "end": 46.911
+     "start": 45.238,
+     "end": 45.8
     }
    ]
   },
   {
    "id": "outro",
    "say": "Go check your dashboard. Which way does yours point?",
-   "start": 47.411,
-   "end": 50.994,
+   "start": 46.3,
+   "end": 49.883,
    "pos": "top",
    "captions": false,
    "emph": [],
    "words": [
     {
      "text": "Go",
-     "start": 47.411,
-     "end": 47.56
+     "start": 46.3,
+     "end": 46.449
     },
     {
      "text": "check",
-     "start": 47.56,
-     "end": 47.934
+     "start": 46.449,
+     "end": 46.823
     },
     {
      "text": "your",
-     "start": 47.934,
-     "end": 48.232
+     "start": 46.823,
+     "end": 47.121
     },
     {
      "text": "dashboard.",
-     "start": 48.232,
-     "end": 49.128
+     "start": 47.121,
+     "end": 48.017
     },
     {
      "text": "Which",
-     "start": 49.128,
-     "end": 49.501
+     "start": 48.017,
+     "end": 48.39
     },
     {
      "text": "way",
-     "start": 49.501,
-     "end": 49.725
+     "start": 48.39,
+     "end": 48.614
     },
     {
      "text": "does",
-     "start": 49.725,
-     "end": 50.024
+     "start": 48.614,
+     "end": 48.913
     },
     {
      "text": "yours",
-     "start": 50.024,
-     "end": 50.397
+     "start": 48.913,
+     "end": 49.286
     },
     {
      "text": "point?",
-     "start": 50.397,
-     "end": 50.994
+     "start": 49.286,
+     "end": 49.883
     }
    ]
   }
