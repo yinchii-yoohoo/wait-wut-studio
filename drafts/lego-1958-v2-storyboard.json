@@ -1,0 +1,60 @@
+{
+ "composition": "Lego2",
+ "title": "1958 LEGO brick · storyboard v2 (plane-window-v3 pattern)",
+ "tiles": [
+  {
+   "frame": 60,
+   "beat": "1 · Hook (0-4 s)",
+   "see": "A sunny playroom. On the rug: a faded 1958 brick and a bright one from today.",
+   "line": "Will a LEGO brick from 1958 fit one made today?"
+  },
+  {
+   "frame": 165,
+   "beat": "2 · Two bricks",
+   "see": "Camera moves in; the bricks get \"1958\" and \"today\" labels.",
+   "line": "They were made almost seventy years apart."
+  },
+  {
+   "frame": 290,
+   "beat": "3 · Click! + \"Wait… Wut?!\"",
+   "see": "The old brick lifts, flies over and clicks right on. Let's try. -> \"Wait… what?!\"",
+   "line": "It clicks right on! The secret is underneath."
+  },
+  {
+   "frame": 480,
+   "beat": "4 · Hologram",
+   "see": "Dolly through into blueprint mode: the brick flips over, the three tubes glow orange.",
+   "line": "In 1958, LEGO added hollow tubes under the brick."
+  },
+  {
+   "frame": 655,
+   "beat": "5 · Clutch power (2D in code)",
+   "see": "Diagram from below: each tube touches four studs; the grip points flash orange.",
+   "line": "They squeeze in between the studs below. LEGO calls it clutch power."
+  },
+  {
+   "frame": 760,
+   "beat": "6 · The sketch, 1958",
+   "see": "A 1958 desk: the pencil sketch draws itself. Credit card for Godtfred Kirk Christiansen.",
+   "line": "Godtfred Kirk Christiansen sketched the tubes in January 1958."
+  },
+  {
+   "frame": 905,
+   "beat": "7 · Five days later",
+   "see": "The desk calendar flips 23 -> 28 January. Fact card \"1:58 pm\".",
+   "line": "Five days later, LEGO filed the patent. At one fifty-eight in the afternoon!"
+  },
+  {
+   "frame": 1230,
+   "beat": "8 · Still fits + 915 million",
+   "see": "Back in the playroom: old on new, then six blue bricks re-stack into new shapes.",
+   "line": "The size has never changed... six bricks of one colour can be put together in over 915 million ways."
+  },
+  {
+   "frame": 1400,
+   "beat": "9 · End card",
+   "see": "Orange card: the question, then the pulsing \"+ Follow / Subscribe\" (silent, 4 s).",
+   "line": "What was your first LEGO set?"
+  }
+ ]
+}

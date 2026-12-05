@@ -1,0 +1,693 @@
+{
+ "seconds": 50.99,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Will a LEGO brick from 1958 fit one made today?",
+   "start": 0.2,
+   "end": 4.154,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Will",
+     "start": 0.2,
+     "end": 0.586
+    },
+    {
+     "text": "a",
+     "start": 0.586,
+     "end": 0.779
+    },
+    {
+     "text": "LEGO",
+     "start": 0.779,
+     "end": 1.164
+    },
+    {
+     "text": "brick",
+     "start": 1.164,
+     "end": 1.646
+    },
+    {
+     "text": "from",
+     "start": 1.646,
+     "end": 2.032
+    },
+    {
+     "text": "1958",
+     "start": 2.032,
+     "end": 2.418
+    },
+    {
+     "text": "fit",
+     "start": 2.418,
+     "end": 2.707
+    },
+    {
+     "text": "one",
+     "start": 2.707,
+     "end": 2.997
+    },
+    {
+     "text": "made",
+     "start": 2.997,
+     "end": 3.382
+    },
+    {
+     "text": "today?",
+     "start": 3.382,
+     "end": 4.154
+    }
+   ]
+  },
+  {
+   "id": "apart",
+   "say": "They were made almost seventy years apart.",
+   "start": 4.454,
+   "end": 7.296,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "seventy",
+    "years"
+   ],
+   "words": [
+    {
+     "text": "They",
+     "start": 4.454,
+     "end": 4.753
+    },
+    {
+     "text": "were",
+     "start": 4.753,
+     "end": 5.052
+    },
+    {
+     "text": "made",
+     "start": 5.052,
+     "end": 5.351
+    },
+    {
+     "text": "almost",
+     "start": 5.351,
+     "end": 5.8
+    },
+    {
+     "text": "seventy",
+     "start": 5.8,
+     "end": 6.324
+    },
+    {
+     "text": "years",
+     "start": 6.324,
+     "end": 6.698
+    },
+    {
+     "text": "apart.",
+     "start": 6.698,
+     "end": 7.296
+    }
+   ]
+  },
+  {
+   "id": "try",
+   "say": "Let's try.",
+   "start": 7.596,
+   "end": 8.587,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "try."
+   ],
+   "words": [
+    {
+     "text": "Let's",
+     "start": 7.596,
+     "end": 8.047
+    },
+    {
+     "text": "try.",
+     "start": 8.047,
+     "end": 8.587
+    }
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "Wait... what?!",
+   "start": 9.087,
+   "end": 10.078,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Wait...",
+     "start": 9.087,
+     "end": 9.582
+    },
+    {
+     "text": "what?!",
+     "start": 9.582,
+     "end": 10.078
+    }
+   ]
+  },
+  {
+   "id": "fits",
+   "say": "It clicks right on! The secret is underneath.",
+   "start": 10.578,
+   "end": 13.791,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "clicks",
+    "underneath."
+   ],
+   "words": [
+    {
+     "text": "It",
+     "start": 10.578,
+     "end": 10.731
+    },
+    {
+     "text": "clicks",
+     "start": 10.731,
+     "end": 11.19
+    },
+    {
+     "text": "right",
+     "start": 11.19,
+     "end": 11.572
+    },
+    {
+     "text": "on!",
+     "start": 11.572,
+     "end": 11.955
+    },
+    {
+     "text": "The",
+     "start": 11.955,
+     "end": 12.184
+    },
+    {
+     "text": "secret",
+     "start": 12.184,
+     "end": 12.643
+    },
+    {
+     "text": "is",
+     "start": 12.643,
+     "end": 12.796
+    },
+    {
+     "text": "underneath.",
+     "start": 12.796,
+     "end": 13.791
+    }
+   ]
+  },
+  {
+   "id": "tubes",
+   "say": "In 1958, LEGO added hollow tubes under the brick.",
+   "start": 14.091,
+   "end": 17.674,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "hollow",
+    "tubes"
+   ],
+   "words": [
+    {
+     "text": "In",
+     "start": 14.091,
+     "end": 14.25
+    },
+    {
+     "text": "1958,",
+     "start": 14.25,
+     "end": 14.807
+    },
+    {
+     "text": "LEGO",
+     "start": 14.807,
+     "end": 15.126
+    },
+    {
+     "text": "added",
+     "start": 15.126,
+     "end": 15.524
+    },
+    {
+     "text": "hollow",
+     "start": 15.524,
+     "end": 16.002
+    },
+    {
+     "text": "tubes",
+     "start": 16.002,
+     "end": 16.4
+    },
+    {
+     "text": "under",
+     "start": 16.4,
+     "end": 16.798
+    },
+    {
+     "text": "the",
+     "start": 16.798,
+     "end": 17.037
+    },
+    {
+     "text": "brick.",
+     "start": 17.037,
+     "end": 17.674
+    }
+   ]
+  },
+  {
+   "id": "clutch",
+   "say": "They squeeze in between the studs below. LEGO calls it clutch power.",
+   "start": 17.974,
+   "end": 22.669,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "squeeze",
+    "clutch",
+    "power."
+   ],
+   "words": [
+    {
+     "text": "They",
+     "start": 17.974,
+     "end": 18.282
+    },
+    {
+     "text": "squeeze",
+     "start": 18.282,
+     "end": 18.821
+    },
+    {
+     "text": "in",
+     "start": 18.821,
+     "end": 18.975
+    },
+    {
+     "text": "between",
+     "start": 18.975,
+     "end": 19.513
+    },
+    {
+     "text": "the",
+     "start": 19.513,
+     "end": 19.744
+    },
+    {
+     "text": "studs",
+     "start": 19.744,
+     "end": 20.129
+    },
+    {
+     "text": "below.",
+     "start": 20.129,
+     "end": 20.745
+    },
+    {
+     "text": "LEGO",
+     "start": 20.745,
+     "end": 21.052
+    },
+    {
+     "text": "calls",
+     "start": 21.052,
+     "end": 21.437
+    },
+    {
+     "text": "it",
+     "start": 21.437,
+     "end": 21.591
+    },
+    {
+     "text": "clutch",
+     "start": 21.591,
+     "end": 22.053
+    },
+    {
+     "text": "power.",
+     "start": 22.053,
+     "end": 22.669
+    }
+   ]
+  },
+  {
+   "id": "inventor",
+   "say": "Godtfred Kirk Christiansen sketched the tubes in January 1958.",
+   "start": 22.969,
+   "end": 26.552,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "Godtfred",
+    "1958."
+   ],
+   "words": [
+    {
+     "text": "Godtfred",
+     "start": 22.969,
+     "end": 23.48
+    },
+    {
+     "text": "Kirk",
+     "start": 23.48,
+     "end": 23.736
+    },
+    {
+     "text": "Christiansen",
+     "start": 23.736,
+     "end": 24.504
+    },
+    {
+     "text": "sketched",
+     "start": 24.504,
+     "end": 25.016
+    },
+    {
+     "text": "the",
+     "start": 25.016,
+     "end": 25.208
+    },
+    {
+     "text": "tubes",
+     "start": 25.208,
+     "end": 25.528
+    },
+    {
+     "text": "in",
+     "start": 25.528,
+     "end": 25.656
+    },
+    {
+     "text": "January",
+     "start": 25.656,
+     "end": 26.104
+    },
+    {
+     "text": "1958.",
+     "start": 26.104,
+     "end": 26.552
+    }
+   ]
+  },
+  {
+   "id": "patent",
+   "say": "Five days later, LEGO filed the patent. At one fifty-eight in the afternoon!",
+   "start": 26.852,
+   "end": 31.917,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "Five",
+    "days",
+    "fifty-eight"
+   ],
+   "words": [
+    {
+     "text": "Five",
+     "start": 26.852,
+     "end": 27.145
+    },
+    {
+     "text": "days",
+     "start": 27.145,
+     "end": 27.439
+    },
+    {
+     "text": "later,",
+     "start": 27.439,
+     "end": 28.026
+    },
+    {
+     "text": "LEGO",
+     "start": 28.026,
+     "end": 28.32
+    },
+    {
+     "text": "filed",
+     "start": 28.32,
+     "end": 28.687
+    },
+    {
+     "text": "the",
+     "start": 28.687,
+     "end": 28.907
+    },
+    {
+     "text": "patent.",
+     "start": 28.907,
+     "end": 29.568
+    },
+    {
+     "text": "At",
+     "start": 29.568,
+     "end": 29.715
+    },
+    {
+     "text": "one",
+     "start": 29.715,
+     "end": 29.935
+    },
+    {
+     "text": "fifty-eight",
+     "start": 29.935,
+     "end": 30.669
+    },
+    {
+     "text": "in",
+     "start": 30.669,
+     "end": 30.816
+    },
+    {
+     "text": "the",
+     "start": 30.816,
+     "end": 31.036
+    },
+    {
+     "text": "afternoon!",
+     "start": 31.036,
+     "end": 31.917
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "say": "The size has never changed, so old and new bricks still fit.",
+   "start": 32.217,
+   "end": 36.911,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "never",
+    "changed,",
+    "still",
+    "fit."
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 32.217,
+     "end": 32.482
+    },
+    {
+     "text": "size",
+     "start": 32.482,
+     "end": 32.837
+    },
+    {
+     "text": "has",
+     "start": 32.837,
+     "end": 33.102
+    },
+    {
+     "text": "never",
+     "start": 33.102,
+     "end": 33.545
+    },
+    {
+     "text": "changed,",
+     "start": 33.545,
+     "end": 34.431
+    },
+    {
+     "text": "so",
+     "start": 34.431,
+     "end": 34.608
+    },
+    {
+     "text": "old",
+     "start": 34.608,
+     "end": 34.874
+    },
+    {
+     "text": "and",
+     "start": 34.874,
+     "end": 35.14
+    },
+    {
+     "text": "new",
+     "start": 35.14,
+     "end": 35.405
+    },
+    {
+     "text": "bricks",
+     "start": 35.405,
+     "end": 35.937
+    },
+    {
+     "text": "still",
+     "start": 35.937,
+     "end": 36.38
+    },
+    {
+     "text": "fit.",
+     "start": 36.38,
+     "end": 36.911
+    }
+   ]
+  },
+  {
+   "id": "bonus",
+   "say": "And six bricks of one colour can be put together in over 915 million ways.",
+   "start": 37.211,
+   "end": 43.017,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "six",
+    "915",
+    "million"
+   ],
+   "words": [
+    {
+     "text": "And",
+     "start": 37.211,
+     "end": 37.492
+    },
+    {
+     "text": "six",
+     "start": 37.492,
+     "end": 37.773
+    },
+    {
+     "text": "bricks",
+     "start": 37.773,
+     "end": 38.335
+    },
+    {
+     "text": "of",
+     "start": 38.335,
+     "end": 38.522
+    },
+    {
+     "text": "one",
+     "start": 38.522,
+     "end": 38.803
+    },
+    {
+     "text": "colour",
+     "start": 38.803,
+     "end": 39.365
+    },
+    {
+     "text": "can",
+     "start": 39.365,
+     "end": 39.646
+    },
+    {
+     "text": "be",
+     "start": 39.646,
+     "end": 39.833
+    },
+    {
+     "text": "put",
+     "start": 39.833,
+     "end": 40.114
+    },
+    {
+     "text": "together",
+     "start": 40.114,
+     "end": 40.863
+    },
+    {
+     "text": "in",
+     "start": 40.863,
+     "end": 41.05
+    },
+    {
+     "text": "over",
+     "start": 41.05,
+     "end": 41.425
+    },
+    {
+     "text": "915",
+     "start": 41.425,
+     "end": 41.706
+    },
+    {
+     "text": "million",
+     "start": 41.706,
+     "end": 42.361
+    },
+    {
+     "text": "ways.",
+     "start": 42.361,
+     "end": 43.017
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "say": "What was your first LEGO set?",
+   "start": 43.317,
+   "end": 45.789,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "What",
+     "start": 43.317,
+     "end": 43.697
+    },
+    {
+     "text": "was",
+     "start": 43.697,
+     "end": 43.982
+    },
+    {
+     "text": "your",
+     "start": 43.982,
+     "end": 44.363
+    },
+    {
+     "text": "first",
+     "start": 44.363,
+     "end": 44.838
+    },
+    {
+     "text": "LEGO",
+     "start": 44.838,
+     "end": 45.218
+    },
+    {
+     "text": "set?",
+     "start": 45.218,
+     "end": 45.789
+    }
+   ]
+  }
+ ]
+}
