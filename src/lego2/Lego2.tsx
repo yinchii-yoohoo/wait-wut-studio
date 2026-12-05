@@ -182,7 +182,7 @@ const bonusBricks = (t: number, b: B) => {
   });
 };
 
-const Room: React.FC<{ t: number; b: B }> = ({ t, b }) => {
+export const Room: React.FC<{ t: number; b: B }> = ({ t, b }) => {
   const floor = useMemo(() => {
     const tx = woodTexture("#E9D5B3", "#CDB28B", 6);
     tx.repeat.set(5, 5);
