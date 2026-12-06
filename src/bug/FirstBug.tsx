@@ -85,7 +85,7 @@ const woodTex = (base: string, line: string, n: number) =>
   });
 
 // moth shape used in 2D (SVG) and on canvas
-const mothSvg = (flap: number, col = "#8C7A5B", line = "#4A3F2E") => (
+export const mothSvg = (flap: number, col = "#8C7A5B", line = "#4A3F2E") => (
   <g>
     <path d={`M 0 0 C -30 ${-36 * flap} -78 ${-40 * flap} -86 ${-8 * flap} C -80 ${14 * flap} -40 ${18 * flap} 0 6 Z`} fill={col} stroke={line} strokeWidth={3} />
     <path d={`M 0 0 C 30 ${-36 * flap} 78 ${-40 * flap} 86 ${-8 * flap} C 80 ${14 * flap} 40 ${18 * flap} 0 6 Z`} fill={col} stroke={line} strokeWidth={3} />
@@ -257,7 +257,7 @@ const PANEL_F = 2; // index of "panel F" (the moth's panel)
 const panelX = (i: number) => (i - (PANELS - 1) / 2) * (PANEL_W + 0.04);
 const RELAY_ROWS = 22, RELAY_COLS = 10;
 const relayLocal = (r: number, c: number) => V(-0.3 + c * (0.6 / (RELAY_COLS - 1)), 0.45 + r * (1.35 / (RELAY_ROWS - 1)), 0.21);
-const RELAY_HERO = (() => {
+export const RELAY_HERO = (() => {
   const p = relayLocal(12, 6);
   return V(panelX(PANEL_F) + p.x, p.y, -1.5 + p.z);
 })();
@@ -330,7 +330,7 @@ const Moth3D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) => {
     </mesh>
   );
 };
-const Lab: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) => {
+export const Lab: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) => {
   const floor = useMemo(() => {
     const x = woodTex("#D9BE96", "#B99B72", 8);
     x.wrapS = x.wrapT = THREE.RepeatWrapping;
@@ -751,7 +751,7 @@ export const FirstBug: React.FC<ExplainerProps> = (props) => {
     const w = worldAt(t, b, tl);
     return w === "desk" ? dPose(t) : w === "lab" ? lPose(t) : gPose(t);
   };
-  const edison = word(tl, "joke", "edison", b.joke + 3.6);
+  const edison = word(tl, "joke", "thomas", b.joke + 3.0);
   const labels: PinnedLabel[] = [
     { from: b.rewind + 1.4, to: cuts(b, tl).toRelay - 0.7, text: "Panel F", at: () => RELAY_HERO.clone().add(V(0.12, -0.2, 0.02)) },
     { from: b.log + 0.6, to: b.joke - 0.1, text: "the moth", at: () => MOTH_ON_PAGE.clone().add(V(0.02, 0.002, -0.02)), accent: true },
@@ -761,13 +761,13 @@ export const FirstBug: React.FC<ExplainerProps> = (props) => {
       {...props}
       scene={<Scene b={b} tl={tl} />}
       pose={main}
-      hook={["Was the first computer", "bug a [real bug?]"]}
+      hook={["Why do we call", "computer glitches [bugs?]"]}
       question={["Weirdest bug", "you've ever hit?"]}
       labels={labels}
       extras={(t) => (
         <>
           <FactCard t={t} from={b.rewind + 0.6} to={b.relay - 0.1} big="1947" small="Harvard Mark II" top={1190} />
-          <Credit t={t} from={edison - 0.3} to={b.hopper - 0.1} name="Thomas Edison" role="inventor" chip="said 'bug' · 1870s" />
+          <Credit t={t} from={edison - 0.3} to={b.hopper - 0.1} name="Thomas Edison" role="inventor" chip="wrote 'bugs' · 1878" />
           <Credit t={t} from={b.hopper + 0.2} to={b.museum - 0.1} name="Grace Hopper" role="computer scientist" chip="Mark II team · 1947" />
           <FactCard t={t} from={b.museum + 1.2} to={b.outro + 0.2} big="Smithsonian" small="the moth is still in the logbook" top={1190} bigSize={110} />
         </>
