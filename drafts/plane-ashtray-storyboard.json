@@ -1,0 +1,60 @@
+{
+ "composition": "Ashtray",
+ "title": "Plane ashtrays · storyboard v1 (plane-window-v3 pattern)",
+ "tiles": [
+  {
+   "frame": 60,
+   "beat": "1 · Hook (0-5 s)",
+   "see": "Our airliner cruising through the clouds.",
+   "line": "Smoking is banned on planes. So why do they still have ashtrays?"
+  },
+  {
+   "frame": 205,
+   "beat": "2 · Into the cabin",
+   "see": "Zoom into a rear window and dolly through: down the aisle to the toilet door.",
+   "line": "Next flight, walk to the back and look at the toilet door."
+  },
+  {
+   "frame": 370,
+   "beat": "3 · The sign",
+   "see": "Close on the door: the no-smoking sign.",
+   "line": "Right there on the door: a no-smoking sign..."
+  },
+  {
+   "frame": 425,
+   "beat": "4 · The ashtray",
+   "see": "The little steel ashtray flips open, ringed in orange.",
+   "line": "...and an ashtray. On a plane where nobody's allowed to smoke."
+  },
+  {
+   "frame": 565,
+   "beat": "5 · \"Wait… Wut?!\"",
+   "see": "Sting over the ashtray, then dolly through into blueprint mode.",
+   "line": "Wait... what?!"
+  },
+  {
+   "frame": 760,
+   "beat": "6 · The rule",
+   "see": "Hologram door, ashtray in orange, the rule card (14 CFR 25.853(g)).",
+   "line": "It's the law! US rules say every airliner toilet needs an ashtray by the door. Even when smoking is banned everywhere else."
+  },
+  {
+   "frame": 1100,
+   "beat": "7 · Why (2D in code)",
+   "see": "A sneaked cigarette falls into the bin: paper towels catch fire, red cross.",
+   "line": "Because someone might still sneak a cigarette. Tossed in the bin, it could set the paper towels on fire."
+  },
+  {
+   "frame": 1225,
+   "beat": "8 · Safe place",
+   "see": "The cigarette arcs into the ashtray instead: \"✓ safe place\".",
+   "line": "The ashtray gives it a safe place to go out."
+  },
+  {
+   "frame": 1300,
+   "beat": "9 · 1990 + end",
+   "see": "Back in the cabin, fact card 1990, then out of the window and the orange end card.",
+   "line": "Most US flights went smoke-free back in 1990. Have you ever spotted one?"
+  }
+ ]
+}

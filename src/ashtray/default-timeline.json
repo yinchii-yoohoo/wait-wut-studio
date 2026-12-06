@@ -1,0 +1,705 @@
+{
+ "seconds": 52.66,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Smoking is banned on planes. So why do they still have ashtrays?",
+   "start": 0.2,
+   "end": 4.894,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Smoking",
+     "start": 0.2,
+     "end": 0.777
+    },
+    {
+     "text": "is",
+     "start": 0.777,
+     "end": 0.941
+    },
+    {
+     "text": "banned",
+     "start": 0.941,
+     "end": 1.435
+    },
+    {
+     "text": "on",
+     "start": 1.435,
+     "end": 1.6
+    },
+    {
+     "text": "planes.",
+     "start": 1.6,
+     "end": 2.341
+    },
+    {
+     "text": "So",
+     "start": 2.341,
+     "end": 2.506
+    },
+    {
+     "text": "why",
+     "start": 2.506,
+     "end": 2.753
+    },
+    {
+     "text": "do",
+     "start": 2.753,
+     "end": 2.918
+    },
+    {
+     "text": "they",
+     "start": 2.918,
+     "end": 3.247
+    },
+    {
+     "text": "still",
+     "start": 3.247,
+     "end": 3.659
+    },
+    {
+     "text": "have",
+     "start": 3.659,
+     "end": 3.988
+    },
+    {
+     "text": "ashtrays?",
+     "start": 3.988,
+     "end": 4.894
+    }
+   ]
+  },
+  {
+   "id": "door",
+   "say": "Next flight, walk to the back and look at the toilet door.",
+   "start": 5.194,
+   "end": 9.889,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "back",
+    "toilet",
+    "door."
+   ],
+   "words": [
+    {
+     "text": "Next",
+     "start": 5.194,
+     "end": 5.563
+    },
+    {
+     "text": "flight,",
+     "start": 5.563,
+     "end": 6.391
+    },
+    {
+     "text": "walk",
+     "start": 6.391,
+     "end": 6.759
+    },
+    {
+     "text": "to",
+     "start": 6.759,
+     "end": 6.943
+    },
+    {
+     "text": "the",
+     "start": 6.943,
+     "end": 7.219
+    },
+    {
+     "text": "back",
+     "start": 7.219,
+     "end": 7.588
+    },
+    {
+     "text": "and",
+     "start": 7.588,
+     "end": 7.864
+    },
+    {
+     "text": "look",
+     "start": 7.864,
+     "end": 8.232
+    },
+    {
+     "text": "at",
+     "start": 8.232,
+     "end": 8.416
+    },
+    {
+     "text": "the",
+     "start": 8.416,
+     "end": 8.692
+    },
+    {
+     "text": "toilet",
+     "start": 8.692,
+     "end": 9.245
+    },
+    {
+     "text": "door.",
+     "start": 9.245,
+     "end": 9.889
+    }
+   ]
+  },
+  {
+   "id": "tiny",
+   "say": "Right there on the door: a no-smoking sign, and an ashtray.",
+   "start": 10.189,
+   "end": 14.513,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "no-smoking",
+    "ashtray."
+   ],
+   "words": [
+    {
+     "text": "Right",
+     "start": 10.189,
+     "end": 10.605
+    },
+    {
+     "text": "there",
+     "start": 10.605,
+     "end": 11.02
+    },
+    {
+     "text": "on",
+     "start": 11.02,
+     "end": 11.187
+    },
+    {
+     "text": "the",
+     "start": 11.187,
+     "end": 11.436
+    },
+    {
+     "text": "door:",
+     "start": 11.436,
+     "end": 11.769
+    },
+    {
+     "text": "a",
+     "start": 11.769,
+     "end": 11.935
+    },
+    {
+     "text": "no-smoking",
+     "start": 11.935,
+     "end": 12.684
+    },
+    {
+     "text": "sign,",
+     "start": 12.684,
+     "end": 13.266
+    },
+    {
+     "text": "and",
+     "start": 13.266,
+     "end": 13.515
+    },
+    {
+     "text": "an",
+     "start": 13.515,
+     "end": 13.681
+    },
+    {
+     "text": "ashtray.",
+     "start": 13.681,
+     "end": 14.513
+    }
+   ]
+  },
+  {
+   "id": "tease",
+   "say": "On a plane where nobody's allowed to smoke.",
+   "start": 14.813,
+   "end": 18.026,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "nobody's"
+   ],
+   "words": [
+    {
+     "text": "On",
+     "start": 14.813,
+     "end": 14.978
+    },
+    {
+     "text": "a",
+     "start": 14.978,
+     "end": 15.142
+    },
+    {
+     "text": "plane",
+     "start": 15.142,
+     "end": 15.554
+    },
+    {
+     "text": "where",
+     "start": 15.554,
+     "end": 15.966
+    },
+    {
+     "text": "nobody's",
+     "start": 15.966,
+     "end": 16.625
+    },
+    {
+     "text": "allowed",
+     "start": 16.625,
+     "end": 17.202
+    },
+    {
+     "text": "to",
+     "start": 17.202,
+     "end": 17.367
+    },
+    {
+     "text": "smoke.",
+     "start": 17.367,
+     "end": 18.026
+    }
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "Wait... what?!",
+   "start": 18.526,
+   "end": 19.517,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Wait...",
+     "start": 18.526,
+     "end": 19.021
+    },
+    {
+     "text": "what?!",
+     "start": 19.021,
+     "end": 19.517
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "say": "It's the law! US rules say every airliner toilet needs an ashtray by the door.",
+   "start": 20.017,
+   "end": 25.822,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "law!",
+    "ashtray"
+   ],
+   "words": [
+    {
+     "text": "It's",
+     "start": 20.017,
+     "end": 20.358
+    },
+    {
+     "text": "the",
+     "start": 20.358,
+     "end": 20.614
+    },
+    {
+     "text": "law!",
+     "start": 20.614,
+     "end": 21.127
+    },
+    {
+     "text": "US",
+     "start": 21.127,
+     "end": 21.297
+    },
+    {
+     "text": "rules",
+     "start": 21.297,
+     "end": 21.724
+    },
+    {
+     "text": "say",
+     "start": 21.724,
+     "end": 21.98
+    },
+    {
+     "text": "every",
+     "start": 21.98,
+     "end": 22.407
+    },
+    {
+     "text": "airliner",
+     "start": 22.407,
+     "end": 23.09
+    },
+    {
+     "text": "toilet",
+     "start": 23.09,
+     "end": 23.602
+    },
+    {
+     "text": "needs",
+     "start": 23.602,
+     "end": 24.029
+    },
+    {
+     "text": "an",
+     "start": 24.029,
+     "end": 24.2
+    },
+    {
+     "text": "ashtray",
+     "start": 24.2,
+     "end": 24.798
+    },
+    {
+     "text": "by",
+     "start": 24.798,
+     "end": 24.968
+    },
+    {
+     "text": "the",
+     "start": 24.968,
+     "end": 25.225
+    },
+    {
+     "text": "door.",
+     "start": 25.225,
+     "end": 25.822
+    }
+   ]
+  },
+  {
+   "id": "even",
+   "say": "Even when smoking is banned everywhere else on board.",
+   "start": 26.122,
+   "end": 29.706,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "banned",
+    "everywhere"
+   ],
+   "words": [
+    {
+     "text": "Even",
+     "start": 26.122,
+     "end": 26.427
+    },
+    {
+     "text": "when",
+     "start": 26.427,
+     "end": 26.732
+    },
+    {
+     "text": "smoking",
+     "start": 26.732,
+     "end": 27.266
+    },
+    {
+     "text": "is",
+     "start": 27.266,
+     "end": 27.418
+    },
+    {
+     "text": "banned",
+     "start": 27.418,
+     "end": 27.876
+    },
+    {
+     "text": "everywhere",
+     "start": 27.876,
+     "end": 28.638
+    },
+    {
+     "text": "else",
+     "start": 28.638,
+     "end": 28.943
+    },
+    {
+     "text": "on",
+     "start": 28.943,
+     "end": 29.096
+    },
+    {
+     "text": "board.",
+     "start": 29.096,
+     "end": 29.706
+    }
+   ]
+  },
+  {
+   "id": "reason",
+   "say": "Because someone might still sneak a cigarette. Tossed in the bin, it could set the paper towels on fire.",
+   "start": 30.006,
+   "end": 37.293,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "sneak",
+    "fire."
+   ],
+   "words": [
+    {
+     "text": "Because",
+     "start": 30.006,
+     "end": 30.554
+    },
+    {
+     "text": "someone",
+     "start": 30.554,
+     "end": 31.103
+    },
+    {
+     "text": "might",
+     "start": 31.103,
+     "end": 31.494
+    },
+    {
+     "text": "still",
+     "start": 31.494,
+     "end": 31.886
+    },
+    {
+     "text": "sneak",
+     "start": 31.886,
+     "end": 32.278
+    },
+    {
+     "text": "a",
+     "start": 32.278,
+     "end": 32.435
+    },
+    {
+     "text": "cigarette.",
+     "start": 32.435,
+     "end": 33.375
+    },
+    {
+     "text": "Tossed",
+     "start": 33.375,
+     "end": 33.845
+    },
+    {
+     "text": "in",
+     "start": 33.845,
+     "end": 34.002
+    },
+    {
+     "text": "the",
+     "start": 34.002,
+     "end": 34.237
+    },
+    {
+     "text": "bin,",
+     "start": 34.237,
+     "end": 34.707
+    },
+    {
+     "text": "it",
+     "start": 34.707,
+     "end": 34.864
+    },
+    {
+     "text": "could",
+     "start": 34.864,
+     "end": 35.255
+    },
+    {
+     "text": "set",
+     "start": 35.255,
+     "end": 35.49
+    },
+    {
+     "text": "the",
+     "start": 35.49,
+     "end": 35.725
+    },
+    {
+     "text": "paper",
+     "start": 35.725,
+     "end": 36.117
+    },
+    {
+     "text": "towels",
+     "start": 36.117,
+     "end": 36.587
+    },
+    {
+     "text": "on",
+     "start": 36.587,
+     "end": 36.744
+    },
+    {
+     "text": "fire.",
+     "start": 36.744,
+     "end": 37.293
+    }
+   ]
+  },
+  {
+   "id": "safe",
+   "say": "The ashtray gives it a safe place to go out.",
+   "start": 37.593,
+   "end": 41.546,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "safe",
+    "place"
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 37.593,
+     "end": 37.905
+    },
+    {
+     "text": "ashtray",
+     "start": 37.905,
+     "end": 38.633
+    },
+    {
+     "text": "gives",
+     "start": 38.633,
+     "end": 39.153
+    },
+    {
+     "text": "it",
+     "start": 39.153,
+     "end": 39.361
+    },
+    {
+     "text": "a",
+     "start": 39.361,
+     "end": 39.569
+    },
+    {
+     "text": "safe",
+     "start": 39.569,
+     "end": 39.986
+    },
+    {
+     "text": "place",
+     "start": 39.986,
+     "end": 40.506
+    },
+    {
+     "text": "to",
+     "start": 40.506,
+     "end": 40.714
+    },
+    {
+     "text": "go",
+     "start": 40.714,
+     "end": 40.922
+    },
+    {
+     "text": "out.",
+     "start": 40.922,
+     "end": 41.546
+    }
+   ]
+  },
+  {
+   "id": "history",
+   "say": "Most US flights went smoke-free back in 1990.",
+   "start": 41.846,
+   "end": 45.059,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "smoke-free",
+    "1990."
+   ],
+   "words": [
+    {
+     "text": "Most",
+     "start": 41.846,
+     "end": 42.176
+    },
+    {
+     "text": "US",
+     "start": 42.176,
+     "end": 42.341
+    },
+    {
+     "text": "flights",
+     "start": 42.341,
+     "end": 42.917
+    },
+    {
+     "text": "went",
+     "start": 42.917,
+     "end": 43.247
+    },
+    {
+     "text": "smoke-free",
+     "start": 43.247,
+     "end": 43.988
+    },
+    {
+     "text": "back",
+     "start": 43.988,
+     "end": 44.318
+    },
+    {
+     "text": "in",
+     "start": 44.318,
+     "end": 44.483
+    },
+    {
+     "text": "1990.",
+     "start": 44.483,
+     "end": 45.059
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "say": "Have you ever spotted one?",
+   "start": 45.359,
+   "end": 47.461,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Have",
+     "start": 45.359,
+     "end": 45.71
+    },
+    {
+     "text": "you",
+     "start": 45.71,
+     "end": 45.972
+    },
+    {
+     "text": "ever",
+     "start": 45.972,
+     "end": 46.323
+    },
+    {
+     "text": "spotted",
+     "start": 46.323,
+     "end": 46.936
+    },
+    {
+     "text": "one?",
+     "start": 46.936,
+     "end": 47.461
+    }
+   ]
+  }
+ ]
+}

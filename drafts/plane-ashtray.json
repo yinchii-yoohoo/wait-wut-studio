@@ -1,0 +1,138 @@
+{
+ "id": "plane-ashtray",
+ "composition": "Ashtray",
+ "cover": "AshtrayCover",
+ "voice": "af_heart",
+ "speed": 1.05,
+ "gap": 0.3,
+ "music": {
+  "seed": 71,
+  "drop": {
+   "beat": "sting"
+  },
+  "volume": 0.35,
+  "style": "soft"
+ },
+ "sfx": {
+  "hits": [
+   {
+    "beat": "sting"
+   },
+   {
+    "beat": "sting",
+    "offset": 0.9
+   },
+   {
+    "beat": "rule"
+   },
+   {
+    "beat": "safe"
+   },
+   {
+    "beat": "history"
+   },
+   {
+    "beat": "outro"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Smoking is banned on planes. So why do they still have ashtrays?",
+   "captions": false
+  },
+  {
+   "id": "door",
+   "say": "Next flight, walk to the back and look at the toilet door.",
+   "pos": "top",
+   "emph": [
+    "back",
+    "toilet",
+    "door."
+   ]
+  },
+  {
+   "id": "tiny",
+   "say": "Right there on the door: a no-smoking sign, and an ashtray.",
+   "pos": "top",
+   "emph": [
+    "no-smoking",
+    "ashtray."
+   ]
+  },
+  {
+   "id": "tease",
+   "say": "On a plane where nobody's allowed to smoke.",
+   "pos": "top",
+   "emph": [
+    "nobody's"
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "Wait... what?!",
+   "pre": 0.2,
+   "gap": 0.5,
+   "captions": false,
+   "pitchAfterPause": 2,
+   "tailGain": 1
+  },
+  {
+   "id": "rule",
+   "say": "It's the law! US rules say every airliner toilet needs an ashtray by the door.",
+   "pos": "top",
+   "emph": [
+    "law!",
+    "ashtray"
+   ]
+  },
+  {
+   "id": "even",
+   "say": "Even when smoking is banned everywhere else on board.",
+   "pos": "top",
+   "emph": [
+    "banned",
+    "everywhere"
+   ]
+  },
+  {
+   "id": "reason",
+   "say": "Because someone might still sneak a cigarette. Tossed in the bin, it could set the paper towels on fire.",
+   "pos": "top",
+   "emph": [
+    "sneak",
+    "fire."
+   ]
+  },
+  {
+   "id": "safe",
+   "say": "The ashtray gives it a safe place to go out.",
+   "pos": "top",
+   "emph": [
+    "safe",
+    "place"
+   ]
+  },
+  {
+   "id": "history",
+   "say": "Most US flights went smoke-free back in 1990.",
+   "pos": "top",
+   "emph": [
+    "smoke-free",
+    "1990."
+   ]
+  },
+  {
+   "id": "outro",
+   "say": "Have you ever spotted one?",
+   "captions": false
+  }
+ ],
+ "sources": [
+  "14 CFR 25.853(g) (Cornell LII): lavatories must have self-contained, removable ashtrays on or near the entry side of each lavatory door, regardless of whether smoking is allowed elsewhere: https://www.law.cornell.edu/cfr/text/14/25.853",
+  "eCFR, 14 CFR 25.853 (same rule, official text): https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25/subpart-D/subject-group-ECFR1e1f52030ba4797/section-25.853",
+  "14 CFR 25.791(d) (Cornell LII): 'No Smoking' or 'No Smoking in Lavatory' placards on or next to each side of the lavatory entry door: https://www.law.cornell.edu/cfr/text/14/25.791",
+  "CNN Money, 'Why do planes still have ashtrays?' (2017): the rule; a sneaked cigarette tossed in the trash could start a fire; US domestic flights smoke-free from 25 Feb 1990 except a few flights over six hours: https://money.cnn.com/2017/03/09/news/airplane-ashtrays/"
+ ]
+}
