@@ -5,6 +5,8 @@ import { Lego2 } from "./lego2/Lego2";
 import { Lego2Cover } from "./lego2/Cover";
 import { Ashtray } from "./ashtray/Ashtray";
 import ashtrayTimeline from "./ashtray/default-timeline.json";
+import { FirstBug } from "./bug/FirstBug";
+import bugTimeline from "./bug/default-timeline.json";
 import lego2Timeline from "./lego2/default-timeline.json";
 import { FuelArrow2 } from "./fuel2/FuelArrow2";
 import fuel2Timeline from "./fuel2/default-timeline.json";
@@ -68,6 +70,16 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         calculateMetadata={metadataFromTimeline}
         defaultProps={{ timeline: ashtrayTimeline as Timeline, music: null, musicVolume: 0.3, sfx: null, voice: null } satisfies ExplainerProps}
+      />
+      <Composition
+        id="FirstBug"
+        component={FirstBug}
+        durationInFrames={1200}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={metadataFromTimeline}
+        defaultProps={{ timeline: bugTimeline as Timeline, music: null, musicVolume: 0.3, sfx: null, voice: null } satisfies ExplainerProps}
       />
       <Still id="PlaneWindowCover" component={PlaneWindowCover} width={1080} height={1920} />
       <Still id="FuelArrowCover" component={FuelArrowCover} width={1080} height={1920} />

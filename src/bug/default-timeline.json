@@ -1,0 +1,759 @@
+{
+ "seconds": 56.17,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Was the first computer bug... a real bug?",
+   "start": 0.2,
+   "end": 3.413,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Was",
+     "start": 0.2,
+     "end": 0.461
+    },
+    {
+     "text": "the",
+     "start": 0.461,
+     "end": 0.721
+    },
+    {
+     "text": "first",
+     "start": 0.721,
+     "end": 1.155
+    },
+    {
+     "text": "computer",
+     "start": 1.155,
+     "end": 1.85
+    },
+    {
+     "text": "bug...",
+     "start": 1.85,
+     "end": 2.371
+    },
+    {
+     "text": "a",
+     "start": 2.371,
+     "end": 2.545
+    },
+    {
+     "text": "real",
+     "start": 2.545,
+     "end": 2.892
+    },
+    {
+     "text": "bug?",
+     "start": 2.892,
+     "end": 3.413
+    }
+   ]
+  },
+  {
+   "id": "crash",
+   "say": "When an app crashes, we say it has a bug.",
+   "start": 3.713,
+   "end": 7.667,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "crashes,",
+    "bug."
+   ],
+   "words": [
+    {
+     "text": "When",
+     "start": 3.713,
+     "end": 4.14
+    },
+    {
+     "text": "an",
+     "start": 4.14,
+     "end": 4.354
+    },
+    {
+     "text": "app",
+     "start": 4.354,
+     "end": 4.675
+    },
+    {
+     "text": "crashes,",
+     "start": 4.675,
+     "end": 5.743
+    },
+    {
+     "text": "we",
+     "start": 5.743,
+     "end": 5.957
+    },
+    {
+     "text": "say",
+     "start": 5.957,
+     "end": 6.278
+    },
+    {
+     "text": "it",
+     "start": 6.278,
+     "end": 6.491
+    },
+    {
+     "text": "has",
+     "start": 6.491,
+     "end": 6.812
+    },
+    {
+     "text": "a",
+     "start": 6.812,
+     "end": 7.026
+    },
+    {
+     "text": "bug.",
+     "start": 7.026,
+     "end": 7.667
+    }
+   ]
+  },
+  {
+   "id": "tease",
+   "say": "But the very first one had wings.",
+   "start": 7.967,
+   "end": 10.809,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "wings."
+   ],
+   "words": [
+    {
+     "text": "But",
+     "start": 7.967,
+     "end": 8.261
+    },
+    {
+     "text": "the",
+     "start": 8.261,
+     "end": 8.555
+    },
+    {
+     "text": "very",
+     "start": 8.555,
+     "end": 8.947
+    },
+    {
+     "text": "first",
+     "start": 8.947,
+     "end": 9.437
+    },
+    {
+     "text": "one",
+     "start": 9.437,
+     "end": 9.731
+    },
+    {
+     "text": "had",
+     "start": 9.731,
+     "end": 10.025
+    },
+    {
+     "text": "wings.",
+     "start": 10.025,
+     "end": 10.809
+    }
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "Wait... what?!",
+   "start": 11.309,
+   "end": 12.3,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Wait...",
+     "start": 11.309,
+     "end": 11.805
+    },
+    {
+     "text": "what?!",
+     "start": 11.805,
+     "end": 12.3
+    }
+   ]
+  },
+  {
+   "id": "rewind",
+   "say": "1947, Harvard. The Mark II computer filled a whole room.",
+   "start": 12.8,
+   "end": 16.754,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "1947,",
+    "Mark",
+    "II"
+   ],
+   "words": [
+    {
+     "text": "1947,",
+     "start": 12.8,
+     "end": 13.313
+    },
+    {
+     "text": "Harvard.",
+     "start": 13.313,
+     "end": 14.045
+    },
+    {
+     "text": "The",
+     "start": 14.045,
+     "end": 14.264
+    },
+    {
+     "text": "Mark",
+     "start": 14.264,
+     "end": 14.557
+    },
+    {
+     "text": "II",
+     "start": 14.557,
+     "end": 14.704
+    },
+    {
+     "text": "computer",
+     "start": 14.704,
+     "end": 15.289
+    },
+    {
+     "text": "filled",
+     "start": 15.289,
+     "end": 15.729
+    },
+    {
+     "text": "a",
+     "start": 15.729,
+     "end": 15.875
+    },
+    {
+     "text": "whole",
+     "start": 15.875,
+     "end": 16.241
+    },
+    {
+     "text": "room.",
+     "start": 16.241,
+     "end": 16.754
+    }
+   ]
+  },
+  {
+   "id": "relay",
+   "say": "Inside, rows of little switches called relays clicked on and off.",
+   "start": 17.054,
+   "end": 21.378,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "relays"
+   ],
+   "words": [
+    {
+     "text": "Inside,",
+     "start": 17.054,
+     "end": 17.713
+    },
+    {
+     "text": "rows",
+     "start": 17.713,
+     "end": 18.006
+    },
+    {
+     "text": "of",
+     "start": 18.006,
+     "end": 18.153
+    },
+    {
+     "text": "little",
+     "start": 18.153,
+     "end": 18.593
+    },
+    {
+     "text": "switches",
+     "start": 18.593,
+     "end": 19.179
+    },
+    {
+     "text": "called",
+     "start": 19.179,
+     "end": 19.619
+    },
+    {
+     "text": "relays",
+     "start": 19.619,
+     "end": 20.059
+    },
+    {
+     "text": "clicked",
+     "start": 20.059,
+     "end": 20.572
+    },
+    {
+     "text": "on",
+     "start": 20.572,
+     "end": 20.718
+    },
+    {
+     "text": "and",
+     "start": 20.718,
+     "end": 20.938
+    },
+    {
+     "text": "off.",
+     "start": 20.938,
+     "end": 21.378
+    }
+   ]
+  },
+  {
+   "id": "moth",
+   "say": "One day a relay failed. Stuck between its contacts was a moth!",
+   "start": 21.678,
+   "end": 26.372,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "failed.",
+    "moth!"
+   ],
+   "words": [
+    {
+     "text": "One",
+     "start": 21.678,
+     "end": 21.925
+    },
+    {
+     "text": "day",
+     "start": 21.925,
+     "end": 22.172
+    },
+    {
+     "text": "a",
+     "start": 22.172,
+     "end": 22.337
+    },
+    {
+     "text": "relay",
+     "start": 22.337,
+     "end": 22.748
+    },
+    {
+     "text": "failed.",
+     "start": 22.748,
+     "end": 23.49
+    },
+    {
+     "text": "Stuck",
+     "start": 23.49,
+     "end": 23.901
+    },
+    {
+     "text": "between",
+     "start": 23.901,
+     "end": 24.478
+    },
+    {
+     "text": "its",
+     "start": 24.478,
+     "end": 24.725
+    },
+    {
+     "text": "contacts",
+     "start": 24.725,
+     "end": 25.384
+    },
+    {
+     "text": "was",
+     "start": 25.384,
+     "end": 25.631
+    },
+    {
+     "text": "a",
+     "start": 25.631,
+     "end": 25.796
+    },
+    {
+     "text": "moth!",
+     "start": 25.796,
+     "end": 26.372
+    }
+   ]
+  },
+  {
+   "id": "log",
+   "say": "The team taped it into the logbook: first actual case of bug being found.",
+   "start": 26.672,
+   "end": 32.107,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "taped",
+    "bug"
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 26.672,
+     "end": 26.94
+    },
+    {
+     "text": "team",
+     "start": 26.94,
+     "end": 27.296
+    },
+    {
+     "text": "taped",
+     "start": 27.296,
+     "end": 27.741
+    },
+    {
+     "text": "it",
+     "start": 27.741,
+     "end": 27.92
+    },
+    {
+     "text": "into",
+     "start": 27.92,
+     "end": 28.276
+    },
+    {
+     "text": "the",
+     "start": 28.276,
+     "end": 28.543
+    },
+    {
+     "text": "logbook:",
+     "start": 28.543,
+     "end": 29.167
+    },
+    {
+     "text": "first",
+     "start": 29.167,
+     "end": 29.613
+    },
+    {
+     "text": "actual",
+     "start": 29.613,
+     "end": 30.147
+    },
+    {
+     "text": "case",
+     "start": 30.147,
+     "end": 30.504
+    },
+    {
+     "text": "of",
+     "start": 30.504,
+     "end": 30.682
+    },
+    {
+     "text": "bug",
+     "start": 30.682,
+     "end": 30.949
+    },
+    {
+     "text": "being",
+     "start": 30.949,
+     "end": 31.395
+    },
+    {
+     "text": "found.",
+     "start": 31.395,
+     "end": 32.107
+    }
+   ]
+  },
+  {
+   "id": "joke",
+   "say": "It was a joke. Engineers had called glitches bugs since Thomas Edison, in the 1870s.",
+   "start": 32.407,
+   "end": 38.213,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "joke.",
+    "Edison,"
+   ],
+   "words": [
+    {
+     "text": "It",
+     "start": 32.407,
+     "end": 32.558
+    },
+    {
+     "text": "was",
+     "start": 32.558,
+     "end": 32.784
+    },
+    {
+     "text": "a",
+     "start": 32.784,
+     "end": 32.935
+    },
+    {
+     "text": "joke.",
+     "start": 32.935,
+     "end": 33.463
+    },
+    {
+     "text": "Engineers",
+     "start": 33.463,
+     "end": 34.142
+    },
+    {
+     "text": "had",
+     "start": 34.142,
+     "end": 34.368
+    },
+    {
+     "text": "called",
+     "start": 34.368,
+     "end": 34.82
+    },
+    {
+     "text": "glitches",
+     "start": 34.82,
+     "end": 35.423
+    },
+    {
+     "text": "bugs",
+     "start": 35.423,
+     "end": 35.725
+    },
+    {
+     "text": "since",
+     "start": 35.725,
+     "end": 36.102
+    },
+    {
+     "text": "Thomas",
+     "start": 36.102,
+     "end": 36.554
+    },
+    {
+     "text": "Edison,",
+     "start": 36.554,
+     "end": 37.233
+    },
+    {
+     "text": "in",
+     "start": 37.233,
+     "end": 37.384
+    },
+    {
+     "text": "the",
+     "start": 37.384,
+     "end": 37.61
+    },
+    {
+     "text": "1870s.",
+     "start": 37.61,
+     "end": 38.213
+    }
+   ]
+  },
+  {
+   "id": "hopper",
+   "say": "Grace Hopper was on that team, and she made the story famous.",
+   "start": 38.513,
+   "end": 43.207,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "Grace",
+    "Hopper",
+    "famous."
+   ],
+   "words": [
+    {
+     "text": "Grace",
+     "start": 38.513,
+     "end": 38.948
+    },
+    {
+     "text": "Hopper",
+     "start": 38.948,
+     "end": 39.469
+    },
+    {
+     "text": "was",
+     "start": 39.469,
+     "end": 39.73
+    },
+    {
+     "text": "on",
+     "start": 39.73,
+     "end": 39.904
+    },
+    {
+     "text": "that",
+     "start": 39.904,
+     "end": 40.252
+    },
+    {
+     "text": "team,",
+     "start": 40.252,
+     "end": 40.86
+    },
+    {
+     "text": "and",
+     "start": 40.86,
+     "end": 41.121
+    },
+    {
+     "text": "she",
+     "start": 41.121,
+     "end": 41.382
+    },
+    {
+     "text": "made",
+     "start": 41.382,
+     "end": 41.73
+    },
+    {
+     "text": "the",
+     "start": 41.73,
+     "end": 41.99
+    },
+    {
+     "text": "story",
+     "start": 41.99,
+     "end": 42.425
+    },
+    {
+     "text": "famous.",
+     "start": 42.425,
+     "end": 43.207
+    }
+   ]
+  },
+  {
+   "id": "museum",
+   "say": "The moth is still in that logbook, kept by the Smithsonian.",
+   "start": 43.507,
+   "end": 47.831,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "still",
+    "Smithsonian."
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 43.507,
+     "end": 43.752
+    },
+    {
+     "text": "moth",
+     "start": 43.752,
+     "end": 44.079
+    },
+    {
+     "text": "is",
+     "start": 44.079,
+     "end": 44.242
+    },
+    {
+     "text": "still",
+     "start": 44.242,
+     "end": 44.65
+    },
+    {
+     "text": "in",
+     "start": 44.65,
+     "end": 44.813
+    },
+    {
+     "text": "that",
+     "start": 44.813,
+     "end": 45.139
+    },
+    {
+     "text": "logbook,",
+     "start": 45.139,
+     "end": 45.955
+    },
+    {
+     "text": "kept",
+     "start": 45.955,
+     "end": 46.281
+    },
+    {
+     "text": "by",
+     "start": 46.281,
+     "end": 46.445
+    },
+    {
+     "text": "the",
+     "start": 46.445,
+     "end": 46.689
+    },
+    {
+     "text": "Smithsonian.",
+     "start": 46.689,
+     "end": 47.831
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "say": "What's the weirdest bug you've ever hit?",
+   "start": 48.131,
+   "end": 50.974,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "What's",
+     "start": 48.131,
+     "end": 48.605
+    },
+    {
+     "text": "the",
+     "start": 48.605,
+     "end": 48.842
+    },
+    {
+     "text": "weirdest",
+     "start": 48.842,
+     "end": 49.474
+    },
+    {
+     "text": "bug",
+     "start": 49.474,
+     "end": 49.711
+    },
+    {
+     "text": "you've",
+     "start": 49.711,
+     "end": 50.184
+    },
+    {
+     "text": "ever",
+     "start": 50.184,
+     "end": 50.5
+    },
+    {
+     "text": "hit?",
+     "start": 50.5,
+     "end": 50.974
+    }
+   ]
+  }
+ ]
+}

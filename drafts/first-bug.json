@@ -1,0 +1,148 @@
+{
+ "id": "first-bug",
+ "composition": "FirstBug",
+ "cover": "FirstBugCover",
+ "voice": "af_heart",
+ "speed": 1.05,
+ "gap": 0.3,
+ "music": {
+  "seed": 47,
+  "drop": {
+   "beat": "sting"
+  },
+  "volume": 0.35,
+  "style": "soft"
+ },
+ "sfx": {
+  "hits": [
+   {
+    "beat": "sting"
+   },
+   {
+    "beat": "sting",
+    "offset": 0.9
+   },
+   {
+    "beat": "relay",
+    "offset": 1.2
+   },
+   {
+    "beat": "moth"
+   },
+   {
+    "beat": "log"
+   },
+   {
+    "beat": "outro"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Was the first computer bug... a real bug?",
+   "captions": false
+  },
+  {
+   "id": "crash",
+   "say": "When an app crashes, we say it has a bug.",
+   "pos": "top",
+   "emph": [
+    "crashes,",
+    "bug."
+   ]
+  },
+  {
+   "id": "tease",
+   "say": "But the very first one had wings.",
+   "pos": "top",
+   "emph": [
+    "wings."
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "Wait... what?!",
+   "pre": 0.2,
+   "gap": 0.5,
+   "captions": false,
+   "pitchAfterPause": 2,
+   "tailGain": 1
+  },
+  {
+   "id": "rewind",
+   "say": "1947, Harvard. The Mark II computer filled a whole room.",
+   "pos": "top",
+   "emph": [
+    "1947,",
+    "Mark",
+    "II"
+   ]
+  },
+  {
+   "id": "relay",
+   "say": "Inside, rows of little switches called relays clicked on and off.",
+   "pos": "top",
+   "emph": [
+    "relays"
+   ]
+  },
+  {
+   "id": "moth",
+   "say": "One day a relay failed. Stuck between its contacts was a moth!",
+   "pos": "top",
+   "emph": [
+    "failed.",
+    "moth!"
+   ]
+  },
+  {
+   "id": "log",
+   "say": "The team taped it into the logbook: first actual case of bug being found.",
+   "pos": "top",
+   "emph": [
+    "taped",
+    "bug"
+   ]
+  },
+  {
+   "id": "joke",
+   "say": "It was a joke. Engineers had called glitches bugs since Thomas Edison, in the 1870s.",
+   "pos": "top",
+   "emph": [
+    "joke.",
+    "Edison,"
+   ]
+  },
+  {
+   "id": "hopper",
+   "say": "Grace Hopper was on that team, and she made the story famous.",
+   "pos": "top",
+   "emph": [
+    "Grace",
+    "Hopper",
+    "famous."
+   ]
+  },
+  {
+   "id": "museum",
+   "say": "The moth is still in that logbook, kept by the Smithsonian.",
+   "pos": "top",
+   "emph": [
+    "still",
+    "Smithsonian."
+   ]
+  },
+  {
+   "id": "outro",
+   "say": "What's the weirdest bug you've ever hit?",
+   "captions": false
+  }
+ ],
+ "sources": [
+  "Computer History Museum, This Day in History, 9 Sept 1947: moth caught between the relay contacts of the Harvard Mark II; taped into the logbook; 'First actual case of bug being found'; Grace Hopper present and made it famous; 'bug' dates back to Edison: https://www.computerhistory.org/tdih/September/9/",
+  "Smithsonian NMAH, 'Log Book With Computer Bug' (1947): moth taped into the Mark II log book, labelled 'first actual case of bug being found'; Hopper was on the team and helped popularise 'bug'; Edison talked about bugs in circuits in the 1870s; object in the Smithsonian collection: https://www.si.edu/object/log-book-computer-bug:nmah_334663",
+  "Centre for Computing History, 'First computer bug is found' (9 Sept 1947, logged at 15:45; Hopper on the team; Edison 1878 letter): https://www.computinghistory.org.uk/det/5927/First-computer-bug-is-found/",
+  "Computerworld, 'Moth in the machine: Debugging the origins of bug' (the Mark II came online in 1947; the note is engineer humour because 'bug' was already in use): https://www.computerworld.com/article/2515435/moth-in-the-machine--debugging-the-origins-of--bug-.html"
+ ]
+}

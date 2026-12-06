@@ -1,0 +1,60 @@
+{
+ "composition": "FirstBug",
+ "title": "The first computer bug · storyboard v1 (plane-window-v3 pattern)",
+ "tiles": [
+  {
+   "frame": 50,
+   "beat": "1 · Hook (0-3 s)",
+   "see": "A bright desk, a laptop.",
+   "line": "Was the first computer bug... a real bug?"
+  },
+  {
+   "frame": 200,
+   "beat": "2 · Today",
+   "see": "The app crashes: an error pop-up with a \"Report bug\" button.",
+   "line": "When an app crashes, we say it has a bug."
+  },
+  {
+   "frame": 395,
+   "beat": "3 · \"Wait… Wut?!\" + rewind",
+   "see": "After the sting the year rolls back 2026 -> 1947 over the cut.",
+   "line": "But the very first one had wings. -> \"Wait... what?!\""
+  },
+  {
+   "frame": 480,
+   "beat": "4 · Harvard, 1947",
+   "see": "The Mark II room: tall relay cabinets, blinking lamps, a moth flutters toward Panel F.",
+   "line": "1947, Harvard. The Mark II computer filled a whole room."
+  },
+  {
+   "frame": 600,
+   "beat": "5 · How a relay works (2D in code)",
+   "see": "Dolly into a relay: the coil pulls the arm, contacts touch, the lamp lights. \"click!\"",
+   "line": "Inside, rows of little switches called relays clicked on and off."
+  },
+  {
+   "frame": 770,
+   "beat": "6 · The jam",
+   "see": "The moth lands between the contacts: the arm can't close, the lamp stays off. \"moth!\"",
+   "line": "One day a relay failed. Stuck between its contacts was a moth!"
+  },
+  {
+   "frame": 930,
+   "beat": "7 · The logbook",
+   "see": "The moth taped on the page at 15:45; the note writes itself.",
+   "line": "The team taped it into the logbook: first actual case of bug being found."
+  },
+  {
+   "frame": 1110,
+   "beat": "8 · The joke + credits",
+   "see": "Pull back over the page; credit cards for Thomas Edison, then Grace Hopper.",
+   "line": "It was a joke. Engineers had called glitches bugs since Thomas Edison, in the 1870s. Grace Hopper was on that team..."
+  },
+  {
+   "frame": 1420,
+   "beat": "9 · Smithsonian + end",
+   "see": "A glass case drops over the logbook, fact card, then the orange end card.",
+   "line": "The moth is still in that logbook, kept by the Smithsonian. What's the weirdest bug you've ever hit?"
+  }
+ ]
+}
