@@ -163,7 +163,8 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
    - Send the sheet. **No render until the owner approves.**
 5. **Smoothness check (optional, for camera changes):** a local preview clip of the cuts, rendered
    with `--concurrency=1` (higher concurrency tiles frames in the cloud workspace).
-6. **Render:** move the job to `jobs/<id>.json` and push. GitHub renders the video and its cover to
+6. **Render:** move the job to `jobs/<id>.json` and push. Use `git mv` **then `git add jobs/<id>.json`** (git mv keeps the last
+   committed copy, not your latest edits), and check `git show HEAD:jobs/<id>.json` has the final lines before pushing. GitHub renders the video and its cover to
    `renders/<id>/`.
 7. **Deliver** the MP4, the cover and the post package (section 12). Note the delivery in the
    project doc `claude/video-pipeline.md`.
