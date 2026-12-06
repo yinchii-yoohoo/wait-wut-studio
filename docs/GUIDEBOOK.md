@@ -158,7 +158,7 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
 5. **Smoothness check (optional, for camera changes):** a local preview clip of the cuts, rendered
    with `--concurrency=1` (higher concurrency tiles frames in the cloud workspace).
 6. **Render:** move the job to `jobs/<id>.json` and push. Use `git mv` **then `git add jobs/<id>.json`** (git mv keeps the last
-   committed copy, not your latest edits), and check `git show HEAD:jobs/<id>.json` has the final lines before pushing. GitHub renders the video and its cover to
+   committed copy, not your latest edits), and check `git show HEAD:jobs/<id>.json` has the final lines before pushing. GitHub renders the video to
    `renders/<id>/`.
 7. **Deliver** the MP4 and the post package (section 12). Note the delivery in the
    project doc `claude/video-pipeline.md`.
@@ -178,7 +178,7 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
   - Title: the question with the keyword up front, under 60 characters, plus `#shorts`
   - Description: 2–3 sentences that use the search words, then the sources
 - **Posting setup:**
-  - the cover file and its title text
+  - which frame to use as the cover (time in seconds, usually the hook frame with the question on screen)
   - first-hour actions (pin a comment, reply to early comments)
   - suggested posting time
   - keywords for the caption
