@@ -1,17 +1,17 @@
 {
  "composition": "Ashtray",
- "title": "Plane ashtrays · storyboard v1 (plane-window-v3 pattern)",
+ "title": "Plane ashtrays · storyboard v2 (bird's-eye opening)",
  "tiles": [
   {
-   "frame": 60,
+   "frame": 40,
    "beat": "1 · Hook (0-5 s)",
-   "see": "Our airliner cruising through the clouds.",
+   "see": "Bird's-eye: our airliner from straight above, nose up the frame, over sea and clouds.",
    "line": "Smoking is banned on planes. So why do they still have ashtrays?"
   },
   {
-   "frame": 205,
+   "frame": 185,
    "beat": "2 · Into the cabin",
-   "see": "Zoom into a rear window and dolly through: down the aisle to the toilet door.",
+   "see": "The camera swings down beside the tail, zooms into a rear window and passes through into the cabin.",
    "line": "Next flight, walk to the back and look at the toilet door."
   },
   {
@@ -53,7 +53,7 @@
   {
    "frame": 1300,
    "beat": "9 · 1990 + end",
-   "see": "Back in the cabin, fact card 1990, then out of the window and the orange end card.",
+   "see": "Back in the cabin, fact card 1990, then out of the window and up to the bird's-eye as the plane flies on; orange end card.",
    "line": "Most US flights went smoke-free back in 1990. Have you ever spotted one?"
   }
  ]

@@ -40,7 +40,7 @@ const word = (tl: Timeline, id: string, w: string, fallback: number) => {
 const XF = 0.32;
 type World = "ext" | "cabin" | "holo" | "reason" | "cabin2" | "ext2";
 export const cuts = (b: B) => ({
-  toCabin: b.door + 1.7,
+  toCabin: b.door + 2.6,
   toHolo: b.sting + 0.45,
   toReason: b.reason - 0.1,
   toCabin2: b.history - 0.2,
@@ -64,15 +64,16 @@ const worldAt = (t: number, b: B): World => {
 };
 
 // ---------------- exterior: our airliner, zoom into the last cabin window ----------------
-const PLANE_ROT: [number, number, number] = [0.06, -0.55, 0.04];
+// bird's-eye opening (owner, 6 Dec: not the plane-window angle): the plane flies nose-up the tall frame
+const PLANE_ROT: [number, number, number] = [0, 0, 0];
 const WIN_R = 1.894 / M_PER_UNIT;
 const planeWorld = (local: THREE.Vector3) => local.clone().applyEuler(new THREE.Euler(...PLANE_ROT));
 const REAR_X = AIRPLANE.windowXs[AIRPLANE.windowXs.length - 1];
 const WIN = planeWorld(V(REAR_X, AIRPLANE.windowY, WIN_R));
 const WIN_N = planeWorld(V(0, 0.3, 0.95).normalize());
 const flyAway = (t: number, b: B) => {
-  const k = t >= cuts(b).toExt2 + 0.8 ? prog(t, cuts(b).toExt2 + 0.8, b.end, Easing.in(Easing.quad)) : 0;
-  return V(k * 30, k * 4, -k * 12);
+  const k = t >= cuts(b).toExt2 + 1.2 ? prog(t, cuts(b).toExt2 + 1.2, b.end, Easing.in(Easing.quad)) : 0;
+  return V(k * 26, 0, 0);
 };
 const Exterior: React.FC<{ t: number; b: B }> = ({ t, b }) => {
   const ring = prog(t, b.door + 0.2, b.door + 0.6) * (1 - prog(t, cuts(b).toCabin - 0.5, cuts(b).toCabin));
@@ -82,8 +83,13 @@ const Exterior: React.FC<{ t: number; b: B }> = ({ t, b }) => {
   return (
     <>
       <DaySky />
-      <Clouds center={V(0, -6, -12)} area={[90, 8, 40]} speed={-0.25} scale={1.4} />
-      <Clouds center={V(0, -12, 4)} area={[90, 4, 30]} speed={-0.35} scale={2.2} seed={40} count={10} />
+      {/* far below: blue sea under scattered clouds, so the bird's-eye view reads as altitude */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -45, 0]}>
+        <planeGeometry args={[700, 700]} />
+        <meshBasicMaterial color="#4C9BD6" />
+      </mesh>
+      <Clouds center={V(0, -7, 0)} area={[90, 2, 60]} speed={-0.9} scale={2.2} seed={7} count={22} />
+      <Clouds center={V(0, -14, 0)} area={[130, 3, 90]} speed={-0.6} scale={3.6} seed={40} count={30} />
       <group position={[o.x, o.y + bobY, o.z]}>
         <group rotation={PLANE_ROT}>
           <BlenderAirplane controls={{ gear: 1 }} fanSpin={t * 5} />
@@ -100,11 +106,12 @@ const Exterior: React.FC<{ t: number; b: B }> = ({ t, b }) => {
 };
 const extPose = (b: B) => {
   const c = cuts(b);
-  const keys = movesToKeys({ pos: V(9, 4.5, 32), target: V(0, 0, 0) }, [
-    { from: 0, to: 1.4, pos: V(8.4, 3.7, 29), target: V(0.5, -0.4, 0) },
-    { from: 1.4, to: b.door + 0.2, pos: V(5.5, 2.6, 22), target: V(-0.6, -0.2, 0) },
+  // straight down from above, nose to the top of the frame; then swing down beside the tail
+  const keys = movesToKeys({ pos: V(-5.5, 36, 0.01), target: V(1.2, 0, 0) }, [
+    { from: 0, to: b.door, pos: V(-4.5, 29, 0.6), target: V(0.9, 0, 0) },
+    { from: b.door, to: b.door + 1.4, pos: V(REAR_X - 1.6, 2.4, 6.8), target: V(REAR_X + 0.3, 0.2, 0), ease: Easing.inOut(Easing.cubic) },
   ]);
-  const zs = b.door + 0.2;
+  const zs = b.door + 1.4;
   const ze = c.toCabin + XF;
   const out0 = c.toExt2 - XF;
   const outEnd = c.toExt2 + 2.8;
@@ -120,7 +127,7 @@ const extPose = (b: B) => {
     // pull straight back out of the window, then the plane flies on
     const u = prog(t, out0, outEnd, Easing.bezier(0.25, 0.45, 0.3, 1));
     const w = WIN.clone().add(flyAway(t, b));
-    const endPos = V(-6, 2.5, 16), endTarget = V(2, 0, 0);
+    const endPos = V(-7, 32, 0.6), endTarget = V(3, 0, 0);
     const startPos = w.clone().add(WIN_N.clone().multiplyScalar(0.09));
     const pos = logZoom(w, startPos, endPos.distanceTo(w), endPos.clone().sub(w), u, 1.0);
     const pos2 = pos.lerp(endPos, Easing.inOut(Easing.cubic)(prog(t, out0 + 1.4, outEnd)));
