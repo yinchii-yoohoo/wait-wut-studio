@@ -1,7 +1,6 @@
 {
  "id": "plane-ashtray",
  "composition": "Ashtray",
- "cover": "AshtrayCover",
  "voice": "af_heart",
  "speed": 1.05,
  "gap": 0.3,

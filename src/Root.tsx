@@ -4,6 +4,7 @@ import { FuelArrowCover } from "./fuel2/Cover";
 import { Lego2 } from "./lego2/Lego2";
 import { Lego2Cover } from "./lego2/Cover";
 import { Ashtray } from "./ashtray/Ashtray";
+import { AshtrayCover } from "./ashtray/Cover";
 import ashtrayTimeline from "./ashtray/default-timeline.json";
 import { FirstBug } from "./bug/FirstBug";
 import { FirstBugCover } from "./bug/Cover";
@@ -86,6 +87,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="FuelArrowCover" component={FuelArrowCover} width={1080} height={1920} />
       <Still id="Lego2Cover" component={Lego2Cover} width={1080} height={1920} />
       <Still id="FirstBugCover" component={FirstBugCover} width={1080} height={1920} />
+      <Still id="AshtrayCover" component={AshtrayCover} width={1080} height={1920} />
       <Composition id="AirlinerTest" component={AirlinerTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="AirplaneTest" component={AirplaneTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="HatchbackTest" component={HatchbackTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />

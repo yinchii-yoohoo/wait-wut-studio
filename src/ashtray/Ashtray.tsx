@@ -69,13 +69,13 @@ const PLANE_ROT: [number, number, number] = [0, 0, 0];
 const WIN_R = 1.894 / M_PER_UNIT;
 const planeWorld = (local: THREE.Vector3) => local.clone().applyEuler(new THREE.Euler(...PLANE_ROT));
 const REAR_X = AIRPLANE.windowXs[AIRPLANE.windowXs.length - 1];
-const WIN = planeWorld(V(REAR_X, AIRPLANE.windowY, WIN_R));
+export const WIN = planeWorld(V(REAR_X, AIRPLANE.windowY, WIN_R));
 const WIN_N = planeWorld(V(0, 0.3, 0.95).normalize());
 const flyAway = (t: number, b: B) => {
   const k = t >= cuts(b).toExt2 + 1.2 ? prog(t, cuts(b).toExt2 + 1.2, b.end, Easing.in(Easing.quad)) : 0;
   return V(k * 26, 0, 0);
 };
-const Exterior: React.FC<{ t: number; b: B }> = ({ t, b }) => {
+export const Exterior: React.FC<{ t: number; b: B }> = ({ t, b }) => {
   const ring = prog(t, b.door + 0.2, b.door + 0.6) * (1 - prog(t, cuts(b).toCabin - 0.5, cuts(b).toCabin));
   const pulse = ((t * 1.6) % 1 + 1) % 1;
   const o = flyAway(t, b);

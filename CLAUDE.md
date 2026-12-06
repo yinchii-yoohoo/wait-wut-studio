@@ -52,11 +52,8 @@ silent follow hold. Never the dark `Studio` backdrop, `chainCamera`, or the firs
 - Ending: the voiced question, then the bright orange end card holds silently for 4 s with a pulsing
   "+ Follow / Subscribe" button, "for more" (no voice; `END_HOLD` 4.0 in `voice/tts.py`, `Outro` in `src/common/Outro.tsx`).
 - Music: subtle background music in every video (`style: soft`, volume 0.35, ducked under the voice).
-- Cover: every video gets a cover from the one template `src/common/Cover.tsx` (light 3D scene of
-  the subject, the question in big Fredoka at the top with orange key words, an orange-ringed zoom
-  bubble on the answer detail, the Wait Wut?! badge at the bottom; all inside the centre 3:4
-  crop y 240-1680). Register `<Still id="<Name>Cover">` and add `"cover": "<Name>Cover"` to the job;
-  CI writes `renders/<id>/<id>-cover.png`. Example: `src/plane2/Cover.tsx`.
+- Cover: NOT needed (owner, 6 Dec: he uses a frame of the video as the cover). Don't add a `cover` key to
+  new jobs; the post package names a good frame time instead. `src/common/Cover.tsx` stays for if he asks again.
 - Post package per video (`packages/<id>.md`): English only (no Thai post), titles, captions and
   hashtags per platform (Facebook/Instagram Reels, YouTube Shorts, TikTok) plus the posting setup.
 - Facts: only facts checked against a primary source or two independent

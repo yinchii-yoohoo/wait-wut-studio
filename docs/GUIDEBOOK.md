@@ -128,17 +128,11 @@ with slowly turning sun rays: the white Wait Wut?! lockup (navy "?!"), the quest
 The button **pulses** (heartbeat: two quick pumps every 1.1 s) with white ripple rings. The card
 **holds silently for 4.0 s** (`END_HOLD`); no voice on the follow, music keeps playing softly.
 
-## 9. Cover (every video)
+## 9. Cover
 
-Use the one template, `src/common/Cover.tsx`:
-- the subject in the light real-world scene
-- the question big at the top, with orange key words (break lines so no line holds a single word)
-- an orange-ringed zoom bubble on the detail that answers it, with a connector line
-- the navy "Wait Wut?!" badge at the bottom
-- everything inside the centre 3:4 crop (y 240–1680)
-
-Register `<Still id="<Name>Cover">` and add `"cover": "<Name>Cover"` to the job. CI writes
-`<id>-cover.png`. Example: `src/plane2/Cover.tsx`.
+**No cover image** (owner, 6 Dec): he picks a frame from the video. Don't add a `cover` key to the job.
+Instead, the post package names the best frame to use (usually the hook frame around 1 s, with the
+question on screen). The template `src/common/Cover.tsx` stays in the repo in case he asks again.
 
 ## 10. Facts
 
@@ -166,7 +160,7 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
 6. **Render:** move the job to `jobs/<id>.json` and push. Use `git mv` **then `git add jobs/<id>.json`** (git mv keeps the last
    committed copy, not your latest edits), and check `git show HEAD:jobs/<id>.json` has the final lines before pushing. GitHub renders the video and its cover to
    `renders/<id>/`.
-7. **Deliver** the MP4, the cover and the post package (section 12). Note the delivery in the
+7. **Deliver** the MP4 and the post package (section 12). Note the delivery in the
    project doc `claude/video-pipeline.md`.
 
 ## 12. Post package (`packages/<id>.md`, English only)
@@ -199,4 +193,4 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
 - [ ] Every camera built with `movesToKeys` / `keysPose` / `float` / `logZoom`
 - [ ] All text inside `SAFE`; captions at `top` unless the subject is up there
 - [ ] Credit card for people; FactCard for one number; facts double-sourced
-- [ ] Outro question + silent follow hold; cover registered in the job
+- [ ] Outro question + silent follow hold; no cover key in the job
