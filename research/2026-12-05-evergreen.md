@@ -109,4 +109,8 @@ they share (noted).
 - **Length:** ~36 s
 
 ---
-Dropped: none this week (all ideas had two matching sources). Waiting for Yinchii's 3 picks.
+Dropped: none this week (all ideas had two matching sources).
+
+**Owner, 6 Dec:** picked **#1 (plane ashtrays)** and **#4 (moth bug)**; continuing them in another chat.
+The other six were not OK; don't pitch them again. Future shortlists should also include
+"5 interesting facts about <X>" ideas (e.g. BMW, Boeing, Airbus).
