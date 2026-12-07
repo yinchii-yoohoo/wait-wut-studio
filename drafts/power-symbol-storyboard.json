@@ -1,0 +1,60 @@
+{
+ "composition": "PowerSymbol",
+ "title": "The power symbol is a 1 and a 0 \u00b7 storyboard v1",
+ "tiles": [
+  {
+   "frame": 60,
+   "beat": "1 \u00b7 Hook (0-3 s)",
+   "see": "A bright living room: TV, sofa, a remote on the sofa arm. New scene (not the desk from the bug video).",
+   "line": "Your power button is a secret code."
+  },
+  {
+   "frame": 345,
+   "beat": "2 \u00b7 The everyday button",
+   "see": "Close on the remote's red power button; label points at it.",
+   "line": "You press it on your TV, your phone and your laptop every day. But it isn't just a random picture."
+  },
+  {
+   "frame": 485,
+   "beat": "3 \u00b7 \"Wait\u2026 Wut?!\" -> it splits",
+   "see": "Hologram: the symbol pulls apart, the line slides out as a 1, the broken ring closes into a 0.",
+   "line": "Look closer. It's a one and a zero."
+  },
+  {
+   "frame": 600,
+   "beat": "4 \u00b7 Binary",
+   "see": "Labels: 1 = on (lights orange), 0 = off.",
+   "line": "Engineers labelled switches in binary. One meant on, zero meant off."
+  },
+  {
+   "frame": 725,
+   "beat": "5 \u00b7 Back in the room",
+   "see": "The power strip by the TV: its rocker switch says I and O, flips to I, green light on.",
+   "line": "That's why power strips still say I and O."
+  },
+  {
+   "frame": 870,
+   "beat": "6 \u00b7 Put them together",
+   "see": "Hologram: the 1 slides into the 0 and the power symbol is back.",
+   "line": "Put the one inside the zero, and you get this symbol."
+  },
+  {
+   "frame": 990,
+   "beat": "7 \u00b7 1973",
+   "see": "Fact card: 1973, a world standard (IEC).",
+   "line": "It became a world standard in 1973."
+  },
+  {
+   "frame": 1105,
+   "beat": "8 \u00b7 The twist",
+   "see": "Label 'officially: stand-by' swaps to 'now: power'; fact card 2004 (IEEE).",
+   "line": "Funny thing: officially, it meant standby. It only became plain power in 2004."
+  },
+  {
+   "frame": 1170,
+   "beat": "9 \u00b7 End",
+   "see": "Back in the room, the TV switches on showing the symbol; then the orange end card.",
+   "line": "Did you already know this one?"
+  }
+ ]
+}
