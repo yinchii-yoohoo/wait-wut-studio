@@ -1,0 +1,706 @@
+{
+ "seconds": 53.41,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Five things you didn't know about BMW.",
+   "start": 0.2,
+   "end": 3.043,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Five",
+     "start": 0.2,
+     "end": 0.534
+    },
+    {
+     "text": "things",
+     "start": 0.534,
+     "end": 1.036
+    },
+    {
+     "text": "you",
+     "start": 1.036,
+     "end": 1.287
+    },
+    {
+     "text": "didn't",
+     "start": 1.287,
+     "end": 1.789
+    },
+    {
+     "text": "know",
+     "start": 1.789,
+     "end": 2.123
+    },
+    {
+     "text": "about",
+     "start": 2.123,
+     "end": 2.541
+    },
+    {
+     "text": "BMW.",
+     "start": 2.541,
+     "end": 3.043
+    }
+   ]
+  },
+  {
+   "id": "f1a",
+   "say": "Number one: the blue and white badge isn't a spinning propeller.",
+   "start": 3.343,
+   "end": 7.667,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "one:",
+    "propeller."
+   ],
+   "words": [
+    {
+     "text": "Number",
+     "start": 3.343,
+     "end": 3.806
+    },
+    {
+     "text": "one:",
+     "start": 3.806,
+     "end": 4.038
+    },
+    {
+     "text": "the",
+     "start": 4.038,
+     "end": 4.269
+    },
+    {
+     "text": "blue",
+     "start": 4.269,
+     "end": 4.578
+    },
+    {
+     "text": "and",
+     "start": 4.578,
+     "end": 4.81
+    },
+    {
+     "text": "white",
+     "start": 4.81,
+     "end": 5.196
+    },
+    {
+     "text": "badge",
+     "start": 5.196,
+     "end": 5.582
+    },
+    {
+     "text": "isn't",
+     "start": 5.582,
+     "end": 5.968
+    },
+    {
+     "text": "a",
+     "start": 5.968,
+     "end": 6.122
+    },
+    {
+     "text": "spinning",
+     "start": 6.122,
+     "end": 6.74
+    },
+    {
+     "text": "propeller.",
+     "start": 6.74,
+     "end": 7.667
+    }
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "Wait... what?!",
+   "start": 8.167,
+   "end": 9.157,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Wait...",
+     "start": 8.167,
+     "end": 8.662
+    },
+    {
+     "text": "what?!",
+     "start": 8.662,
+     "end": 9.157
+    }
+   ]
+  },
+  {
+   "id": "f1b",
+   "say": "That idea came from an advert in 1929. The blue and white are the colours of Bavaria, BMW's home.",
+   "start": 9.657,
+   "end": 16.944,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "advert",
+    "Bavaria,"
+   ],
+   "words": [
+    {
+     "text": "That",
+     "start": 9.657,
+     "end": 10.0
+    },
+    {
+     "text": "idea",
+     "start": 10.0,
+     "end": 10.343
+    },
+    {
+     "text": "came",
+     "start": 10.343,
+     "end": 10.686
+    },
+    {
+     "text": "from",
+     "start": 10.686,
+     "end": 11.029
+    },
+    {
+     "text": "an",
+     "start": 11.029,
+     "end": 11.201
+    },
+    {
+     "text": "advert",
+     "start": 11.201,
+     "end": 11.715
+    },
+    {
+     "text": "in",
+     "start": 11.715,
+     "end": 11.886
+    },
+    {
+     "text": "1929.",
+     "start": 11.886,
+     "end": 12.486
+    },
+    {
+     "text": "The",
+     "start": 12.486,
+     "end": 12.744
+    },
+    {
+     "text": "blue",
+     "start": 12.744,
+     "end": 13.087
+    },
+    {
+     "text": "and",
+     "start": 13.087,
+     "end": 13.344
+    },
+    {
+     "text": "white",
+     "start": 13.344,
+     "end": 13.772
+    },
+    {
+     "text": "are",
+     "start": 13.772,
+     "end": 14.03
+    },
+    {
+     "text": "the",
+     "start": 14.03,
+     "end": 14.287
+    },
+    {
+     "text": "colours",
+     "start": 14.287,
+     "end": 14.887
+    },
+    {
+     "text": "of",
+     "start": 14.887,
+     "end": 15.058
+    },
+    {
+     "text": "Bavaria,",
+     "start": 15.058,
+     "end": 15.916
+    },
+    {
+     "text": "BMW's",
+     "start": 15.916,
+     "end": 16.344
+    },
+    {
+     "text": "home.",
+     "start": 16.344,
+     "end": 16.944
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "say": "Two: BMW started out making aeroplane engines. In 1919, one carried a plane to a record nine thousand seven hundred and sixty metres.",
+   "start": 17.244,
+   "end": 26.013,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "Two:",
+    "aeroplane",
+    "record"
+   ],
+   "words": [
+    {
+     "text": "Two:",
+     "start": 17.244,
+     "end": 17.467
+    },
+    {
+     "text": "BMW",
+     "start": 17.467,
+     "end": 17.69
+    },
+    {
+     "text": "started",
+     "start": 17.69,
+     "end": 18.21
+    },
+    {
+     "text": "out",
+     "start": 18.21,
+     "end": 18.433
+    },
+    {
+     "text": "making",
+     "start": 18.433,
+     "end": 18.879
+    },
+    {
+     "text": "aeroplane",
+     "start": 18.879,
+     "end": 19.548
+    },
+    {
+     "text": "engines.",
+     "start": 19.548,
+     "end": 20.291
+    },
+    {
+     "text": "In",
+     "start": 20.291,
+     "end": 20.44
+    },
+    {
+     "text": "1919,",
+     "start": 20.44,
+     "end": 20.96
+    },
+    {
+     "text": "one",
+     "start": 20.96,
+     "end": 21.183
+    },
+    {
+     "text": "carried",
+     "start": 21.183,
+     "end": 21.703
+    },
+    {
+     "text": "a",
+     "start": 21.703,
+     "end": 21.852
+    },
+    {
+     "text": "plane",
+     "start": 21.852,
+     "end": 22.223
+    },
+    {
+     "text": "to",
+     "start": 22.223,
+     "end": 22.372
+    },
+    {
+     "text": "a",
+     "start": 22.372,
+     "end": 22.52
+    },
+    {
+     "text": "record",
+     "start": 22.52,
+     "end": 22.966
+    },
+    {
+     "text": "nine",
+     "start": 22.966,
+     "end": 23.264
+    },
+    {
+     "text": "thousand",
+     "start": 23.264,
+     "end": 23.858
+    },
+    {
+     "text": "seven",
+     "start": 23.858,
+     "end": 24.23
+    },
+    {
+     "text": "hundred",
+     "start": 24.23,
+     "end": 24.75
+    },
+    {
+     "text": "and",
+     "start": 24.75,
+     "end": 24.973
+    },
+    {
+     "text": "sixty",
+     "start": 24.973,
+     "end": 25.344
+    },
+    {
+     "text": "metres.",
+     "start": 25.344,
+     "end": 26.013
+    }
+   ]
+  },
+  {
+   "id": "f3",
+   "say": "Three: BMW's first car, in 1929, was a small British car, the Austin Seven, built under licence.",
+   "start": 26.313,
+   "end": 32.859,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "Three:",
+    "British",
+    "licence."
+   ],
+   "words": [
+    {
+     "text": "Three:",
+     "start": 26.313,
+     "end": 26.677
+    },
+    {
+     "text": "BMW's",
+     "start": 26.677,
+     "end": 27.04
+    },
+    {
+     "text": "first",
+     "start": 27.04,
+     "end": 27.404
+    },
+    {
+     "text": "car,",
+     "start": 27.404,
+     "end": 27.84
+    },
+    {
+     "text": "in",
+     "start": 27.84,
+     "end": 27.986
+    },
+    {
+     "text": "1929,",
+     "start": 27.986,
+     "end": 28.495
+    },
+    {
+     "text": "was",
+     "start": 28.495,
+     "end": 28.713
+    },
+    {
+     "text": "a",
+     "start": 28.713,
+     "end": 28.859
+    },
+    {
+     "text": "small",
+     "start": 28.859,
+     "end": 29.222
+    },
+    {
+     "text": "British",
+     "start": 29.222,
+     "end": 29.732
+    },
+    {
+     "text": "car,",
+     "start": 29.732,
+     "end": 30.168
+    },
+    {
+     "text": "the",
+     "start": 30.168,
+     "end": 30.386
+    },
+    {
+     "text": "Austin",
+     "start": 30.386,
+     "end": 30.823
+    },
+    {
+     "text": "Seven,",
+     "start": 30.823,
+     "end": 31.405
+    },
+    {
+     "text": "built",
+     "start": 31.405,
+     "end": 31.768
+    },
+    {
+     "text": "under",
+     "start": 31.768,
+     "end": 32.132
+    },
+    {
+     "text": "licence.",
+     "start": 32.132,
+     "end": 32.859
+    }
+   ]
+  },
+  {
+   "id": "f4",
+   "say": "Four: the tiny Isetta bubble car had one door, right at the front, and the steering wheel swung out with it.",
+   "start": 33.159,
+   "end": 41.187,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "Four:",
+    "front,",
+    "steering"
+   ],
+   "words": [
+    {
+     "text": "Four:",
+     "start": 33.159,
+     "end": 33.505
+    },
+    {
+     "text": "the",
+     "start": 33.505,
+     "end": 33.764
+    },
+    {
+     "text": "tiny",
+     "start": 33.764,
+     "end": 34.109
+    },
+    {
+     "text": "Isetta",
+     "start": 34.109,
+     "end": 34.627
+    },
+    {
+     "text": "bubble",
+     "start": 34.627,
+     "end": 35.145
+    },
+    {
+     "text": "car",
+     "start": 35.145,
+     "end": 35.404
+    },
+    {
+     "text": "had",
+     "start": 35.404,
+     "end": 35.663
+    },
+    {
+     "text": "one",
+     "start": 35.663,
+     "end": 35.922
+    },
+    {
+     "text": "door,",
+     "start": 35.922,
+     "end": 36.526
+    },
+    {
+     "text": "right",
+     "start": 36.526,
+     "end": 36.957
+    },
+    {
+     "text": "at",
+     "start": 36.957,
+     "end": 37.13
+    },
+    {
+     "text": "the",
+     "start": 37.13,
+     "end": 37.389
+    },
+    {
+     "text": "front,",
+     "start": 37.389,
+     "end": 38.08
+    },
+    {
+     "text": "and",
+     "start": 38.08,
+     "end": 38.338
+    },
+    {
+     "text": "the",
+     "start": 38.338,
+     "end": 38.597
+    },
+    {
+     "text": "steering",
+     "start": 38.597,
+     "end": 39.288
+    },
+    {
+     "text": "wheel",
+     "start": 39.288,
+     "end": 39.72
+    },
+    {
+     "text": "swung",
+     "start": 39.72,
+     "end": 40.151
+    },
+    {
+     "text": "out",
+     "start": 40.151,
+     "end": 40.41
+    },
+    {
+     "text": "with",
+     "start": 40.41,
+     "end": 40.755
+    },
+    {
+     "text": "it.",
+     "start": 40.755,
+     "end": 41.187
+    }
+   ]
+  },
+  {
+   "id": "f5",
+   "say": "Five: BMW's headquarters in Munich is shaped like four engine cylinders.",
+   "start": 41.487,
+   "end": 45.811,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "Five:",
+    "four",
+    "cylinders."
+   ],
+   "words": [
+    {
+     "text": "Five:",
+     "start": 41.487,
+     "end": 41.762
+    },
+    {
+     "text": "BMW's",
+     "start": 41.762,
+     "end": 42.105
+    },
+    {
+     "text": "headquarters",
+     "start": 42.105,
+     "end": 42.928
+    },
+    {
+     "text": "in",
+     "start": 42.928,
+     "end": 43.066
+    },
+    {
+     "text": "Munich",
+     "start": 43.066,
+     "end": 43.477
+    },
+    {
+     "text": "is",
+     "start": 43.477,
+     "end": 43.615
+    },
+    {
+     "text": "shaped",
+     "start": 43.615,
+     "end": 44.027
+    },
+    {
+     "text": "like",
+     "start": 44.027,
+     "end": 44.301
+    },
+    {
+     "text": "four",
+     "start": 44.301,
+     "end": 44.576
+    },
+    {
+     "text": "engine",
+     "start": 44.576,
+     "end": 44.987
+    },
+    {
+     "text": "cylinders.",
+     "start": 44.987,
+     "end": 45.811
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "say": "Which one surprised you most?",
+   "start": 46.111,
+   "end": 48.213,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Which",
+     "start": 46.111,
+     "end": 46.5
+    },
+    {
+     "text": "one",
+     "start": 46.5,
+     "end": 46.734
+    },
+    {
+     "text": "surprised",
+     "start": 46.734,
+     "end": 47.434
+    },
+    {
+     "text": "you",
+     "start": 47.434,
+     "end": 47.668
+    },
+    {
+     "text": "most?",
+     "start": 47.668,
+     "end": 48.213
+    }
+   ]
+  }
+ ]
+}
