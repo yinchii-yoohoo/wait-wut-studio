@@ -22,6 +22,7 @@ import { StyleTest } from "./style/StyleTest";
 import { AirlinerTest } from "./style/AirlinerTest";
 import { AirplaneTest } from "./style/AirplaneTest";
 import { HatchbackTest } from "./style/HatchbackTest";
+import { VictorianTest } from "./style/VictorianTest";
 import { PlaneWindow2 } from "./plane2/PlaneWindow2";
 import plane2Timeline from "./plane2/default-timeline.json";
 import { ExplainerProps, metadataFromTimeline } from "./common/Explainer";
@@ -102,6 +103,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="AshtrayCover" component={AshtrayCover} width={1080} height={1920} />
       <Composition id="AirlinerTest" component={AirlinerTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="AirplaneTest" component={AirplaneTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
+      <Composition id="VictorianTest" component={VictorianTest} durationInFrames={64} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="HatchbackTest" component={HatchbackTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="StyleTest" component={StyleTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ look: "light" as "light" | "holo" }} />
       <Composition

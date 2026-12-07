@@ -1,0 +1,28 @@
+{
+ "units": "metres",
+ "height": 1.76,
+ "axes": "faces +x, up +y (three.js)",
+ "origin": "between the feet",
+ "outfits": {
+  "Base_": "always on (head, hair, moustache, eyes, trousers, boots, gloves)",
+  "Coachman_": "caped box coat, scarf, top hat",
+  "Police_": "1860s Metropolitan Police tunic, belt, buttons, custodian helmet, badge"
+ },
+ "clips": {
+  "Stand": 1,
+  "Sit": 60,
+  "Crank": 30,
+  "Walk": 32
+ },
+ "walkMetresPerCycle": 1.3,
+ "sit": {
+  "seatHeightAboveOrigin": 0.86,
+  "hipX": 0.0
+ },
+ "materials": [
+  "Coachman_Coat",
+  "Police_Tunic",
+  "Person_Skin",
+  "Person_Trousers"
+ ]
+}

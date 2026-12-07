@@ -1,0 +1,32 @@
+{
+ "units": "metres",
+ "axes": "forward +x, up +y; origin on the ground under the axle",
+ "type": "London hansom cab, 1860s (Science Museum example: 4.10 m long incl. shafts, 1.82 m wide, 2.45 m high)",
+ "wheelRadius": 0.75,
+ "wheels": [
+  "Hinge_WheelL",
+  "Hinge_WheelR"
+ ],
+ "attach": {
+  "horseOrigin": [
+   2.45,
+   0,
+   0
+  ],
+  "driverSeat": [
+   -0.84,
+   2.19,
+   0
+  ],
+  "reinRail": [
+   0.55,
+   2.24,
+   0
+  ]
+ },
+ "materials": {
+  "Carriage_Body": "main paint",
+  "Carriage_Wheel": "wheels + coach line",
+  "Carriage_Trim": "black parts"
+ }
+}
