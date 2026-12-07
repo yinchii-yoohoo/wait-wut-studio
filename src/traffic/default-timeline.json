@@ -1,0 +1,727 @@
+{
+ "seconds": 54.14,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Are traffic lights older than cars?",
+   "start": 0.2,
+   "end": 2.672,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Are",
+     "start": 0.2,
+     "end": 0.432
+    },
+    {
+     "text": "traffic",
+     "start": 0.432,
+     "end": 0.973
+    },
+    {
+     "text": "lights",
+     "start": 0.973,
+     "end": 1.436
+    },
+    {
+     "text": "older",
+     "start": 1.436,
+     "end": 1.822
+    },
+    {
+     "text": "than",
+     "start": 1.822,
+     "end": 2.131
+    },
+    {
+     "text": "cars?",
+     "start": 2.131,
+     "end": 2.672
+    }
+   ]
+  },
+  {
+   "id": "red",
+   "say": "We wait at red lights every day. They were made for cars, right?",
+   "start": 2.972,
+   "end": 8.037,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "red",
+    "cars,"
+   ],
+   "words": [
+    {
+     "text": "We",
+     "start": 2.972,
+     "end": 3.147
+    },
+    {
+     "text": "wait",
+     "start": 3.147,
+     "end": 3.496
+    },
+    {
+     "text": "at",
+     "start": 3.496,
+     "end": 3.671
+    },
+    {
+     "text": "red",
+     "start": 3.671,
+     "end": 3.933
+    },
+    {
+     "text": "lights",
+     "start": 3.933,
+     "end": 4.457
+    },
+    {
+     "text": "every",
+     "start": 4.457,
+     "end": 4.893
+    },
+    {
+     "text": "day.",
+     "start": 4.893,
+     "end": 5.417
+    },
+    {
+     "text": "They",
+     "start": 5.417,
+     "end": 5.767
+    },
+    {
+     "text": "were",
+     "start": 5.767,
+     "end": 6.116
+    },
+    {
+     "text": "made",
+     "start": 6.116,
+     "end": 6.465
+    },
+    {
+     "text": "for",
+     "start": 6.465,
+     "end": 6.727
+    },
+    {
+     "text": "cars,",
+     "start": 6.727,
+     "end": 7.338
+    },
+    {
+     "text": "right?",
+     "start": 7.338,
+     "end": 8.037
+    }
+   ]
+  },
+  {
+   "id": "tease",
+   "say": "But the very first one never saw a single car.",
+   "start": 8.337,
+   "end": 12.291,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "never",
+    "car."
+   ],
+   "words": [
+    {
+     "text": "But",
+     "start": 8.337,
+     "end": 8.634
+    },
+    {
+     "text": "the",
+     "start": 8.634,
+     "end": 8.93
+    },
+    {
+     "text": "very",
+     "start": 8.93,
+     "end": 9.325
+    },
+    {
+     "text": "first",
+     "start": 9.325,
+     "end": 9.82
+    },
+    {
+     "text": "one",
+     "start": 9.82,
+     "end": 10.116
+    },
+    {
+     "text": "never",
+     "start": 10.116,
+     "end": 10.61
+    },
+    {
+     "text": "saw",
+     "start": 10.61,
+     "end": 10.907
+    },
+    {
+     "text": "a",
+     "start": 10.907,
+     "end": 11.105
+    },
+    {
+     "text": "single",
+     "start": 11.105,
+     "end": 11.698
+    },
+    {
+     "text": "car.",
+     "start": 11.698,
+     "end": 12.291
+    }
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "Wait... what?!",
+   "start": 12.791,
+   "end": 13.781,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Wait...",
+     "start": 12.791,
+     "end": 13.286
+    },
+    {
+     "text": "what?!",
+     "start": 13.286,
+     "end": 13.781
+    }
+   ]
+  },
+  {
+   "id": "year",
+   "say": "London, December 1868. Outside Parliament, the roads were jammed with horses and carriages.",
+   "start": 14.281,
+   "end": 19.346,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "1868.",
+    "horses"
+   ],
+   "words": [
+    {
+     "text": "London,",
+     "start": 14.281,
+     "end": 14.805
+    },
+    {
+     "text": "December",
+     "start": 14.805,
+     "end": 15.271
+    },
+    {
+     "text": "1868.",
+     "start": 15.271,
+     "end": 15.679
+    },
+    {
+     "text": "Outside",
+     "start": 15.679,
+     "end": 16.086
+    },
+    {
+     "text": "Parliament,",
+     "start": 16.086,
+     "end": 16.843
+    },
+    {
+     "text": "the",
+     "start": 16.843,
+     "end": 17.018
+    },
+    {
+     "text": "roads",
+     "start": 17.018,
+     "end": 17.309
+    },
+    {
+     "text": "were",
+     "start": 17.309,
+     "end": 17.542
+    },
+    {
+     "text": "jammed",
+     "start": 17.542,
+     "end": 17.891
+    },
+    {
+     "text": "with",
+     "start": 17.891,
+     "end": 18.124
+    },
+    {
+     "text": "horses",
+     "start": 18.124,
+     "end": 18.473
+    },
+    {
+     "text": "and",
+     "start": 18.473,
+     "end": 18.648
+    },
+    {
+     "text": "carriages.",
+     "start": 18.648,
+     "end": 19.346
+    }
+   ]
+  },
+  {
+   "id": "knight",
+   "say": "So railway manager John Peake Knight borrowed an idea from the trains.",
+   "start": 19.646,
+   "end": 24.341,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "John",
+    "Peake",
+    "Knight",
+    "trains."
+   ],
+   "words": [
+    {
+     "text": "So",
+     "start": 19.646,
+     "end": 19.8
+    },
+    {
+     "text": "railway",
+     "start": 19.8,
+     "end": 20.339
+    },
+    {
+     "text": "manager",
+     "start": 20.339,
+     "end": 20.878
+    },
+    {
+     "text": "John",
+     "start": 20.878,
+     "end": 21.185
+    },
+    {
+     "text": "Peake",
+     "start": 21.185,
+     "end": 21.57
+    },
+    {
+     "text": "Knight",
+     "start": 21.57,
+     "end": 22.032
+    },
+    {
+     "text": "borrowed",
+     "start": 22.032,
+     "end": 22.648
+    },
+    {
+     "text": "an",
+     "start": 22.648,
+     "end": 22.802
+    },
+    {
+     "text": "idea",
+     "start": 22.802,
+     "end": 23.109
+    },
+    {
+     "text": "from",
+     "start": 23.109,
+     "end": 23.417
+    },
+    {
+     "text": "the",
+     "start": 23.417,
+     "end": 23.648
+    },
+    {
+     "text": "trains.",
+     "start": 23.648,
+     "end": 24.341
+    }
+   ]
+  },
+  {
+   "id": "arms",
+   "say": "By day, it had two arms. Arms up meant stop. Arms down meant go.",
+   "start": 24.641,
+   "end": 30.076,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "stop.",
+    "go."
+   ],
+   "words": [
+    {
+     "text": "By",
+     "start": 24.641,
+     "end": 24.825
+    },
+    {
+     "text": "day,",
+     "start": 24.825,
+     "end": 25.378
+    },
+    {
+     "text": "it",
+     "start": 25.378,
+     "end": 25.562
+    },
+    {
+     "text": "had",
+     "start": 25.562,
+     "end": 25.838
+    },
+    {
+     "text": "two",
+     "start": 25.838,
+     "end": 26.115
+    },
+    {
+     "text": "arms.",
+     "start": 26.115,
+     "end": 26.76
+    },
+    {
+     "text": "Arms",
+     "start": 26.76,
+     "end": 27.128
+    },
+    {
+     "text": "up",
+     "start": 27.128,
+     "end": 27.312
+    },
+    {
+     "text": "meant",
+     "start": 27.312,
+     "end": 27.773
+    },
+    {
+     "text": "stop.",
+     "start": 27.773,
+     "end": 28.418
+    },
+    {
+     "text": "Arms",
+     "start": 28.418,
+     "end": 28.786
+    },
+    {
+     "text": "down",
+     "start": 28.786,
+     "end": 29.155
+    },
+    {
+     "text": "meant",
+     "start": 29.155,
+     "end": 29.615
+    },
+    {
+     "text": "go.",
+     "start": 29.615,
+     "end": 30.076
+    }
+   ]
+  },
+  {
+   "id": "lamps",
+   "say": "At night, red and green gas lamps. A policeman worked it by hand.",
+   "start": 30.376,
+   "end": 35.441,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "red",
+    "green",
+    "hand."
+   ],
+   "words": [
+    {
+     "text": "At",
+     "start": 30.376,
+     "end": 30.545
+    },
+    {
+     "text": "night,",
+     "start": 30.545,
+     "end": 31.22
+    },
+    {
+     "text": "red",
+     "start": 31.22,
+     "end": 31.473
+    },
+    {
+     "text": "and",
+     "start": 31.473,
+     "end": 31.727
+    },
+    {
+     "text": "green",
+     "start": 31.727,
+     "end": 32.149
+    },
+    {
+     "text": "gas",
+     "start": 32.149,
+     "end": 32.402
+    },
+    {
+     "text": "lamps.",
+     "start": 32.402,
+     "end": 33.077
+    },
+    {
+     "text": "A",
+     "start": 33.077,
+     "end": 33.246
+    },
+    {
+     "text": "policeman",
+     "start": 33.246,
+     "end": 34.006
+    },
+    {
+     "text": "worked",
+     "start": 34.006,
+     "end": 34.512
+    },
+    {
+     "text": "it",
+     "start": 34.512,
+     "end": 34.681
+    },
+    {
+     "text": "by",
+     "start": 34.681,
+     "end": 34.85
+    },
+    {
+     "text": "hand.",
+     "start": 34.85,
+     "end": 35.441
+    }
+   ]
+  },
+  {
+   "id": "boom",
+   "say": "A month later, a gas leak made it explode, and the policeman was hurt.",
+   "start": 35.741,
+   "end": 41.176,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "explode,"
+   ],
+   "words": [
+    {
+     "text": "A",
+     "start": 35.741,
+     "end": 35.908
+    },
+    {
+     "text": "month",
+     "start": 35.908,
+     "end": 36.326
+    },
+    {
+     "text": "later,",
+     "start": 36.326,
+     "end": 36.995
+    },
+    {
+     "text": "a",
+     "start": 36.995,
+     "end": 37.162
+    },
+    {
+     "text": "gas",
+     "start": 37.162,
+     "end": 37.413
+    },
+    {
+     "text": "leak",
+     "start": 37.413,
+     "end": 37.748
+    },
+    {
+     "text": "made",
+     "start": 37.748,
+     "end": 38.082
+    },
+    {
+     "text": "it",
+     "start": 38.082,
+     "end": 38.249
+    },
+    {
+     "text": "explode,",
+     "start": 38.249,
+     "end": 39.085
+    },
+    {
+     "text": "and",
+     "start": 39.085,
+     "end": 39.336
+    },
+    {
+     "text": "the",
+     "start": 39.336,
+     "end": 39.587
+    },
+    {
+     "text": "policeman",
+     "start": 39.587,
+     "end": 40.34
+    },
+    {
+     "text": "was",
+     "start": 40.34,
+     "end": 40.591
+    },
+    {
+     "text": "hurt.",
+     "start": 40.591,
+     "end": 41.176
+    }
+   ]
+  },
+  {
+   "id": "car",
+   "say": "The first car? It came almost twenty years later, in 1886.",
+   "start": 41.476,
+   "end": 45.8,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "twenty",
+    "1886."
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 41.476,
+     "end": 41.716
+    },
+    {
+     "text": "first",
+     "start": 41.716,
+     "end": 42.117
+    },
+    {
+     "text": "car?",
+     "start": 42.117,
+     "end": 42.597
+    },
+    {
+     "text": "It",
+     "start": 42.597,
+     "end": 42.757
+    },
+    {
+     "text": "came",
+     "start": 42.757,
+     "end": 43.077
+    },
+    {
+     "text": "almost",
+     "start": 43.077,
+     "end": 43.558
+    },
+    {
+     "text": "twenty",
+     "start": 43.558,
+     "end": 44.038
+    },
+    {
+     "text": "years",
+     "start": 44.038,
+     "end": 44.439
+    },
+    {
+     "text": "later,",
+     "start": 44.439,
+     "end": 45.079
+    },
+    {
+     "text": "in",
+     "start": 45.079,
+     "end": 45.239
+    },
+    {
+     "text": "1886.",
+     "start": 45.239,
+     "end": 45.8
+    }
+   ]
+  },
+  {
+   "id": "outro",
+   "say": "How long was your longest red light?",
+   "start": 46.1,
+   "end": 48.943,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "How",
+     "start": 46.1,
+     "end": 46.366
+    },
+    {
+     "text": "long",
+     "start": 46.366,
+     "end": 46.722
+    },
+    {
+     "text": "was",
+     "start": 46.722,
+     "end": 46.988
+    },
+    {
+     "text": "your",
+     "start": 46.988,
+     "end": 47.344
+    },
+    {
+     "text": "longest",
+     "start": 47.344,
+     "end": 47.965
+    },
+    {
+     "text": "red",
+     "start": 47.965,
+     "end": 48.232
+    },
+    {
+     "text": "light?",
+     "start": 48.232,
+     "end": 48.943
+    }
+   ]
+  }
+ ]
+}

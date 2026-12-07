@@ -1,0 +1,60 @@
+{
+ "composition": "TrafficLight",
+ "title": "Traffic lights older than cars · storyboard v1",
+ "tiles": [
+  {
+   "frame": 60,
+   "beat": "1 · Hook (0-3 s)",
+   "see": "Our hatchback waiting at a red light on a sunny street.",
+   "line": "Are traffic lights older than cars?"
+  },
+  {
+   "frame": 300,
+   "beat": "2 · Made for cars?",
+   "see": "Camera rises to the red light.",
+   "line": "We wait at red lights every day. They were made for cars, right? But the very first one never saw a single car."
+  },
+  {
+   "frame": 430,
+   "beat": "3 · \"Wait… Wut?!\" + rewind",
+   "see": "After the sting, the year rolls back 2026 -> 1868 over the cut.",
+   "line": "Wait... what?!"
+  },
+  {
+   "frame": 520,
+   "beat": "4 · London, 1868",
+   "see": "Cobbled street outside Parliament, carriages and horses, the tall signal post. Fact card 1868.",
+   "line": "London, December 1868. Outside Parliament, the roads were jammed with horses and carriages."
+  },
+  {
+   "frame": 650,
+   "beat": "5 · The inventor",
+   "see": "Up to the signal's arms; credit card for John Peake Knight.",
+   "line": "So railway manager John Peake Knight borrowed an idea from the trains."
+  },
+  {
+   "frame": 810,
+   "beat": "6 · Arms (2D in code)",
+   "see": "Blueprint diagram: the red arms swing out for STOP, down for GO.",
+   "line": "By day, it had two arms. Arms up meant stop. Arms down meant go."
+  },
+  {
+   "frame": 970,
+   "beat": "7 · Gas lamps",
+   "see": "Night falls on the diagram: red, then green gas lamp; the policeman's crank turns.",
+   "line": "At night, red and green gas lamps. A policeman worked it by hand."
+  },
+  {
+   "frame": 1130,
+   "beat": "8 · Poof",
+   "see": "A gas leak creeps up the post, then a cartoon \"POOF!\" (no injury shown).",
+   "line": "A month later, a gas leak made it explode, and the policeman was hurt."
+  },
+  {
+   "frame": 1320,
+   "beat": "9 · 1886 + end",
+   "see": "Same street years later: a little three-wheeled motor car putters past. Fact card 1886. Back to today: green, the hatchback drives off; end card.",
+   "line": "The first car? It came almost twenty years later, in 1886. How long was your longest red light?"
+  }
+ ]
+}
