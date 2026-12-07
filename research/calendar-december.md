@@ -15,8 +15,8 @@ How the order was set:
 |---|---|---|---|---|
 | 1 | Mon 7 Dec | First computer bug was a moth (`first-bug`) | Tech | ready |
 | 2 | Tue 8 Dec | Why planes still have ashtrays (`plane-ashtray`) | Aviation | ready |
-| 3 | Wed 9 Dec | Traffic lights are older than cars (#25) | Cars | rendered 7 Dec; post Wed 9 Dec |
-| 4 | Thu 10 Dec | The power symbol is binary (#6) | Tech | storyboard v1 sent 7 Dec |
+| 3 | Wed 9 Dec | Traffic lights are older than cars (#25) | Cars | v3 rendered 8 Dec (new ending); post Wed 9 Dec |
+| 4 | Thu 10 Dec | The power symbol is binary (#6) | Tech | rendered 8 Dec; post Thu 10 Dec |
 | 5 | Fri 11 Dec | 5 facts about BMW (#13) | Cars · 5 facts | to make |
 | 6 | Sat 12 Dec | Why cabin lights dim for landing (#1) | Aviation | to make |
 | 7 | Sun 13 Dec | 5 facts about the Game Boy (#15) | Gadgets · 5 facts | to make |
