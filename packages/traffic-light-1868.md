@@ -26,7 +26,7 @@ The world's first traffic light went up outside the Houses of Parliament in Lond
 Sources: see the list below.
 
 ## Posting setup
-- **When:** Thu 10 Dec, 19:30–21:00 Bangkok (the anniversary week: sources date the first light 9 or 10 Dec 1868, so say "this week", not a single day).
+- **When:** Wed 9 Dec, 19:30–21:00 Bangkok (the anniversary week: sources date the first light 9 or 10 Dec 1868, so say "this week", not a single day).
 - **Cover:** use the frame at about **1.0 s** (the red car at the red light with "Are traffic lights older than cars?" on screen). Alternative: about **18 s** (the busy 1868 street with the cabs and the "1868" card).
 - **First hour:**
   - Pin a comment: "It exploded a month later 💥 Would you have stood next to it?"
