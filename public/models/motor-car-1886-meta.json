@@ -1,0 +1,22 @@
+{
+ "units": "metres",
+ "axes": "forward +x, up +y; origin on the ground mid-wheelbase",
+ "type": "generic three-wheeled motor car of 1886, proportions of the first petrol car (2.70 x 1.40 x 1.45 m, wheelbase 1.45 m); no badges",
+ "wheels": {
+  "Hinge_WheelRL": 0.56,
+  "Hinge_WheelRR": 0.56,
+  "Hinge_WheelF": 0.36
+ },
+ "attach": {
+  "driverSeat": [
+   -0.28,
+   1.15,
+   -0.22
+  ],
+  "passengerSeat": [
+   -0.28,
+   1.15,
+   0.22
+  ]
+ }
+}

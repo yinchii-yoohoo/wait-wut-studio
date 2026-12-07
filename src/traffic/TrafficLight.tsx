@@ -4,6 +4,9 @@
 // 2D in code: arms up = stop, arms down = go; red/green gas lamps at night; a gas leak goes "poof" ->
 // the same street years later, a little three-wheeled motor car putters past -> back to today: green,
 // the hatchback drives off -> end card. Units: METRES. Generic figures only (no real likeness).
+// Horses, cabs and people are the Blender models (src/common/victorian3d.tsx): hansoms (driver high at
+// the back) mixed with four-wheelers (driver at the front). The car is repainted red so this street
+// doesn't look like the fuel video.
 import React, { useMemo } from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
@@ -12,6 +15,8 @@ import { SAFE } from "../common/Captions";
 import { DaySky, HOLO } from "../common/env";
 import { Explainer, ExplainerProps, FactCard, PinnedLabel } from "../common/Explainer";
 import { BlenderHatchback } from "../common/hatchback3d";
+import { BlenderMotorCar1886, BlenderPerson, FourWheelerCab, HansomCab } from "../common/victorian3d";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { Pose, SceneCanvas, V, float, keysPose, movesToKeys, roundedBoxGeometry } from "../common/three";
 import { Timeline, beatOf, prog } from "../common/timeline";
 
@@ -77,6 +82,7 @@ const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => 
 };
 
 // ---------------- today: the hatchback at a red light ----------------
+const CAR_PAINT = "#A51E2A"; // deep red: different from the blue car in the fuel video
 const LIGHT = V(3.2, 0, -3.2); // pole base, on the car's left-front kerb
 const ModernLight: React.FC<{ green: number }> = ({ green }) => {
   const box = useMemo(() => roundedBoxGeometry(0.34, 0.95, 0.28, 0.05), []);
@@ -160,7 +166,7 @@ const Today: React.FC<{ t: number; b: B; later?: boolean }> = ({ t, b, later }) 
       ))}
       <ModernLight green={green} />
       <group position={[drive, 0, 0]}>
-        <BlenderHatchback controls={{ distance: drive }} />
+        <BlenderHatchback controls={{ distance: drive }} paint={CAR_PAINT} />
       </group>
     </>
   );
@@ -182,92 +188,24 @@ const todayPose = (b: B, later = false) => {
 
 // ---------------- London, 1868 ----------------
 const POST = V(0, 0, -1.2);
+const cranking = (t: number, b: B) => {
+  const cyc = (((t - b.year) % 5) + 5) % 5 / 5;
+  return (cyc > 0.45 && cyc < 0.6) || (cyc > 0.82 && cyc < 0.97);
+};
 const armsUpAt = (t: number, b: B) => {
   // the policeman raises the arms now and then to let people cross
   const cyc = ((t - b.year) % 5) / 5;
   return cyc > 0.55 && cyc < 0.92 ? 1 : 0;
 };
-const Horse: React.FC<{ walk: number }> = ({ walk }) => {
-  const legs = [[0.42, 0.18], [0.42, -0.18], [-0.42, 0.18], [-0.42, -0.18]];
-  return (
-    <group>
-      <mesh position={[0, 1.15, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <capsuleGeometry args={[0.28, 0.9, 6, 12]} />
-        <meshStandardMaterial color="#8C5A3C" roughness={0.8} />
-      </mesh>
-      <mesh position={[0.72, 1.55, 0]} rotation={[0, 0, -0.7]}>
-        <capsuleGeometry args={[0.13, 0.45, 6, 10]} />
-        <meshStandardMaterial color="#8C5A3C" roughness={0.8} />
-      </mesh>
-      <mesh position={[0.95, 1.75, 0]} rotation={[0, 0, -1.4]}>
-        <capsuleGeometry args={[0.11, 0.3, 6, 10]} />
-        <meshStandardMaterial color="#7A4C31" roughness={0.8} />
-      </mesh>
-      {legs.map(([x, z], i) => (
-        <mesh key={i} position={[x, 0.45, z]} rotation={[0, 0, Math.sin(walk + i * Math.PI * 0.5) * 0.35]}>
-          <cylinderGeometry args={[0.06, 0.05, 0.9, 8]} />
-          <meshStandardMaterial color="#5E3B26" />
-        </mesh>
-      ))}
-    </group>
+type CabSpec = { x: number; z: number; dir: number; kind: "hansom" | "four"; paint: string; wheels: string; coat?: string; d: number; ph: number };
+const Cab: React.FC<{ c: CabSpec; t: number }> = ({ c, t }) => {
+  const g = { position: [c.x, 0, c.z] as [number, number, number], rotation: [0, c.dir > 0 ? 0 : Math.PI, 0] as [number, number, number] };
+  return c.kind === "hansom" ? (
+    <HansomCab {...g} distance={c.d} time={t + c.ph} paint={c.paint} wheels={c.wheels} coat={c.coat} phase={c.ph} />
+  ) : (
+    <FourWheelerCab {...g} distance={c.d} time={t + c.ph} paint={c.paint} wheels={c.wheels} coat={c.coat} phase={c.ph} />
   );
 };
-const Wheel: React.FC<{ r: number; spin: number; x: number; z: number; y?: number }> = ({ r, spin, x, z, y }) => (
-  <mesh position={[x, y ?? r, z]} rotation={[0, 0, spin]}>
-    <torusGeometry args={[r, 0.04, 8, 24]} />
-    <meshStandardMaterial color="#3B2E26" />
-  </mesh>
-);
-const Carriage: React.FC<{ x: number; z: number; dir: number; col: string; t: number }> = ({ x, z, dir, col, t }) => (
-  <group position={[x, 0, z]} rotation={[0, dir > 0 ? 0 : Math.PI, 0]}>
-    <group position={[1.7, 0, 0]}>
-      <Horse walk={t * 7 + x} />
-    </group>
-    <mesh position={[-0.4, 1.25, 0]}>
-      <boxGeometry args={[1.6, 1.1, 1.3]} />
-      <meshStandardMaterial color={col} roughness={0.6} />
-    </mesh>
-    <mesh position={[-0.4, 1.9, 0]}>
-      <boxGeometry args={[1.7, 0.12, 1.4]} />
-      <meshStandardMaterial color="#2E2A28" roughness={0.6} />
-    </mesh>
-    <mesh position={[-0.4, 1.35, 0.66]}>
-      <planeGeometry args={[0.6, 0.45]} />
-      <meshStandardMaterial color="#CFE8F7" />
-    </mesh>
-    <Wheel r={0.48} spin={-t * 3} x={-0.95} z={0.68} />
-    <Wheel r={0.48} spin={-t * 3} x={-0.95} z={-0.68} />
-    <Wheel r={0.38} spin={-t * 3} x={0.15} z={0.68} />
-    <Wheel r={0.38} spin={-t * 3} x={0.15} z={-0.68} />
-  </group>
-);
-const Figure: React.FC<{ coat: string; hat: "helmet" | "top"; pos: [number, number, number]; arm?: number }> = ({ coat, hat, pos, arm = 0 }) => (
-  <group position={pos}>
-    <mesh position={[0, 0.85, 0]}>
-      <capsuleGeometry args={[0.22, 0.75, 6, 12]} />
-      <meshStandardMaterial color={coat} roughness={0.7} />
-    </mesh>
-    <mesh position={[0, 1.6, 0]}>
-      <sphereGeometry args={[0.17, 16, 12]} />
-      <meshStandardMaterial color="#F0C8A0" roughness={0.8} />
-    </mesh>
-    {hat === "helmet" ? (
-      <mesh position={[0, 1.8, 0]} scale={[1, 1.3, 1]}>
-        <sphereGeometry args={[0.17, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshStandardMaterial color={coat} roughness={0.6} />
-      </mesh>
-    ) : (
-      <mesh position={[0, 1.86, 0]}>
-        <cylinderGeometry args={[0.13, 0.13, 0.28, 16]} />
-        <meshStandardMaterial color="#2A2626" />
-      </mesh>
-    )}
-    <mesh position={[0.22, 1.15, 0]} rotation={[0, 0, 0.4 + arm * 1.4]}>
-      <capsuleGeometry args={[0.06, 0.45, 4, 8]} />
-      <meshStandardMaterial color={coat} />
-    </mesh>
-  </group>
-);
 const Semaphore: React.FC<{ up: number; lamp: "red" | "green" | "off"; t: number }> = ({ up, lamp, t }) => {
   const armAngle = interpolate(up, [0, 1], [-1.15, 0]); // down = go, out = stop
   const lampCol = lamp === "red" ? "#FF4A3A" : lamp === "green" ? "#3BD16F" : "#7C7A70";
@@ -309,24 +247,99 @@ const Semaphore: React.FC<{ up: number; lamp: "red" | "green" | "off"; t: number
     </group>
   );
 };
-const facadeTex = (base: string) =>
+const ashlarTex = (base: string) =>
   canvasTex(512, 512, (g) => {
     g.fillStyle = base;
     g.fillRect(0, 0, 512, 512);
-    g.fillStyle = "rgba(0,0,0,0.06)";
-    for (let y = 0; y < 512; y += 32) g.fillRect(0, y, 512, 2);
-    for (let r = 0; r < 4; r++)
-      for (let c = 0; c < 4; c++) {
-        const x = 40 + c * 120, y = 50 + r * 120;
-        g.fillStyle = "#F4EFE4";
-        g.fillRect(x - 8, y - 8, 76, 96);
-        g.fillStyle = "#6E8FA8";
-        g.fillRect(x, y, 60, 80);
-        g.fillStyle = "#F4EFE4";
-        g.fillRect(x + 28, y, 4, 80);
-        g.fillRect(x, y + 38, 60, 4);
+    for (let y = 0; y < 512; y += 32) {
+      g.fillStyle = "rgba(0,0,0,0.07)";
+      g.fillRect(0, y, 512, 2);
+      for (let x = (y / 32) % 2 ? 0 : 48; x < 512; x += 96) g.fillRect(x, y, 2, 32);
+    }
+    for (let i = 0; i < 2500; i++) {
+      g.fillStyle = `rgba(${Math.random() < 0.5 ? "0,0,0" : "255,255,255"},${Math.random() * 0.05})`;
+      g.fillRect(Math.random() * 512, Math.random() * 512, 3, 3);
+    }
+  }, [3, 3]);
+
+/** A Victorian terrace block with real depth: string courses, cornice, parapet, framed windows with sills and
+ *  hoods, a shopfront on the ground floor and chimney stacks. Trim is merged per material (few draw calls). */
+const Building: React.FC<{ x: number; z: number; w: number; h: number; base: string; trim: string; shop: string; tex: THREE.Texture; seed: number }> = ({ x, z, w, h, base, trim, shop, tex, seed }) => {
+  const parts = useMemo(() => {
+    const D = 6; const fz = D / 2; // front face at local z = +3
+    const boxes: Record<"trim" | "frame" | "glass" | "shop" | "dark" | "chimney", THREE.BufferGeometry[]> = { trim: [], frame: [], glass: [], shop: [], dark: [], chimney: [] };
+    const add = (k: keyof typeof boxes, cx: number, cy: number, cz: number, sx: number, sy: number, sz: number) => {
+      const gm = new THREE.BoxGeometry(sx, sy, sz);
+      gm.translate(cx, cy, cz);
+      boxes[k].push(gm);
+    };
+    const GF = 3.4; const floors = Math.max(2, Math.round((h - GF - 1.0) / 2.5)); const FH = (h - GF - 1.0) / floors;
+    const bays = 4; const bw = w / bays;
+    add("trim", 0, 0.3, fz + 0.06, w + 0.1, 0.6, 0.14); // plinth
+    add("trim", 0, GF, fz + 0.14, w + 0.2, 0.28, 0.3); // fascia over the shops
+    for (let f = 0; f < floors; f++) {
+      const y0 = GF + f * FH;
+      if (f > 0) add("trim", 0, y0, fz + 0.1, w + 0.1, 0.16, 0.22); // string course
+      for (let k = 0; k < bays; k++) {
+        const cx = -w / 2 + bw * (k + 0.5); const ww = bw * 0.44; const wh = FH * (f === 0 ? 0.62 : 0.55); const cy = y0 + FH * 0.5;
+        add("glass", cx, cy, fz + 0.005, ww, wh, 0.02);
+        add("frame", cx, cy, fz + 0.03, 0.05, wh, 0.05); // glazing bar
+        add("frame", cx, cy, fz + 0.03, ww, 0.05, 0.05);
+        add("trim", cx - ww / 2 - 0.07, cy, fz + 0.06, 0.14, wh + 0.1, 0.14); // surround
+        add("trim", cx + ww / 2 + 0.07, cy, fz + 0.06, 0.14, wh + 0.1, 0.14);
+        add("trim", cx, cy - wh / 2 - 0.08, fz + 0.1, ww + 0.4, 0.1, 0.24); // sill
+        add("trim", cx, cy + wh / 2 + 0.12, fz + 0.1, ww + 0.36, 0.18, 0.2); // hood
+        if (f === 0) add("trim", cx, cy + wh / 2 + 0.3, fz + 0.12, ww + 0.2, 0.12, 0.26); // little cornice over first-floor windows
       }
-  });
+    }
+    // shopfronts
+    for (let k = 0; k < bays; k++) {
+      const cx = -w / 2 + bw * (k + 0.5);
+      add("shop", cx, GF * 0.5 + 0.2, fz + 0.04, bw * 0.86, GF - 0.7, 0.1);
+      if ((k + seed) % 3 === 0) add("dark", cx, 1.25, fz + 0.1, 0.9, 2.1, 0.04); // door
+      else add("glass", cx, 1.75, fz + 0.1, bw * 0.7, 1.9, 0.02);
+      add("shop", cx, GF - 0.42, fz + 0.12, bw * 0.86, 0.36, 0.06); // signboard
+    }
+    // cornice + parapet
+    add("trim", 0, h - 0.85, fz + 0.18, w + 0.3, 0.3, 0.42);
+    add("trim", 0, h - 0.62, fz + 0.3, w + 0.5, 0.16, 0.66);
+    add("trim", 0, h - 0.25, fz - 0.12, w, 0.6, 0.24);
+    // chimney stacks with pots
+    for (const cxr of [-0.32, 0.08, 0.36]) {
+      const cx = cxr * w + ((seed * 0.37) % 0.6) - 0.3;
+      add("chimney", cx, h + 0.7, 0.6, 1.1, 1.4, 0.6);
+      add("trim", cx, h + 1.45, 0.6, 1.2, 0.1, 0.7);
+      for (const px of [-0.3, 0, 0.3]) {
+        const pot = new THREE.CylinderGeometry(0.09, 0.11, 0.4, 8);
+        pot.translate(cx + px, h + 1.7, 0.6);
+        boxes.dark.push(pot);
+      }
+    }
+    const out: Partial<Record<keyof typeof boxes, THREE.BufferGeometry>> = {};
+    for (const k of Object.keys(boxes) as (keyof typeof boxes)[]) if (boxes[k].length) out[k] = mergeGeometries(boxes[k]);
+    return out;
+  }, [w, h, seed]);
+  const m = (k: keyof typeof parts, color: string, rough = 0.85, metal = 0) =>
+    parts[k] ? (
+      <mesh geometry={parts[k]} castShadow receiveShadow>
+        <meshStandardMaterial color={color} roughness={rough} metalness={metal} />
+      </mesh>
+    ) : null;
+  return (
+    <group position={[x, 0, z]}>
+      <mesh position={[0, h / 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[w, h, 6]} />
+        <meshStandardMaterial map={tex} color={base} roughness={0.9} />
+      </mesh>
+      {m("trim", trim)}
+      {m("frame", "#F2EEE6", 0.6)}
+      {m("glass", "#3E5568", 0.15, 0.3)}
+      {m("shop", shop, 0.5)}
+      {m("dark", "#2B2622", 0.7)}
+      {m("chimney", "#8C5A44", 0.9)}
+    </group>
+  );
+};
 const London: React.FC<{ t: number; b: B; later?: boolean }> = ({ t, b, later }) => {
   const cobble = useMemo(
     () =>
@@ -340,43 +353,69 @@ const London: React.FC<{ t: number; b: B; later?: boolean }> = ({ t, b, later })
             g.roundRect(x + 1, y + 1, 14, 14, 4);
             g.fill();
           }
-      }, [30, 30]),
+      }, [70, 70]),
     [],
   );
-  const fac = useMemo(() => ["#E8D9BF", "#DCC7A6", "#EADFCB"].map(facadeTex), []);
+  const tex = useMemo(() => ashlarTex("#ffffff"), []);
   const up = later ? 0 : armsUpAt(t, b);
   const night = later ? 0 : 0;
   const lane = (k: number, speed: number, off: number) => (((t * speed + off) % 40) + 40) % 40 - 20;
-  const carriages = later
-    ? [{ x: -lane(0, 1.2, 4), z: -0.6, dir: -1, col: "#8C2F2F" }, { x: -lane(0, 1.2, 14), z: -0.6, dir: -1, col: "#2C4A8C" }]
+  // hansoms (green/black with yellow or red wheels) mixed with four-wheelers (maroon/navy/olive); horses step out of sync
+  const H = (x: number, z: number, dir: number, paint: string, wheels: string, d: number, ph: number, coat?: string): CabSpec => ({ x, z, dir, kind: "hansom", paint, wheels, d, ph, coat });
+  const F4 = (x: number, z: number, dir: number, paint: string, wheels: string, d: number, ph: number, coat?: string): CabSpec => ({ x, z, dir, kind: "four", paint, wheels, d, ph, coat });
+  const carriages: CabSpec[] = later
+    ? [H(-lane(0, 1.2, 4), -0.6, -1, "#2A2A30", "#8C1F22", t * 1.2, 0.3), F4(-lane(0, 1.2, 17), -0.6, -1, "#1D2A44", "#1C1C1E", t * 1.2, 0.6, "#B98A6A")]
     : [
-        { x: lane(0, 1.4, 0), z: 1.9, dir: 1, col: "#2C4A8C" },
-        { x: lane(0, 1.4, 6.5), z: 1.9, dir: 1, col: "#5B3B2A" },
-        { x: lane(0, 1.4, 13), z: 1.9, dir: 1, col: "#2F5D50" },
-        { x: -lane(0, 1.2, 2), z: -0.3, dir: -1, col: "#8C2F2F" },
-        { x: -lane(0, 1.2, 9), z: -0.3, dir: -1, col: "#2C4A8C" },
-        { x: -lane(0, 1.2, 16), z: -0.3, dir: -1, col: "#6B5A3A" },
+        H(lane(0, 1.1, 0), 1.9, 1, "#1F3B2D", "#C99A2E", t * 1.1, 0.0),
+        F4(lane(0, 1.1, 7), 1.9, 1, "#4A1C22", "#1C1C1E", t * 1.1, 0.45, "#6A5048"),
+        H(lane(0, 1.1, 14), 1.9, 1, "#2A2A30", "#8C1F22", t * 1.1, 0.2, "#C49A7A"),
+        F4(-lane(0, 0.9, 2), -0.3, -1, "#1D2A44", "#1C1C1E", t * 0.9, 0.7),
+        H(-lane(0, 0.9, 9.5), -0.3, -1, "#3B2A20", "#C99A2E", t * 0.9, 0.35, "#B98A6A"),
+        F4(-lane(0, 0.9, 17), -0.3, -1, "#2F3A2A", "#1C1C1E", t * 0.9, 0.85, "#6A5048"),
       ];
   const motor = later ? -6 + 2.0 * (t - b.car) : -99;
   return (
     <>
       <DaySky />
-      <ambientLight intensity={0.55 - night * 0.3} />
-      <directionalLight position={[-10, 16, 8]} intensity={1.5} color="#FFF0DA" />
-      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+      <ambientLight intensity={0.32 - night * 0.2} />
+      <hemisphereLight args={["#DCEBFF", "#B9AE9C", 0.3]} />
+      <directionalLight
+        position={[-10, 16, 8]}
+        intensity={2.1}
+        color="#FFF0DA"
+        castShadow
+        shadow-mapSize={[4096, 4096]}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.03}
+        shadow-camera-left={-34}
+        shadow-camera-right={34}
+        shadow-camera-top={26}
+        shadow-camera-bottom={-26}
+        shadow-camera-near={1}
+        shadow-camera-far={90}
+      />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[200, 200]} />
         <meshStandardMaterial map={cobble} roughness={0.95} />
       </mesh>
       {/* pavements and buildings across the road */}
-      <mesh position={[0, 0.1, -5]}>
+      <mesh position={[0, 0.1, -5]} receiveShadow castShadow>
         <boxGeometry args={[200, 0.2, 3]} />
         <meshStandardMaterial color="#D9D2C4" roughness={0.9} />
       </mesh>
       {[-24, -12, 0, 12, 24].map((x, i) => (
-        <mesh key={x} position={[x, 5, -10]}>
-          <boxGeometry args={[11.6, 10, 6]} />
-          <meshStandardMaterial map={fac[i % 3]} roughness={0.9} />
-        </mesh>
+        <Building
+          key={x}
+          x={x}
+          z={-10}
+          w={11.6}
+          h={[10, 11.2, 10.4, 11.6, 10][i]}
+          base={["#E8D9BF", "#DCC7A6", "#EADFCB", "#D9C3A0", "#E6D5B8"][i]}
+          trim={["#F4EDE0", "#EFE6D4", "#F6F0E4", "#F1E7D5", "#F4ECDD"][i]}
+          shop={["#2F4F44", "#5A2328", "#1F3350", "#3E3A2A", "#2F4F44"][i]}
+          tex={tex}
+          seed={i}
+        />
       ))}
       {/* clock tower in the distance (generic) */}
       <group position={[16, 0, -30]}>
@@ -401,32 +440,17 @@ const London: React.FC<{ t: number; b: B; later?: boolean }> = ({ t, b, later })
       ) : (
         <Semaphore up={up} lamp="off" t={t} />
       )}
-      {!later ? <Figure coat="#1F2F55" hat="helmet" pos={[POST.x + 0.75, 0, POST.z + 0.3]} arm={up} /> : null}
-      <Figure coat="#5B3B2A" hat="top" pos={[-3.2, 0.2, -4.4]} />
-      <Figure coat="#2E4A3E" hat="top" pos={[-2.5, 0.2, -4.6]} />
+      {!later ? (
+        <BlenderPerson position={[POST.x + 0.75, 0, POST.z + 0.35]} rotation={[0, -0.7, 0]} outfit="police" clip={cranking(t, b) ? "Crank" : "Stand"} time={t} />
+      ) : null}
+      {/* people walking along the pavement */}
+      <BlenderPerson position={[-6 + ((t * 1.25) % 16), 0.2, -4.3]} outfit="coachman" clip="Walk" time={t * 1.25 / 1.3 * (32 / 30)} coat="#5B3B2A" />
+      <BlenderPerson position={[6 - ((t * 1.1 + 5) % 16), 0.2, -5.4]} rotation={[0, Math.PI, 0]} outfit="coachman" clip="Walk" time={0.4 + t * 1.1 / 1.3 * (32 / 30)} coat="#2E4A3E" />
       {carriages.map((c, i) => (
-        <Carriage key={i} x={c.x} z={c.z} dir={c.dir} col={c.col} t={t} />
+        <Cab key={i} c={c} t={t} />
       ))}
       {later ? (
-        <group position={[motor, 0, 2.0]}>
-          {/* a little three-wheeled motor car (generic) */}
-          <mesh position={[0, 0.75, 0]}>
-            <boxGeometry args={[1.5, 0.08, 0.8]} />
-            <meshStandardMaterial color="#2F3540" />
-          </mesh>
-          <mesh position={[-0.2, 1.0, 0]}>
-            <boxGeometry args={[0.7, 0.35, 0.7]} />
-            <meshStandardMaterial color="#8C2F2F" />
-          </mesh>
-          <mesh position={[-0.7, 0.85, 0]}>
-            <cylinderGeometry args={[0.18, 0.18, 0.5, 12]} />
-            <meshStandardMaterial color="#9AA0AA" metalness={0.6} roughness={0.3} />
-          </mesh>
-          <Wheel r={0.45} spin={-t * 6} x={-0.5} z={0.5} />
-          <Wheel r={0.45} spin={-t * 6} x={-0.5} z={-0.5} />
-          <Wheel r={0.3} spin={-t * 6} x={0.75} z={0} />
-          <Figure coat="#3A3A3A" hat="top" pos={[-0.2, 0.6, 0]} />
-        </group>
+        <BlenderMotorCar1886 position={[motor, 0, 2.0]} distance={motor + 6} time={t} driverCoat="#3A3A3A" />
       ) : null}
     </>
   );
@@ -569,13 +593,13 @@ const Scene: React.FC<{ b: B; tl: Timeline }> = ({ b, tl }) => {
       );
     if (w === "london")
       return (
-        <SceneCanvas pose={p2}>
+        <SceneCanvas pose={p2} shadows>
           <London t={t} b={b} />
         </SceneCanvas>
       );
     if (w === "london2")
       return (
-        <SceneCanvas pose={p3}>
+        <SceneCanvas pose={p3} shadows>
           <London t={t} b={b} later />
         </SceneCanvas>
       );

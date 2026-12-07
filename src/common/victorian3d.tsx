@@ -15,6 +15,7 @@ import type { ThreeElements } from "@react-three/fiber";
 type G = ThreeElements["group"];
 import horseMeta from "../../public/models/horse-meta.json";
 import coachMeta from "../../public/models/coach-carriage-meta.json";
+import motorMeta from "../../public/models/motor-car-1886-meta.json";
 import carriageMeta from "../../public/models/carriage-meta.json";
 
 /** Blender (x, y, z) -> three (x, z, -y) */
@@ -253,6 +254,25 @@ export const FourWheelerCab: React.FC<
           <meshStandardMaterial color="#15110f" roughness={0.4} />
         </mesh>
       ))}
+    </group>
+  );
+};
+
+// ---------------------------------------------------------------------------------------------
+// Motor Car 1886.blend -> motor-car-1886.glb: generic three-wheeled motor car with the proportions of the first
+// petrol car (2.70 x 1.40 x 1.45 m). Driver seat on the left. Origin on the ground mid-wheelbase, facing +x.
+export const MOTOR_1886 = { wheels: motorMeta.wheels as Record<string, number>, driverSeat: new THREE.Vector3(...(motorMeta.attach.driverSeat as [number, number, number])) };
+export const BlenderMotorCar1886: React.FC<{ distance?: number; time?: number; driverCoat?: string } & G> = ({ distance = 0, time = 0, driverCoat, ...g }) => {
+  const rig = useRig("models/motor-car-1886.glb");
+  for (const [n, r] of Object.entries(MOTOR_1886.wheels)) {
+    const o = rig.nodes[n];
+    if (o) o.rotation.set(0, 0, -distance / r);
+  }
+  const s = MOTOR_1886.driverSeat;
+  return (
+    <group {...g}>
+      <primitive object={rig.scene} />
+      <BlenderPerson position={[s.x, s.y - 0.86, s.z]} outfit="coachman" clip="Sit" time={time} coat={driverCoat} />
     </group>
   );
 };
