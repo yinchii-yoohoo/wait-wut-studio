@@ -149,6 +149,16 @@ silent follow hold. Never the dark `Studio` backdrop, `chainCamera`, or the firs
 - Rebuild in Blender: `Hatchback Car.blend`, run `_build/hatchback_v5.py` then `_build/hatchback_interior.py` (text blocks
   inside the file, copies in `blender/`); the interior script prints the containment check, which must be (0, 0, 0.0, '').
 
+## The Victorian set v1 (7 Dec): Horse, Carriage, Person (traffic-light video, reusable for anything before ~1900)
+- Files on the Mac: `~/WaitWut-3D/models/Horse.blend`, `Carriage.blend`, `Person.blend` (scene + top collection named the same). Copies in `blender/`. Exports: `public/models/horse.glb`, `carriage.glb`, `person.glb` + `*-meta.json`. Component: `src/common/victorian3d.tsx` (`BlenderHorse`, `BlenderCarriage`, `BlenderPerson`, `HansomCab`). Test comp `VictorianTest` (views 0-4).
+- Builders are text blocks inside each .blend: `horse_build.py` + `horse_tack.py`, `carriage_build.py`, `person_build.py`.
+- **Horse:** bay cab horse, withers 1.60 m, length 2.50 m. Body traced on the owner's reference photo (side overlay). Lofts + muscle ellipsoids, voxel remesh 11 mm, decimated to about 26k verts. Bay colouring in vertex colours (black points, dark muzzle). Armature (Body, Neck1/2, Head, Tail1-3, 4 bones per leg), auto weights. Clips: `Walk` (32 frames, 4-beat, 1.15 m per cycle), `Stand`. Harness bone-parented: collar, hames, saddle and girth, terrets, tugs, back strap, crupper, breeching, hip strap, traces, bridle with blinkers, bit, reins.
+- **Carriage:** London hansom cab, 1860s. Science Museum example: 4.10 m long incl. shafts, 1.82 m wide, 2.45 m high. 1.50 m wheels (14 spokes) on `Hinge_WheelL/R`. Driver's high seat behind the roof, rein rail, front folding doors, lamps, leaf springs, shafts. Attach points: horse origin (2.45, 0, 0), driver seat, rein rail. Default colours: green body, yellow wheels (recolour via `paint` / `wheels`).
+- **Person:** one rigged adult, 1.76 m. Skin kept only for the head and neck (every outfit covers the rest). Outfits by name prefix: `Base_` (hair, moustache, eyes, brows, trousers, boots, gloves), `Coachman_` (caped box coat, scarf, top hat), `Police_` (1860s Met tunic, belt, buttons, custodian helmet, badge). Clothes take weights from the body via Data Transfer. Clips: `Stand`, `Sit` (60 frames), `Crank` (30), `Walk` (32).
+- Gotchas: switch files with save_as + strip (never `open_mainfile`). Export skinned models with `export_apply=False` and `export_animation_mode='NLA_TRACKS'` (one NLA track per clip).
+- Known gaps for v2: blinkers stand 2-3 cm off the head; small skin specks at the person's shoulders; the coachman's coat skirt balloons when he sits; the tail is a single shape; no faces in detail (fine at street distance); person.glb is 5.3 MB (compress with meshopt later).
+- Status: preview sheet `out/victorian-models-v1.jpg` sent 7 Dec, waiting for owner approval.
+
 ## Voice settings
 - Voice `af_heart`, speed 1.05. The "Wait... what?!" line always uses
   `"pitchAfterPause": 2, "tailGain": 1, "pre": 0.2, "gap": 0.5` (owner's pick, option 1).
