@@ -42,6 +42,15 @@ silent follow hold. Never the dark `Studio` backdrop, `chainCamera`, or the firs
 - Animation only (all ages): no photos, footage, scans or photoreal assets.
   Stylised 3D built in code or CC0 packs (Kenney, Quaternius); licences in
   public/models/LICENSES.md.
+- Exception (owner, 8 Dec): the "5 facts" series only may mix REAL photos with the animation for
+  history facts (too many objects to model in 3D). Every other video stays animation only.
+  Real photos: free licences only (public domain, CC0, CC BY, CC BY-SA from Wikimedia Commons etc.),
+  each file's licence and credit recorded in `public/photos/<id>/CREDITS.md` and the post description;
+  never Google images, other creators' clips, press-site "editorial use" photos or a brand's own ads/videos.
+  No photo appears twice in a video, and no photo stays on screen long: about 2-2.5 s each, always with
+  movement (slow push/pan, parallax cut-out), broken up with animated labels, counters and 3D/2D inserts.
+  A brand logo may be shown plainly when the fact is about it (identifying use), never distorted or
+  used to make the video look official.
 
 ## Rules
 - Format: 1080x1920, 30 fps, 9:16. Hook in the first second, a "Wait… Wut?!"

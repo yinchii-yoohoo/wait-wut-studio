@@ -1,6 +1,8 @@
 # "5 interesting facts about X" series
 
 One subject, five verified facts, 45–60 s, "Wait… what?!" beat on the most surprising fact.
+Look (owner, 8 Dec): real free-licence photos mixed with our animation for the history facts; no photo twice,
+no photo held long (about 2-2.5 s, always moving). Other series stay animation only.
 Never repeat a subject listed here. Rotate brands, aircraft, gadgets and companies.
 
 | # | Subject | Kind | First pitched | Status |
