@@ -14,6 +14,7 @@ import { clone as skeletonClone } from "three/examples/jsm/utils/SkeletonUtils.j
 import type { ThreeElements } from "@react-three/fiber";
 type G = ThreeElements["group"];
 import horseMeta from "../../public/models/horse-meta.json";
+import coachMeta from "../../public/models/coach-carriage-meta.json";
 import carriageMeta from "../../public/models/carriage-meta.json";
 
 /** Blender (x, y, z) -> three (x, z, -y) */
@@ -194,6 +195,59 @@ export const HansomCab: React.FC<
       <BlenderCarriage distance={distance} paint={paint} wheels={wheels} />
       <BlenderHorse position={CARRIAGE.horseOrigin} distance={distance} standing={standing} coat={coat} phase={phase} />
       <BlenderPerson position={[seat.x, seat.y - 0.86, seat.z]} outfit="coachman" clip="Sit" time={time} coat={driverCoat} />
+      {reins.map((geo, i) => (
+        <mesh key={i} geometry={geo}>
+          <meshStandardMaterial color="#15110f" roughness={0.4} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+// ---------------------------------------------------------------------------------------------
+// Four-wheeled cab ("growler", a working Clarence): Coach Carriage.blend -> coach-carriage.glb.
+// Driver on a box seat at the FRONT (unlike the hansom). Origin on the ground mid-wheelbase, facing +x.
+export const COACH = {
+  horseOrigin: new THREE.Vector3(...(coachMeta.attach.horseOrigin as [number, number, number])),
+  driverSeat: new THREE.Vector3(...(coachMeta.attach.driverSeat as [number, number, number])),
+  wheels: coachMeta.wheels as Record<string, number>,
+};
+
+export const BlenderCoach: React.FC<CarriageProps & G> = ({ distance = 0, paint, wheels, ...g }) => {
+  const rig = useRig("models/coach-carriage.glb");
+  tint(rig, "Coach_Body", paint);
+  tint(rig, "Coach_Wheel", wheels);
+  for (const [n, r] of Object.entries(COACH.wheels)) {
+    const o = rig.nodes[n];
+    if (o) o.rotation.set(0, 0, -distance / r);
+  }
+  return (
+    <group {...g}>
+      <primitive object={rig.scene} />
+    </group>
+  );
+};
+
+export const FourWheelerCab: React.FC<
+  { distance?: number; time?: number; paint?: string; wheels?: string; coat?: string; driverCoat?: string; phase?: number; standing?: boolean } & G
+> = ({ distance = 0, time = 0, paint, wheels, coat, driverCoat, phase = 0, standing, ...g }) => {
+  const seat = COACH.driverSeat;
+  const reins = useMemo(
+    () =>
+      [-1, 1].map((s) => {
+        const hand = new THREE.Vector3(seat.x + 0.42, seat.y + 0.1, s * 0.17);
+        const terret = fromBlender(0.16, -s * 0.085, 1.66).add(COACH.horseOrigin);
+        const mid = hand.clone().lerp(terret, 0.5).add(new THREE.Vector3(0, -0.12, 0));
+        return new THREE.TubeGeometry(new THREE.CatmullRomCurve3([hand, mid, terret]), 24, 0.006, 5, false);
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+  return (
+    <group {...g}>
+      <BlenderCoach distance={distance} paint={paint} wheels={wheels} />
+      <BlenderHorse position={COACH.horseOrigin} distance={distance} standing={standing} coat={coat} phase={phase} />
+      <BlenderPerson position={[seat.x, seat.y - 0.86, seat.z]} outfit="coachman" clip="Sit" time={time + 0.7} coat={driverCoat} />
       {reins.map((geo, i) => (
         <mesh key={i} geometry={geo}>
           <meshStandardMaterial color="#15110f" roughness={0.4} />

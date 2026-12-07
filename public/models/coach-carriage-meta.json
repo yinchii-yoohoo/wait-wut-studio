@@ -1,0 +1,28 @@
+{
+ "units": "metres",
+ "axes": "forward +x, up +y; origin on the ground mid-wheelbase",
+ "type": "London four-wheeled cab ('growler', a working Clarence). Body after a Clarence: about 2.44 m long, 1.40 m wide, 1.90 m tall",
+ "wheels": {
+  "Hinge_WheelRL": 0.55,
+  "Hinge_WheelRR": 0.55,
+  "Hinge_WheelFL": 0.45,
+  "Hinge_WheelFR": 0.45
+ },
+ "attach": {
+  "horseOrigin": [
+   3.1,
+   0,
+   0
+  ],
+  "driverSeat": [
+   0.9,
+   1.64,
+   0
+  ]
+ },
+ "materials": {
+  "Coach_Body": "main paint",
+  "Coach_Wheel": "wheels",
+  "Coach_Stripe": "coach line"
+ }
+}
