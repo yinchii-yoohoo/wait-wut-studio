@@ -563,9 +563,13 @@ const Electric2D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) =
   const yW = word(tl, "electric", "1914", b.electric + 5.4);
   const PX = 540, TOP = 560, BASE = 1300;
   const on = prog(t, elW - 0.2, elW + 0.1);
-  // red, then green: the electric light switches by itself, no gas, no arms
+  // 1914: red, then green, switching by itself (no gas, no arms)
   const phase = t < elW ? "off" : ((t - elW) % 2.4) < 1.2 ? "red" : "green";
-  const today = prog(t, yW + 0.5, yW + 1.0, Easing.inOut(Easing.cubic)); // morph into today's three-lamp head
+  // after "1914" the voice pauses (job gap 3 s): the head grows an amber lamp and becomes today's light,
+  // then it runs today's order slowly enough to read: green -> amber -> red (red carries into the next shot)
+  const today = prog(t, yW + 0.45, yW + 1.05, Easing.inOut(Easing.cubic));
+  const cyc = yW + 1.15; // modern cycle start
+  const modern: "off" | "green" | "amber" | "red" = today < 1 ? "off" : t < cyc + 0.75 ? "green" : t < cyc + 1.5 ? "amber" : "red";
   const lamp = (cy: number, col: string, lit: boolean) => (
     <>
       {lit ? <circle cx={PX} cy={cy} r={130} fill={col} opacity={0.22} /> : null}
@@ -596,14 +600,16 @@ const Electric2D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) =
         {/* the post and the lamp head */}
         <rect x={PX - 20} y={TOP + headH - 40} width={40} height={BASE - TOP - headH + 40} rx={10} fill={HOLO.fill} fillOpacity={0.45} stroke={HOLO.line} strokeWidth={5} />
         <rect x={PX - 95} y={TOP - 20} width={190} height={headH} rx={28} fill="#16223F" stroke={HOLO.line} strokeWidth={6} />
-        {lamp(TOP + 70, "#FF4A3A", phase === "red" && today < 0.5)}
-        {today > 0.01 ? <g opacity={today}>{lamp(TOP + 70 + 150, "#FFB23E", false)}</g> : null}
-        {lamp(TOP + 70 + 150 + 150 * today, "#3BD16F", phase === "green" || today >= 0.5)}
+        {lamp(TOP + 70, "#FF4A3A", today < 0.05 ? phase === "red" : modern === "red")}
+        {today > 0.01 ? <g opacity={today}>{lamp(TOP + 70 + 150, "#FFB23E", modern === "amber")}</g> : null}
+        {lamp(TOP + 70 + 150 + 150 * today, "#3BD16F", today < 0.05 ? phase === "green" : modern === "green")}
       </svg>
       {pill(PX - 400, TOP + 30, "electric!", "#FFD34E", C.midnight, on * (1 - today))}
-      {pill(PX + 120, TOP + 40, "red = stop", "#E2333B", "#FFFFFF", phase === "red" && today < 0.2 ? 1 : 0)}
-      {pill(PX + 120, TOP + 190, "green = go", "#2FA85A", "#FFFFFF", phase === "green" && today < 0.2 ? 1 : 0)}
-      {pill(PX + 120, TOP + 200, "today", C.offWhite, C.midnight, today)}
+      {pill(PX + 120, TOP + 40, "red = stop", "#E2333B", "#FFFFFF", (today < 0.05 && phase === "red") || modern === "red" ? 1 : 0)}
+      {pill(PX + 120, TOP + 190, "green = go", "#2FA85A", "#FFFFFF", today < 0.05 && phase === "green" ? 1 : 0)}
+      {pill(PX + 120, TOP + 340, "go", "#2FA85A", "#FFFFFF", modern === "green" ? 1 : 0)}
+      {pill(PX + 120, TOP + 190, "amber = get ready", "#FFB23E", C.midnight, modern === "amber" ? 1 : 0)}
+      {pill(PX - 400, TOP - 160, "today's light", C.offWhite, C.midnight, today)}
     </AbsoluteFill>
   );
 };
