@@ -10,3 +10,4 @@
 Stylised, no real airline livery, no scanned or photographic textures.
 airliner-meta.json: window and door positions in metres (Blender Z-up, nose +X, right side = -Y).
 hatchback-car-meta.json / hatchback-car-parts.json: dimensions, fuel door + gauge positions, layers and hinges (Blender Z-up metres, nose +X, right side -Y).
+| horse.glb, carriage.glb, coach-carriage.glb, person.glb, motor-car-1886.glb | Built for Wait Wut?! in Blender (blender/Horse.blend, Carriage.blend, Coach Carriage.blend, Person.blend, Motor Car 1886.blend; builders are text blocks inside each file). Period vehicles sized from museum/published dimensions; generic design, no maker badges | Own work |
