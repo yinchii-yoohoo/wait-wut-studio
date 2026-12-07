@@ -1,5 +1,5 @@
 {
- "seconds": 54.14,
+ "seconds": 65.61,
  "lines": [
   {
    "id": "hook",
@@ -609,117 +609,285 @@
    ]
   },
   {
-   "id": "car",
-   "say": "The first car? It came almost twenty years later, in 1886.",
+   "id": "gone",
+   "say": "So it was taken down, and London gave up for over fifty years.",
    "start": 41.476,
-   "end": 45.8,
+   "end": 46.541,
    "pos": "top",
    "captions": true,
    "emph": [
-    "twenty",
-    "1886."
+    "taken",
+    "fifty"
    ],
    "words": [
     {
-     "text": "The",
+     "text": "So",
      "start": 41.476,
-     "end": 41.716
+     "end": 41.664
     },
     {
-     "text": "first",
-     "start": 41.716,
-     "end": 42.117
+     "text": "it",
+     "start": 41.664,
+     "end": 41.851
     },
     {
-     "text": "car?",
-     "start": 42.117,
-     "end": 42.597
+     "text": "was",
+     "start": 41.851,
+     "end": 42.132
     },
     {
-     "text": "It",
-     "start": 42.597,
-     "end": 42.757
+     "text": "taken",
+     "start": 42.132,
+     "end": 42.601
     },
     {
-     "text": "came",
-     "start": 42.757,
-     "end": 43.077
+     "text": "down,",
+     "start": 42.601,
+     "end": 43.258
     },
     {
-     "text": "almost",
-     "start": 43.077,
-     "end": 43.558
+     "text": "and",
+     "start": 43.258,
+     "end": 43.539
     },
     {
-     "text": "twenty",
-     "start": 43.558,
-     "end": 44.038
+     "text": "London",
+     "start": 43.539,
+     "end": 44.102
     },
     {
-     "text": "years",
-     "start": 44.038,
-     "end": 44.439
+     "text": "gave",
+     "start": 44.102,
+     "end": 44.477
     },
     {
-     "text": "later,",
-     "start": 44.439,
-     "end": 45.079
+     "text": "up",
+     "start": 44.477,
+     "end": 44.665
+    },
+    {
+     "text": "for",
+     "start": 44.665,
+     "end": 44.946
+    },
+    {
+     "text": "over",
+     "start": 44.946,
+     "end": 45.321
+    },
+    {
+     "text": "fifty",
+     "start": 45.321,
+     "end": 45.79
+    },
+    {
+     "text": "years.",
+     "start": 45.79,
+     "end": 46.541
+    }
+   ]
+  },
+  {
+   "id": "car",
+   "say": "Meanwhile, in 1886, the first car came along.",
+   "start": 46.841,
+   "end": 50.054,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "1886,",
+    "car"
+   ],
+   "words": [
+    {
+     "text": "Meanwhile,",
+     "start": 46.841,
+     "end": 47.717
     },
     {
      "text": "in",
-     "start": 45.079,
-     "end": 45.239
+     "start": 47.717,
+     "end": 47.863
     },
     {
-     "text": "1886.",
-     "start": 45.239,
-     "end": 45.8
+     "text": "1886,",
+     "start": 47.863,
+     "end": 48.374
+    },
+    {
+     "text": "the",
+     "start": 48.374,
+     "end": 48.593
+    },
+    {
+     "text": "first",
+     "start": 48.593,
+     "end": 48.958
+    },
+    {
+     "text": "car",
+     "start": 48.958,
+     "end": 49.177
+    },
+    {
+     "text": "came",
+     "start": 49.177,
+     "end": 49.47
+    },
+    {
+     "text": "along.",
+     "start": 49.47,
+     "end": 50.054
+    }
+   ]
+  },
+  {
+   "id": "electric",
+   "say": "As cars filled the streets, Cleveland in the USA switched on the first electric traffic light, in 1914.",
+   "start": 50.354,
+   "end": 57.27,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "electric",
+    "1914."
+   ],
+   "words": [
+    {
+     "text": "As",
+     "start": 50.354,
+     "end": 50.504
+    },
+    {
+     "text": "cars",
+     "start": 50.504,
+     "end": 50.805
+    },
+    {
+     "text": "filled",
+     "start": 50.805,
+     "end": 51.256
+    },
+    {
+     "text": "the",
+     "start": 51.256,
+     "end": 51.481
+    },
+    {
+     "text": "streets,",
+     "start": 51.481,
+     "end": 52.233
+    },
+    {
+     "text": "Cleveland",
+     "start": 52.233,
+     "end": 52.91
+    },
+    {
+     "text": "in",
+     "start": 52.91,
+     "end": 53.06
+    },
+    {
+     "text": "the",
+     "start": 53.06,
+     "end": 53.286
+    },
+    {
+     "text": "USA",
+     "start": 53.286,
+     "end": 53.511
+    },
+    {
+     "text": "switched",
+     "start": 53.511,
+     "end": 54.113
+    },
+    {
+     "text": "on",
+     "start": 54.113,
+     "end": 54.263
+    },
+    {
+     "text": "the",
+     "start": 54.263,
+     "end": 54.489
+    },
+    {
+     "text": "first",
+     "start": 54.489,
+     "end": 54.865
+    },
+    {
+     "text": "electric",
+     "start": 54.865,
+     "end": 55.466
+    },
+    {
+     "text": "traffic",
+     "start": 55.466,
+     "end": 55.992
+    },
+    {
+     "text": "light,",
+     "start": 55.992,
+     "end": 56.594
+    },
+    {
+     "text": "in",
+     "start": 56.594,
+     "end": 56.744
+    },
+    {
+     "text": "1914.",
+     "start": 56.744,
+     "end": 57.27
     }
    ]
   },
   {
    "id": "outro",
    "say": "How long was your longest red light?",
-   "start": 46.1,
-   "end": 48.943,
+   "start": 57.57,
+   "end": 60.413,
    "pos": "top",
    "captions": false,
    "emph": [],
    "words": [
     {
      "text": "How",
-     "start": 46.1,
-     "end": 46.366
+     "start": 57.57,
+     "end": 57.837
     },
     {
      "text": "long",
-     "start": 46.366,
-     "end": 46.722
+     "start": 57.837,
+     "end": 58.192
     },
     {
      "text": "was",
-     "start": 46.722,
-     "end": 46.988
+     "start": 58.192,
+     "end": 58.459
     },
     {
      "text": "your",
-     "start": 46.988,
-     "end": 47.344
+     "start": 58.459,
+     "end": 58.814
     },
     {
      "text": "longest",
-     "start": 47.344,
-     "end": 47.965
+     "start": 58.814,
+     "end": 59.436
     },
     {
      "text": "red",
-     "start": 47.965,
-     "end": 48.232
+     "start": 59.436,
+     "end": 59.702
     },
     {
      "text": "light?",
-     "start": 48.232,
-     "end": 48.943
+     "start": 59.702,
+     "end": 60.413
     }
    ]
   }

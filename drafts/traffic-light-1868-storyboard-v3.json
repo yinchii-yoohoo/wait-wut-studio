@@ -1,0 +1,42 @@
+{
+ "composition": "TrafficLight",
+ "title": "Traffic lights \u00b7 storyboard v3 (new ending, from 0:36)",
+ "tiles": [
+  {
+   "frame": 1140,
+   "beat": "8 \u00b7 Poof (same)",
+   "see": "A gas leak creeps up the post, then a cartoon \"POOF!\".",
+   "line": "A month later, a gas leak made it explode, and the policeman was hurt."
+  },
+  {
+   "frame": 1290,
+   "beat": "9 \u00b7 NEW: taken down",
+   "see": "Back on the London street: only the empty stone base is left. Label 'taken down', card '50+ years before London tried again'.",
+   "line": "So it was taken down, and London gave up for over fifty years."
+  },
+  {
+   "frame": 1455,
+   "beat": "10 \u00b7 The first car",
+   "see": "The 1886-style motor car rolls in among the cabs. Card 1886.",
+   "line": "Meanwhile, in 1886, the first car came along."
+  },
+  {
+   "frame": 1580,
+   "beat": "11 \u00b7 NEW: electric, 1914",
+   "see": "Blueprint: a power wire feeds an electric signal on a post; it switches red, then green by itself (no gas, no arms).",
+   "line": "As cars filled the streets, Cleveland in the USA switched on the first electric traffic light,"
+  },
+  {
+   "frame": 1700,
+   "beat": "12 \u00b7 NEW: 1914 -> today",
+   "see": "Card 1914; the 2-lamp head grows an amber lamp and becomes today's light.",
+   "line": "in 1914."
+  },
+  {
+   "frame": 1760,
+   "beat": "13 \u00b7 Back to today",
+   "see": "Our red car at the light: it turns green and the car drives off; end card.",
+   "line": "How long was your longest red light?"
+  }
+ ]
+}

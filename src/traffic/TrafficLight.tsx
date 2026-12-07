@@ -20,7 +20,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { Pose, SceneCanvas, V, float, keysPose, movesToKeys, roundedBoxGeometry } from "../common/three";
 import { Timeline, beatOf, prog } from "../common/timeline";
 
-export type B = Record<"hook" | "red" | "tease" | "sting" | "year" | "knight" | "arms" | "lamps" | "boom" | "car" | "outro" | "end", number>;
+export type B = Record<"hook" | "red" | "tease" | "sting" | "year" | "knight" | "arms" | "lamps" | "boom" | "gone" | "car" | "electric" | "outro" | "end", number>;
 export const beats = (tl: Timeline): B => ({
   hook: beatOf(tl, "hook"),
   red: beatOf(tl, "red"),
@@ -31,7 +31,9 @@ export const beats = (tl: Timeline): B => ({
   arms: beatOf(tl, "arms"),
   lamps: beatOf(tl, "lamps"),
   boom: beatOf(tl, "boom"),
+  gone: beatOf(tl, "gone"),
   car: beatOf(tl, "car"),
+  electric: beatOf(tl, "electric"),
   outro: beatOf(tl, "outro"),
   end: tl.seconds,
 });
@@ -43,11 +45,12 @@ const word = (tl: Timeline, id: string, w: string, fallback: number) => {
 
 // ---------------- worlds and cuts ----------------
 const XF = 0.32;
-type World = "today" | "london" | "signal" | "london2" | "today2";
+type World = "today" | "london" | "signal" | "london2" | "electric" | "today2";
 export const cuts = (b: B) => ({
   toLondon: b.sting + 1.3,
   toSignal: b.arms - 0.1,
-  toLondon2: b.car - 0.15,
+  toLondon2: b.gone - 0.15,
+  toElectric: b.electric - 0.15,
   toToday2: b.outro - 0.2,
 });
 const segments = (b: B): { w: World; a: number }[] => {
@@ -57,6 +60,7 @@ const segments = (b: B): { w: World; a: number }[] => {
     { w: "london", a: c.toLondon },
     { w: "signal", a: c.toSignal },
     { w: "london2", a: c.toLondon2 },
+    { w: "electric", a: c.toElectric },
     { w: "today2", a: c.toToday2 },
   ];
 };
@@ -373,7 +377,7 @@ const London: React.FC<{ t: number; b: B; later?: boolean }> = ({ t, b, later })
         H(-lane(0, 0.9, 9.5), -0.3, -1, "#3B2A20", "#C99A2E", t * 0.9, 0.35, "#B98A6A"),
         F4(-lane(0, 0.9, 17), -0.3, -1, "#2F3A2A", "#1C1C1E", t * 0.9, 0.85, "#6A5048"),
       ];
-  const motor = later ? -6 + 2.0 * (t - b.car) : -99;
+  const motor = later ? -5.5 + 2.2 * (t - (b.car - 0.5)) : -99;
   return (
     <>
       <DaySky />
@@ -457,8 +461,9 @@ const London: React.FC<{ t: number; b: B; later?: boolean }> = ({ t, b, later })
 };
 const londonPose = (b: B, later = false) => {
   if (later) {
-    const keys = movesToKeys({ pos: V(-7.5, 2.6, 9.5), target: V(-3.5, 1.0, 2.0), fov: 40 }, [
-      { from: b.car - 0.15, to: b.outro, pos: V(-2.5, 2.2, 8.2), target: V(1.0, 0.9, 2.0) },
+    const keys = movesToKeys({ pos: V(1.8, 3.2, 6.4), target: V(POST.x, 1.2, POST.z), fov: 40 }, [
+      { from: b.gone, to: b.car - 0.2, pos: V(2.6, 4.2, 9.0), target: V(POST.x, 1.6, POST.z) },
+      { from: b.car - 0.3, to: b.electric, pos: V(-1.6, 2.1, 8.0), target: V(-1.4, 0.9, 2.0) },
     ]);
     return (t: number): Pose => ({ ...float(keysPose(t, keys), t, 0.08), fov: 40 });
   }
@@ -552,6 +557,57 @@ const Signal2D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) => 
   );
 };
 
+// ---------------- 2D in code: 1914, the first electric traffic light ----------------
+const Electric2D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) => {
+  const elW = word(tl, "electric", "electric", b.electric + 3.2);
+  const yW = word(tl, "electric", "1914", b.electric + 5.4);
+  const PX = 540, TOP = 560, BASE = 1300;
+  const on = prog(t, elW - 0.2, elW + 0.1);
+  // red, then green: the electric light switches by itself, no gas, no arms
+  const phase = t < elW ? "off" : ((t - elW) % 2.4) < 1.2 ? "red" : "green";
+  const today = prog(t, yW + 0.5, yW + 1.0, Easing.inOut(Easing.cubic)); // morph into today's three-lamp head
+  const lamp = (cy: number, col: string, lit: boolean) => (
+    <>
+      {lit ? <circle cx={PX} cy={cy} r={130} fill={col} opacity={0.22} /> : null}
+      <circle cx={PX} cy={cy} r={56} fill={col} fillOpacity={lit ? 1 : 0.22} stroke={HOLO.line} strokeWidth={4} />
+    </>
+  );
+  const headH = 300 + 150 * today;
+  const pill = (x: number, y: number, text: string, bgc: string, fg: string, op: number, size = 48) =>
+    op > 0 ? (
+      <div style={{ position: "absolute", left: Math.min(Math.max(SAFE.left, x), SAFE.right - 330), top: y, opacity: op, background: bgc, color: fg, fontFamily: FONT, fontWeight: 700, fontSize: size, padding: "12px 30px", borderRadius: 40, whiteSpace: "nowrap" }}>
+        {text}
+      </div>
+    ) : null;
+  return (
+    <AbsoluteFill style={{ backgroundColor: HOLO.bg }}>
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <pattern id="egrid" width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M 60 0 L 0 0 0 60" fill="none" stroke={HOLO.grid} strokeWidth={1.5} opacity={0.55} />
+          </pattern>
+        </defs>
+        <rect width={1080} height={1920} fill="url(#egrid)" />
+        <rect x={0} y={BASE} width={1080} height={26} fill={HOLO.fill} fillOpacity={0.4} stroke={HOLO.line} strokeWidth={3} />
+        {/* electric wire with a spark running along it */}
+        <path d={`M 0 ${TOP - 140} Q 270 ${TOP - 90} ${PX} ${TOP - 120}`} fill="none" stroke="#FFD34E" strokeWidth={6} opacity={0.5 + 0.5 * on} />
+        <path d={`M ${PX} ${TOP - 120} V ${TOP - 20}`} fill="none" stroke="#FFD34E" strokeWidth={6} opacity={0.5 + 0.5 * on} />
+        {on > 0 ? <circle cx={((t * 700) % 560)} cy={TOP - 140 + 0.18 * ((t * 700) % 560) * 0.2} r={12} fill="#FFF3B0" /> : null}
+        {/* the post and the lamp head */}
+        <rect x={PX - 20} y={TOP + headH - 40} width={40} height={BASE - TOP - headH + 40} rx={10} fill={HOLO.fill} fillOpacity={0.45} stroke={HOLO.line} strokeWidth={5} />
+        <rect x={PX - 95} y={TOP - 20} width={190} height={headH} rx={28} fill="#16223F" stroke={HOLO.line} strokeWidth={6} />
+        {lamp(TOP + 70, "#FF4A3A", phase === "red" && today < 0.5)}
+        {today > 0.01 ? <g opacity={today}>{lamp(TOP + 70 + 150, "#FFB23E", false)}</g> : null}
+        {lamp(TOP + 70 + 150 + 150 * today, "#3BD16F", phase === "green" || today >= 0.5)}
+      </svg>
+      {pill(PX - 400, TOP + 30, "electric!", "#FFD34E", C.midnight, on * (1 - today))}
+      {pill(PX + 120, TOP + 40, "red = stop", "#E2333B", "#FFFFFF", phase === "red" && today < 0.2 ? 1 : 0)}
+      {pill(PX + 120, TOP + 190, "green = go", "#2FA85A", "#FFFFFF", phase === "green" && today < 0.2 ? 1 : 0)}
+      {pill(PX + 120, TOP + 200, "today", C.offWhite, C.midnight, today)}
+    </AbsoluteFill>
+  );
+};
+
 // ---------------- 1868 counter over the cut ----------------
 const YearRoll: React.FC<{ t: number; b: B }> = ({ t, b }) => {
   const a = b.sting + 1.25, z = b.year + 0.9;
@@ -609,6 +665,7 @@ const Scene: React.FC<{ b: B; tl: Timeline }> = ({ b, tl }) => {
           <Today t={t} b={b} later />
         </SceneCanvas>
       );
+    if (w === "electric") return <Electric2D t={t} b={b} tl={tl} />;
     return <Signal2D t={t} b={b} tl={tl} />;
   };
   let bloom = 0;
@@ -621,7 +678,7 @@ const Scene: React.FC<{ b: B; tl: Timeline }> = ({ b, tl }) => {
         const kout = next === Infinity ? 0 : k(next);
         const leaving = Math.abs(t - next) <= XF;
         const arriving = i > 0 && Math.abs(t - s.a) <= XF;
-        if (arriving && s.w !== "signal") bloom = Math.max(bloom, bell(kin));
+        if (arriving && s.w !== "signal" && s.w !== "electric") bloom = Math.max(bloom, bell(kin));
         const scale = leaving ? 1 + 0.3 * kout : arriving ? 0.92 + 0.08 * kin : 1;
         const blur = leaving ? 9 * bell(kout) : arriving ? 7 * bell(kin) : 0;
         return (
@@ -665,6 +722,7 @@ export const TrafficLight: React.FC<ExplainerProps> = (props) => {
   const labels: PinnedLabel[] = [
     { from: b.red + 0.8, to: b.tease + 0.2, text: "red light", at: () => V(LIGHT.x, 4.25, LIGHT.z), accent: true },
     { from: b.year + 2.4, to: cuts(b).toSignal - 0.1, text: "the first traffic light", at: () => V(POST.x + 0.3, 6.3, POST.z), accent: true },
+    { from: b.gone + 0.5, to: b.car - 0.3, text: "taken down", at: () => V(POST.x, 0.3, POST.z) },
   ];
   return (
     <Explainer
@@ -678,7 +736,9 @@ export const TrafficLight: React.FC<ExplainerProps> = (props) => {
         <>
           <FactCard t={t} from={b.year + 0.8} to={b.knight - 0.1} big="1868" small="London, outside Parliament" top={1190} />
           <Credit t={t} from={b.knight + 0.4} to={b.arms - 0.2} name="John Peake Knight" role="railway manager" chip="signal · 1868" />
-          <FactCard t={t} from={b.car + 1.0} to={b.outro + 0.2} big="1886" small="the first car, almost 20 years later" top={1190} />
+          <FactCard t={t} from={b.gone + 1.6} to={b.car - 0.1} big="50+ years" small="before London tried again" top={1190} bigSize={150} />
+          <FactCard t={t} from={b.car + 0.6} to={b.electric - 0.15} big="1886" small="the first car, almost 20 years later" top={1190} />
+          <FactCard t={t} from={word(tl, "electric", "1914", b.electric + 5.4) - 0.3} to={b.outro - 0.1} big="1914" small="first electric traffic light" top={1190} />
         </>
       )}
     />

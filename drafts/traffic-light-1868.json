@@ -1,0 +1,171 @@
+{
+ "id": "traffic-light-1868",
+ "composition": "TrafficLight",
+ "voice": "af_heart",
+ "speed": 1.05,
+ "gap": 0.3,
+ "music": {
+  "seed": 68,
+  "drop": {
+   "beat": "sting"
+  },
+  "volume": 0.35,
+  "style": "soft"
+ },
+ "sfx": {
+  "hits": [
+   {
+    "beat": "sting"
+   },
+   {
+    "beat": "sting",
+    "offset": 0.9
+   },
+   {
+    "beat": "arms",
+    "offset": 0.3
+   },
+   {
+    "beat": "boom",
+    "offset": 1.6
+   },
+   {
+    "beat": "car"
+   },
+   {
+    "beat": "outro"
+   },
+   {
+    "beat": "electric",
+    "offset": 5.0
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Are traffic lights older than cars?",
+   "captions": false
+  },
+  {
+   "id": "red",
+   "say": "We wait at red lights every day. They were made for cars, right?",
+   "pos": "top",
+   "emph": [
+    "red",
+    "cars,"
+   ]
+  },
+  {
+   "id": "tease",
+   "say": "But the very first one never saw a single car.",
+   "pos": "top",
+   "emph": [
+    "never",
+    "car."
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "Wait... what?!",
+   "pre": 0.2,
+   "gap": 0.5,
+   "captions": false,
+   "pitchAfterPause": 2,
+   "tailGain": 1
+  },
+  {
+   "id": "year",
+   "say": "London, December 1868. Outside Parliament, the roads were jammed with horses and carriages.",
+   "pos": "top",
+   "emph": [
+    "1868.",
+    "horses"
+   ]
+  },
+  {
+   "id": "knight",
+   "say": "So railway manager John Peake Knight borrowed an idea from the trains.",
+   "pos": "top",
+   "emph": [
+    "John",
+    "Peake",
+    "Knight",
+    "trains."
+   ]
+  },
+  {
+   "id": "arms",
+   "say": "By day, it had two arms. Arms up meant stop. Arms down meant go.",
+   "pos": "top",
+   "emph": [
+    "stop.",
+    "go."
+   ]
+  },
+  {
+   "id": "lamps",
+   "say": "At night, red and green gas lamps. A policeman worked it by hand.",
+   "pos": "top",
+   "emph": [
+    "red",
+    "green",
+    "hand."
+   ]
+  },
+  {
+   "id": "boom",
+   "say": "A month later, a gas leak made it explode, and the policeman was hurt.",
+   "pos": "top",
+   "emph": [
+    "explode,"
+   ]
+  },
+  {
+   "id": "gone",
+   "say": "So it was taken down, and London gave up for over fifty years.",
+   "pos": "top",
+   "emph": [
+    "taken",
+    "fifty"
+   ]
+  },
+  {
+   "id": "car",
+   "say": "Meanwhile, in 1886, the first car came along.",
+   "pos": "top",
+   "emph": [
+    "1886,",
+    "car"
+   ]
+  },
+  {
+   "id": "electric",
+   "say": "As cars filled the streets, Cleveland in the USA switched on the first electric traffic light, in 1914.",
+   "pos": "top",
+   "emph": [
+    "electric",
+    "1914."
+   ]
+  },
+  {
+   "id": "outro",
+   "say": "How long was your longest red light?",
+   "captions": false
+  }
+ ],
+ "sources": [
+  "Smithsonian Magazine, 'When the Street Light First Came to London, Disaster Ensued': 9 Dec 1868 outside the Houses of Parliament (Bridge St / Great George St); railway manager John Peake Knight; two red semaphore arms by day (lowered = go, raised = stop), red and green gas lamps at night; worked by hand by a police officer; Jan 1869 gas leak explosion severely burned the constable; taken down, never replaced: https://www.smithsonianmag.com/history/when-street-light-first-came-london-disaster-ensued-180970965/",
+  "Smithsonian Magazine, 'Chaotic traffic from horse-drawn carriages inspired the world's first traffic lights' (horse-drawn traffic; Knight, railway manager; red and green gaslights at night): https://www.smithsonianmag.com/smart-news/chaotic-traffic-from-horse-drawn-carriages-inspired-the-worlds-first-traffic-lights-180985558",
+  "ITV News London, '150 years since the world's first traffic light in London' (Knight took the idea from railway signalling; red and green gas lamps; a leaky gas main a month later made it explode, seriously burning the policeman): https://itv.com/news/london/2018-12-10/150-years-since-the-worlds-first-traffic-light-in-london",
+  "NBC News, '150 years of seeing red' (gas-powered signal outside Parliament; explosion seriously injured a policeman after about a month; note: dates it 10 Dec, so the video says 'December 1868'): https://www.nbcnews.com/news/world/150-years-seeing-red-traffic-light-marks-milestone-n943461",
+  "Mercedes-Benz Group, 'The original Benz Patent Motor Car, 1886': Carl Benz applied for the patent on 29 Jan 1886 (DRP 37435), 'the birth certificate of the automobile': https://group.mercedes-benz.com/company/tradition/company-history/1885-1886.html",
+  "Britannica, Karl Benz: built the world's first practical automobile in 1885: https://www.britannica.com/biography/Karl-Benz",
+  "Smithsonian Magazine (same article): after the explosion the signal was taken down and never replaced; it would be more than half a century before traffic signals returned to London (police-operated by 1925, automatic in 1926): https://www.smithsonianmag.com/history/when-street-light-first-came-london-disaster-ensued-180970965/",
+  "Nature, 'Street Traffic Signals, 1868-1934' (1934): an explosion put an abrupt end to the 1868 Westminster experiment: https://www.nature.com/articles/133717b0",
+  "MoneyWeek, '10 December 1868': the semaphore signals were taken down and the idea shelved until traffic lights returned to London (gives 1929): https://moneyweek.com/418437/10-december-1868-worlds-first-traffic-lights-erected-in-britain",
+  "HISTORY.com, 'First electric traffic signal installed': Euclid Avenue and East 105th Street, Cleveland, Ohio, 5 Aug 1914, widely regarded as the first electric traffic signal (competing claims exist, e.g. Salt Lake City 1912): https://www.history.com/this-day-in-history/august-5/first-electric-traffic-signal-installed",
+  "Smithsonian Magazine, 'A Brief History of the Stoplight': Hoge's light debuted on Euclid Avenue at 105th Street in Cleveland in 1914; by 1930 all major US cities had electric signals: https://www.smithsonianmag.com/innovation/brief-history-stoplight-180968734/",
+  "Cleveland Magazine, 'CLE Myths: First Permanent Traffic Light': temporary versions in London (1868) and Salt Lake City (1912); Cleveland's electric red and green lights on 5 Aug 1914 credited as the first permanent electric signal: https://clevelandmagazine.com/in-the-cle/cle-myths-first-permanent-traffic-light"
+ ]
+}
