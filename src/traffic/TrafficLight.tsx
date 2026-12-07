@@ -572,7 +572,7 @@ const Electric2D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) =
       <circle cx={PX} cy={cy} r={56} fill={col} fillOpacity={lit ? 1 : 0.22} stroke={HOLO.line} strokeWidth={4} />
     </>
   );
-  const headH = 300 + 150 * today;
+  const headH = 330 + 150 * today; // same 34 px gap above the red lamp and below the green one
   const pill = (x: number, y: number, text: string, bgc: string, fg: string, op: number, size = 48) =>
     op > 0 ? (
       <div style={{ position: "absolute", left: Math.min(Math.max(SAFE.left, x), SAFE.right - 330), top: y, opacity: op, background: bgc, color: fg, fontFamily: FONT, fontWeight: 700, fontSize: size, padding: "12px 30px", borderRadius: 40, whiteSpace: "nowrap" }}>
