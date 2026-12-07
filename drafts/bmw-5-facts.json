@@ -4,18 +4,117 @@
  "voice": "af_heart",
  "speed": 1.05,
  "gap": 0.3,
- "music": {"seed": 81, "drop": {"beat": "sting"}, "volume": 0.35, "style": "soft"},
- "sfx": {"hits": [{"beat": "sting"}, {"beat": "sting", "offset": 0.9}, {"beat": "f2"}, {"beat": "f3"}, {"beat": "f4"}, {"beat": "f5"}, {"beat": "outro"}]},
+ "music": {
+  "seed": 81,
+  "drop": {
+   "beat": "sting"
+  },
+  "volume": 0.35,
+  "style": "soft"
+ },
+ "sfx": {
+  "hits": [
+   {
+    "beat": "sting"
+   },
+   {
+    "beat": "sting",
+    "offset": 0.9
+   },
+   {
+    "beat": "f2"
+   },
+   {
+    "beat": "f3"
+   },
+   {
+    "beat": "f4"
+   },
+   {
+    "beat": "f5"
+   },
+   {
+    "beat": "outro"
+   }
+  ]
+ },
  "lines": [
-  {"id": "hook", "say": "Five things you didn't know about BMW.", "captions": false},
-  {"id": "f1a", "say": "Number one: the blue and white badge isn't a spinning propeller.", "pos": "top", "emph": ["one:", "propeller."]},
-  {"id": "sting", "say": "Wait... what?!", "pre": 0.2, "gap": 0.5, "captions": false, "pitchAfterPause": 2, "tailGain": 1},
-  {"id": "f1b", "say": "That idea came from an advert in 1929. The blue and white are the colours of Bavaria, BMW's home.", "pos": "top", "emph": ["advert", "Bavaria,"]},
-  {"id": "f2", "say": "Two: BMW started out making aeroplane engines. In 1919, one carried a plane to a record nine thousand seven hundred and sixty metres.", "pos": "top", "emph": ["Two:", "aeroplane", "record"]},
-  {"id": "f3", "say": "Three: BMW's first car, in 1929, was a small British car, the Austin Seven, built under licence.", "pos": "top", "emph": ["Three:", "British", "licence."]},
-  {"id": "f4", "say": "Four: the tiny Isetta bubble car had one door, right at the front, and the steering wheel swung out with it.", "pos": "top", "emph": ["Four:", "front,", "steering"]},
-  {"id": "f5", "say": "Five: BMW's headquarters in Munich is shaped like four engine cylinders.", "pos": "top", "emph": ["Five:", "four", "cylinders."]},
-  {"id": "outro", "say": "Which one surprised you most?"}
+  {
+   "id": "hook",
+   "say": "Five things you didn't know about BMW.",
+   "captions": false
+  },
+  {
+   "id": "f1a",
+   "say": "Number one: the blue and white badge isn't a spinning propeller.",
+   "pos": "top",
+   "emph": [
+    "one:",
+    "propeller."
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "Wait... what?!",
+   "pre": 0.2,
+   "gap": 0.5,
+   "captions": false,
+   "pitchAfterPause": 2,
+   "tailGain": 1
+  },
+  {
+   "id": "f1b",
+   "say": "That idea came from an advert in 1929. The blue and white are the colours of Bavaria, BMW's home.",
+   "pos": "top",
+   "emph": [
+    "advert",
+    "Bavaria,"
+   ]
+  },
+  {
+   "id": "f2",
+   "say": "Two: BMW started out making aeroplane engines. In 1919, one carried a plane to nine thousand seven hundred and sixty metres, an unofficial world record.",
+   "pos": "top",
+   "emph": [
+    "Two:",
+    "aeroplane",
+    "unofficial"
+   ]
+  },
+  {
+   "id": "f3",
+   "say": "Three: BMW's first car, in 1929, was a small British car, the Austin Seven, built under licence.",
+   "pos": "top",
+   "emph": [
+    "Three:",
+    "British",
+    "licence."
+   ]
+  },
+  {
+   "id": "f4",
+   "say": "Four: the tiny Isetta bubble car had one door, right at the front, and the steering wheel swung out with it.",
+   "pos": "top",
+   "emph": [
+    "Four:",
+    "front,",
+    "steering"
+   ]
+  },
+  {
+   "id": "f5",
+   "say": "Five: BMW's headquarters in Munich is shaped like four engine cylinders.",
+   "pos": "top",
+   "emph": [
+    "Five:",
+    "four",
+    "cylinders."
+   ]
+  },
+  {
+   "id": "outro",
+   "say": "Which one surprised you most?"
+  }
  ],
  "sources": [
   "BMW Group, 'The BMW logo' (2026): the propeller interpretation began with a 1929 advertisement; the blue and white come from the Bavarian state colours: https://www.bmwgroup.com/en/news/general/2026/bmw-logo.html",
@@ -26,6 +125,7 @@
   "BMW Classic blog, 'DIXILAND': Dixi 3/15 was the Austin Seven built under licence in Eisenach: https://www.presstopic.bmwgroup.com/en/bmw-classic-blog/text/DIXILAND-8625.html",
   "BMW Group press, '50 years of BMW Isetta': front door with the steering column swinging out with it; 161,728 built until 1962: https://www.press.bmwgroup.com/canada/article/detail/T0023581EN/50-years-of-bmw-isetta",
   "Hagerty UK, 'Small miracles' (Isetta front-opening door and hinged steering wheel): https://www.hagerty.co.uk/articles/small-miracles",
-  "BMW Group, '50 years BMW headquarters' (2022): the 'four-cylinder' tower, 99.5 m, opened 1973: https://bmwgroup.com/en/news/general/2022/50yearsbmwheadquarters.html"
+  "BMW Group, '50 years BMW headquarters' (2022): the 'four-cylinder' tower, 99.5 m, opened 1973: https://bmwgroup.com/en/news/general/2022/50yearsbmwheadquarters.html",
+  "BMW Group press (USA), same record article: 'His record flight in the summer of 1919 won international acclaim, even though it was denied official recognition' -> the video says 'an unofficial world record'. Wikipedia (BMW IV, Franz-Zeno Diemer): 17 June 1919, DFW F37, unofficial 9,760 m in 89 min. Note: the DFW C.V article gives 7,700 m; BMW's own archive figure 9,760 m is used."
  ]
 }
