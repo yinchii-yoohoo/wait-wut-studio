@@ -1,0 +1,36 @@
+# Wait Wut?! posting calendar · 7–22 Dec 2026
+
+Owner picked 14 ideas from the 7 Dec scans (1, 3, 4, 6, 9, 10, 13, 15, 16, 17, 25, 28, 29, 30).
+Two finished videos were waiting (first-bug, plane-ashtray). One post a day at 19:30–21:00 Bangkok.
+
+How the order was set:
+- **Dates first:** traffic lights on **Wed 9 Dec** (first one switched on 9 Dec 1868); first text
+  "Merry Christmas" in **Christmas week**.
+- **Rotate topics:** never two of the same kind back to back (aviation / cars / tech / toys & gadgets).
+- **"5 facts" series on a rhythm:** roughly every 2–3 days, BMW first.
+- **Spread the calm aviation safety ones** (cabin lights, lightning, oxygen masks) so it doesn't feel scary.
+- **LEGO company 12 days after the 1958 brick video;** Concorde late, so its new model has time.
+
+| # | Post date | Video | Kind | Status |
+|---|---|---|---|---|
+| 1 | Mon 7 Dec | First computer bug was a moth (`first-bug`) | Tech | ready |
+| 2 | Tue 8 Dec | Why planes still have ashtrays (`plane-ashtray`) | Aviation | ready |
+| 3 | Wed 9 Dec | Traffic lights are older than cars (#25) | Cars | storyboard first, anniversary |
+| 4 | Thu 10 Dec | The power symbol is binary (#6) | Tech | to make |
+| 5 | Fri 11 Dec | 5 facts about BMW (#13) | Cars · 5 facts | to make |
+| 6 | Sat 12 Dec | Why cabin lights dim for landing (#1) | Aviation | to make |
+| 7 | Sun 13 Dec | 5 facts about the Game Boy (#15) | Gadgets · 5 facts | to make |
+| 8 | Mon 14 Dec | The black dots on your windscreen (#9) | Cars | to make |
+| 9 | Tue 15 Dec | Planes get hit by lightning (#16) | Aviation | to make |
+| 10 | Wed 16 Dec | 5 facts about Porsche (#29) | Cars · 5 facts | to make |
+| 11 | Thu 17 Dec | Oxygen masks last minutes (#3) | Aviation | to make |
+| 12 | Fri 18 Dec | 5 facts about LEGO (#30) | Toys · 5 facts | to make |
+| 13 | Sat 19 Dec | Why pilots eat different meals (#17) | Aviation | to make |
+| 14 | Sun 20 Dec | Volvo gave the seatbelt away (#10) | Cars | to make |
+| 15 | Mon 21 Dec | 5 facts about Concorde (#28) | Aviation · 5 facts | needs a Concorde model |
+| 16 | Tue 22 Dec | The first text said "Merry Christmas" (#4) | Tech | to make, Christmas week |
+
+Production: storyboards go out in posting order, 2–3 days ahead of each date. Models: the airliner and
+hatchback cover most of it; props (1868 street, power switch, 1910s biplane, bubble car, handheld,
+tractor, 1992 brick phone) are built in code. Concorde is the one new hero model, in Blender (owner's
+Mac) or in code, built the week of 14 Dec.

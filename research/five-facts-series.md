@@ -5,12 +5,12 @@ Never repeat a subject listed here. Rotate brands, aircraft, gadgets and compani
 
 | # | Subject | Kind | First pitched | Status |
 |---|---|---|---|---|
-| 1 | BMW | car brand | 2026-12-07 scan #13 | pitched |
-| 2 | Airbus A320 | aircraft | 2026-12-07 scan #14 | pitched |
-| 3 | Nintendo Game Boy | gadget | 2026-12-07 scan #15 | pitched |
-| 4 | Concorde | aircraft | 2026-12-07 scan 2 #28 | pitched |
-| 5 | Porsche | car brand | 2026-12-07 scan 2 #29 | pitched |
-| 6 | LEGO (company) | toys | 2026-12-07 scan 2 #30 | pitched |
+| 1 | BMW | car brand | 2026-12-07 scan #13 | picked 7 Dec |
+| 2 | Airbus A320 | aircraft | 2026-12-07 scan #14 | skipped 7 Dec |
+| 3 | Nintendo Game Boy | gadget | 2026-12-07 scan #15 | picked 7 Dec |
+| 4 | Concorde | aircraft | 2026-12-07 scan 2 #28 | picked 7 Dec |
+| 5 | Porsche | car brand | 2026-12-07 scan 2 #29 | picked 7 Dec |
+| 6 | LEGO (company) | toys | 2026-12-07 scan 2 #30 | picked 7 Dec |
 
 Note: the 7 Dec extra run asked for BMW again; it was already #1, so it wasn't repeated (still open to pick).
 
