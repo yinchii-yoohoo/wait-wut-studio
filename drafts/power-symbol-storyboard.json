@@ -1,23 +1,23 @@
 {
  "composition": "PowerSymbol",
- "title": "The power symbol is a 1 and a 0 \u00b7 storyboard v1",
+ "title": "The power symbol is a 1 and a 0 \u00b7 storyboard v2 (depth + realism pass)",
  "tiles": [
   {
    "frame": 60,
    "beat": "1 \u00b7 Hook (0-3 s)",
-   "see": "A bright living room: TV, sofa, a remote on the sofa arm. New scene (not the desk from the bug video).",
+   "see": "A bright living room with real depth: plank floor, window with frame, sill and curtains, TV on a drawer cabinet, sofa with soft fabric cushions, floor lamp, plant; the remote on the sofa arm.",
    "line": "Your power button is a secret code."
   },
   {
    "frame": 345,
    "beat": "2 \u00b7 The everyday button",
-   "see": "Close on the remote's red power button; label points at it.",
+   "see": "Close on the remote: rounded body, domed buttons, the red power button; label points at it.",
    "line": "You press it on your TV, your phone and your laptop every day. But it isn't just a random picture."
   },
   {
    "frame": 485,
    "beat": "3 \u00b7 \"Wait\u2026 Wut?!\" -> it splits",
-   "see": "Hologram: the symbol pulls apart, the line slides out as a 1, the broken ring closes into a 0.",
+   "see": "Hologram: the glossy symbol pulls apart, the line becomes a 1, the ring closes into a 0, both fully in frame.",
    "line": "Look closer. It's a one and a zero."
   },
   {
@@ -29,7 +29,7 @@
   {
    "frame": 725,
    "beat": "5 \u00b7 Back in the room",
-   "see": "The power strip by the TV: its rocker switch says I and O, flips to I, green light on.",
+   "see": "The power strip by the TV: recessed sockets, a real rocker switch marked I and O tips to I, green light on; cable to the TV.",
    "line": "That's why power strips still say I and O."
   },
   {
