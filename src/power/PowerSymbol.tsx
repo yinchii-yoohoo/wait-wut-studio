@@ -705,9 +705,11 @@ const roomPose = (b: B, tl: Timeline) => {
   const keys = movesToKeys({ pos: V(2.9, 1.7, 3.9), target: V(-0.2, 0.9, -1.8), fov: 40 }, [
     { from: 0, to: phone, pos: V(2.0, 1.4, 2.6), target: V(0.0, 0.95, -1.6) },
     // the laptop and the phone on the coffee table
-    { from: phone, to: b.tease - 0.5, pos: V(0.6, 1.2, 1.5), target: V(0.04, 0.47, 0.16), ease: Easing.inOut(Easing.cubic) },
+    { from: phone, to: b.tease - 0.7, pos: V(0.6, 1.2, 1.5), target: V(0.04, 0.47, 0.16), ease: Easing.inOut(Easing.cubic) },
+    // swing up and over to the sofa arm (stays high, never dips into the coffee table)
+    { from: b.tease - 0.7, to: b.tease, pos: V(1.35, 1.25, 1.75), target: REMOTE.clone(), ease: Easing.inOut(Easing.sin) },
     // then right down onto the remote's power key
-    { from: b.tease - 0.5, to: b.tease + 1.4, pos: BUTTON.clone().add(V(0.07, 0.16, 0.12)), target: BUTTON.clone().add(V(0, 0, 0.02)), ease: Easing.inOut(Easing.cubic) },
+    { from: b.tease, to: b.tease + 1.2, pos: BUTTON.clone().add(V(0.07, 0.16, 0.12)), target: BUTTON.clone().add(V(0, 0, 0.02)), ease: Easing.inOut(Easing.cubic) },
   ]);
   return (t: number): Pose => ({ ...float(keysPose(t, keys), t, 0.02), fov: 40 });
 };
