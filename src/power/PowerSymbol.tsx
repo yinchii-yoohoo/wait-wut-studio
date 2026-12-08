@@ -1,18 +1,19 @@
-// "Your power button is a secret code" in the plane-window-v3 pattern (docs/GUIDEBOOK.md):
-// a bright living room, the TV remote's power button -> "Wait… Wut?!" -> hologram: the symbol pulls apart
-// into a 1 and a 0 (1 = on, 0 = off) -> back in the room, the power strip's rocker switch says I / O ->
-// hologram: the 1 slides into the 0, 1973 world standard; officially "stand-by", plain "power" since 2004 ->
-// the TV switches on -> end card. Units: METRES. New opening (living room), not the desk of the bug video.
+// "Your power button is a secret code" in the plane-window-v3 pattern (docs/GUIDEBOOK.md), v3 (owner, 8 Dec):
+// mostly the real room, one short hologram. Living room: TV, then the laptop and phone on the coffee table,
+// then the TV remote's power button -> "Wait… Wut?!" -> hologram: the symbol pulls apart into a 1 and a 0
+// (1 = on, 0 = off) -> back in the room: the power strip's lit rocker switch says I / O -> on the TV screen the
+// 1 slides into the 0 (1973 world standard) -> the coffee-table devices while ON / EIN / MARCHE / ACCESO give way
+// to the one symbol (it works in every language) -> the TV switches on -> end card. Units: METRES.
 import React, { useMemo } from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
-import { C } from "../brand/brand";
+import { C, FONT } from "../brand/brand";
 import { HOLO, HoloEnv } from "../common/env";
 import { Explainer, ExplainerProps, FactCard, PinnedLabel } from "../common/Explainer";
 import { Pose, SceneCanvas, V, float, keysPose, movesToKeys, roundedBoxGeometry } from "../common/three";
 import { Timeline, beatOf, prog } from "../common/timeline";
 
-export type B = Record<"hook" | "tv" | "tease" | "sting" | "split" | "binary" | "strip" | "join" | "twist" | "outro" | "end", number>;
+export type B = Record<"hook" | "tv" | "tease" | "sting" | "split" | "binary" | "strip" | "join" | "world" | "outro" | "end", number>;
 export const beats = (tl: Timeline): B => ({
   hook: beatOf(tl, "hook"),
   tv: beatOf(tl, "tv"),
@@ -22,7 +23,7 @@ export const beats = (tl: Timeline): B => ({
   binary: beatOf(tl, "binary"),
   strip: beatOf(tl, "strip"),
   join: beatOf(tl, "join"),
-  twist: beatOf(tl, "twist"),
+  world: beatOf(tl, "world"),
   outro: beatOf(tl, "outro"),
   end: tl.seconds,
 });
@@ -33,15 +34,14 @@ const word = (tl: Timeline, id: string, w: string, fallback: number) => {
 };
 
 const XF = 0.32;
-type World = "room" | "holo" | "strip" | "holo2" | "room2";
-export const cuts = (b: B) => ({ toHolo: b.sting + 1.3, toStrip: b.strip - 0.15, toHolo2: b.join - 0.15, toRoom2: b.outro - 0.2 });
+type World = "room" | "holo" | "strip" | "room2";
+export const cuts = (b: B) => ({ toHolo: b.sting + 1.3, toStrip: b.strip - 0.15, toRoom2: b.join - 0.15 });
 const segments = (b: B): { w: World; a: number }[] => {
   const c = cuts(b);
   return [
     { w: "room", a: -1 },
     { w: "holo", a: c.toHolo },
     { w: "strip", a: c.toStrip },
-    { w: "holo2", a: c.toHolo2 },
     { w: "room2", a: c.toRoom2 },
   ];
 };
@@ -81,9 +81,25 @@ const drawSymbol = (g: CanvasRenderingContext2D, cx: number, cy: number, r: numb
 
 // ---------------- the living room ----------------
 const REMOTE = V(0.95, 0.66, 1.15); // on the sofa arm
-const BUTTON = V(0.95 - 0.072 * Math.sin(0.35), 0.675, 1.15 - 0.072 * Math.cos(0.35));
-const STRIP = V(1.15, 0.035, -1.55); // power strip on the floor by the TV cabinet
+const REMOTE_ROT = new THREE.Euler(-Math.PI / 2, 0, 0.35);
+const remoteLocal = (x: number, y: number, z: number) => {
+  const o = new THREE.Object3D();
+  o.position.copy(REMOTE);
+  o.rotation.copy(REMOTE_ROT);
+  o.updateMatrixWorld();
+  return V(x, y, z).applyMatrix4(o.matrixWorld);
+};
+const BUTTON = remoteLocal(-0.014, 0.088, 0.016);
+const STRIP = V(1.15, 0, -1.55); // power strip on the floor by the TV cabinet
+const STRIP_ROT = -0.3;
+const stripLocal = (x: number, y: number, z: number) => V(x, y, z).applyAxisAngle(V(0, 1, 0), STRIP_ROT).add(STRIP);
+const ROCKER = stripLocal(0.215, 0.058, 0);
 const TV = V(0, 1.12, -2.05);
+const TABLE = V(0, 0, 0.15); // coffee table on the rug
+const LAPTOP = V(-0.18, 0.445, 0.12);
+const PHONE = V(0.27, 0.445, 0.24);
+const GLYPH_TV = V(0, 1.12, -2.02); // the symbol drawn on the TV screen (room2)
+const GLYPH_S = 0.115;
 
 // Every prop has real thickness, rounded edges and its own material: bevelled wood, fabric with sheen,
 // glossy plastic, brushed metal. Soft shadows + the procedural room environment give reflections.
@@ -129,7 +145,63 @@ const fabricTex = (base: string) =>
     }
   }, [6, 6]);
 
-const Room: React.FC<{ t: number; b: B; tl: Timeline; mode: "open" | "strip" | "end" }> = ({ t, b, tl, mode }) => {
+// remote keys in the remote's local frame (x across, y along, metres); legends are printed by legendsTex
+type Key = { x: number; y: number; w: number; h: number; c: string; label?: string };
+const REMOTE_KEYS: Key[] = [
+  { x: 0.014, y: 0.088, w: 0.0105, h: 0.0062, c: "#4A4E57", label: "INPUT" },
+  ...["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((n, i) => ({ x: ((i % 3) - 1) * 0.0155, y: 0.068 - Math.floor(i / 3) * 0.0155, w: 0.0118, h: 0.0092, c: "#3A3D44", label: n })),
+  { x: 0, y: 0.0215, w: 0.0118, h: 0.0092, c: "#3A3D44", label: "0" },
+  { x: -0.0155, y: 0.0215, w: 0.0118, h: 0.0092, c: "#3A3D44", label: "MENU" },
+  { x: 0.0155, y: 0.0215, w: 0.0118, h: 0.0092, c: "#3A3D44", label: "INFO" },
+  { x: -0.016, y: -0.035, w: 0.0115, h: 0.0072, c: "#3A3D44", label: "BACK" },
+  { x: 0.016, y: -0.035, w: 0.0115, h: 0.0072, c: "#3A3D44", label: "HOME" },
+  { x: -0.0155, y: -0.062, w: 0.0098, h: 0.027, c: "#3A3D44", label: "VOL" },
+  { x: 0.0155, y: -0.062, w: 0.0098, h: 0.027, c: "#3A3D44", label: "CH" },
+  { x: 0, y: -0.055, w: 0.0095, h: 0.0095, c: "#3A3D44", label: "MUTE" },
+  { x: 0, y: -0.07, w: 0.0095, h: 0.0095, c: "#3A3D44", label: "GUIDE" },
+  ...["#D83A34", "#3DB25B", "#E8C330", "#2F7BD6"].map((c, i) => ({ x: (i - 1.5) * 0.0108, y: -0.088, w: 0.0088, h: 0.0046, c })),
+];
+const KEY_GEO = REMOTE_KEYS.map((k) => (k.w === k.h ? null : roundedBoxGeometry(k.w, k.h, 0.0042, Math.min(k.w, k.h) * 0.35, 3)));
+const SOCKETS = [-0.235, -0.15, -0.065, 0.02, 0.105];
+const PX = 5120; // remote legend texture: pixels per metre
+const legendsTex = () =>
+  canvasTex(256, 1076, (g) => {
+    const X = (x: number) => (x + 0.025) * PX, Y = (y: number) => (0.105 - y) * PX;
+    g.fillStyle = "#FFFFFF";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    for (const k of REMOTE_KEYS) {
+      if (!k.label) continue;
+      const big = /^[0-9]$/.test(k.label);
+      if (k.label === "VOL" || k.label === "CH") {
+        g.font = "bold 30px sans-serif";
+        g.fillText("+", X(k.x), Y(k.y + 0.0085));
+        g.fillText("–", X(k.x), Y(k.y - 0.0085));
+        g.font = "bold 15px sans-serif";
+        g.fillText(k.label, X(k.x), Y(k.y));
+        continue;
+      }
+      g.font = big ? "bold 34px sans-serif" : "bold 13px sans-serif";
+      g.fillText(k.label, X(k.x), Y(k.y));
+    }
+    g.font = "bold 18px sans-serif";
+    g.fillText("OK", X(0), Y(-0.008));
+    // d-pad arrows
+    g.fillStyle = "#2B2E35";
+    for (const [dx, dy, r] of [[0, 0.0122, 0], [0, -0.0122, Math.PI], [-0.0122, 0, -Math.PI / 2], [0.0122, 0, Math.PI / 2]]) {
+      g.save();
+      g.translate(X(dx), Y(-0.008 + dy));
+      g.rotate(r);
+      g.beginPath();
+      g.moveTo(0, -9);
+      g.lineTo(8, 5);
+      g.lineTo(-8, 5);
+      g.fill();
+      g.restore();
+    }
+  });
+
+const Room: React.FC<{ t: number; b: B; tl: Timeline; mode: "open" | "strip" | "end"; glyph?: GlyphState }> = ({ t, b, tl, mode, glyph }) => {
   const tex = useMemo(
     () => ({
       floor: plankTex(),
@@ -143,22 +215,68 @@ const Room: React.FC<{ t: number; b: B; tl: Timeline; mode: "open" | "strip" | "
         g.fillRect(0, 0, 128, 128);
         drawSymbol(g, 64, 70, 30, "#FFFFFF", 10);
       }),
-      rocker: canvasTex(256, 160, (g) => {
-        g.fillStyle = "#D7262E";
-        g.fillRect(0, 0, 256, 160);
-        const gr = g.createLinearGradient(0, 0, 256, 0);
-        gr.addColorStop(0, "rgba(255,255,255,0.18)");
-        gr.addColorStop(0.5, "rgba(0,0,0,0)");
-        gr.addColorStop(1, "rgba(0,0,0,0.2)");
-        g.fillStyle = gr;
-        g.fillRect(0, 0, 256, 160);
+      rocker: canvasTex(256, 192, (g) => {
+        g.clearRect(0, 0, 256, 192);
         g.fillStyle = "#FFFFFF";
-        g.fillRect(56, 45, 16, 70);
-        g.lineWidth = 14;
+        g.fillRect(60, 56, 16, 80); // I (left end)
+        g.lineWidth = 15;
         g.strokeStyle = "#FFFFFF";
         g.beginPath();
-        g.arc(192, 80, 34, 0, Math.PI * 2);
+        g.arc(190, 96, 36, 0, Math.PI * 2); // O (right end)
         g.stroke();
+      }),
+      socket: canvasTex(256, 256, (g) => {
+        // looking into the well: lighter floor, darker wall towards the rim, two pin holes
+        const gr = g.createRadialGradient(128, 128, 30, 128, 128, 128);
+        gr.addColorStop(0, "#E2E2DC");
+        gr.addColorStop(0.72, "#CFCFC8");
+        gr.addColorStop(0.9, "#A9A9A2");
+        gr.addColorStop(1, "#8E8E88");
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 256, 256);
+        for (const x of [82, 174]) {
+          g.fillStyle = "#121316";
+          g.beginPath();
+          g.arc(x, 128, 17, 0, Math.PI * 2);
+          g.fill();
+          g.strokeStyle = "rgba(255,255,255,0.35)";
+          g.lineWidth = 3;
+          g.beginPath();
+          g.arc(x, 128, 19, Math.PI * 1.1, Math.PI * 1.9);
+          g.stroke();
+        }
+      }),
+      legends: legendsTex(),
+      keys: canvasTex(512, 220, (g) => {
+        g.fillStyle = "#2A2D33";
+        g.fillRect(0, 0, 512, 220);
+        for (let r = 0; r < 5; r++)
+          for (let c = 0; c < 14; c++) {
+            g.fillStyle = "#3D4149";
+            g.fillRect(8 + c * 36, 8 + r * 42, 30, 34);
+          }
+        g.fillStyle = "#3D4149";
+        g.fillRect(150, 178, 210, 34);
+      }),
+      devScreen: canvasTex(512, 320, (g) => {
+        const gr = g.createLinearGradient(0, 0, 512, 320);
+        gr.addColorStop(0, "#1E5FB8");
+        gr.addColorStop(1, "#5EC3F5");
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 512, 320);
+        drawSymbol(g, 256, 168, 64, "#FFFFFF", 18);
+      }),
+      phoneScreen: canvasTex(256, 552, (g) => {
+        const gr = g.createLinearGradient(0, 0, 0, 552);
+        gr.addColorStop(0, "#14284D");
+        gr.addColorStop(1, "#2C5FA8");
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 256, 552);
+        g.fillStyle = "rgba(255,255,255,0.16)";
+        g.beginPath();
+        g.roundRect(38, 210, 180, 180, 90);
+        g.fill();
+        drawSymbol(g, 128, 304, 46, "#FFFFFF", 14);
       }),
       screen: canvasTex(512, 288, (g) => {
         const gr = g.createLinearGradient(0, 0, 512, 288);
@@ -167,6 +285,13 @@ const Room: React.FC<{ t: number; b: B; tl: Timeline; mode: "open" | "strip" | "
         g.fillStyle = gr;
         g.fillRect(0, 0, 512, 288);
         drawSymbol(g, 256, 150, 62, "#FFFFFF", 18);
+      }),
+      screenNavy: canvasTex(512, 288, (g) => {
+        const gr = g.createRadialGradient(256, 144, 20, 256, 144, 300);
+        gr.addColorStop(0, "#1F3A6B");
+        gr.addColorStop(1, "#0E1A33");
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 512, 288);
       }),
       screenOff: canvasTex(512, 288, (g) => {
         const gr = g.createLinearGradient(0, 0, 512, 288);
@@ -198,9 +323,16 @@ const Room: React.FC<{ t: number; b: B; tl: Timeline; mode: "open" | "strip" | "
       base: roundedBoxGeometry(2.1, 0.28, 0.95, 0.05),
       backF: roundedBoxGeometry(2.1, 0.42, 0.2, 0.07),
       arm: roundedBoxGeometry(0.24, 0.6, 0.95, 0.1, 6),
-      remote: roundedBoxGeometry(0.052, 0.2, 0.022, 0.009, 5),
-      strip: roundedBoxGeometry(0.42, 0.07, 0.065, 0.022, 5),
-      rocker: roundedBoxGeometry(0.058, 0.04, 0.02, 0.008, 4),
+      remote: roundedBoxGeometry(0.05, 0.21, 0.02, 0.0085, 5),
+      keyRound: new THREE.CylinderGeometry(0.00475, 0.005, 0.0042, 24),
+      strip: roundedBoxGeometry(0.6, 0.045, 0.086, 0.014, 5),
+      bezel: roundedBoxGeometry(0.052, 0.008, 0.042, 0.004, 3),
+      rocker: roundedBoxGeometry(0.044, 0.012, 0.034, 0.005, 4),
+      tableTop: roundedBoxGeometry(1.0, 0.04, 0.55, 0.015, 4),
+      shelf: roundedBoxGeometry(0.9, 0.025, 0.46, 0.01, 3),
+      lapBase: roundedBoxGeometry(0.31, 0.016, 0.22, 0.006, 4),
+      lapLid: roundedBoxGeometry(0.31, 0.21, 0.007, 0.003, 4),
+      phone: roundedBoxGeometry(0.072, 0.15, 0.009, 0.004, 5),
       pot: lathe([[0, 0], [0.12, 0], [0.155, 0.04], [0.17, 0.38], [0.19, 0.42], [0.185, 0.44], [0.16, 0.44], [0.16, 0.4], [0, 0.4]]),
       shade: lathe([[0.12, 0], [0.2, 0], [0.13, 0.26], [0.11, 0.26]], 48),
       leaf: (() => {
@@ -212,9 +344,16 @@ const Room: React.FC<{ t: number; b: B; tl: Timeline; mode: "open" | "strip" | "
         return geo;
       })(),
       cable: new THREE.TubeGeometry(
-        new THREE.CatmullRomCurve3([V(0.98, 0.03, -1.6), V(0.7, 0.012, -1.72), V(0.35, 0.012, -1.86), V(0.15, 0.05, -1.95), V(0.1, 0.45, -2.18)]),
+        new THREE.CatmullRomCurve3([stripLocal(0.02, 0.07, 0), stripLocal(0.01, 0.075, -0.05), stripLocal(-0.02, 0.01, -0.14), V(0.8, 0.012, -1.78), V(0.4, 0.012, -1.9), V(0.15, 0.05, -1.97), V(0.1, 0.45, -2.18)]),
         64,
         0.0065,
+        8,
+        false,
+      ),
+      mains: new THREE.TubeGeometry(
+        new THREE.CatmullRomCurve3([stripLocal(-0.33, 0.02, 0), stripLocal(-0.45, 0.008, 0.02), V(0.75, 0.008, -2.1), V(0.62, 0.008, -2.4), V(0.6, 0.25, -2.47)]),
+        48,
+        0.0055,
         8,
         false,
       ),
@@ -338,7 +477,7 @@ const Room: React.FC<{ t: number; b: B; tl: Timeline; mode: "open" | "strip" | "
         ))}
         <mesh position={[0, 0.0, 0.024]}>
           <planeGeometry args={[1.36, 0.765]} />
-          <meshStandardMaterial color="#FFFFFF" map={tvOn > 0 ? tex.screen : tex.screenOff} emissive="#FFFFFF" emissiveMap={tex.screen} emissiveIntensity={tvOn * 0.9} roughness={0.08} metalness={0.1} />
+          <meshStandardMaterial color="#FFFFFF" map={tvOn > 0 ? tex.screen : glyph ? tex.screenNavy : tex.screenOff} emissive="#FFFFFF" emissiveMap={tvOn > 0 ? tex.screen : tex.screenNavy} emissiveIntensity={tvOn > 0 ? tvOn * 0.9 : glyph ? 0.55 : 0} roughness={0.08} metalness={0.1} />
         </mesh>
       </group>
       {/* plant: ceramic pot and real leaves */}
@@ -400,101 +539,194 @@ const Room: React.FC<{ t: number; b: B; tl: Timeline; mode: "open" | "strip" | "
           </mesh>
         ))}
       </group>
-      {/* the remote on the sofa arm: rounded body, domed buttons, IR window, red power button */}
-      <group position={REMOTE.toArray()} rotation={[-Math.PI / 2, 0, 0.35]}>
-        <mesh geometry={G.remote} castShadow>
-          <meshStandardMaterial color="#26282D" roughness={0.35} metalness={0.15} />
+      {/* coffee table with a laptop and a phone: the symbol on both screens */}
+      <group position={TABLE.toArray()}>
+        <mesh geometry={G.tableTop} position={[0, 0.42, 0]} castShadow receiveShadow>
+          <meshStandardMaterial color="#D9B98F" roughness={0.45} />
         </mesh>
-        <mesh position={[0, 0.098, 0.004]}>
-          <boxGeometry args={[0.03, 0.006, 0.01]} />
-          <meshStandardMaterial color="#3A0E10" roughness={0.1} />
+        <mesh geometry={G.shelf} position={[0, 0.12, 0]} castShadow receiveShadow>
+          <meshStandardMaterial color="#C9A57A" roughness={0.5} />
         </mesh>
-        {new Array(12).fill(0).map((_, i) => (
-          <mesh key={i} position={[((i % 3) - 1) * 0.015, -0.005 - Math.floor(i / 3) * 0.019, 0.0115]} scale={[1, 1, 0.45]}>
-            <sphereGeometry args={[0.0058, 12, 8]} />
-            <meshStandardMaterial color="#A3A9B3" roughness={0.4} />
+        {[[-0.46, -0.22], [0.46, -0.22], [-0.46, 0.22], [0.46, 0.22]].map(([x, z], i) => (
+          <mesh key={i} position={[x, 0.2, z]} castShadow>
+            <cylinderGeometry args={[0.02, 0.016, 0.4, 12]} />
+            <meshStandardMaterial color="#8A6440" roughness={0.5} />
           </mesh>
         ))}
-        <mesh position={[0, 0.045, 0.0118]} scale={[1, 1, 0.4]}>
-          <sphereGeometry args={[0.012, 16, 10]} />
-          <meshStandardMaterial color="#C9CDD4" roughness={0.3} metalness={0.4} />
-        </mesh>
-        <group position={[0, 0.074, 0.0112 - press * 0.0025]}>
-          <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.0112, 0.0118, 0.004, 32]} />
-            <meshStandardMaterial color="#C42A22" roughness={0.3} />
+        {/* books on the lower shelf */}
+        {[["#FF4F28", -0.3, 0.03], ["#13203F", -0.3, 0.06], ["#F4F1EC", -0.28, 0.09]].map(([c, x, y], i) => (
+          <mesh key={i} position={[x as number, 0.14 + (y as number) - 0.03, 0]} rotation={[0, 0.1 * i, 0]} castShadow>
+            <boxGeometry args={[0.24, 0.028, 0.17]} />
+            <meshStandardMaterial color={c as string} roughness={0.7} />
           </mesh>
-          <mesh position={[0, 0, 0.0021]}>
-            <circleGeometry args={[0.0112, 32]} />
-            <meshStandardMaterial map={tex.button} emissive="#FF4F28" emissiveIntensity={0.12 + press * 0.6} roughness={0.25} />
+        ))}
+      </group>
+      <group position={LAPTOP.toArray()} rotation={[0, 0.05, 0]}>
+        <mesh geometry={G.lapBase} position={[0, 0.008, 0]} castShadow receiveShadow>
+          <meshStandardMaterial color="#C9CDD3" roughness={0.3} metalness={0.7} />
+        </mesh>
+        <mesh position={[0, 0.0165, -0.02]} rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[0.28, 0.12]} />
+          <meshStandardMaterial map={tex.keys} roughness={0.6} />
+        </mesh>
+        <group position={[0, 0.016, -0.108]} rotation={[-0.32, 0, 0]}>
+          <mesh geometry={G.lapLid} position={[0, 0.105, -0.004]} castShadow>
+            <meshStandardMaterial color="#C9CDD3" roughness={0.3} metalness={0.7} />
+          </mesh>
+          <mesh position={[0, 0.107, 0.0045]}>
+            <planeGeometry args={[0.29, 0.18]} />
+            <meshStandardMaterial map={tex.devScreen} emissive="#FFFFFF" emissiveMap={tex.devScreen} emissiveIntensity={0.85} roughness={0.15} />
           </mesh>
         </group>
       </group>
-      {/* power strip: rounded body, recessed sockets, a real rocker switch that tips, LED, cable */}
-      <group position={STRIP.toArray()} rotation={[0, -0.3, 0]}>
-        <mesh geometry={G.strip} rotation={[-Math.PI / 2, 0, 0]} castShadow receiveShadow>
-          <meshStandardMaterial color="#F2F2EF" roughness={0.35} />
+      <group position={PHONE.toArray()} rotation={[0, -0.5, 0]}>
+        <mesh geometry={G.phone} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.0045, 0]} castShadow receiveShadow>
+          <meshStandardMaterial color="#1C1E23" roughness={0.25} metalness={0.5} />
         </mesh>
-        {[-0.13, -0.04, 0.05].map((x) => (
-          <group key={x} position={[x, 0.033, 0]}>
-            <mesh>
-              <cylinderGeometry args={[0.028, 0.026, 0.004, 32]} />
-              <meshStandardMaterial color="#E4E4DF" roughness={0.4} />
-            </mesh>
-            <mesh position={[0, -0.002, 0]}>
-              <cylinderGeometry args={[0.022, 0.022, 0.006, 32]} />
-              <meshStandardMaterial color="#D3D3CD" roughness={0.6} />
-            </mesh>
-            {[-1, 1].map((s) => (
-              <mesh key={s} position={[s * 0.009, 0.0015, 0]}>
-                <cylinderGeometry args={[0.0035, 0.0035, 0.002, 12]} />
-                <meshStandardMaterial color="#15161A" roughness={0.8} />
-              </mesh>
-            ))}
-          </group>
-        ))}
-        <mesh position={[0.165, 0.031, 0]}>
-          <boxGeometry args={[0.066, 0.006, 0.048]} />
-          <meshStandardMaterial color="#2B2D31" roughness={0.6} />
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.0092, 0]}>
+          <planeGeometry args={[0.066, 0.142]} />
+          <meshStandardMaterial map={tex.phoneScreen} emissive="#FFFFFF" emissiveMap={tex.phoneScreen} emissiveIntensity={0.8} roughness={0.1} />
         </mesh>
-        <group position={[0.165, 0.042, 0]} rotation={[0, 0, (switchOn - 0.5) * -0.3]}>
-          <mesh geometry={G.rocker} rotation={[-Math.PI / 2, 0, 0]} castShadow>
-            <meshStandardMaterial color="#C81F28" roughness={0.3} emissive="#FF4A3A" emissiveIntensity={switchOn * 0.35} />
+      </group>
+      {/* the TV remote on the sofa arm: a full keypad (power, input, 0-9, d-pad + OK, back / home,
+          volume and channel rockers, mute, four colour keys); printed legends sit on the keys */}
+      <group position={REMOTE.toArray()} rotation={REMOTE_ROT}>
+        <mesh geometry={G.remote} castShadow>
+          <meshStandardMaterial color="#25272C" roughness={0.38} metalness={0.15} />
+        </mesh>
+        <mesh position={[0, 0.104, 0.002]}>
+          <boxGeometry args={[0.03, 0.006, 0.012]} />
+          <meshStandardMaterial color="#3A0E10" roughness={0.1} />
+        </mesh>
+        {REMOTE_KEYS.map((k, i) => (
+          <mesh key={i} geometry={KEY_GEO[i] ?? G.keyRound} position={[k.x, k.y, 0.0118]} rotation={KEY_GEO[i] ? [0, 0, 0] : [Math.PI / 2, 0, 0]}>
+            <meshStandardMaterial color={k.c} roughness={0.42} />
           </mesh>
-          <mesh position={[0, 0.0105, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-            <planeGeometry args={[0.05, 0.034]} />
-            <meshStandardMaterial map={tex.rocker} roughness={0.3} emissive="#FF4A3A" emissiveIntensity={switchOn * 0.35} transparent />
+        ))}
+        {/* d-pad ring and OK */}
+        <mesh position={[0, -0.008, 0.0116]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.0158, 0.0162, 0.0036, 40]} />
+          <meshStandardMaterial color="#9BA2AD" roughness={0.3} metalness={0.5} />
+        </mesh>
+        <mesh position={[0, -0.008, 0.0128]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.0074, 0.0078, 0.0044, 32]} />
+          <meshStandardMaterial color="#3A3D44" roughness={0.4} />
+        </mesh>
+        {/* power key */}
+        <group position={[-0.014, 0.088, 0.0118 - press * 0.0022]}>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.0066, 0.007, 0.0044, 32]} />
+            <meshStandardMaterial color="#C42A22" roughness={0.3} />
+          </mesh>
+          <mesh position={[0, 0, 0.00225]}>
+            <circleGeometry args={[0.0066, 32]} />
+            <meshStandardMaterial map={tex.button} emissive="#FF4F28" emissiveIntensity={0.12 + press * 0.6} roughness={0.25} />
           </mesh>
         </group>
-        <mesh position={[0.112, 0.034, 0.022]}>
-          <sphereGeometry args={[0.0042, 12, 8]} />
-          <meshStandardMaterial color="#3BD16F" emissive="#3BD16F" emissiveIntensity={0.1 + switchOn * 2.5} />
+        <mesh position={[0, 0, 0.0149]} renderOrder={2}>
+          <planeGeometry args={[0.05, 0.21]} />
+          <meshBasicMaterial map={tex.legends} transparent depthWrite={false} polygonOffset polygonOffsetFactor={-4} />
+        </mesh>
+      </group>
+      {/* power strip: five recessed sockets angled at 45°, a plug in one of them, and a lit rocker switch */}
+      <group position={STRIP.toArray()} rotation={[0, STRIP_ROT, 0]}>
+        <mesh geometry={G.strip} position={[0, 0.0225, 0]} castShadow receiveShadow>
+          <meshStandardMaterial color="#F3F3F0" roughness={0.32} />
+        </mesh>
+        {SOCKETS.map((x, i) => (
+          <group key={x} position={[x, 0.045, 0]}>
+            <mesh position={[0, 0.0012, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[0.0285, 0.0028, 12, 48]} />
+              <meshStandardMaterial color="#FFFFFF" roughness={0.25} />
+            </mesh>
+            <mesh position={[0, 0.0006, 0]} rotation={[-Math.PI / 2, 0, Math.PI / 4]}>
+              <circleGeometry args={[0.0275, 48]} />
+              <meshStandardMaterial map={tex.socket} roughness={0.6} />
+            </mesh>
+            {[-1, 1].map((sd) => (
+              <mesh key={sd} position={[0, 0.0012, sd * 0.0262]}>
+                <boxGeometry args={[0.012, 0.0016, 0.0032]} />
+                <meshStandardMaterial color="#C8CCD2" roughness={0.2} metalness={1} />
+              </mesh>
+            ))}
+            {i === 3 ? (
+              // the TV's plug sits in this socket
+              <group position={[0, 0.0, 0]}>
+                <mesh position={[0, 0.014, 0]} castShadow>
+                  <cylinderGeometry args={[0.0185, 0.0205, 0.028, 32]} />
+                  <meshStandardMaterial color="#2B2D31" roughness={0.45} />
+                </mesh>
+                <mesh position={[0, 0.028, 0]} castShadow>
+                  <sphereGeometry args={[0.0185, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
+                  <meshStandardMaterial color="#2B2D31" roughness={0.45} />
+                </mesh>
+              </group>
+            ) : null}
+          </group>
+        ))}
+        {/* switch: black bezel, translucent red rocker with I and O, glowing when on */}
+        <mesh geometry={G.bezel} position={[0.215, 0.047, 0]}>
+          <meshStandardMaterial color="#1E2024" roughness={0.5} />
+        </mesh>
+        <group position={[0.215, 0.05, 0]} rotation={[0, 0, -0.1 + 0.2 * switchOn]}>
+          <mesh geometry={G.rocker} position={[0, 0.006, 0]} castShadow>
+            <meshPhysicalMaterial color="#D9232C" roughness={0.18} clearcoat={1} clearcoatRoughness={0.1} transparent opacity={0.92} emissive="#FF3A2E" emissiveIntensity={0.08 + switchOn * 0.5} />
+          </mesh>
+          <mesh position={[0, 0.0122, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <planeGeometry args={[0.04, 0.03]} />
+            <meshStandardMaterial map={tex.rocker} transparent roughness={0.3} emissive="#FFFFFF" emissiveMap={tex.rocker} emissiveIntensity={0.2 + switchOn * 0.6} />
+          </mesh>
+        </group>
+        {/* the strip's own lead runs off from the far end */}
+        <mesh position={[-0.315, 0.02, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.009, 0.012, 0.03, 16]} />
+          <meshStandardMaterial color="#E6E6E2" roughness={0.4} />
         </mesh>
       </group>
       <mesh geometry={G.cable} castShadow>
         <meshStandardMaterial color="#2B2D31" roughness={0.5} />
       </mesh>
+      <mesh geometry={G.mains} castShadow>
+        <meshStandardMaterial color="#EDEDEA" roughness={0.5} />
+      </mesh>
+      {/* room2: the symbol forms on the TV screen */}
+      {glyph ? (
+        <group position={GLYPH_TV.toArray()} scale={GLYPH_S}>
+          <PowerGlyph {...glyph} />
+          <pointLight position={[0, 0, 2]} intensity={0.6} distance={3} color="#FFFFFF" />
+        </group>
+      ) : null}
     </>
   );
 };
 
-const roomPose = (b: B) => {
+const roomPose = (b: B, tl: Timeline) => {
+  const phone = word(tl, "tv", "phone", b.tv + 1.6) - 0.3;
   const keys = movesToKeys({ pos: V(2.9, 1.7, 3.9), target: V(-0.2, 0.9, -1.8), fov: 40 }, [
-    { from: 0, to: b.tv + 0.2, pos: V(2.3, 1.45, 3.0), target: V(0.2, 0.85, -1.2) },
-    { from: b.tv + 0.2, to: b.tease, pos: V(1.55, 1.0, 1.75), target: REMOTE.clone().add(V(0, 0, 0)) },
-    { from: b.tease - 0.4, to: b.tease + 2.0, pos: BUTTON.clone().add(V(0.05, 0.2, 0.11)), target: BUTTON.clone().add(V(0, 0, 0.01)), ease: Easing.inOut(Easing.cubic) },
+    { from: 0, to: phone, pos: V(2.0, 1.4, 2.6), target: V(0.0, 0.95, -1.6) },
+    // the laptop and the phone on the coffee table
+    { from: phone, to: b.tease - 0.5, pos: V(0.6, 1.2, 1.5), target: V(0.04, 0.47, 0.16), ease: Easing.inOut(Easing.cubic) },
+    // then right down onto the remote's power key
+    { from: b.tease - 0.5, to: b.tease + 1.4, pos: BUTTON.clone().add(V(0.07, 0.16, 0.12)), target: BUTTON.clone().add(V(0, 0, 0.02)), ease: Easing.inOut(Easing.cubic) },
   ]);
   return (t: number): Pose => ({ ...float(keysPose(t, keys), t, 0.02), fov: 40 });
 };
 const stripPose = (b: B) => {
-  const keys = movesToKeys({ pos: STRIP.clone().add(V(-0.9, 0.9, 1.4)), target: STRIP.clone().add(V(0, 0.05, 0)), fov: 40 }, [
-    { from: b.strip - 0.2, to: b.strip + 1.6, pos: STRIP.clone().add(V(0.25, 0.3, 0.42)), target: STRIP.clone().add(V(0.12, 0.03, 0)), ease: Easing.out(Easing.cubic) },
+  // low along the strip from the switch end, so the sockets recede behind the lit rocker
+  const keys = movesToKeys({ pos: stripLocal(0.75, 0.5, 0.8), target: stripLocal(0.1, 0.04, 0), fov: 40 }, [
+    { from: b.strip - 0.2, to: b.strip + 1.6, pos: stripLocal(0.4, 0.2, 0.29), target: stripLocal(0.19, 0.045, 0), ease: Easing.out(Easing.cubic) },
   ]);
-  return (t: number): Pose => ({ ...float(keysPose(t, keys), t, 0.01), fov: 40 });
+  return (t: number): Pose => ({ ...float(keysPose(t, keys), t, 0.006), fov: 40 });
 };
-const room2Pose = (b: B) => {
-  const keys = movesToKeys({ pos: V(1.2, 1.2, 1.9), target: V(0, 1.05, -2.0), fov: 40 }, [{ from: b.outro - 0.2, to: b.end, pos: V(1.9, 1.5, 3.4), target: V(0, 1.0, -2.0) }]);
-  return (t: number): Pose => ({ ...float(keysPose(t, keys), t, 0.02), fov: 40 });
+const room2Pose = (b: B, tl: Timeline) => {
+  const sym = word(tl, "world", "symbol", b.world + 1.0) - 0.4;
+  const keys = movesToKeys({ pos: V(0.15, 1.17, -0.25), target: V(0, 1.1, -2.05), fov: 40 }, [
+    { from: b.join, to: b.join + 2.5, pos: V(0.06, 1.13, -0.55), target: V(0, 1.11, -2.05) },
+    // pull back over the coffee table from the other side: the laptop and phone show the same symbol
+    { from: sym, to: sym + 1.6, pos: V(-0.55, 1.3, 1.5), target: V(0.05, 0.52, 0.15), ease: Easing.inOut(Easing.cubic) },
+    { from: b.outro - 0.2, to: b.end, pos: V(1.9, 1.5, 3.4), target: V(0, 1.0, -2.0) },
+  ]);
+  return (t: number): Pose => ({ ...float(keysPose(t, keys), t, 0.015), fov: 40 });
 };
 
 // ---------------- hologram: the symbol is a 1 and a 0 ----------------
@@ -517,7 +749,8 @@ const PowerGlyph: React.FC<{ gap: number; barX: number; barY: number; ringX: num
   );
 };
 const GAP = 1.24; // radians of the gap at the top of the symbol
-const glyphState = (t: number, b: B, tl: Timeline, second: boolean) => {
+type GlyphState = { gap: number; barX: number; barY: number; ringX: number; accentBar: number; accentRing: number };
+const glyphState = (t: number, b: B, tl: Timeline, second: boolean): GlyphState => {
   if (!second) {
     const zero = word(tl, "split", "one", b.split + 1.4) - 0.2;
     const u = prog(t, zero, zero + 0.9, Easing.inOut(Easing.cubic));
@@ -544,15 +777,8 @@ const Holo: React.FC<{ t: number; b: B; tl: Timeline; second?: boolean }> = ({ t
     </>
   );
 };
-const holoPose = (b: B, second: boolean) => {
-  const keys = second
-    ? movesToKeys({ pos: V(1.0, 0.9, 12.0), target: V(0.1, 0.1, 0), fov: 40 }, [
-        { from: b.join, to: b.join + 2.6, pos: V(0.4, 0.5, 8.0), target: V(0, 0.25, 0) },
-        // lift the symbol into the top half so the fact cards below never cover it
-        { from: b.join + 3.2, to: b.twist + 0.5, pos: V(0.2, 0.05, 9.6), target: V(0, -0.38, 0) },
-        { from: b.twist + 0.5, to: b.outro, pos: V(-0.5, 0.05, 9.2), target: V(0, -0.38, 0) },
-      ])
-    : movesToKeys({ pos: V(0, 0.7, 6.4), target: V(0, 0.2, 0), fov: 40 }, [
+const holoPose = (b: B) => {
+  const keys = movesToKeys({ pos: V(0, 0.7, 6.4), target: V(0, 0.2, 0), fov: 40 }, [
         { from: b.sting + 1.3, to: b.split + 0.6, pos: V(0.1, 0.6, 9.2), target: V(0.1, 0.2, 0), ease: Easing.out(Easing.cubic) },
         { from: b.split + 0.6, to: b.binary + 1.5, pos: V(0.1, 0.5, 12.2), target: V(0.1, 0.15, 0) },
       ]);
@@ -563,31 +789,30 @@ const holoPose = (b: B, second: boolean) => {
 const Layer: React.FC<{ opacity: number; scale: number; blur: number; children: React.ReactNode }> = ({ opacity, scale, blur, children }) => (
   <AbsoluteFill style={{ opacity, scale: String(scale), filter: blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : undefined }}>{children}</AbsoluteFill>
 );
-const usePoses = (b: B) => ({
-  room: useMemo(() => roomPose(b), [b]),
-  holo: useMemo(() => holoPose(b, false), [b]),
+const usePoses = (b: B, tl: Timeline) => ({
+  room: useMemo(() => roomPose(b, tl), [b, tl]),
+  holo: useMemo(() => holoPose(b), [b]),
   strip: useMemo(() => stripPose(b), [b]),
-  holo2: useMemo(() => holoPose(b, true), [b]),
-  room2: useMemo(() => room2Pose(b), [b]),
+  room2: useMemo(() => room2Pose(b, tl), [b, tl]),
 });
 const Scene: React.FC<{ b: B; tl: Timeline }> = ({ b, tl }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const segs = segments(b);
-  const P = usePoses(b);
+  const P = usePoses(b, tl);
   const k = (at: number) => interpolate(t, [at - XF, at + XF], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.sin) });
   const bell = (x: number) => Math.sin(Math.PI * x);
   const render = (w: World) => {
     if (w === "room" || w === "strip" || w === "room2")
       return (
         <SceneCanvas pose={P[w]} shadows>
-          <Room t={t} b={b} tl={tl} mode={w === "room" ? "open" : w === "strip" ? "strip" : "end"} />
+          <Room t={t} b={b} tl={tl} mode={w === "room" ? "open" : w === "strip" ? "strip" : "end"} glyph={w === "room2" && t < b.outro + 0.3 ? glyphState(t, b, tl, true) : undefined} />
         </SceneCanvas>
       );
     return (
       <SceneCanvas pose={P[w]}>
-        <Holo t={t} b={b} tl={tl} second={w === "holo2"} />
+        <Holo t={t} b={b} tl={tl} />
       </SceneCanvas>
     );
   };
@@ -615,26 +840,70 @@ const Scene: React.FC<{ b: B; tl: Timeline }> = ({ b, tl }) => {
   );
 };
 
+// "it works in every language": the word for ON in a few languages gives way to the one symbol
+const LANG = ["ON", "EIN", "MARCHE", "ACCESO", "ENCENDIDO"];
+const LanguageChips: React.FC<{ t: number; from: number; to: number; merge: number }> = ({ t, from, to, merge }) => {
+  const { fps } = useVideoConfig();
+  if (t < from - 0.1 || t > to + 0.1) return null;
+  const out = 1 - prog(t, to - 0.3, to);
+  const m = prog(t, merge, merge + 0.45, Easing.inOut(Easing.cubic));
+  const sym = spring({ frame: Math.max(0, Math.round((t - merge - 0.3) * fps)), fps, config: { damping: 11, stiffness: 170 } }) * (t > merge + 0.3 ? 1 : 0);
+  const pos = [
+    [300, 620],
+    [700, 600],
+    [250, 760],
+    [690, 780],
+    [470, 900],
+  ];
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", opacity: out }}>
+      {LANG.map((w, i) => {
+        const a = spring({ frame: Math.max(0, Math.round((t - from - i * 0.18) * fps)), fps, config: { damping: 13, stiffness: 190 } }) * (t > from + i * 0.18 ? 1 : 0);
+        const [x, y] = pos[i];
+        const cx = x + (540 - x) * m, cy = y + (760 - y) * m;
+        return (
+          <div key={w} style={{ position: "absolute", left: cx, top: cy, transform: `translate(-50%,-50%) scale(${(0.6 + 0.4 * a) * (1 - 0.7 * m)})`, opacity: a * (1 - m), fontFamily: FONT, fontWeight: 700, fontSize: 56, color: C.midnight, background: "#FFFFFF", padding: "10px 28px", borderRadius: 999, boxShadow: "0 10px 24px rgba(14,21,48,0.3)", whiteSpace: "nowrap" }}>
+            {w}
+          </div>
+        );
+      })}
+      {sym > 0 ? (
+        <div style={{ position: "absolute", left: 540, top: 760, transform: `translate(-50%,-50%) scale(${0.5 + 0.5 * sym})`, opacity: Math.min(1, sym * 1.3), width: 230, height: 230, borderRadius: 115, background: C.orange, boxShadow: "0 16px 36px rgba(14,21,48,0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <svg width={140} height={140} viewBox="-70 -70 140 140">
+            <path d="M -32.3 -36.7 A 48 48 0 1 0 32.3 -36.7" fill="none" stroke="#FFFFFF" strokeWidth={14} strokeLinecap="round" />
+            <line x1={0} y1={-58} x2={0} y2={-6} stroke="#FFFFFF" strokeWidth={14} strokeLinecap="round" />
+          </svg>
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
 export const PowerSymbol: React.FC<ExplainerProps> = (props) => {
   const tl = props.timeline;
   const b = useMemo(() => beats(tl), [tl]);
-  const P = usePoses(b);
+  const P = usePoses(b, tl);
   const main = (t: number) => P[worldAt(t, b)](t);
   const c = cuts(b);
   const zero = word(tl, "split", "one", b.split + 1.4);
   const ins = word(tl, "join", "inside", b.join + 1.0);
-  const stb = word(tl, "twist", "standby", b.twist + 1.8);
-  const pw = word(tl, "twist", "power", b.twist + 3.6);
+  const y1973 = word(tl, "join", "1973", b.join + 4.5);
+  const phone = word(tl, "tv", "phone", b.tv + 1.6);
+  const notW = word(tl, "world", "not", b.world + 1.6);
+  const every = word(tl, "world", "every", b.world + 3.0);
+  const glyphAt = (x: number, y: number) => () => GLYPH_TV.clone().add(V(x * GLYPH_S, y * GLYPH_S, 0));
   const labels: PinnedLabel[] = [
-    { from: b.tv + 0.4, to: c.toHolo - 0.4, text: "the power button", at: () => BUTTON.clone(), accent: true },
+    { from: b.tv + 0.2, to: phone - 0.4, text: "TV", at: () => TV.clone().add(V(0.5, 0.25, 0.05)) },
+    { from: phone + 0.4, to: b.tease - 0.6, text: "laptop", at: () => LAPTOP.clone().add(V(0, 0.16, -0.06)) },
+    { from: phone + 0.7, to: b.tease - 0.6, text: "phone", at: () => PHONE.clone().add(V(0, 0.01, 0)), accent: true },
+    { from: b.tease + 0.6, to: c.toHolo - 0.4, text: "the power button", at: () => BUTTON.clone(), accent: true },
     { from: zero + 0.8, to: b.binary - 0.1, text: "1", at: () => V(-1.55, 0.75, 0) },
     { from: zero + 0.9, to: b.binary - 0.1, text: "0", at: () => V(0.75, 1.15, 0) },
     { from: b.binary + 0.3, to: c.toStrip - 0.3, text: "1 = on", at: () => V(-1.55, 0.75, 0), accent: true },
     { from: b.binary + 0.6, to: c.toStrip - 0.3, text: "0 = off", at: () => V(0.75, 1.15, 0) },
-    { from: b.strip + 0.6, to: c.toHolo2 - 0.3, text: "I = on, O = off", at: () => STRIP.clone().add(V(0.158, 0.045, 0.049)), accent: true },
-    { from: ins + 1.0, to: stb - 0.2, text: "1 inside 0", at: () => V(0, 1.35, 0) },
-    { from: stb - 0.1, to: pw - 0.2, text: "officially: stand-by", at: () => V(0.85, 0.85, 0) },
-    { from: pw - 0.1, to: c.toRoom2 - 0.3, text: "now: power", at: () => V(0.85, 0.85, 0), accent: true },
+    { from: b.strip + 0.6, to: c.toRoom2 - 0.3, text: "I = on, O = off", at: () => ROCKER.clone(), accent: true },
+    { from: b.join - 0.05, to: ins + 0.25, text: "1", at: glyphAt(-1.55, 0.75) },
+    { from: b.join + 0.05, to: ins + 0.25, text: "0", at: glyphAt(0.75, 1.15) },
   ];
   return (
     <Explainer
@@ -646,8 +915,8 @@ export const PowerSymbol: React.FC<ExplainerProps> = (props) => {
       labels={labels}
       extras={(t) => (
         <>
-          <FactCard t={t} from={word(tl, "join", "1973", b.join + 4.5) - 0.3} to={stb - 0.3} big="1973" small="a world standard (IEC)" top={1190} />
-          <FactCard t={t} from={pw - 0.2} to={c.toRoom2} big="2004" small="IEEE: it means power" top={1190} />
+          <FactCard t={t} from={y1973 - 0.3} to={b.world - 0.1} big="1973" small="a world standard (IEC)" top={1190} />
+          <LanguageChips t={t} from={notW - 0.2} to={b.outro + 0.6} merge={every - 0.1} />
         </>
       )}
     />

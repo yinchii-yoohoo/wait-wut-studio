@@ -483,81 +483,80 @@
    ]
   },
   {
-   "id": "twist",
-   "say": "Funny thing: officially, it meant standby. It only became plain power in 2004.",
+   "id": "world",
+   "say": "And because it's a symbol, not a word, it works in every language.",
    "start": 32.778,
    "end": 37.843,
    "pos": "top",
    "captions": true,
    "emph": [
-    "standby.",
-    "power",
-    "2004."
+    "symbol,",
+    "every"
    ],
    "words": [
     {
-     "text": "Funny",
+     "text": "And",
      "start": 32.778,
-     "end": 33.134
+     "end": 33.023
     },
     {
-     "text": "thing:",
-     "start": 33.134,
-     "end": 33.491
+     "text": "because",
+     "start": 33.023,
+     "end": 33.595
     },
     {
-     "text": "officially,",
-     "start": 33.491,
-     "end": 34.418
+     "text": "it's",
+     "start": 33.595,
+     "end": 33.921
+    },
+    {
+     "text": "a",
+     "start": 33.921,
+     "end": 34.085
+    },
+    {
+     "text": "symbol,",
+     "start": 34.085,
+     "end": 34.82
+    },
+    {
+     "text": "not",
+     "start": 34.82,
+     "end": 35.065
+    },
+    {
+     "text": "a",
+     "start": 35.065,
+     "end": 35.228
+    },
+    {
+     "text": "word,",
+     "start": 35.228,
+     "end": 35.8
     },
     {
      "text": "it",
-     "start": 34.418,
-     "end": 34.561
+     "start": 35.8,
+     "end": 35.964
     },
     {
-     "text": "meant",
-     "start": 34.561,
-     "end": 34.918
-    },
-    {
-     "text": "standby.",
-     "start": 34.918,
-     "end": 35.631
-    },
-    {
-     "text": "It",
-     "start": 35.631,
-     "end": 35.774
-    },
-    {
-     "text": "only",
-     "start": 35.774,
-     "end": 36.059
-    },
-    {
-     "text": "became",
-     "start": 36.059,
-     "end": 36.487
-    },
-    {
-     "text": "plain",
-     "start": 36.487,
-     "end": 36.844
-    },
-    {
-     "text": "power",
-     "start": 36.844,
-     "end": 37.201
+     "text": "works",
+     "start": 35.964,
+     "end": 36.372
     },
     {
      "text": "in",
-     "start": 37.201,
-     "end": 37.343
+     "start": 36.372,
+     "end": 36.536
     },
     {
-     "text": "2004.",
-     "start": 37.343,
+     "text": "every",
+     "start": 36.536,
+     "end": 36.944
+    },
+    {
+     "text": "language.",
+     "start": 36.944,
      "end": 37.843
     }
    ]

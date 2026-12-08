@@ -1,59 +1,77 @@
 {
  "composition": "PowerSymbol",
- "title": "The power symbol is a 1 and a 0 \u00b7 storyboard v2 (depth + realism pass)",
+ "title": "Power symbol · storyboard v3 (more room, one short hologram)",
  "tiles": [
   {
-   "frame": 60,
-   "beat": "1 \u00b7 Hook (0-3 s)",
-   "see": "A bright living room with real depth: plank floor, window with frame, sill and curtains, TV on a drawer cabinet, sofa with soft fabric cushions, floor lamp, plant; the remote on the sofa arm.",
+   "frame": 45,
+   "beat": "1 · Hook (0-3 s)",
+   "see": "The living room, wide: TV on the cabinet, coffee table with a laptop and phone, sofa, strip on the floor.",
    "line": "Your power button is a secret code."
   },
   {
-   "frame": 345,
-   "beat": "2 \u00b7 The everyday button",
-   "see": "Close on the remote: rounded body, domed buttons, the red power button; label points at it.",
-   "line": "You press it on your TV, your phone and your laptop every day. But it isn't just a random picture."
+   "frame": 135,
+   "beat": "2 · Everyday",
+   "see": "Push towards the TV (label 'TV').",
+   "line": "You press it on your TV,"
   },
   {
-   "frame": 485,
-   "beat": "3 \u00b7 \"Wait\u2026 Wut?!\" -> it splits",
-   "see": "Hologram: the glossy symbol pulls apart, the line becomes a 1, the ring closes into a 0, both fully in frame.",
+   "frame": 216,
+   "beat": "2 · Everyday",
+   "see": "The coffee table: the symbol on the laptop screen and the phone (labels).",
+   "line": "your phone and your laptop every day."
+  },
+  {
+   "frame": 318,
+   "beat": "3 · The remote",
+   "see": "Close on a full TV remote: power, input, 0-9, menu/info, d-pad + OK, back/home, VOL/CH rockers, mute, colour keys.",
+   "line": "But it isn't just a random picture."
+  },
+  {
+   "frame": 474,
+   "beat": "4 · Wait… Wut?! (short hologram)",
+   "see": "The only hologram (about 8 s): the glossy symbol pulls apart into a 1 and a 0.",
    "line": "Look closer. It's a one and a zero."
   },
   {
    "frame": 600,
-   "beat": "4 \u00b7 Binary",
-   "see": "Labels: 1 = on (lights orange), 0 = off.",
+   "beat": "5 · Binary",
+   "see": "1 = on lights orange, 0 = off.",
    "line": "Engineers labelled switches in binary. One meant on, zero meant off."
   },
   {
-   "frame": 725,
-   "beat": "5 \u00b7 Back in the room",
-   "see": "The power strip by the TV: recessed sockets, a real rocker switch marked I and O tips to I, green light on; cable to the TV.",
+   "frame": 747,
+   "beat": "6 · Back in the room",
+   "see": "New power strip: five recessed sockets, the TV's plug in one, a translucent red rocker printed I and O that clicks to I and glows.",
    "line": "That's why power strips still say I and O."
   },
   {
-   "frame": 870,
-   "beat": "6 \u00b7 Put them together",
-   "see": "Hologram: the 1 slides into the 0 and the power symbol is back.",
-   "line": "Put the one inside the zero, and you get this symbol."
+   "frame": 777,
+   "beat": "7 · On the TV",
+   "see": "Still in the room: on the TV screen, the 1 and the 0 ...",
+   "line": "Put the one inside the zero,"
   },
   {
-   "frame": 990,
-   "beat": "7 \u00b7 1973",
-   "see": "Fact card: 1973, a world standard (IEC).",
-   "line": "It became a world standard in 1973."
+   "frame": 948,
+   "beat": "7 · On the TV",
+   "see": "... slide together into the power symbol. 1973 card.",
+   "line": "and you get this symbol. It became a world standard in 1973."
   },
   {
-   "frame": 1105,
-   "beat": "8 \u00b7 The twist",
-   "see": "Label 'officially: stand-by' swaps to 'now: power'; fact card 2004 (IEEE).",
-   "line": "Funny thing: officially, it meant standby. It only became plain power in 2004."
+   "frame": 1044,
+   "beat": "8 · New ending",
+   "see": "The camera pulls back over the coffee table; 'ON', 'EIN', 'MARCHE', 'ACCESO', 'ENCENDIDO' pop up ...",
+   "line": "And because it's a symbol, not a word,"
+  },
+  {
+   "frame": 1110,
+   "beat": "8 · Every language",
+   "see": "... the words merge into one orange power-symbol badge over the laptop and phone.",
+   "line": "it works in every language."
   },
   {
    "frame": 1170,
-   "beat": "9 \u00b7 End",
-   "see": "Back in the room, the TV switches on showing the symbol; then the orange end card.",
+   "beat": "Outro",
+   "see": "The camera starts pulling back to the wide room as the TV switches on, then the orange end card + 4 s follow hold.",
    "line": "Did you already know this one?"
   }
  ]

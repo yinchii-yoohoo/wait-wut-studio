@@ -4,25 +4,136 @@
  "voice": "af_heart",
  "speed": 1.05,
  "gap": 0.3,
- "music": {"seed": 73, "drop": {"beat": "sting"}, "volume": 0.35, "style": "soft"},
- "sfx": {"hits": [{"beat": "sting"}, {"beat": "sting", "offset": 0.9}, {"beat": "split", "offset": 1.0}, {"beat": "join", "offset": 1.2}, {"beat": "twist", "offset": 0.4}, {"beat": "outro"}]},
+ "music": {
+  "seed": 73,
+  "drop": {
+   "beat": "sting"
+  },
+  "volume": 0.35,
+  "style": "soft"
+ },
+ "sfx": {
+  "hits": [
+   {
+    "beat": "sting"
+   },
+   {
+    "beat": "sting",
+    "offset": 0.9
+   },
+   {
+    "beat": "split",
+    "offset": 1.0
+   },
+   {
+    "beat": "join",
+    "offset": 1.2
+   },
+   {
+    "beat": "world",
+    "offset": 0.4
+   },
+   {
+    "beat": "outro"
+   }
+  ]
+ },
  "lines": [
-  {"id": "hook", "say": "Your power button is a secret code.", "captions": false},
-  {"id": "tv", "say": "You press it on your TV, your phone and your laptop every day.", "pos": "top", "emph": ["press", "every"]},
-  {"id": "tease", "say": "But it isn't just a random picture.", "pos": "top", "emph": ["random"]},
-  {"id": "sting", "say": "Wait... what?!", "pre": 0.2, "gap": 0.5, "captions": false, "pitchAfterPause": 2, "tailGain": 1},
-  {"id": "split", "say": "Look closer. It's a one and a zero.", "pos": "top", "emph": ["one", "zero."]},
-  {"id": "binary", "say": "Engineers labelled switches in binary. One meant on, zero meant off.", "pos": "top", "emph": ["binary.", "on,", "off."]},
-  {"id": "strip", "say": "That's why power strips still say I and O.", "pos": "top", "emph": ["I", "O."]},
-  {"id": "join", "say": "Put the one inside the zero, and you get this symbol. It became a world standard in 1973.", "pos": "top", "emph": ["inside", "1973."]},
-  {"id": "twist", "say": "Funny thing: officially, it meant standby. It only became plain power in 2004.", "pos": "top", "emph": ["standby.", "power", "2004."]},
-  {"id": "outro", "say": "Did you already know this one?"}
+  {
+   "id": "hook",
+   "say": "Your power button is a secret code.",
+   "captions": false
+  },
+  {
+   "id": "tv",
+   "say": "You press it on your TV, your phone and your laptop every day.",
+   "pos": "top",
+   "emph": [
+    "press",
+    "every"
+   ]
+  },
+  {
+   "id": "tease",
+   "say": "But it isn't just a random picture.",
+   "pos": "top",
+   "emph": [
+    "random"
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "Wait... what?!",
+   "pre": 0.2,
+   "gap": 0.5,
+   "captions": false,
+   "pitchAfterPause": 2,
+   "tailGain": 1
+  },
+  {
+   "id": "split",
+   "say": "Look closer. It's a one and a zero.",
+   "pos": "top",
+   "emph": [
+    "one",
+    "zero."
+   ]
+  },
+  {
+   "id": "binary",
+   "say": "Engineers labelled switches in binary. One meant on, zero meant off.",
+   "pos": "top",
+   "emph": [
+    "binary.",
+    "on,",
+    "off."
+   ]
+  },
+  {
+   "id": "strip",
+   "say": "That's why power strips still say I and O.",
+   "pos": "top",
+   "emph": [
+    "I",
+    "O."
+   ]
+  },
+  {
+   "id": "join",
+   "say": "Put the one inside the zero, and you get this symbol. It became a world standard in 1973.",
+   "pos": "top",
+   "emph": [
+    "inside",
+    "1973."
+   ]
+  },
+  {
+   "id": "world",
+   "say": "And because it's a symbol, not a word, it works in every language.",
+   "pos": "top",
+   "emph": [
+    "symbol,",
+    "every"
+   ]
+  },
+  {
+   "id": "outro",
+   "say": "Did you already know this one?"
+  }
  ],
  "sources": [
   "99% Invisible, 'Modern Hieroglyphs: Binary Logic Behind the Universal Power Symbol': an abstracted combination of 1 and 0 ('on' and 'off' in binary), a language-independent alternative to On/Off; from IEC 60417 / ISO 7000: https://99percentinvisible.org/article/modern-hieroglyphics-binary-logic-behind-universal-power-symbol/",
   "Gizmodo, 'The Secret Histories of Those @#$%ing Computer Symbols': as far back as WWII engineers labelled power buttons, toggles and rotary switches in binary, 1 = on, 0 = off; in 1973 the IEC codified the broken circle with a line as 'standby'; IEEE later made it simply 'power': https://gizmodo.com/5612630/the-secret-histories-of-those-ing-computer-symbols",
   "Power symbol (Wikipedia, citing IEC 60417 and the Berkeley Lab report): IEC 60417-5007 line = on, 5008 circle = off, 5009 = standby; appears in the 1973 edition (IEC 417); toggle power switches still use 'I/O'; IEEE 1621 published 8 Dec 2004; note: the IEC itself calls the parts a line and a circle: https://en.wikipedia.org/wiki/Power_symbol",
   "Berkeley Lab (Nordman), power control symbols / IEEE 1621 background: https://ea-controls.lbl.gov/publications/switch5.pdf",
-  "Waubonsee Community College Library: symbol in the 1973 IEC standard, originally for standby; IEEE 2004 adopted the generic 'power' meaning: https://library.waubonsee.edu/wordpress/?p=8186"
+  "Waubonsee Community College Library: symbol in the 1973 IEC standard, originally for standby; IEEE 2004 adopted the generic 'power' meaning: https://library.waubonsee.edu/wordpress/?p=8186",
+  {
+   "fact": "The power symbol is a smaller, language-independent alternative to the words ON/OFF",
+   "url": "https://99percentinvisible.org/article/modern-hieroglyphics-binary-logic-behind-universal-power-symbol/"
+  },
+  {
+   "fact": "IEC graphical symbols for equipment transmit information independently of language; power symbols in IEC 417 (1973)",
+   "url": "https://en.wikipedia.org/wiki/Power_symbol"
+  }
  ]
 }

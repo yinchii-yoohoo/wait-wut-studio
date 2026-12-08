@@ -1,13 +1,13 @@
 # power-symbol · post package (English)
 
 Video: `renders/power-symbol/power-symbol.mp4`
-Topic: the power-button symbol comes from the 1 and 0 that engineers put on switches (1 = on, 0 = off); world standard since 1973; officially "stand-by" until IEEE made it plain "power" in 2004.
+Topic: the power-button symbol comes from the 1 and 0 that engineers put on switches (1 = on, 0 = off); world standard since 1973; a symbol instead of a word, so it works in every language (v3 ending, 8 Dec).
 
 ## Facebook / Instagram Reels
 **Caption**
 Your power button is a secret code. 🔌
 
-The line is a 1 and the circle is a 0: engineers labelled switches in binary, 1 = on, 0 = off. That's why power strips still say I and O. Put the 1 inside the 0 and you get the power symbol, a world standard since 1973. Plot twist: officially it meant "stand-by" until 2004.
+The line is a 1 and the circle is a 0: engineers labelled switches in binary, 1 = on, 0 = off. That's why power strips still say I and O. Put the 1 inside the 0 and you get the power symbol, a world standard since 1973. And because it's a symbol, not a word, it works in every language.
 
 Did you already know this one? 👇
 
@@ -21,7 +21,7 @@ Did you already know this one? 👇
 ## YouTube Shorts
 **Title:** The Power Button Is a Secret Code #shorts
 **Description:**
-The power symbol is a 1 and a 0 joined together. Engineers labelled switches in binary (1 = on, 0 = off), which is why power strips still say I and O. The symbol became a world standard in 1973 (IEC), where it officially meant "stand-by"; IEEE 1621 (2004) made it plain "power". Did you already know this one?
+The power symbol is a 1 and a 0 joined together. Engineers labelled switches in binary (1 = on, 0 = off), which is why power strips still say I and O. The symbol became a world standard in 1973 (IEC), and because it's a symbol rather than a word, it works in every language. Did you already know this one?
 
 Sources: see the list below.
 
@@ -45,3 +45,6 @@ Sources: see the list below.
 - Power symbol (Wikipedia, citing IEC 60417 and the Berkeley Lab report): 1973 edition (IEC 417); toggle switches still use I/O; IEEE 1621, 8 Dec 2004. https://en.wikipedia.org/wiki/Power_symbol
 - Berkeley Lab (Nordman), power control symbols background. https://ea-controls.lbl.gov/publications/switch5.pdf
 - Waubonsee Community College Library (1973 IEC, originally stand-by; IEEE 2004 "power"). https://library.waubonsee.edu/wordpress/?p=8186
+
+
+v3 (8 Dec): ending changed from the "stand-by / 2004" twist to "it works in every language" (owner found the twist confusing). Extra sources: 99% Invisible (language-independent alternative to ON/OFF), Wikipedia Power symbol (IEC symbols communicate function in a language-independent manner). Post date: after approval.
