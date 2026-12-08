@@ -1,0 +1,22 @@
+{
+ "composition": "BmwFacts",
+ "title": "BMW 5 facts · storyboard v2 (real photos + animation)",
+ "tiles": [
+  {"frame": 45, "beat": "Hook (0-3 s) · photo", "see": "Real photo: a BMW badge on a car, slow push in. Hook title on top.", "line": "Five things you didn't know about BMW."},
+  {"frame": 231, "beat": "1 · The badge", "see": "The plain roundel; a propeller spins over it, slows, and a 'myth!' stamp lands.", "line": "Number one: the blue and white badge isn't a spinning propeller."},
+  {"frame": 348, "beat": "1 · Wait… Wut?! -> 1929", "see": "After the sting: an old 1929 advert card, our redrawing: the badge colours on a spinning propeller.", "line": "That idea came from an advert in 1929."},
+  {"frame": 444, "beat": "1 · Bavaria", "see": "Bavaria's blue-and-white lozenge flag waves; the roundel pops in beside it.", "line": "The blue and white are the colours of Bavaria, BMW's home."},
+  {"frame": 540, "beat": "2 · Aero engines · photo", "see": "Real photo: a 1918 BMW aero engine, slow pan (about 1.8 s).", "line": "Two: BMW started out making aeroplane engines."},
+  {"frame": 600, "beat": "2 · photo card", "see": "Real photo card slides in: Fokker D.VII F, the BMW-engined fighter (about 2 s).", "line": "(engines.)"},
+  {"frame": 738, "beat": "2 · The climb", "see": "Animation: a biplane climbs, the counter runs to 9,760 m, Everest (8,849 m) drops below it.", "line": "In 1919, one carried a plane to 9,760 metres, an unofficial world record."},
+  {"frame": 840, "beat": "3 · First car · photo", "see": "Real photo: BMW 3/15, 1929 (plate blurred), slow push in.", "line": "Three: BMW's first car, in 1929,"},
+  {"frame": 897, "beat": "3 · photo card", "see": "Real photo card: the British Austin Seven.", "line": "was a small British car, the Austin Seven,"},
+  {"frame": 972, "beat": "3 · Licence map", "see": "Animation: a licence sheet flies from Birmingham, UK to Eisenach, Germany; 'built under licence'.", "line": "built under licence."},
+  {"frame": 1044, "beat": "4 · Isetta · photo card", "see": "Real photo card: a yellow BMW Isetta (plate blurred).", "line": "Four: the tiny Isetta bubble car"},
+  {"frame": 1122, "beat": "4 · The door", "see": "Animation, top view: the whole front swings open on one hinge, steering wheel with it.", "line": "had one door, right at the front,"},
+  {"frame": 1224, "beat": "4 · photo", "see": "Real photo: an Isetta with the door open, the wheel on the door; pointer 'steering wheel'.", "line": "and the steering wheel swung out with it."},
+  {"frame": 1299, "beat": "5 · HQ · photo", "see": "Real photo: the headquarters in Munich, slow tilt up.", "line": "Five: BMW's headquarters in Munich"},
+  {"frame": 1392, "beat": "5 · 4 cylinders", "see": "Animation: an engine's 4 cylinders pump, then rise into the 4 towers; '99.5 m · Munich · 1973'.", "line": "is shaped like four engine cylinders."},
+  {"frame": 1422, "beat": "Outro · photo -> end card", "see": "Real photo: the tower at night for a moment, then the orange end card + 4 s follow hold.", "line": "Which one surprised you most?"}
+ ]
+}

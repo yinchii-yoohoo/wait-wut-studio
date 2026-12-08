@@ -1,5 +1,5 @@
 {
- "seconds": 53.41,
+ "seconds": 54.15,
  "lines": [
   {
    "id": "hook",
@@ -248,139 +248,149 @@
   },
   {
    "id": "f2",
-   "say": "Two: BMW started out making aeroplane engines. In 1919, one carried a plane to a record nine thousand seven hundred and sixty metres.",
+   "say": "Two: BMW started out making aeroplane engines. In 1919, one carried a plane to nine thousand seven hundred and sixty metres, an unofficial world record.",
    "start": 17.244,
-   "end": 26.013,
+   "end": 26.754,
    "pos": "top",
    "captions": true,
    "emph": [
     "Two:",
     "aeroplane",
-    "record"
+    "unofficial"
    ],
    "words": [
     {
      "text": "Two:",
      "start": 17.244,
-     "end": 17.467
+     "end": 17.454
     },
     {
      "text": "BMW",
-     "start": 17.467,
-     "end": 17.69
+     "start": 17.454,
+     "end": 17.664
     },
     {
      "text": "started",
-     "start": 17.69,
-     "end": 18.21
+     "start": 17.664,
+     "end": 18.153
     },
     {
      "text": "out",
-     "start": 18.21,
-     "end": 18.433
+     "start": 18.153,
+     "end": 18.363
     },
     {
      "text": "making",
-     "start": 18.433,
-     "end": 18.879
+     "start": 18.363,
+     "end": 18.783
     },
     {
      "text": "aeroplane",
-     "start": 18.879,
-     "end": 19.548
+     "start": 18.783,
+     "end": 19.412
     },
     {
      "text": "engines.",
-     "start": 19.548,
-     "end": 20.291
+     "start": 19.412,
+     "end": 20.111
     },
     {
      "text": "In",
-     "start": 20.291,
-     "end": 20.44
+     "start": 20.111,
+     "end": 20.251
     },
     {
      "text": "1919,",
-     "start": 20.44,
-     "end": 20.96
+     "start": 20.251,
+     "end": 20.74
     },
     {
      "text": "one",
-     "start": 20.96,
-     "end": 21.183
+     "start": 20.74,
+     "end": 20.95
     },
     {
      "text": "carried",
-     "start": 21.183,
-     "end": 21.703
+     "start": 20.95,
+     "end": 21.44
     },
     {
      "text": "a",
-     "start": 21.703,
-     "end": 21.852
+     "start": 21.44,
+     "end": 21.58
     },
     {
      "text": "plane",
-     "start": 21.852,
-     "end": 22.223
+     "start": 21.58,
+     "end": 21.929
     },
     {
      "text": "to",
-     "start": 22.223,
-     "end": 22.372
-    },
-    {
-     "text": "a",
-     "start": 22.372,
-     "end": 22.52
-    },
-    {
-     "text": "record",
-     "start": 22.52,
-     "end": 22.966
+     "start": 21.929,
+     "end": 22.069
     },
     {
      "text": "nine",
-     "start": 22.966,
-     "end": 23.264
+     "start": 22.069,
+     "end": 22.349
     },
     {
      "text": "thousand",
-     "start": 23.264,
-     "end": 23.858
+     "start": 22.349,
+     "end": 22.908
     },
     {
      "text": "seven",
-     "start": 23.858,
-     "end": 24.23
+     "start": 22.908,
+     "end": 23.258
     },
     {
      "text": "hundred",
-     "start": 24.23,
-     "end": 24.75
+     "start": 23.258,
+     "end": 23.747
     },
     {
      "text": "and",
-     "start": 24.75,
-     "end": 24.973
+     "start": 23.747,
+     "end": 23.957
     },
     {
      "text": "sixty",
-     "start": 24.973,
-     "end": 25.344
+     "start": 23.957,
+     "end": 24.306
     },
     {
-     "text": "metres.",
-     "start": 25.344,
-     "end": 26.013
+     "text": "metres,",
+     "start": 24.306,
+     "end": 24.936
+    },
+    {
+     "text": "an",
+     "start": 24.936,
+     "end": 25.076
+    },
+    {
+     "text": "unofficial",
+     "start": 25.076,
+     "end": 25.775
+    },
+    {
+     "text": "world",
+     "start": 25.775,
+     "end": 26.124
+    },
+    {
+     "text": "record.",
+     "start": 26.124,
+     "end": 26.754
     }
    ]
   },
   {
    "id": "f3",
    "say": "Three: BMW's first car, in 1929, was a small British car, the Austin Seven, built under licence.",
-   "start": 26.313,
-   "end": 32.859,
+   "start": 27.054,
+   "end": 33.6,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -391,96 +401,96 @@
    "words": [
     {
      "text": "Three:",
-     "start": 26.313,
-     "end": 26.677
+     "start": 27.054,
+     "end": 27.417
     },
     {
      "text": "BMW's",
-     "start": 26.677,
-     "end": 27.04
+     "start": 27.417,
+     "end": 27.781
     },
     {
      "text": "first",
-     "start": 27.04,
-     "end": 27.404
+     "start": 27.781,
+     "end": 28.145
     },
     {
      "text": "car,",
-     "start": 27.404,
-     "end": 27.84
+     "start": 28.145,
+     "end": 28.581
     },
     {
      "text": "in",
-     "start": 27.84,
-     "end": 27.986
+     "start": 28.581,
+     "end": 28.727
     },
     {
      "text": "1929,",
-     "start": 27.986,
-     "end": 28.495
+     "start": 28.727,
+     "end": 29.236
     },
     {
      "text": "was",
-     "start": 28.495,
-     "end": 28.713
+     "start": 29.236,
+     "end": 29.454
     },
     {
      "text": "a",
-     "start": 28.713,
-     "end": 28.859
+     "start": 29.454,
+     "end": 29.599
     },
     {
      "text": "small",
-     "start": 28.859,
-     "end": 29.222
+     "start": 29.599,
+     "end": 29.963
     },
     {
      "text": "British",
-     "start": 29.222,
-     "end": 29.732
+     "start": 29.963,
+     "end": 30.472
     },
     {
      "text": "car,",
-     "start": 29.732,
-     "end": 30.168
+     "start": 30.472,
+     "end": 30.909
     },
     {
      "text": "the",
-     "start": 30.168,
-     "end": 30.386
+     "start": 30.909,
+     "end": 31.127
     },
     {
      "text": "Austin",
-     "start": 30.386,
-     "end": 30.823
+     "start": 31.127,
+     "end": 31.563
     },
     {
      "text": "Seven,",
-     "start": 30.823,
-     "end": 31.405
+     "start": 31.563,
+     "end": 32.145
     },
     {
      "text": "built",
-     "start": 31.405,
-     "end": 31.768
+     "start": 32.145,
+     "end": 32.509
     },
     {
      "text": "under",
-     "start": 31.768,
-     "end": 32.132
+     "start": 32.509,
+     "end": 32.873
     },
     {
      "text": "licence.",
-     "start": 32.132,
-     "end": 32.859
+     "start": 32.873,
+     "end": 33.6
     }
    ]
   },
   {
    "id": "f4",
    "say": "Four: the tiny Isetta bubble car had one door, right at the front, and the steering wheel swung out with it.",
-   "start": 33.159,
-   "end": 41.187,
+   "start": 33.9,
+   "end": 41.928,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -491,116 +501,116 @@
    "words": [
     {
      "text": "Four:",
-     "start": 33.159,
-     "end": 33.505
+     "start": 33.9,
+     "end": 34.245
     },
     {
      "text": "the",
-     "start": 33.505,
-     "end": 33.764
+     "start": 34.245,
+     "end": 34.504
     },
     {
      "text": "tiny",
-     "start": 33.764,
-     "end": 34.109
+     "start": 34.504,
+     "end": 34.85
     },
     {
      "text": "Isetta",
-     "start": 34.109,
-     "end": 34.627
+     "start": 34.85,
+     "end": 35.367
     },
     {
      "text": "bubble",
-     "start": 34.627,
-     "end": 35.145
+     "start": 35.367,
+     "end": 35.885
     },
     {
      "text": "car",
-     "start": 35.145,
-     "end": 35.404
+     "start": 35.885,
+     "end": 36.144
     },
     {
      "text": "had",
-     "start": 35.404,
-     "end": 35.663
+     "start": 36.144,
+     "end": 36.403
     },
     {
      "text": "one",
-     "start": 35.663,
-     "end": 35.922
+     "start": 36.403,
+     "end": 36.662
     },
     {
      "text": "door,",
-     "start": 35.922,
-     "end": 36.526
+     "start": 36.662,
+     "end": 37.266
     },
     {
      "text": "right",
-     "start": 36.526,
-     "end": 36.957
+     "start": 37.266,
+     "end": 37.698
     },
     {
      "text": "at",
-     "start": 36.957,
-     "end": 37.13
+     "start": 37.698,
+     "end": 37.871
     },
     {
      "text": "the",
-     "start": 37.13,
-     "end": 37.389
+     "start": 37.871,
+     "end": 38.13
     },
     {
      "text": "front,",
-     "start": 37.389,
-     "end": 38.08
+     "start": 38.13,
+     "end": 38.82
     },
     {
      "text": "and",
-     "start": 38.08,
-     "end": 38.338
+     "start": 38.82,
+     "end": 39.079
     },
     {
      "text": "the",
-     "start": 38.338,
-     "end": 38.597
+     "start": 39.079,
+     "end": 39.338
     },
     {
      "text": "steering",
-     "start": 38.597,
-     "end": 39.288
+     "start": 39.338,
+     "end": 40.029
     },
     {
      "text": "wheel",
-     "start": 39.288,
-     "end": 39.72
+     "start": 40.029,
+     "end": 40.46
     },
     {
      "text": "swung",
-     "start": 39.72,
-     "end": 40.151
+     "start": 40.46,
+     "end": 40.892
     },
     {
      "text": "out",
-     "start": 40.151,
-     "end": 40.41
+     "start": 40.892,
+     "end": 41.151
     },
     {
      "text": "with",
-     "start": 40.41,
-     "end": 40.755
+     "start": 41.151,
+     "end": 41.496
     },
     {
      "text": "it.",
-     "start": 40.755,
-     "end": 41.187
+     "start": 41.496,
+     "end": 41.928
     }
    ]
   },
   {
    "id": "f5",
    "say": "Five: BMW's headquarters in Munich is shaped like four engine cylinders.",
-   "start": 41.487,
-   "end": 45.811,
+   "start": 42.228,
+   "end": 46.552,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -611,94 +621,94 @@
    "words": [
     {
      "text": "Five:",
-     "start": 41.487,
-     "end": 41.762
+     "start": 42.228,
+     "end": 42.502
     },
     {
      "text": "BMW's",
-     "start": 41.762,
-     "end": 42.105
+     "start": 42.502,
+     "end": 42.846
     },
     {
      "text": "headquarters",
-     "start": 42.105,
-     "end": 42.928
+     "start": 42.846,
+     "end": 43.669
     },
     {
      "text": "in",
-     "start": 42.928,
-     "end": 43.066
+     "start": 43.669,
+     "end": 43.806
     },
     {
      "text": "Munich",
-     "start": 43.066,
-     "end": 43.477
+     "start": 43.806,
+     "end": 44.218
     },
     {
      "text": "is",
-     "start": 43.477,
-     "end": 43.615
+     "start": 44.218,
+     "end": 44.355
     },
     {
      "text": "shaped",
-     "start": 43.615,
-     "end": 44.027
+     "start": 44.355,
+     "end": 44.767
     },
     {
      "text": "like",
-     "start": 44.027,
-     "end": 44.301
+     "start": 44.767,
+     "end": 45.042
     },
     {
      "text": "four",
-     "start": 44.301,
-     "end": 44.576
+     "start": 45.042,
+     "end": 45.316
     },
     {
      "text": "engine",
-     "start": 44.576,
-     "end": 44.987
+     "start": 45.316,
+     "end": 45.728
     },
     {
      "text": "cylinders.",
-     "start": 44.987,
-     "end": 45.811
+     "start": 45.728,
+     "end": 46.552
     }
    ]
   },
   {
    "id": "outro",
    "say": "Which one surprised you most?",
-   "start": 46.111,
-   "end": 48.213,
+   "start": 46.852,
+   "end": 48.954,
    "pos": "top",
    "captions": true,
    "emph": [],
    "words": [
     {
      "text": "Which",
-     "start": 46.111,
-     "end": 46.5
+     "start": 46.852,
+     "end": 47.241
     },
     {
      "text": "one",
-     "start": 46.5,
-     "end": 46.734
+     "start": 47.241,
+     "end": 47.475
     },
     {
      "text": "surprised",
-     "start": 46.734,
-     "end": 47.434
+     "start": 47.475,
+     "end": 48.175
     },
     {
      "text": "you",
-     "start": 47.434,
-     "end": 47.668
+     "start": 48.175,
+     "end": 48.409
     },
     {
      "text": "most?",
-     "start": 47.668,
-     "end": 48.213
+     "start": 48.409,
+     "end": 48.954
     }
    ]
   }

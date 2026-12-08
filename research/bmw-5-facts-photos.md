@@ -3,8 +3,10 @@
 Rules: free licences only, no photo twice, about 2-2.5 s per photo, always moving; credits in
 `public/photos/bmw-5-facts/CREDITS.md` and in the post description. BMW logo only for fact 1, plain.
 
-Blocker: the cloud workspace can't reach commons.wikimedia.org / upload.wikimedia.org (proxy refuses).
-Fix: owner adds both domains under claude.ai Settings > Capabilities (allowed domains), or attaches the files.
+Download route (8 Dec): the cloud workspace reaches the Commons API but not upload/thumb.wikimedia.org; the Mac's
+shell reaches upload.wikimedia.org (thumb paths via upload.wikimedia.org/.../thumb/...). Files land in
+~/WaitWut-3D/photos/<id>/ and are staged into public/photos/<id>/. ids.si.edu is still refused.
+Final picks and licences: public/photos/bmw-5-facts/CREDITS.md (storyboard v2).
 
 | Shot | Fact | Candidate (Wikimedia Commons unless noted) | Licence (check on download) |
 |---|---|---|---|

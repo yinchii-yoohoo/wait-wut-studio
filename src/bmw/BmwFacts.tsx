@@ -1,19 +1,17 @@
-// "5 things you didn't know about BMW" (5-facts series #1) in the plane-window-v3 pattern:
-// a bright Munich street at street level, our unbadged hatchback (pearl white) passes a four-cylinder tower ->
-// 1 the badge: a hologram propeller spins ("Wait… Wut?!"), stops, and Bavaria's blue-and-white lozenge flag waves
-// (never the roundel) -> 2 a 1910s biplane climbs to 9,760 m -> 3 a tiny licence-built 1920s car ->
-// 4 a bubble car's front door swings open with the steering wheel -> 5 back on the street, the camera rises up
-// the four-cylinder tower -> end card. Units: METRES (city drawn at 1/4 scale so it fits the sky dome).
-// Brand rule: no BMW logo, badge, grille or lamp graphics anywhere.
-import React, { useMemo } from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import * as THREE from "three";
+// "5 things you didn't know about BMW" (5-facts series #1). Photo + animation mix (owner, 8 Dec: the 5-facts
+// series only may use free-licence real photos; credits in public/photos/bmw-5-facts/CREDITS.md).
+// Rules: no photo twice, each photo on screen about 2-2.5 s and always moving (push / pan / card slide),
+// broken up with animated 2D inserts. The real BMW roundel appears only for fact 1 (identifying use, plain).
+// Shot list: badge photo (hook) -> roundel + spinning propeller ("myth") -> 1929 advert idea (redrawn) ->
+// Bavaria's lozenge flag -> aero engine photo -> Fokker D.VII F photo -> altitude climb to 9,760 m ->
+// BMW 3/15 photo -> Austin Seven photo -> licence map Birmingham -> Eisenach -> Isetta photo -> door diagram ->
+// Isetta door-open photo -> headquarters photo -> 4 cylinders -> night aerial -> end card.
+import React from "react";
+import { AbsoluteFill, Easing, Img, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FONT } from "../brand/brand";
-import { SAFE } from "../common/Captions";
-import { DaySky, HOLO, HoloEnv } from "../common/env";
-import { Explainer, ExplainerProps, FactCard, PinnedLabel } from "../common/Explainer";
-import { BlenderHatchback } from "../common/hatchback3d";
-import { Pose, SceneCanvas, V, float, keysPose, movesToKeys } from "../common/three";
+import { SAFE, STROKE } from "../common/Captions";
+import { Explainer, ExplainerProps, FactCard } from "../common/Explainer";
+import { V } from "../common/three";
 import { Timeline, beatOf, prog } from "../common/timeline";
 
 export type B = Record<"hook" | "f1a" | "sting" | "f1b" | "f2" | "f3" | "f4" | "f5" | "outro" | "end", number>;
@@ -29,573 +27,651 @@ export const beats = (tl: Timeline): B => ({
   outro: beatOf(tl, "outro"),
   end: tl.seconds,
 });
+const lineEnd = (tl: Timeline, id: string, fallback: number) => tl.lines.find((x) => x.id === id)?.end ?? fallback;
 const word = (tl: Timeline, id: string, w: string, fallback: number) => {
   const l = tl.lines.find((x) => x.id === id);
   const hit = l?.words?.find((x) => x.text.toLowerCase().replace(/[^a-z0-9-]/g, "").startsWith(w));
   return hit ? hit.start : fallback;
 };
 
-const XF = 0.32;
-type World = "city" | "badge" | "plane" | "car" | "bubble" | "city2";
-export const cuts = (b: B) => ({ toBadge: b.f1a + 0.9, toPlane: b.f2 - 0.15, toCar: b.f3 - 0.15, toBubble: b.f4 - 0.15, toCity2: b.f5 - 0.15 });
-const segments = (b: B): { w: World; a: number }[] => {
-  const c = cuts(b);
+const ORANGE_TEXT = "#D63A14"; // orange text on cream (4.2:1)
+const CREAM = "#F7F3EC";
+const SKY = "#DCEEFF";
+const DIR = "photos/bmw-5-facts/";
+const MAX_PHOTO = 2.5; // seconds a photo may stay on screen
+const FADE = 0.22;
+
+// ---------------- photos ----------------
+type Photo = { file: string; w: number; h: number; credit: string };
+const P = {
+  logo: { file: "bmw-logo-wien-25-july-2020-jm.jpg", w: 1920, h: 1280, credit: "Johannes Maximilian · CC BY-SA 4.0" },
+  engine: { file: "bmw-iiia-mlp-02.jpg", w: 1920, h: 1440, credit: "Zala · CC BY-SA 4.0" },
+  fokker: { file: "fokker-d.vii-f-6796-18-53378564914-.jpg", w: 1920, h: 1280, credit: "Alan Wilson · CC BY-SA 2.0" },
+  dixi: { file: "mhv-bmw-3-15ps-dixi-da2-1929-01.jpg", w: 1920, h: 1440, credit: "MartinHansV · CC BY 3.0" },
+  austin: { file: "1928-austin-seven-tourer-46141386214-.jpg", w: 1920, h: 1280, credit: "Sicnag · CC BY 2.0" },
+  isetta: { file: "bmw-isetta-250-savanna-yellow-1-.jpg", w: 1920, h: 1440, credit: "Damian B Oh · CC BY-SA 4.0" },
+  door: { file: "1957-bmw-isetta-300-door-open-lane-motor-museum-.jpg", w: 1600, h: 1200, credit: "Philip Kromer · CC BY-SA 3.0" },
+  hq: { file: "bmw-vierzylinder-tower-munich-2014-01.jpg", w: 1920, h: 2168, credit: "Julian Herzog · CC BY 4.0" },
+  night: { file: "20220507-bmw-tower-01.jpg", w: 1920, h: 1282, credit: "Flocci Nivis · CC BY 4.0" },
+} satisfies Record<string, Photo>;
+
+type Label = { text: string; x: number; y: number; dot?: [number, number]; accent?: boolean; delay?: number };
+type PhotoShot = {
+  kind: "photo";
+  p: Photo;
+  from: number;
+  to: number;
+  mode: "full" | "card";
+  focus: [number, number]; // image point (0..1) that stays near the frame centre
+  zoom: [number, number];
+  pan: [number, number]; // px drift over the shot
+  crop?: [number, number, number, number]; // card only: x0 y0 x1 y1 of the image shown
+  tilt?: number; // card only, degrees
+  labels?: Label[];
+};
+type InsertShot = { kind: "insert"; from: number; to: number; id: "roundel" | "advert" | "flag" | "climb" | "map" | "doorPlan" | "cylinders" };
+type Shot = PhotoShot | InsertShot;
+
+const shots = (b: B, tl: Timeline): Shot[] => {
+  const advert = word(tl, "f1b", "advert", b.f1b + 1.2) - 0.25;
+  const blue = word(tl, "f1b", "blue", b.f1b + 3.0) - 0.3;
+  const carried = word(tl, "f2", "carried", b.f2 + 4.0) - 0.15;
+  const small = word(tl, "f3", "small", b.f3 + 2.6) - 0.15;
+  const licence = Math.min(word(tl, "f3", "built", b.f3 + 4.9) - 0.15, b.f4 - 0.1 - 2.4);
+  const door = word(tl, "f4", "door", b.f4 + 2.6) - 0.25;
+  const steer = word(tl, "f4", "steering", b.f4 + 5.2) - 0.25;
+  const shaped = word(tl, "f5", "shaped", b.f5 + 2.1) - 0.15;
+  const cap = (a: number, z: number) => Math.min(z, a + MAX_PHOTO);
+  const steerFrom = Math.max(steer, b.f5 - 0.1 - MAX_PHOTO);
   return [
-    { w: "city", a: -1 },
-    { w: "badge", a: c.toBadge },
-    { w: "plane", a: c.toPlane },
-    { w: "car", a: c.toCar },
-    { w: "bubble", a: c.toBubble },
-    { w: "city2", a: c.toCity2 },
+    { kind: "photo", p: P.logo, from: -1, to: Math.min(b.f1a - 0.2, 2.6), mode: "full", focus: [0.52, 0.36], zoom: [1.04, 1.2], pan: [0, 30] },
+    { kind: "insert", id: "roundel", from: Math.min(b.f1a - 0.2, 2.6), to: advert },
+    { kind: "insert", id: "advert", from: advert, to: blue },
+    { kind: "insert", id: "flag", from: blue, to: b.f2 - 0.1 },
+    {
+      kind: "photo", p: P.engine, from: b.f2 - 0.1, to: b.f2 + 1.7, mode: "full", focus: [0.46, 0.45], zoom: [1.12, 1.0], pan: [-60, 0],
+      labels: [{ text: "BMW aero engine, 1918", x: 540, y: 1150, accent: true, delay: 0.3 }],
+    },
+    {
+      kind: "photo", p: P.fokker, from: b.f2 + 1.7, to: cap(b.f2 + 1.7, Math.max(carried, b.f2 + 3.6)), mode: "card", focus: [0.5, 0.5], zoom: [1.0, 1.08], pan: [0, 0], tilt: -2.5,
+      crop: [0.08, 0.1, 0.98, 0.95],
+      labels: [{ text: "a BMW-engined fighter", x: 540, y: 1215, accent: true, delay: 0.35 }],
+    },
+    { kind: "insert", id: "climb", from: cap(b.f2 + 1.7, Math.max(carried, b.f2 + 3.6)), to: b.f3 - 0.1 },
+    {
+      kind: "photo", p: P.dixi, from: b.f3 - 0.1, to: cap(b.f3 - 0.1, small), mode: "full", focus: [0.5, 0.5], zoom: [1.0, 1.1], pan: [40, 0],
+      labels: [{ text: "BMW 3/15, 1929", x: 540, y: 1150, accent: true, delay: 0.3 }],
+    },
+    {
+      kind: "photo", p: P.austin, from: cap(b.f3 - 0.1, small), to: cap(cap(b.f3 - 0.1, small), licence), mode: "card", focus: [0.5, 0.5], zoom: [1.06, 1.0], pan: [0, 0], tilt: 2.5,
+      crop: [0.18, 0.18, 0.86, 0.92],
+      labels: [{ text: "Austin Seven, Britain", x: 540, y: 1215, accent: true, delay: 0.3 }],
+    },
+    { kind: "insert", id: "map", from: cap(cap(b.f3 - 0.1, small), licence), to: b.f4 - 0.1 },
+    {
+      kind: "photo", p: P.isetta, from: b.f4 - 0.1, to: cap(b.f4 - 0.1, door), mode: "card", focus: [0.5, 0.5], zoom: [1.0, 1.07], pan: [0, 0], tilt: -2,
+      crop: [0.06, 0.06, 0.92, 0.96],
+      labels: [{ text: "BMW Isetta, 1955", x: 540, y: 1215, accent: true, delay: 0.3 }],
+    },
+    { kind: "insert", id: "doorPlan", from: cap(b.f4 - 0.1, door), to: steerFrom },
+    {
+      kind: "photo", p: P.door, from: steerFrom, to: b.f5 - 0.1, mode: "full", focus: [0.5, 0.48], zoom: [1.0, 1.12], pan: [0, -20],
+      labels: [{ text: "steering wheel", x: 330, y: 760, dot: [0.55, 0.425], accent: true, delay: 0.25 }],
+    },
+    {
+      kind: "photo", p: P.hq, from: b.f5 - 0.1, to: cap(b.f5 - 0.1, shaped), mode: "full", focus: [0.36, 0.42], zoom: [1.0, 1.1], pan: [0, 70],
+      labels: [{ text: "BMW headquarters, Munich", x: 540, y: 1150, accent: true, delay: 0.3 }],
+    },
+    { kind: "insert", id: "cylinders", from: cap(b.f5 - 0.1, shaped), to: b.outro - 0.1 },
+    { kind: "photo", p: P.night, from: b.outro - 0.1, to: b.end + 1, mode: "full", focus: [0.5, 0.55], zoom: [1.0, 1.08], pan: [0, 0] },
   ];
 };
-const worldAt = (t: number, b: B): World => {
-  let w: World = "city";
-  for (const x of segments(b)) if (t >= x.a) w = x.w;
-  return w;
+
+const coverRect = (p: Photo, focus: [number, number], zoom: number, pan: [number, number]) => {
+  const s = Math.max(1080 / p.w, 1920 / p.h) * zoom;
+  const w = p.w * s, h = p.h * s;
+  let x = 540 - focus[0] * w + pan[0];
+  let y = 960 - focus[1] * h + pan[1];
+  x = Math.min(0, Math.max(1080 - w, x));
+  y = Math.min(0, Math.max(1920 - h, y));
+  return { x, y, w, h };
 };
 
-const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, repeat?: [number, number]) => {
-  const c = document.createElement("canvas");
-  c.width = w;
-  c.height = h;
-  draw(c.getContext("2d")!);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 8;
-  if (repeat) {
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(...repeat);
-  }
-  return t;
-};
-
-// ---------------- the city (real world) ----------------
-const S = 0.25; // city scale
-const TOWER = V(0, 0, -70); // metres, before scaling
-const CAR_PAINT = "#ECEEF1"; // pearl white: not the blue (fuel) or red (traffic) car
-
-/** Four-cylinder tower: four aluminium cylinders round a core, hung above a narrow podium (99.5 m). */
-const Tower: React.FC = () => {
-  const skin = useMemo(
-    () =>
-      canvasTex(256, 1024, (g) => {
-        g.fillStyle = "#D9DEE4";
-        g.fillRect(0, 0, 256, 1024);
-        const floors = 22;
-        for (let i = 0; i < floors; i++) {
-          const y = (i / floors) * 1024;
-          g.fillStyle = "#3D5267";
-          g.fillRect(0, y + 14, 256, 22);
-          g.fillStyle = "rgba(255,255,255,0.35)";
-          g.fillRect(0, y + 14, 256, 3);
-        }
-        g.fillStyle = "#AEB6BF";
-        g.fillRect(0, 500, 256, 30); // mid technical floor
-      }, [3, 1]),
-    [],
-  );
-  const H = 99.5;
-  return (
-    <group position={TOWER.toArray()}>
-      <mesh position={[0, 7, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[8, 9, 14, 32]} />
-        <meshStandardMaterial color="#C7CDD4" roughness={0.4} metalness={0.3} />
-      </mesh>
-      <mesh position={[0, H / 2, 0]}>
-        <cylinderGeometry args={[7, 7, H, 32]} />
-        <meshStandardMaterial color="#BFC6CE" roughness={0.4} metalness={0.4} />
-      </mesh>
-      {[[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([sx, sz], i) => (
-        <group key={i} position={[sx * 10.5, 0, sz * 10.5]}>
-          <mesh position={[0, 15 + (H - 18) / 2, 0]} castShadow receiveShadow>
-            <cylinderGeometry args={[11, 11, H - 18, 48]} />
-            <meshStandardMaterial map={skin} roughness={0.25} metalness={0.55} />
-          </mesh>
-          <mesh position={[0, H - 2.2, 0]}>
-            <cylinderGeometry args={[11.4, 11.4, 2.2, 48]} />
-            <meshStandardMaterial color="#B7BEC7" roughness={0.35} metalness={0.5} />
-          </mesh>
-        </group>
-      ))}
-      {/* roof "head" that the floors hang from */}
-      <mesh position={[0, H + 0.8, 0]}>
-        <cylinderGeometry args={[18, 18, 1.6, 48]} />
-        <meshStandardMaterial color="#A9B1BA" roughness={0.4} metalness={0.5} />
-      </mesh>
-    </group>
-  );
-};
-
-const City: React.FC<{ t: number; b: B; later?: boolean }> = ({ t, b, later }) => {
-  const road = useMemo(
-    () =>
-      canvasTex(256, 256, (g) => {
-        g.fillStyle = "#8E929A";
-        g.fillRect(0, 0, 256, 256);
-        for (let i = 0; i < 500; i++) {
-          g.fillStyle = `rgba(255,255,255,${Math.random() * 0.05})`;
-          g.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
-        }
-      }, [30, 30]),
-    [],
-  );
-  // the car glides along the street in front of the tower
-  const drive = later ? -24 + (t - b.f5) * 6 : -14 + t * 7;
+const Pill: React.FC<{ l: Label; o: number; ax?: number; ay?: number }> = ({ l, o, ax, ay }) => {
+  const w = l.text.length * 23 + 56;
+  const left = Math.min(Math.max(SAFE.left, l.x - w / 2), SAFE.right - w);
   return (
     <>
-      <DaySky />
-      <ambientLight intensity={0.45} />
-      <directionalLight position={[-12, 18, 10]} intensity={1.4} color="#FFF0DA" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} />
-      <group scale={S}>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-          <planeGeometry args={[600, 600]} />
-          <meshStandardMaterial map={road} roughness={0.9} />
-        </mesh>
-        {/* pavement / plaza in front of the tower */}
-        <mesh position={[0, 0.08, -40]} receiveShadow>
-          <boxGeometry args={[400, 0.16, 40]} />
-          <meshStandardMaterial color="#D6D1C6" roughness={0.9} />
-        </mesh>
-        <mesh position={[0, 0.08, 12]} receiveShadow>
-          <boxGeometry args={[400, 0.16, 8]} />
-          <meshStandardMaterial color="#D6D1C6" roughness={0.9} />
-        </mesh>
-        {[-60, -40, -20, 0, 20, 40, 60].map((x) => (
-          <mesh key={x} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.02, 0]}>
-            <planeGeometry args={[6, 0.3]} />
-            <meshStandardMaterial color="#F4F1EC" />
-          </mesh>
-        ))}
-        {/* trees along the plaza */}
-        {[-44, -30, -16, 16, 30, 44].map((x, i) => (
-          <group key={x} position={[x, 0, -24]}>
-            <mesh position={[0, 3, 0]} castShadow>
-              <cylinderGeometry args={[0.35, 0.45, 6, 10]} />
-              <meshStandardMaterial color="#8A6A4A" />
-            </mesh>
-            <mesh position={[0, 8, 0]} castShadow scale={[1, 1.15, 1]}>
-              <sphereGeometry args={[4 + (i % 2), 18, 14]} />
-              <meshStandardMaterial color={i % 2 ? "#7CC37F" : "#5DBB63"} roughness={0.85} />
-            </mesh>
-          </group>
-        ))}
-        {/* low generic blocks either side */}
-        {[-95, -70, 70, 95].map((x, i) => (
-          <mesh key={x} position={[x, 9 + (i % 2) * 3, -75]} castShadow receiveShadow>
-            <boxGeometry args={[22, 18 + (i % 2) * 6, 26]} />
-            <meshStandardMaterial color={["#E7DCCB", "#D9E3EC", "#EADFCF", "#DCE5EE"][i]} roughness={0.85} />
-          </mesh>
-        ))}
-        <Tower />
-        <group position={[drive, 0, 3.2]}>
-          <BlenderHatchback controls={{ distance: drive }} paint={CAR_PAINT} />
-        </group>
-      </group>
-    </>
-  );
-};
-const cityPose = (b: B) => {
-  // street level, low and looking up: the car crosses the frame with the tower behind
-  const keys = movesToKeys({ pos: V(-3.2, 0.32, 5.2), target: V(-0.6, 2.4, -14), fov: 40 }, [
-    { from: 0, to: b.f1a + 1.2, pos: V(-1.6, 0.4, 4.4), target: V(0.3, 3.2, -16) },
-  ]);
-  return (t: number): Pose => ({ ...float(keysPose(t, keys), t, 0.03), fov: 40 });
-};
-const city2Pose = (b: B) => {
-  const top = TOWER.clone().multiplyScalar(S);
-  const keys = movesToKeys({ pos: V(5.5, 0.6, 6.5), target: V(top.x, 4, top.z) }, [
-    { from: b.f5, to: b.f5 + 3.4, pos: V(7.5, 9.5, 2.5), target: V(top.x, 22, top.z), ease: Easing.inOut(Easing.cubic) },
-    { from: b.f5 + 3.4, to: b.end, pos: V(9.5, 15, 6.5), target: V(top.x, 18, top.z) },
-  ]);
-  return (t: number): Pose => ({ ...float(keysPose(t, keys), t, 0.04), fov: 40 });
-};
-
-// ---------------- hologram helpers ----------------
-const HoloMesh: React.FC<{ geometry: THREE.BufferGeometry; accent?: number; fill?: number } & Partial<Pick<THREE.Object3D, "position" | "rotation" | "scale">>> = ({ geometry, accent = 0, fill = 0.14, ...g }) => {
-  const edges = useMemo(() => new THREE.EdgesGeometry(geometry, 25), [geometry]);
-  const col = new THREE.Color(HOLO.line).lerp(new THREE.Color("#FF4F28"), accent);
-  return (
-    <group position={g.position} rotation={g.rotation} scale={g.scale}>
-      <mesh geometry={geometry}>
-        <meshBasicMaterial color={new THREE.Color(HOLO.fill).lerp(new THREE.Color("#FF4F28"), accent)} transparent opacity={fill} depthWrite={false} side={THREE.DoubleSide} />
-      </mesh>
-      <lineSegments geometry={edges}>
-        <lineBasicMaterial color={col} transparent opacity={0.95} />
-      </lineSegments>
-    </group>
-  );
-};
-const box = (w: number, h: number, d: number) => new THREE.BoxGeometry(w, h, d);
-const cyl = (r1: number, r2: number, h: number, n = 24) => new THREE.CylinderGeometry(r1, r2, h, n);
-
-// 1 · the badge: a propeller spins, then Bavaria's lozenge flag
-const Propeller: React.FC<{ spin: number; amount: number }> = ({ spin, amount }) => {
-  const blade = useMemo(() => {
-    const s = new THREE.Shape();
-    s.moveTo(-0.08, 0);
-    s.bezierCurveTo(-0.2, 0.6, -0.16, 1.4, -0.04, 1.8);
-    s.lineTo(0.06, 1.8);
-    s.bezierCurveTo(0.16, 1.3, 0.16, 0.6, 0.08, 0);
-    return new THREE.ExtrudeGeometry(s, { depth: 0.06, bevelEnabled: false });
-  }, []);
-  const hub = useMemo(() => cyl(0.22, 0.22, 0.3, 24), []);
-  if (amount <= 0) return null;
-  return (
-    <group rotation={[0, 0, spin]} scale={amount}>
-      {[0, 1].map((i) => (
-        <HoloMesh key={i} geometry={blade} rotation={new THREE.Euler(0, 0, i * Math.PI)} />
-      ))}
-      <HoloMesh geometry={hub} rotation={new THREE.Euler(Math.PI / 2, 0, 0)} accent={0.2} />
-    </group>
-  );
-};
-const Lozenge: React.FC<{ t: number; amount: number }> = ({ t, amount }) => {
-  const tex = useMemo(
-    () =>
-      canvasTex(1024, 640, (g) => {
-        g.fillStyle = "#FFFFFF";
-        g.fillRect(0, 0, 1024, 640);
-        // Bavaria's state flag: blue and white lozenges (diamonds) on the slant
-        const dw = 128, dh = 80;
-        g.save();
-        g.translate(512, 320);
-        g.rotate(-0.42);
-        for (let r = -12; r < 12; r++)
-          for (let c = -12; c < 12; c++) {
-            if ((r + c) % 2 === 0) continue;
-            const x = c * dw / 2, y = r * dh;
-            g.fillStyle = "#1E8BD6";
-            g.beginPath();
-            g.moveTo(x, y - dh / 2 + (c % 2 ? dh / 2 : 0));
-            g.lineTo(x + dw / 2, y + (c % 2 ? dh / 2 : 0));
-            g.lineTo(x, y + dh / 2 + (c % 2 ? dh / 2 : 0));
-            g.lineTo(x - dw / 2, y + (c % 2 ? dh / 2 : 0));
-            g.fill();
-          }
-        g.restore();
-      }),
-    [],
-  );
-  const geo = useMemo(() => new THREE.PlaneGeometry(3.2, 2.0, 32, 8), []);
-  const p = geo.attributes.position as THREE.BufferAttribute;
-  const base = useMemo(() => Float32Array.from(p.array as Float32Array), [p]);
-  for (let i = 0; i < p.count; i++) {
-    const x = base[i * 3];
-    const k = (x + 1.6) / 3.2;
-    p.setZ(i, Math.sin(x * 2.2 - t * 4) * 0.12 * k);
-  }
-  p.needsUpdate = true;
-  geo.computeVertexNormals();
-  if (amount <= 0) return null;
-  return (
-    <group scale={0.6 + 0.4 * amount}>
-      <mesh geometry={geo} position={[0.25, 0.2, 0]}>
-        <meshStandardMaterial map={tex} side={THREE.DoubleSide} transparent opacity={amount} roughness={0.7} emissive="#FFFFFF" emissiveIntensity={0.25} emissiveMap={tex} />
-      </mesh>
-      <mesh position={[-1.4, -0.6, 0]}>
-        <cylinderGeometry args={[0.035, 0.035, 3.6, 10]} />
-        <meshBasicMaterial color={HOLO.line} transparent opacity={amount} />
-      </mesh>
-    </group>
-  );
-};
-const BadgeHolo: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) => {
-  const stop = b.f1b + 0.2;
-  const rate = t < stop ? 18 : 18 * Math.max(0, 1 - (t - stop) / 1.2);
-  const spin = t < stop ? (t - b.f1a) * 18 : (stop - b.f1a) * 18 + (rate === 0 ? 0.6 * 18 : ((18 + rate) / 2) * (t - stop));
-  const flagAt = word(tl, "f1b", "blue", b.f1b + 3.2) - 0.3;
-  const prop = 1 - prog(t, flagAt - 0.3, flagAt + 0.2);
-  const flag = prog(t, flagAt, flagAt + 0.6, Easing.out(Easing.cubic));
-  return (
-    <>
-      <HoloEnv amount={1} />
-      <Propeller spin={spin} amount={prop} />
-      <Lozenge t={t} amount={flag} />
+      {ax !== undefined && ay !== undefined ? (
+        <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, opacity: o }}>
+          <line x1={ax} y1={ay} x2={l.x} y2={l.y} stroke={C.orange} strokeWidth={5} />
+          <circle cx={ax} cy={ay} r={13} fill={C.orange} stroke="#fff" strokeWidth={4} />
+        </svg>
+      ) : null}
+      <div
+        style={{
+          position: "absolute",
+          left,
+          top: l.y - 36,
+          opacity: o,
+          transform: `translateY(${(1 - o) * 14}px)`,
+          fontFamily: FONT,
+          fontWeight: 600,
+          fontSize: 44,
+          color: l.accent ? C.midnight : C.offWhite,
+          background: l.accent ? C.orange : "rgba(14,21,48,0.85)",
+          padding: "8px 26px",
+          borderRadius: 999,
+          whiteSpace: "nowrap",
+          boxShadow: "0 8px 24px rgba(14,21,48,0.35)",
+        }}
+      >
+        {l.text}
+      </div>
     </>
   );
 };
 
-// 2 · the biplane climbing to 9,760 m
-const Biplane: React.FC<{ t: number }> = ({ t }) => {
-  const g = useMemo(
-    () => ({
-      body: (() => {
-        const geo = cyl(0.22, 0.08, 2.6, 12);
-        geo.rotateZ(Math.PI / 2);
-        return geo;
-      })(),
-      engine: box(0.5, 0.45, 0.45),
-      wing: box(1.0, 0.05, 4.6),
-      tail: box(0.5, 0.04, 1.4),
-      fin: box(0.45, 0.5, 0.04),
-      strut: cyl(0.02, 0.02, 0.62, 6),
-      wheel: (() => {
-        const geo = new THREE.TorusGeometry(0.16, 0.04, 6, 16);
-        return geo;
-      })(),
-      blade: box(0.06, 1.3, 0.04),
-    }),
-    [],
-  );
-  return (
-    <group>
-      <HoloMesh geometry={g.body} position={V(-0.2, 0, 0)} />
-      <HoloMesh geometry={g.engine} position={V(1.15, 0, 0)} accent={1} fill={0.3} />
-      <HoloMesh geometry={g.wing} position={V(0.45, 0.35, 0)} />
-      <HoloMesh geometry={g.wing} position={V(0.5, -0.3, 0)} />
-      {[-1.5, -0.6, 0.6, 1.5].map((z) => (
-        <HoloMesh key={z} geometry={g.strut} position={V(0.45, 0.03, z)} />
-      ))}
-      <HoloMesh geometry={g.tail} position={V(-1.4, 0.05, 0)} />
-      <HoloMesh geometry={g.fin} position={V(-1.45, 0.3, 0)} />
-      {[-0.35, 0.35].map((z) => (
-        <HoloMesh key={z} geometry={g.wheel} position={V(0.6, -0.68, z)} />
-      ))}
-      <group position={[1.42, 0, 0]} rotation={[t * 30, 0, 0]}>
-        <HoloMesh geometry={g.blade} accent={0.3} />
-      </group>
-    </group>
-  );
-};
-const PlaneHolo: React.FC<{ t: number; b: B }> = ({ t, b }) => {
-  const climb = prog(t, b.f2 + 3.2, b.f2 + 8.0, Easing.inOut(Easing.sin));
-  return (
-    <>
-      <HoloEnv amount={1} floorY={-2.2} />
-      {/* altitude ladder */}
-      {new Array(11).fill(0).map((_, i) => (
-        <mesh key={i} position={[-2.6, -2 + i * 0.55 - climb * 2.2, -1]}>
-          <boxGeometry args={[i % 5 === 0 ? 0.5 : 0.25, 0.02, 0.02]} />
-          <meshBasicMaterial color={HOLO.line} transparent opacity={0.7} />
-        </mesh>
-      ))}
-      <group position={[-0.2 + climb * 0.4, -0.6 + climb * 1.8, 0]} rotation={[0.08, -0.5, 0.18 + climb * 0.12]}>
-        <Biplane t={t} />
-      </group>
-    </>
-  );
-};
-const Altimeter: React.FC<{ t: number; b: B }> = ({ t, b }) => {
-  const a = b.f2 + 3.2, z = b.f3 - 0.2;
-  if (t < a - 0.2 || t > z) return null;
-  const u = prog(t, a, b.f2 + 8.0, Easing.inOut(Easing.sin));
-  const m = Math.round((9760 * u) / 10) * 10;
-  return (
-    <div style={{ position: "absolute", right: 1080 - SAFE.right + 20, top: 640, fontFamily: FONT, textAlign: "right", opacity: prog(t, a - 0.2, a + 0.1) * (1 - prog(t, z - 0.3, z)) }}>
-      <div style={{ fontSize: 36, fontWeight: 600, color: HOLO.line, letterSpacing: 2 }}>ALTITUDE</div>
-      <div style={{ fontSize: 120, fontWeight: 700, color: "#FFFFFF", lineHeight: 1 }}>{m.toLocaleString("en-US")}</div>
-      <div style={{ fontSize: 44, fontWeight: 700, color: C.orange }}>metres</div>
-    </div>
-  );
-};
-
-// 3 · a tiny 1920s licence-built car
-const TinyCar: React.FC<{ t: number }> = ({ t }) => {
-  const g = useMemo(
-    () => ({
-      body: box(2.0, 0.42, 0.95),
-      bonnet: box(0.7, 0.36, 0.7),
-      rad: box(0.06, 0.42, 0.55),
-      screen: box(0.04, 0.4, 0.85),
-      seat: box(0.4, 0.3, 0.8),
-      hood: (() => {
-        const geo = new THREE.CylinderGeometry(0.42, 0.42, 0.9, 16, 1, true, 0, Math.PI);
-        geo.rotateX(Math.PI / 2);
-        geo.rotateZ(Math.PI / 2);
-        return geo;
-      })(),
-      wheel: (() => {
-        const geo = new THREE.TorusGeometry(0.3, 0.05, 6, 20);
-        return geo;
-      })(),
-      spoke: box(0.02, 0.56, 0.02),
-      lamp: cyl(0.08, 0.08, 0.1, 12),
-      wing: box(0.6, 0.04, 0.22),
-    }),
-    [],
-  );
-  const roll = t * 4;
-  return (
-    <group>
-      <HoloMesh geometry={g.body} position={V(-0.2, 0.62, 0)} />
-      <HoloMesh geometry={g.bonnet} position={V(0.95, 0.66, 0)} />
-      <HoloMesh geometry={g.rad} position={V(1.32, 0.68, 0)} accent={1} fill={0.25} />
-      <HoloMesh geometry={g.screen} position={V(0.5, 1.03, 0)} />
-      <HoloMesh geometry={g.seat} position={V(-0.25, 1.0, 0)} />
-      <HoloMesh geometry={g.hood} position={V(-0.85, 0.85, 0)} />
-      {[[0.95, 0.5], [0.95, -0.5], [-0.75, 0.5], [-0.75, -0.5]].map(([x, z], i) => (
-        <group key={i} position={[x, 0.32, z]} rotation={[0, 0, -roll]}>
-          <HoloMesh geometry={g.wheel} />
-          <HoloMesh geometry={g.spoke} />
-          <HoloMesh geometry={g.spoke} rotation={new THREE.Euler(0, 0, Math.PI / 2)} />
-        </group>
-      ))}
-      {[0.3, -0.3].map((z) => (
-        <HoloMesh key={z} geometry={g.lamp} position={V(1.36, 0.95, z)} rotation={new THREE.Euler(0, 0, Math.PI / 2)} accent={0.4} />
-      ))}
-      {[0.5, -0.5].map((z) => (
-        <HoloMesh key={z} geometry={g.wing} position={V(0.95, 0.66, z)} />
-      ))}
-    </group>
-  );
-};
-const CarHolo: React.FC<{ t: number }> = ({ t }) => (
-  <>
-    <HoloEnv amount={1} floorY={0} />
-    <group rotation={[0, 0.6 + Math.sin(t * 0.4) * 0.15, 0]}>
-      <TinyCar t={t} />
-    </group>
-  </>
+const Credit: React.FC<{ text: string; o: number; dark?: boolean }> = ({ text, o, dark }) => (
+  <div style={{ position: "absolute", left: SAFE.left, top: 1492, opacity: 0.85 * o, fontFamily: FONT, fontWeight: 600, fontSize: 22, color: dark ? C.navy : "#FFFFFF", textShadow: dark ? undefined : "0 1px 4px rgba(0,0,0,0.8)" }}>
+    Photo: {text}
+  </div>
 );
 
-// 4 · the bubble car and its front door with the steering wheel on it
-const BubbleCar: React.FC<{ open: number }> = ({ open }) => {
-  const g = useMemo(
-    () => ({
-      shell: (() => {
-        const geo = new THREE.SphereGeometry(1, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.62);
-        geo.scale(1.15, 0.78, 0.7);
-        return geo;
-      })(),
-      floor: box(2.1, 0.12, 1.25),
-      door: (() => {
-        const geo = new THREE.SphereGeometry(1, 20, 12, -Math.PI * 0.3, Math.PI * 0.6, Math.PI * 0.12, Math.PI * 0.42);
-        geo.scale(1.17, 0.8, 0.72);
-        return geo;
-      })(),
-      wheel: new THREE.TorusGeometry(0.2, 0.06, 6, 18),
-      steer: new THREE.TorusGeometry(0.17, 0.02, 6, 20),
-      column: cyl(0.02, 0.02, 0.36, 6),
-      seat: box(0.4, 0.35, 0.95),
-    }),
-    [],
-  );
-  const ang = -open * 1.25; // the door hinges on the car's right-hand side of the nose
-  const hinge = V(0.95, 0.55, -0.42);
+const PhotoView: React.FC<{ s: PhotoShot; t: number; idx: number }> = ({ s, t, idx }) => {
+  const dur = s.to - Math.max(s.from, 0);
+  const u = Math.min(1, Math.max(0, (t - Math.max(s.from, 0)) / Math.max(dur, 0.1)));
+  const zoom = s.zoom[0] + (s.zoom[1] - s.zoom[0]) * u;
+  const pan: [number, number] = [s.pan[0] * u, s.pan[1] * u];
+  const fin = s.from < 0 ? 1 : prog(t, s.from - FADE, s.from + FADE);
+  const fout = 1 - prog(t, s.to - FADE, s.to + FADE);
+  const o = Math.min(fin, fout);
+  const src = staticFile(DIR + s.p.file);
+  const labels = (s.labels ?? []).map((l, i) => {
+    const lo = Math.min(prog(t, s.from + (l.delay ?? 0.3), s.from + (l.delay ?? 0.3) + 0.3), fout);
+    return { l, lo, i };
+  });
+  if (s.mode === "full") {
+    const r = coverRect(s.p, s.focus, zoom, pan);
+    return (
+      <AbsoluteFill style={{ opacity: o, backgroundColor: C.midnight }}>
+        <Img src={src} style={{ position: "absolute", left: r.x, top: r.y, width: r.w, height: r.h }} />
+        <Credit text={s.p.credit} o={1} />
+        {labels.map(({ l, lo, i }) => (
+          <Pill key={i} l={l} o={lo} ax={l.dot ? r.x + l.dot[0] * r.w : undefined} ay={l.dot ? r.y + l.dot[1] * r.h : undefined} />
+        ))}
+      </AbsoluteFill>
+    );
+  }
+  // card: a framed print that slides in on a light backdrop; the photo inside drifts the other way (parallax)
+  const crop = s.crop ?? [0, 0, 1, 1];
+  const cw = (crop[2] - crop[0]) * s.p.w, ch = (crop[3] - crop[1]) * s.p.h;
+  const W = 900;
+  const H = Math.min(620, (W * ch) / cw);
+  const side = idx % 2 ? 1 : -1;
+  const slideIn = 1 - prog(t, s.from - FADE, s.from + 0.45, Easing.out(Easing.cubic));
+  const slideOut = prog(t, s.to - FADE, s.to + FADE, Easing.in(Easing.cubic));
+  const dx = side * 260 * slideIn - side * 200 * slideOut;
+  const cx = 540 + dx, cy = 900;
+  const sc = Math.max(W / cw, H / ch) * zoom;
+  const iw = s.p.w * sc, ih = s.p.h * sc;
+  const ix = W / 2 - ((crop[0] + crop[2]) / 2) * iw - side * 24 * (u - 0.5);
+  const iy = H / 2 - ((crop[1] + crop[3]) / 2) * ih;
   return (
-    <group>
-      <HoloMesh geometry={g.shell} position={V(0, 0.42, 0)} />
-      <HoloMesh geometry={g.floor} position={V(0, 0.36, 0)} />
-      <HoloMesh geometry={g.seat} position={V(-0.35, 0.62, 0)} />
-      {[[0.75, 0.55], [0.75, -0.55], [-0.75, 0.22], [-0.75, -0.22]].map(([x, z], i) => (
-        <HoloMesh key={i} geometry={g.wheel} position={V(x, 0.2, z)} />
+    <AbsoluteFill style={{ opacity: Math.min(o, 1) }}>
+      <Backdrop t={t} />
+      <div
+        style={{
+          position: "absolute",
+          left: cx - W / 2 - 16,
+          top: cy - H / 2 - 16,
+          width: W + 32,
+          height: H + 32,
+          background: "#FFFFFF",
+          borderRadius: 28,
+          boxShadow: "0 30px 60px rgba(14,21,48,0.28), 0 6px 14px rgba(14,21,48,0.18)",
+          transform: `rotate(${(s.tilt ?? 0) + side * 4 * slideIn}deg)`,
+        }}
+      >
+        <div style={{ position: "absolute", left: 16, top: 16, width: W, height: H, overflow: "hidden", borderRadius: 18 }}>
+          <Img src={src} style={{ position: "absolute", left: ix, top: iy, width: iw, height: ih }} />
+        </div>
+      </div>
+      <Credit text={s.p.credit} o={1} dark />
+      {labels.map(({ l, lo, i }) => (
+        <Pill key={i} l={l} o={lo} />
       ))}
-      {/* the front door swings out round its hinge, taking the steering wheel with it */}
-      <group position={hinge.toArray()} rotation={[0, ang, 0]}>
-        <group position={[-hinge.x, -hinge.y, -hinge.z]}>
-          <HoloMesh geometry={g.door} position={V(0, 0.42, 0)} accent={0.15} fill={0.2} />
-          <HoloMesh geometry={g.column} position={V(0.72, 0.78, 0)} rotation={new THREE.Euler(0, 0, 1.0)} accent={1} />
-          <HoloMesh geometry={g.steer} position={V(0.6, 0.86, 0)} rotation={new THREE.Euler(0, Math.PI / 2, 0.55)} accent={1} fill={0.3} />
-        </group>
-      </group>
-    </group>
-  );
-};
-const BubbleHolo: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) => {
-  const doorW = word(tl, "f4", "door", b.f4 + 2.6);
-  const steerW = word(tl, "f4", "steering", b.f4 + 5.2);
-  const open = prog(t, doorW, doorW + 1.0, Easing.out(Easing.cubic)) * (1 - 0.15 * prog(t, steerW, steerW + 0.5)) + 0.15 * prog(t, steerW + 0.5, steerW + 1.0);
-  return (
-    <>
-      <HoloEnv amount={1} floorY={0} />
-      <group rotation={[0, -0.75 + Math.sin(t * 0.4) * 0.08, 0]}>
-        <BubbleCar open={open} />
-      </group>
-    </>
-  );
-};
-
-const holoPose = (pos: THREE.Vector3, target: THREE.Vector3, to?: THREE.Vector3, from = 0, dur = 6) => {
-  const keys = movesToKeys({ pos, target, fov: 40 }, to ? [{ from, to: from + dur, pos: to, target }] : []);
-  return (t: number): Pose => ({ ...float(keysPose(t, keys), t, 0.04), fov: 40 });
-};
-
-// ---------------- compositing ----------------
-const Layer: React.FC<{ opacity: number; scale: number; blur: number; children: React.ReactNode }> = ({ opacity, scale, blur, children }) => (
-  <AbsoluteFill style={{ opacity, scale: String(scale), filter: blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : undefined }}>{children}</AbsoluteFill>
-);
-const usePoses = (b: B) => ({
-  city: useMemo(() => cityPose(b), [b]),
-  badge: useMemo(() => holoPose(V(0, 0.3, 7.2), V(0, 0.2, 0), V(0.6, 0.4, 6.4), b.f1b, 6), [b]),
-  plane: useMemo(() => holoPose(V(3.2, 0.6, 7.6), V(0, 0.3, 0), V(2.4, 1.6, 8.4), b.f2, 8), [b]),
-  car: useMemo(() => holoPose(V(3.8, 1.6, 4.8), V(0, 0.6, 0), V(3.0, 1.3, 4.4), b.f3, 6), [b]),
-  bubble: useMemo(() => holoPose(V(3.6, 1.7, 3.8), V(0.2, 0.55, 0), V(3.0, 1.5, 3.4), b.f4, 7), [b]),
-  city2: useMemo(() => city2Pose(b), [b]),
-});
-const Scene: React.FC<{ b: B; tl: Timeline }> = ({ b, tl }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = frame / fps;
-  const segs = segments(b);
-  const P = usePoses(b);
-  const k = (at: number) => interpolate(t, [at - XF, at + XF], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.sin) });
-  const bell = (x: number) => Math.sin(Math.PI * x);
-  const render = (w: World) => (
-    <SceneCanvas pose={P[w]} shadows={w === "city" || w === "city2"}>
-      {w === "city" ? <City t={t} b={b} /> : w === "city2" ? <City t={t} b={b} later /> : w === "badge" ? <BadgeHolo t={t} b={b} tl={tl} /> : w === "plane" ? <PlaneHolo t={t} b={b} /> : w === "car" ? <CarHolo t={t} /> : <BubbleHolo t={t} b={b} tl={tl} />}
-    </SceneCanvas>
-  );
-  let bloom = 0;
-  return (
-    <AbsoluteFill style={{ backgroundColor: C.midnight }}>
-      {segs.map((s, i) => {
-        const next = segs[i + 1]?.a ?? Infinity;
-        if (t < s.a - XF || t > next + XF) return null;
-        const kin = i === 0 ? 1 : k(s.a);
-        const kout = next === Infinity ? 0 : k(next);
-        const leaving = Math.abs(t - next) <= XF;
-        const arriving = i > 0 && Math.abs(t - s.a) <= XF;
-        if (arriving) bloom = Math.max(bloom, bell(kin));
-        const scale = leaving ? 1 + 0.3 * kout : arriving ? 0.92 + 0.08 * kin : 1;
-        const blur = leaving ? 9 * bell(kout) : arriving ? 7 * bell(kin) : 0;
-        return (
-          <Layer key={s.w} opacity={kin} scale={scale} blur={blur}>
-            {render(s.w)}
-          </Layer>
-        );
-      })}
-      <AbsoluteFill style={{ backgroundColor: "#F4FAFF", opacity: 0.2 * bloom, pointerEvents: "none" }} />
-      <Altimeter t={t} b={b} />
     </AbsoluteFill>
   );
 };
 
+// ---------------- backdrop for cards and inserts ----------------
+const Backdrop: React.FC<{ t: number; tone?: string }> = ({ t, tone = SKY }) => (
+  <AbsoluteFill style={{ background: `linear-gradient(180deg, ${tone} 0%, ${CREAM} 62%)`, overflow: "hidden" }}>
+    {[
+      [160, 520, 220, "#FFFFFF"],
+      [930, 760, 300, "#FFE1D9"],
+      [120, 1500, 260, "#FFFFFF"],
+      [880, 1380, 180, "#E3F1FF"],
+    ].map(([x, y, r, c], i) => (
+      <div
+        key={i}
+        style={{
+          position: "absolute",
+          left: (x as number) - (r as number) + Math.sin(t * 0.35 + i) * 30,
+          top: (y as number) - (r as number) + Math.cos(t * 0.3 + i * 2) * 26,
+          width: (r as number) * 2,
+          height: (r as number) * 2,
+          borderRadius: "50%",
+          background: c as string,
+          opacity: 0.55,
+        }}
+      />
+    ))}
+  </AbsoluteFill>
+);
+
+const pop = (t: number, at: number, fps: number, damping = 12) => (t < at ? 0 : spring({ frame: Math.round((t - at) * fps), fps, config: { damping, stiffness: 170 } }));
+
+// ---------------- inserts ----------------
+// fact 1: the real roundel (identifying use), a propeller spins over it, then "myth!"
+const Blade: React.FC<{ a: number; o: number; size: number }> = ({ a, o, size }) => (
+  <svg width={size} height={size} viewBox="-100 -100 200 200" style={{ position: "absolute", left: 540 - size / 2, top: 880 - size / 2, opacity: o, transform: `rotate(${a}deg)` }}>
+    {[0, 180].map((r) => (
+      <g key={r} transform={`rotate(${r})`}>
+        <path d="M -7 -10 C -16 -40 -14 -78 -5 -96 L 6 -96 C 15 -76 14 -40 7 -10 Z" fill={C.navy} />
+        <path d="M -2 -14 C -6 -44 -5 -76 -1 -92 L 2 -92 C 1 -76 1 -44 2 -14 Z" fill="#3B5378" />
+      </g>
+    ))}
+    <circle r={13} fill={C.navy} />
+    <circle r={5} fill="#8CA3C2" />
+  </svg>
+);
+const RoundelInsert: React.FC<{ t: number; b: B; tl: Timeline; from: number; to: number }> = ({ t, b, tl, from, to }) => {
+  const { fps } = useVideoConfig();
+  const sIn = pop(t, from + 0.1, fps, 14);
+  const spinAt = word(tl, "f1a", "spinning", b.f1a + 2.6) - 0.2;
+  const stampAt = lineEnd(tl, "f1a", b.sting - 0.4) - 0.15;
+  const spinUp = prog(t, spinAt, spinAt + 0.6);
+  const propO = spinUp * (1 - prog(t, b.sting + 0.6, b.sting + 1.0));
+  // angle = integral of a rising rate; slows to a stop when "myth" lands
+  const rate = 900 * spinUp * (1 - 0.85 * prog(t, stampAt, stampAt + 0.5));
+  const a = (t - spinAt) * rate;
+  const st = pop(t, stampAt, fps, 9) * (1 - prog(t, b.sting + 0.6, b.sting + 1.0));
+  const roundelScale = 0.6 + 0.4 * sIn - 0.12 * prog(t, b.sting + 0.6, to);
+  return (
+    <AbsoluteFill>
+      <Backdrop t={t} />
+      <Img src={staticFile(DIR + "bmw.svg")} style={{ position: "absolute", left: 540 - 300, top: 880 - 300, width: 600, height: 600, transform: `scale(${roundelScale})`, opacity: sIn, filter: "drop-shadow(0 24px 40px rgba(14,21,48,0.35))" }} />
+      {propO > 0
+        ? [0, 1, 2, 3, 4].map((g) => <Blade key={g} a={a - g * Math.min(14, rate / 60)} o={propO * (g === 0 ? 0.95 : 0.35 / g)} size={820} />)
+        : null}
+      {st > 0 ? (
+        <div style={{ position: "absolute", left: 0, right: 0, top: 1210, display: "flex", justifyContent: "center", opacity: Math.min(1, st * 1.4) }}>
+          <div style={{ transform: `scale(${0.6 + 0.4 * st}) rotate(-6deg)`, fontFamily: FONT, fontWeight: 700, fontSize: 104, color: "#FFFFFF", background: ORANGE_TEXT, padding: "6px 46px", borderRadius: 28, boxShadow: "0 14px 30px rgba(14,21,48,0.3)" }}>
+            myth!
+          </div>
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+// fact 1b: the 1929 advert idea, redrawn by us: the badge's colours on a spinning propeller disc
+const AdvertInsert: React.FC<{ t: number; from: number; to: number }> = ({ t, from, to }) => {
+  const { fps } = useVideoConfig();
+  const sIn = pop(t, from, fps, 13);
+  const spin = (t - from) * 1300;
+  return (
+    <AbsoluteFill>
+      <Backdrop t={t} tone="#F3E4C8" />
+      <div style={{ position: "absolute", left: 120, top: 560, width: 840, height: 640, borderRadius: 24, background: "#EFE0BF", boxShadow: "0 26px 50px rgba(60,40,10,0.3)", transform: `scale(${0.85 + 0.15 * sIn}) rotate(${-2 + 2 * sIn}deg)`, opacity: sIn, overflow: "hidden", border: "10px solid #FFF8EA" }}>
+        {/* old-paper grain */}
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 30% 20%, rgba(255,255,255,0.35), transparent 60%), radial-gradient(circle at 80% 90%, rgba(120,80,20,0.18), transparent 55%)" }} />
+        {/* biplane nose: wings, cowl, and a spinning blue-and-white propeller disc */}
+        <div style={{ position: "absolute", left: 40, right: 40, top: 300, height: 26, borderRadius: 13, background: "#6B5A3E" }} />
+        <div style={{ position: "absolute", left: 90, right: 90, top: 470, height: 22, borderRadius: 11, background: "#6B5A3E" }} />
+        {[230, 590].map((x) => (
+          <div key={x} style={{ position: "absolute", left: x, top: 320, width: 10, height: 160, background: "#6B5A3E" }} />
+        ))}
+        <div
+          style={{
+            position: "absolute",
+            left: 410 - 220,
+            top: 300 - 220 + 90,
+            width: 440,
+            height: 440,
+            borderRadius: "50%",
+            background: `conic-gradient(from ${spin}deg, #1C69D4 0deg 90deg, #FFFFFF 90deg 180deg, #1C69D4 180deg 270deg, #FFFFFF 270deg 360deg)`,
+            filter: "blur(5px)",
+            opacity: 0.92,
+            boxShadow: "0 0 0 14px rgba(40,30,20,0.85)",
+          }}
+        />
+        <div style={{ position: "absolute", left: 410 - 26, top: 390 - 26, width: 52, height: 52, borderRadius: 26, background: "#3A2E1E" }} />
+        <div style={{ position: "absolute", left: 0, right: 0, top: 26, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 64, color: "#4A3A22", letterSpacing: 4 }}>1929</div>
+      </div>
+      <Pill l={{ text: "the advert idea, redrawn", x: 540, y: 1270, accent: true }} o={prog(t, from + 0.5, from + 0.8) * (1 - prog(t, to - 0.3, to))} />
+    </AbsoluteFill>
+  );
+};
+
+// Bavaria's state flag: blue-and-white lozenges, waving
+const FLAG_SVG = (() => {
+  const s = `<svg xmlns='http://www.w3.org/2000/svg' width='840' height='520'><defs><pattern id='p' width='96' height='60' patternUnits='userSpaceOnUse' patternTransform='rotate(-32)'><rect width='96' height='60' fill='#FFFFFF'/><path d='M0 30 L48 0 L96 30 L48 60 Z' fill='#1E95DC'/></pattern></defs><rect width='840' height='520' fill='url(#p)'/></svg>`;
+  return `url("data:image/svg+xml;utf8,${encodeURIComponent(s)}")`;
+})();
+const FlagInsert: React.FC<{ t: number; from: number; to: number }> = ({ t, from, to }) => {
+  const { fps } = useVideoConfig();
+  const sIn = pop(t, from, fps, 14);
+  const N = 42, FW = 840, FH = 520, sw = FW / N;
+  const left = 150, top = 560;
+  const roundel = pop(t, from + 1.3, fps, 12);
+  return (
+    <AbsoluteFill>
+      <Backdrop t={t} />
+      <div style={{ position: "absolute", left: left - 22, top: top - 30, width: 18, height: 900, borderRadius: 9, background: "linear-gradient(90deg,#8C96A3,#E6EAEF,#8C96A3)" }} />
+      <div style={{ position: "absolute", left: left - 30, top: top - 52, width: 34, height: 34, borderRadius: 17, background: "#D9A93A" }} />
+      <div style={{ opacity: sIn }}>
+        {new Array(N).fill(0).map((_, i) => {
+          const k = i / (N - 1);
+          const ph = i * 0.32 - t * 5.2;
+          const dy = Math.sin(ph) * 26 * k;
+          const shade = Math.cos(ph) * 0.18 * k;
+          return (
+            <div
+              key={i}
+              style={{
+                position: "absolute",
+                left: left + i * sw,
+                top: top + dy,
+                width: sw + 1,
+                height: FH * (1 - 0.04 * k),
+                backgroundImage: FLAG_SVG,
+                backgroundPosition: `${-i * sw}px 0px`,
+                backgroundSize: `${FW}px ${FH}px`,
+                transform: `scaleX(${sIn})`,
+                transformOrigin: `${-i * sw}px 0`,
+              }}
+            >
+              <div style={{ position: "absolute", inset: 0, background: shade > 0 ? `rgba(255,255,255,${shade})` : `rgba(14,21,48,${-shade})` }} />
+            </div>
+          );
+        })}
+      </div>
+      <Img src={staticFile(DIR + "bmw.svg")} style={{ position: "absolute", left: 690, top: 1020, width: 260, height: 260, transform: `scale(${roundel})`, filter: "drop-shadow(0 16px 26px rgba(14,21,48,0.35))" }} />
+      <Pill l={{ text: "Bavaria's flag", x: 420, y: 1160, accent: true }} o={prog(t, from + 0.6, from + 0.9) * (1 - prog(t, to - 0.3, to))} />
+    </AbsoluteFill>
+  );
+};
+
+// fact 2: climb to 9,760 m (1919). Everest (8,849 m) slides past for scale.
+const BiplaneSvg: React.FC<{ t: number }> = ({ t }) => (
+  <svg width={560} height={300} viewBox="-280 -150 560 300">
+    <rect x={-210} y={-60} width={420} height={18} rx={9} fill={C.navy} />
+    <rect x={-190} y={20} width={380} height={16} rx={8} fill={C.navy} />
+    <path d="M -150 -6 C -60 -26 90 -24 150 -8 L 150 22 C 90 30 -60 26 -150 10 Z" fill="#2B3F63" />
+    <path d="M -150 -6 L -230 -30 L -236 -4 L -150 10 Z" fill="#2B3F63" />
+    <path d="M -214 -24 L -250 -70 L -226 -70 L -200 -22 Z" fill={C.navy} />
+    {[-110, 110].map((x) => (
+      <line key={x} x1={x} y1={-44} x2={x} y2={22} stroke={C.navy} strokeWidth={6} />
+    ))}
+    <rect x={146} y={-16} width={22} height={44} rx={6} fill={C.orange} />
+    <ellipse cx={176} cy={6} rx={8} ry={70 * Math.abs(Math.cos(t * 40))} fill={C.navy} opacity={0.5} />
+    <ellipse cx={176} cy={6} rx={5} ry={72} fill={C.navy} opacity={0.18} />
+    <circle cx={60} cy={52} r={20} fill={C.navy} />
+    <line x1={60} y1={32} x2={40} y2={10} stroke={C.navy} strokeWidth={6} />
+  </svg>
+);
+const ClimbInsert: React.FC<{ t: number; tl: Timeline; b: B; from: number; to: number }> = ({ t, tl, b, from, to }) => {
+  const rec = word(tl, "f2", "unofficial", b.f2 + 7.0);
+  const u = prog(t, from + 0.2, Math.max(from + 2.2, rec - 0.1), Easing.inOut(Easing.sin));
+  const alt = Math.round((9760 * u) / 10) * 10;
+  const pxPerM = 0.16; // ladder scale
+  const top = `hsl(214, ${70 - 10 * u}%, ${86 - 50 * u}%)`;
+  const bottom = `hsl(205, 80%, ${94 - 30 * u}%)`;
+  const ladderY = (m: number) => 1000 - (m - alt) * pxPerM;
+  return (
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, ${top}, ${bottom})`, overflow: "hidden" }}>
+      {/* clouds fall away as the plane climbs */}
+      {[
+        [180, 0, 1.0],
+        [760, 900, 1.3],
+        [420, 2200, 0.9],
+        [880, 3600, 1.1],
+        [220, 5200, 1.2],
+      ].map(([x, m, s], i) => (
+        <div key={i} style={{ position: "absolute", left: (x as number) - 160 * (s as number), top: ladderY(m as number) - 50, width: 320 * (s as number), height: 100 * (s as number), borderRadius: 999, background: "rgba(255,255,255,0.85)", filter: "blur(2px)" }} />
+      ))}
+      {/* altitude ladder */}
+      {new Array(11).fill(0).map((_, i) => {
+        const m = i * 1000;
+        const y = ladderY(m);
+        if (y < 300 || y > 1700) return null;
+        return (
+          <div key={i} style={{ position: "absolute", left: SAFE.left, top: y - 2, display: "flex", alignItems: "center", gap: 14 }}>
+            <div style={{ width: i % 2 ? 30 : 54, height: 4, background: "rgba(255,255,255,0.9)" }} />
+            {i % 2 ? null : <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 30, color: "#FFFFFF", textShadow: "0 2px 6px rgba(14,21,48,0.5)" }}>{(m / 1000).toFixed(0)} km</div>}
+          </div>
+        );
+      })}
+      {/* Everest marker for scale */}
+      <div style={{ position: "absolute", right: 1080 - SAFE.right, top: ladderY(8849) - 24, fontFamily: FONT, fontWeight: 600, fontSize: 34, color: "#FFFFFF", textShadow: "0 2px 8px rgba(14,21,48,0.6)", display: "flex", alignItems: "center", gap: 12 }}>
+        <svg width={70} height={46} viewBox="0 0 70 46">
+          <path d="M0 46 L26 6 L36 18 L44 10 L70 46 Z" fill="#FFFFFF" opacity={0.9} />
+        </svg>
+        Everest 8,849 m
+      </div>
+      <div style={{ position: "absolute", left: 270, top: 1000 - 150 + Math.sin(t * 2.2) * 10, transform: `rotate(${-12 + Math.sin(t * 1.3) * 2}deg)` }}>
+        <BiplaneSvg t={t} />
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 560, textAlign: "center", fontFamily: FONT }}>
+        <div style={{ fontWeight: 700, fontSize: 150, color: "#FFFFFF", lineHeight: 1, textShadow: STROKE }}>{alt.toLocaleString("en-US")} m</div>
+      </div>
+      <Pill l={{ text: "unofficial world record", x: 540, y: 1330, accent: true }} o={prog(t, rec, rec + 0.3) * (1 - prog(t, to - 0.3, to))} />
+    </AbsoluteFill>
+  );
+};
+
+// fact 3: the licence travels Birmingham (Austin) -> Eisenach (Dixi works, BMW's from 1928)
+const MapInsert: React.FC<{ t: number; from: number; to: number }> = ({ t, from, to }) => {
+  const { fps } = useVideoConfig();
+  const A = { x: 270, y: 720 }, Bp = { x: 790, y: 1040 };
+  const ctrl = { x: 600, y: 560 };
+  const k = prog(t, from + 0.25, from + 1.05, Easing.inOut(Easing.cubic));
+  const q = (u: number) => ({
+    x: (1 - u) ** 2 * A.x + 2 * (1 - u) * u * ctrl.x + u * u * Bp.x,
+    y: (1 - u) ** 2 * A.y + 2 * (1 - u) * u * ctrl.y + u * u * Bp.y,
+  });
+  const pts = new Array(41).fill(0).map((_, i) => q((i / 40) * k));
+  const doc = q(k);
+  const pinA = pop(t, from + 0.05, fps, 11), pinB = pop(t, from + 0.95, fps, 11);
+  const pin = (p: { x: number; y: number }, s: number, title: string, sub: string, below: boolean) => (
+    <>
+      <svg width={80} height={100} viewBox="0 0 80 100" style={{ position: "absolute", left: p.x - 40, top: p.y - 96, transform: `scale(${s})`, transformOrigin: "40px 96px" }}>
+        <path d="M40 98 C40 98 8 58 8 38 A32 32 0 0 1 72 38 C72 58 40 98 40 98 Z" fill={C.orange} stroke="#fff" strokeWidth={5} />
+        <circle cx={40} cy={38} r={12} fill="#fff" />
+      </svg>
+      <div style={{ position: "absolute", left: Math.min(Math.max(SAFE.left, p.x - 220), SAFE.right - 440), width: 440, top: below ? p.y + 20 : p.y - 200, textAlign: "center", opacity: s, fontFamily: FONT }}>
+        <div style={{ fontWeight: 700, fontSize: 52, color: C.navy }}>{title}</div>
+        <div style={{ fontWeight: 600, fontSize: 36, color: ORANGE_TEXT }}>{sub}</div>
+      </div>
+    </>
+  );
+  return (
+    <AbsoluteFill>
+      <Backdrop t={t} />
+      <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
+        <polyline points={pts.map((p) => `${p.x},${p.y}`).join(" ")} fill="none" stroke={C.navy} strokeWidth={8} strokeDasharray="22 18" strokeLinecap="round" />
+      </svg>
+      {pin(A, pinA, "Birmingham, UK", "Austin Seven", false)}
+      {pin(Bp, pinB, "Eisenach, Germany", "BMW's car works", true)}
+      {k > 0.02 && k < 0.99 ? (
+        <div style={{ position: "absolute", left: doc.x - 34, top: doc.y - 44, width: 68, height: 88, background: "#FFFFFF", borderRadius: 8, boxShadow: "0 8px 18px rgba(14,21,48,0.3)", transform: `rotate(${-10 + 20 * k}deg)` }}>
+          {[18, 32, 46, 60].map((y) => (
+            <div key={y} style={{ position: "absolute", left: 12, right: 12, top: y, height: 5, borderRadius: 3, background: "#B9C3D3" }} />
+          ))}
+        </div>
+      ) : null}
+      <Pill l={{ text: "built under licence", x: 540, y: 1320, accent: true }} o={prog(t, from + 1.1, from + 1.4) * (1 - prog(t, to - 0.3, to))} />
+    </AbsoluteFill>
+  );
+};
+
+// fact 4: top view of the bubble car: the whole front is the door, and the steering wheel goes with it.
+// Hinge on the car's left side, as on the Isetta in the photo that follows.
+const DoorPlanInsert: React.FC<{ t: number; from: number; to: number; tl: Timeline; b: B }> = ({ t, from, to }) => {
+  const { fps } = useVideoConfig();
+  const sIn = pop(t, from, fps, 14);
+  const open = prog(t, from + 0.3, from + 1.2, Easing.out(Easing.back(1.3)));
+  const ang = -80 * open;
+  const cx = 540, cut = 820; // the door's joint line
+  const hinge = { x: cx - 190, y: cut };
+  const cap = `M ${cx - 190} ${cut} C ${cx - 182} ${cut - 200} ${cx + 182} ${cut - 200} ${cx + 190} ${cut} Z`;
+  const body = `M ${cx - 190} ${cut} C ${cx - 208} ${cut + 240} ${cx - 150} ${cut + 470} ${cx} ${cut + 480} C ${cx + 150} ${cut + 470} ${cx + 208} ${cut + 240} ${cx + 190} ${cut} Z`;
+  return (
+    <AbsoluteFill>
+      <Backdrop t={t} />
+      <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, opacity: sIn }}>
+        <defs>
+          <linearGradient id="bodyG" x1="0" x2="1">
+            <stop offset="0" stopColor="#E6D6B4" />
+            <stop offset="0.45" stopColor="#FBF3E2" />
+            <stop offset="1" stopColor="#D9C7A2" />
+          </linearGradient>
+          <linearGradient id="doorG" x1="0" x2="1">
+            <stop offset="0" stopColor="#F0A10C" />
+            <stop offset="0.5" stopColor="#FFC94A" />
+            <stop offset="1" stopColor="#E79507" />
+          </linearGradient>
+          <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="18" />
+          </filter>
+        </defs>
+        <g transform={`translate(${cx} 960) scale(${0.9 + 0.1 * sIn}) translate(${-cx} -960)`}>
+          <ellipse cx={cx + 20} cy={cut + 260} rx={230} ry={300} fill="rgba(14,21,48,0.22)" filter="url(#soft)" />
+          {/* wheels: wide front track, narrow rear track */}
+          {[[-215, 30], [185, 30], [-62, 380], [32, 380]].map(([x, y], i) => (
+            <rect key={i} x={cx + x} y={cut + y} width={30} height={86} rx={10} fill={C.navy} />
+          ))}
+          <path d={body} fill="url(#bodyG)" stroke={C.navy} strokeWidth={7} />
+          {/* roof and rear window seen from above */}
+          <path d={`M ${cx - 140} ${cut + 70} C ${cx - 150} ${cut + 250} ${cx - 110} ${cut + 360} ${cx} ${cut + 368} C ${cx + 110} ${cut + 360} ${cx + 150} ${cut + 250} ${cx + 140} ${cut + 70} Z`} fill="#FFFFFF" opacity={0.45} />
+          {/* bench seat, seen through the open front */}
+          <rect x={cx - 135} y={cut + 40} width={270} height={92} rx={28} fill="#B5492F" />
+          <rect x={cx - 135} y={cut + 40} width={270} height={26} rx={13} fill="#D0664A" />
+          {/* where the door closes */}
+          <path d={cap} fill="none" stroke={C.navy} strokeWidth={4} strokeDasharray="14 12" opacity={0.45 * open} />
+          {/* the door: the whole front of the car, swinging out on its left-hand hinge, wheel and column with it */}
+          <g transform={`rotate(${ang} ${hinge.x} ${hinge.y})`}>
+            <path d={cap} fill="url(#doorG)" stroke={C.navy} strokeWidth={7} />
+            <path d={`M ${cx - 150} ${cut - 40} C ${cx - 130} ${cut - 140} ${cx + 130} ${cut - 140} ${cx + 150} ${cut - 40}`} fill="none" stroke="#BFE3FF" strokeWidth={22} strokeLinecap="round" />
+            <line x1={cx} y1={cut - 70} x2={cx} y2={cut + 6} stroke={C.navy} strokeWidth={10} strokeLinecap="round" />
+            <ellipse cx={cx} cy={cut + 14} rx={66} ry={17} fill="none" stroke={C.orange} strokeWidth={12} />
+          </g>
+          <circle cx={hinge.x} cy={hinge.y} r={12} fill="#FFFFFF" stroke={C.navy} strokeWidth={6} />
+        </g>
+      </svg>
+      <Pill l={{ text: "the only door", x: 780, y: 600 }} o={prog(t, from + 0.5, from + 0.8) * (1 - prog(t, to - 0.3, to))} />
+      <Pill l={{ text: "steering wheel", x: 330, y: 1400, accent: true }} o={prog(t, from + 1.1, from + 1.4) * (1 - prog(t, to - 0.3, to))} />
+    </AbsoluteFill>
+  );
+};
+
+// fact 5: an engine's four cylinders, then they rise into the tower's four towers
+const CylindersInsert: React.FC<{ t: number; from: number; to: number }> = ({ t, from, to }) => {
+  const { fps } = useVideoConfig();
+  const sIn = pop(t, from, fps, 14);
+  const m = prog(t, from + 1.0, from + 2.0, Easing.inOut(Easing.cubic)); // 0 engine row -> 1 tower cluster
+  const order = [0, 0.5, 0.75, 0.25]; // firing order 1-3-4-2 as phase offsets
+  const cyl = [0, 1, 2, 3].map((i) => {
+    const rowX = 540 + (i - 1.5) * 170, rowY = 1100;
+    // tower: two front, two back, overlapping like the real building seen from the side
+    const tx = [380, 700, 455, 625][i], ty = [1190, 1190, 1120, 1120][i];
+    const x = rowX + (tx - rowX) * m, yb = rowY + (ty - rowY) * m;
+    const h = 260 + 330 * m, w = 140 + 50 * m;
+    return { x, yb, h, w, i, back: m > 0.5 && i > 1 };
+  });
+  const piston = (i: number) => (1 - m) * (0.5 + 0.5 * Math.sin((t - from) * 9 + order[i] * Math.PI * 2));
+  return (
+    <AbsoluteFill>
+      <Backdrop t={t} />
+      <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, opacity: sIn }}>
+        {/* engine block fades out as the towers rise */}
+        <rect x={540 - 380} y={1100} width={760} height={120} rx={22} fill="#AEB8C6" opacity={1 - m} />
+        {[...cyl].sort((a, c) => Number(c.back) - Number(a.back)).reverse().map((c) => (
+          <g key={c.i}>
+            <rect x={c.x - c.w / 2} y={c.yb - c.h} width={c.w} height={c.h} rx={c.w / 2 * Math.min(1, 0.2 + m)} fill={c.back ? "#C9D2DC" : "#E3E8EE"} stroke={C.navy} strokeWidth={6} />
+            {/* floor bands appear as it becomes the tower */}
+            {m > 0.3
+              ? new Array(14).fill(0).map((_, k) => (
+                  <rect key={k} x={c.x - c.w / 2 + 6} y={c.yb - c.h + 30 + k * ((c.h - 50) / 14)} width={c.w - 12} height={10} rx={5} fill="#3D5267" opacity={(m - 0.3) / 0.7} />
+                ))
+              : null}
+            {/* piston */}
+            {m < 0.6 ? <rect x={c.x - c.w / 2 + 12} y={c.yb - c.h + 30 + piston(c.i) * 120} width={c.w - 24} height={70} rx={14} fill={C.orange} opacity={1 - m / 0.6} /> : null}
+          </g>
+        ))}
+      </svg>
+      <Pill l={{ text: "an engine's 4 cylinders", x: 540, y: 680, accent: true }} o={prog(t, from + 0.2, from + 0.5) * (1 - prog(t, from + 0.9, from + 1.15))} />
+    </AbsoluteFill>
+  );
+};
+
+// ---------------- scene ----------------
+const Scene: React.FC<{ b: B; tl: Timeline }> = ({ b, tl }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const list = shots(b, tl);
+  return (
+    <AbsoluteFill style={{ backgroundColor: CREAM }}>
+      {list.map((s, i) => {
+        if (t < s.from - FADE || t > s.to + FADE) return null;
+        if (s.kind === "photo") return <PhotoView key={i} s={s} t={t} idx={i} />;
+        const o = Math.min(prog(t, s.from - FADE, s.from + FADE), 1 - prog(t, s.to - FADE, s.to + FADE));
+        const props = { t, from: s.from, to: s.to };
+        return (
+          <AbsoluteFill key={i} style={{ opacity: i === 0 ? 1 : o }}>
+            {s.id === "roundel" ? <RoundelInsert {...props} b={b} tl={tl} /> : null}
+            {s.id === "advert" ? <AdvertInsert {...props} /> : null}
+            {s.id === "flag" ? <FlagInsert {...props} /> : null}
+            {s.id === "climb" ? <ClimbInsert {...props} b={b} tl={tl} /> : null}
+            {s.id === "map" ? <MapInsert {...props} /> : null}
+            {s.id === "doorPlan" ? <DoorPlanInsert {...props} b={b} tl={tl} /> : null}
+            {s.id === "cylinders" ? <CylindersInsert {...props} /> : null}
+          </AbsoluteFill>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+const STILL_POSE = { pos: V(0, 0, 5), target: V(0, 0, 0), fov: 40 };
+
 export const BmwFacts: React.FC<ExplainerProps> = (props) => {
   const tl = props.timeline;
-  const b = useMemo(() => beats(tl), [tl]);
-  const P = usePoses(b);
-  const main = (t: number) => P[worldAt(t, b)](t);
-  const c = cuts(b);
-  const flagAt = word(tl, "f1b", "blue", b.f1b + 3.2);
-  const recW = word(tl, "f2", "record", b.f2 + 4.4);
-  const top = TOWER.clone().multiplyScalar(S);
-  const labels: PinnedLabel[] = [
-    { from: b.f1a + 1.6, to: flagAt - 0.4, text: "a propeller?", at: () => V(0.9, 1.6, 0) },
-    { from: flagAt + 0.3, to: c.toPlane - 0.3, text: "Bavaria's flag", at: () => V(1.2, 1.1, 0.1), accent: true },
-    { from: b.f2 + 1.2, to: recW, text: "aero engine", at: () => V(1.1, 0.0, 0), accent: true },
-    { from: b.f3 + 2.6, to: c.toBubble - 0.3, text: "Austin Seven", at: () => V(0.6, 1.25, 0), accent: true },
-    { from: word(tl, "f4", "steering", b.f4 + 5.2), to: c.toCity2 - 0.3, text: "steering wheel", at: () => V(1.0, 1.0, 0.6), accent: true },
-    { from: b.f5 + 2.2, to: b.outro + 0.2, text: "4 cylinders", at: () => V(top.x + 3.4, 20, top.z + 2), accent: true },
-  ];
+  const b = beats(tl);
+  const y1919 = word(tl, "f2", "1919", b.f2 + 3.6);
+  const shaped = word(tl, "f5", "shaped", b.f5 + 2.1);
   return (
     <Explainer
       {...props}
       scene={<Scene b={b} tl={tl} />}
-      pose={main}
+      pose={() => STILL_POSE}
       hook={["5 things you", "didn't know about [BMW]"]}
       question={["Which one", "surprised you most?"]}
-      labels={labels}
       extras={(t) => (
         <>
-          <FactCard t={t} from={b.f1a + 0.1} to={b.sting - 0.1} big="1" small="the badge" top={1190} />
-          <FactCard t={t} from={word(tl, "f1b", "1929", b.f1b + 1.8) - 0.2} to={flagAt - 0.3} big="1929" small="an advert started the propeller story" top={1190} />
-          <FactCard t={t} from={b.f2 + 0.1} to={b.f2 + 2.6} big="2" small="aero engines, from 1916" top={1190} />
-          <FactCard t={t} from={recW - 0.2} to={b.f3 - 0.2} big="1919" small="world altitude record" top={1190} />
-          <FactCard t={t} from={b.f3 + 0.1} to={b.f3 + 2.4} big="3" small="the first car, 1929" top={1190} />
-          <FactCard t={t} from={b.f4 + 0.1} to={b.f4 + 2.4} big="4" small="the Isetta bubble car" top={1190} />
-          <FactCard t={t} from={b.f5 + 0.1} to={b.f5 + 2.0} big="5" small="the headquarters" top={1190} />
-          <FactCard t={t} from={b.f5 + 2.1} to={b.outro + 0.1} big="99.5 m" small="Munich, opened 1973" top={1190} bigSize={150} />
+          <FactCard t={t} from={b.f1a + 0.1} to={word(tl, "f1a", "spinning", b.f1a + 2.6) - 0.1} big="1" small="the badge" top={1190} />
+          <FactCard t={t} from={b.f2 + 0.1} to={b.f2 + 2.0} big="2" small="aero engines, from 1916" top={1310} bigSize={130} />
+          <FactCard t={t} from={y1919} to={b.f3 - 0.2} big="1919" small="" top={735} bigSize={110} />
+          <FactCard t={t} from={b.f3 + 0.1} to={b.f3 + 1.8} big="3" small="the first car" top={1310} bigSize={130} />
+          <FactCard t={t} from={b.f4 + 0.1} to={b.f4 + 1.9} big="4" small="the bubble car" top={1310} bigSize={130} />
+          <FactCard t={t} from={b.f5 + 0.1} to={shaped - 0.2} big="5" small="the headquarters" top={1310} bigSize={130} />
+          <FactCard t={t} from={shaped + 0.9} to={b.outro + 0.1} big="99.5 m" small="tall · Munich · 1973" top={1250} bigSize={130} />
+          {/* hook: soft darkening behind the title so it reads on the photo */}
+          <AbsoluteFill style={{ pointerEvents: "none", opacity: 1 - prog(t, b.f1a - 0.4, b.f1a), background: "radial-gradient(ellipse 900px 520px at 540px 470px, rgba(14,21,48,0.35), transparent 70%)" }} />
         </>
       )}
     />

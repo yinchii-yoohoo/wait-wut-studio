@@ -126,6 +126,26 @@
   "BMW Group press, '50 years of BMW Isetta': front door with the steering column swinging out with it; 161,728 built until 1962: https://www.press.bmwgroup.com/canada/article/detail/T0023581EN/50-years-of-bmw-isetta",
   "Hagerty UK, 'Small miracles' (Isetta front-opening door and hinged steering wheel): https://www.hagerty.co.uk/articles/small-miracles",
   "BMW Group, '50 years BMW headquarters' (2022): the 'four-cylinder' tower, 99.5 m, opened 1973: https://bmwgroup.com/en/news/general/2022/50yearsbmwheadquarters.html",
-  "BMW Group press (USA), same record article: 'His record flight in the summer of 1919 won international acclaim, even though it was denied official recognition' -> the video says 'an unofficial world record'. Wikipedia (BMW IV, Franz-Zeno Diemer): 17 June 1919, DFW F37, unofficial 9,760 m in 89 min. Note: the DFW C.V article gives 7,700 m; BMW's own archive figure 9,760 m is used."
+  "BMW Group press (USA), same record article: 'His record flight in the summer of 1919 won international acclaim, even though it was denied official recognition' -> the video says 'an unofficial world record'. Wikipedia (BMW IV, Franz-Zeno Diemer): 17 June 1919, DFW F37, unofficial 9,760 m in 89 min. Note: the DFW C.V article gives 7,700 m; BMW's own archive figure 9,760 m is used.",
+  {
+   "fact": "BMW IIIa: first BMW product, volume production from early 1918; Fokker-built D.VII with the BMW engine were the D.VII(F)",
+   "url": "https://en.wikipedia.org/wiki/Fokker_D.VII"
+  },
+  {
+   "fact": "BMW IIIa in the Fokker D.VII (Smithsonian NASM object record)",
+   "url": "https://airandspace.si.edu/collection-objects/bmw-model-iiia-line-6-engine/nasm_A19710908000"
+  },
+  {
+   "fact": "1 Oct 1928 BMW took over Fahrzeugfabrik Eisenach and the Dixi brand, licence-built Austin Seven",
+   "url": "https://www.bmwgroup-classic.com/en/models/bmw-classics/product-description-page.ad-62-1.bmw-3-15-ps-da-2-model.html"
+  },
+  {
+   "fact": "Mount Everest 8,848.86 m (China-Nepal survey, Dec 2020)",
+   "url": "https://en.wikipedia.org/wiki/Mount_Everest"
+  },
+  {
+   "fact": "Photo credits and licences",
+   "url": "public/photos/bmw-5-facts/CREDITS.md"
+  }
  ]
 }
