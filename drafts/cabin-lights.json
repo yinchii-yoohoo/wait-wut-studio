@@ -1,0 +1,136 @@
+{
+ "id": "cabin-lights",
+ "composition": "CabinLights",
+ "voice": "af_heart",
+ "speed": 1.05,
+ "gap": 0.3,
+ "music": {
+  "seed": 83,
+  "drop": {
+   "beat": "sting"
+  },
+  "volume": 0.35,
+  "style": "soft"
+ },
+ "sfx": {
+  "hits": [
+   {
+    "beat": "dim"
+   },
+   {
+    "beat": "sting"
+   },
+   {
+    "beat": "sting",
+    "offset": 0.9
+   },
+   {
+    "beat": "eyes"
+   },
+   {
+    "beat": "path"
+   },
+   {
+    "beat": "shade"
+   },
+   {
+    "beat": "outro"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Why do planes turn the lights down to land?",
+   "captions": false
+  },
+  {
+   "id": "night",
+   "say": "Picture a night flight, coming in to land.",
+   "pos": "top",
+   "emph": [
+    "night"
+   ]
+  },
+  {
+   "id": "dim",
+   "say": "Suddenly, the cabin lights go dim.",
+   "pos": "top",
+   "emph": [
+    "dim."
+   ]
+  },
+  {
+   "id": "tease",
+   "say": "And no, it's not so you can take a nap.",
+   "pos": "top",
+   "emph": [
+    "nap."
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "Wait... what?!",
+   "pre": 0.2,
+   "gap": 0.5,
+   "captions": false,
+   "pitchAfterPause": 2,
+   "tailGain": 1
+  },
+  {
+   "id": "eyes",
+   "say": "It's for your eyes. They need time to get used to the dark.",
+   "pos": "top",
+   "emph": [
+    "eyes.",
+    "dark."
+   ]
+  },
+  {
+   "id": "path",
+   "say": "So if everyone ever had to get out fast, in the dark or in smoke, you'd already see the glowing path to the exit.",
+   "pos": "top",
+   "emph": [
+    "glowing",
+    "exit."
+   ]
+  },
+  {
+   "id": "shade",
+   "say": "Same reason they ask you to open your window shade. Everyone can spot trouble outside, and the crew can pick the safe side.",
+   "pos": "top",
+   "emph": [
+    "window",
+    "safe"
+   ]
+  },
+  {
+   "id": "outro",
+   "say": "Will you notice it on your next flight?",
+   "captions": false
+  }
+ ],
+ "sources": [
+  {
+   "fact": "Cabin lights are dimmed for night take-off and landing so passengers' eyes are already adjusted if an evacuation is needed (pilot Chris Cooke)",
+   "url": "https://time.com/4602400/airplane-lights-dim-takeoff"
+  },
+  {
+   "fact": "Pre-adjusting your eyes so you're not suddenly blinded while dashing for the doors in darkness or smoke (pilot Patrick Smith); dim cabin makes the lit exit signs easier to see; exit-path floor lighting is often photoluminescent",
+   "url": "https://www.afar.com/magazine/why-airplanes-dim-cabin-lights-for-takeoff-and-landing"
+  },
+  {
+   "fact": "Open shades let crew and passengers spot hazards such as an engine fire and let crew see whether an exit is safe to use",
+   "url": "https://www.euronews.com/travel/2023/12/26/why-do-you-have-to-open-your-window-blind-for-takeoff-airline-safety-rules-explained"
+  },
+  {
+   "fact": "Window blinds open for take-off and landing so crew can see outside (Schiphol)",
+   "url": "https://www.schiphol.nl/en/blog/window-blinds-open-for-take-off-and-landing"
+  },
+  {
+   "fact": "Floor proximity emergency escape path marking required on transport-category aircraft (14 CFR 25.812(e))",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25/subpart-D/subject-group-ECFR3a1a5a5e2b5b9b0/section-25.812"
+  }
+ ],
+ "wording": "Say it's what crews do for safety; do NOT call cabin dimming an FAA/EASA rule. Calm tone, no crash imagery."
+}

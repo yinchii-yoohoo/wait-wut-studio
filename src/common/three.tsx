@@ -135,7 +135,7 @@ const EnvLight: React.FC<{ intensity?: number }> = ({ intensity = 0.4 }) => {
   return null;
 };
 
-export const SceneCanvas: React.FC<{ pose: (t: number) => Pose; children: React.ReactNode; size?: [number, number]; shadows?: boolean }> = ({ pose, children, size, shadows }) => {
+export const SceneCanvas: React.FC<{ pose: (t: number) => Pose; children: React.ReactNode; size?: [number, number]; shadows?: boolean; env?: number }> = ({ pose, children, size, shadows, env }) => {
   const cfg = useVideoConfig();
   const [width, height] = size ?? [cfg.width, cfg.height];
   return (
@@ -148,7 +148,7 @@ export const SceneCanvas: React.FC<{ pose: (t: number) => Pose; children: React.
       camera={{ fov: 40, position: [0, 0, 10], near: 0.05, far: 200 }}
     >
       <CameraRig pose={pose} />
-      <EnvLight />
+      <EnvLight intensity={env} />
       {children}
     </ThreeCanvas>
   );

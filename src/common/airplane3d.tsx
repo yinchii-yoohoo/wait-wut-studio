@@ -8,6 +8,7 @@ import { useLoader } from "@react-three/fiber";
 import { staticFile } from "remotion";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { glowTexture } from "./env";
 import parts from "../../public/models/airplane-parts.json";
 import meta from "../../public/models/airplane-meta.json";
 
@@ -63,7 +64,9 @@ export const BlenderAirplane: React.FC<{
   controls?: AirplaneControls;
   glow?: number; // hero window glow (orange)
   fanSpin?: number; // radians, spins fans and the LP spool
-}> = ({ layers = {}, controls = {}, glow = 0, fanSpin = 0 }) => {
+  /** night look: warm cabin windows, landing lights, nav lights and a blinking beacon (0..1 each) */
+  night?: { windows?: number; landing?: number; nav?: number; beacon?: number };
+}> = ({ layers = {}, controls = {}, glow = 0, fanSpin = 0, night }) => {
   const gltf = useLoader(GLTFLoader, staticFile("models/airplane.glb"));
   const rig = useMemo(() => {
     const scene = gltf.scene.clone(true);
@@ -98,7 +101,36 @@ export const BlenderAirplane: React.FC<{
       for (let p: THREE.Object3D | null = o; p && layer === "Other"; p = p.parent) layer = layerOf(p.name.replace(/\.\d+$/, "").replace(/_\d+$/, (m) => (p === o ? "" : m)));
       meshes.push({ o, layer });
     });
-    return { scene, meshes, hinges, spinners, hero: hero as THREE.Mesh | null };
+    // night lights: emissive parts plus a soft glow sprite on each lamp (hidden unless `night` is set)
+    const gtex = glowTexture();
+    const lamps: Record<string, { m: THREE.Mesh; s?: THREE.Sprite; c: string }> = {};
+    const LAMP: Record<string, [string, number]> = {
+      LandingLight_L: ["#FFFFFF", 6], LandingLight_R: ["#FFFFFF", 6], NLG_TaxiLight: ["#FFFFFF", 3.5],
+      NavLight_L: ["#FF3B3B", 1.4], NavLight_R: ["#3BFF7A", 1.4], TailNavLight: ["#FFFFFF", 1.0],
+      Beacon_Top: ["#FF2A2A", 1.6], Beacon_Bottom: ["#FF2A2A", 1.6], Windows: ["#FFD9A0", 0],
+    };
+    scene.updateMatrixWorld(true);
+    scene.traverse((o) => {
+      const m = o as THREE.Mesh;
+      const name = o.name.replace(/\.\d+$/, "");
+      const key = Object.keys(LAMP).find((k) => name === k || name.startsWith(k + "_"));
+      if (!m.isMesh || !key || lamps[name]) return;
+      const [c, size] = LAMP[key];
+      let s: THREE.Sprite | undefined;
+      if (size > 0) {
+        m.geometry.computeBoundingBox();
+        const ctr = m.geometry.boundingBox!.getCenter(new THREE.Vector3());
+        s = new THREE.Sprite(new THREE.SpriteMaterial({ map: gtex, color: c, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+        s.position.copy(ctr);
+        const ws = new THREE.Vector3();
+        m.getWorldScale(ws);
+        s.scale.setScalar(size / Math.max(ws.x, 1e-6));
+        s.visible = false;
+        m.add(s);
+      }
+      lamps[name] = { m, s, c };
+    });
+    return { scene, meshes, hinges, spinners, hero: hero as THREE.Mesh | null, lamps };
   }, [gltf]);
 
   // visibility per layer (default: everything on)
@@ -139,6 +171,22 @@ export const BlenderAirplane: React.FC<{
     mat.emissive = new THREE.Color("#FF4F28");
     mat.emissiveIntensity = glow;
     mat.color = new THREE.Color(glow > 0.01 ? "#FF4F28" : "#1C2A4A");
+  }
+  for (const [name, l] of Object.entries(rig.lamps)) {
+    const mat = l.m.material as THREE.MeshStandardMaterial;
+    let k = 0;
+    if (night) {
+      if (name.startsWith("Windows")) k = night.windows ?? 0;
+      else if (name.startsWith("Landing") || name.startsWith("NLG")) k = night.landing ?? 0;
+      else if (name.startsWith("Beacon")) k = night.beacon ?? 0;
+      else k = night.nav ?? 0;
+    }
+    mat.emissive = new THREE.Color(l.c);
+    mat.emissiveIntensity = name.startsWith("Windows") ? 1.6 * k : 3 * k;
+    if (l.s) {
+      l.s.visible = k > 0.01;
+      (l.s.material as THREE.SpriteMaterial).opacity = Math.min(1, k);
+    }
   }
   return <primitive object={rig.scene} scale={1 / M_PER_UNIT} />;
 };

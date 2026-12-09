@@ -13,7 +13,7 @@ const rand = (i: number) => {
   return x - Math.floor(x);
 };
 
-const glowTexture = () => {
+export const glowTexture = () => {
   const c = document.createElement("canvas");
   c.width = c.height = 256;
   const ctx = c.getContext("2d")!;

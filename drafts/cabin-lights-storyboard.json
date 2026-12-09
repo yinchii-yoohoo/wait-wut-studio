@@ -1,0 +1,17 @@
+{
+ "composition": "CabinLights",
+ "title": "Why cabin lights dim for landing · storyboard v1",
+ "tiles": [
+  {"frame": 45, "beat": "1 · Hook (0-3 s)", "see": "Dusk approach over city lights: our airliner, gear and flaps down, landing lights on.", "line": "Why do planes turn the lights down to land?"},
+  {"frame": 168, "beat": "2 · Real world", "see": "The camera swings in and zooms into one cabin window.", "line": "Picture a night flight, coming in to land."},
+  {"frame": 258, "beat": "3 · Bright cabin", "see": "Inside, seat height: warm, bright cabin lights (label), EXIT sign at the front.", "line": "Suddenly, the cabin lights..."},
+  {"frame": 318, "beat": "3 · ...go dim", "see": "The lights fade to a soft blue night glow; floor path lights and the EXIT sign stay on.", "line": "...go dim."},
+  {"frame": 390, "beat": "4 · Not a nap", "see": "Down onto a neck pillow on the seat; 'nap time?' gets crossed out.", "line": "And no, it's not so you can take a nap."},
+  {"frame": 585, "beat": "5 · Wait… Wut?! -> the eye (2D)", "see": "After the sting: a big eye; the switch flips to dark and the pupil opens slowly as the ring fills, 'takes time'.", "line": "It's for your eyes. They need time to get used to the dark."},
+  {"frame": 720, "beat": "6 · Back in the cabin", "see": "Low along the dim aisle: the floor path lights glow in a soft chase towards the front, a light haze comes in on 'smoke'.", "line": "So if everyone ever had to get out fast, in the dark or in smoke,"},
+  {"frame": 888, "beat": "6 · The exit", "see": "The camera rises to the EXIT sign at the end of the glowing path (labels).", "line": "you'd already see the glowing path to the exit."},
+  {"frame": 1008, "beat": "7 · Window shade", "see": "Close on a window: the shade slides up and you see the wing and the engine at dusk.", "line": "Same reason they ask you to open your window shade. Everyone can spot trouble outside,"},
+  {"frame": 1176, "beat": "7 · Hologram: safe side", "see": "Top-view hologram of the plane: a soft orange glow by one engine; doors on that side get an X, the other side lights green with arrows, 'safe side'.", "line": "and the crew can pick the safe side."},
+  {"frame": 1245, "beat": "Outro", "see": "Back outside: the plane touches down on a lit runway at dusk, then the orange end card + 4 s follow hold.", "line": "Will you notice it on your next flight?"}
+ ]
+}
