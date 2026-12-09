@@ -34,3 +34,17 @@ Production: storyboards go out in posting order, 2–3 days ahead of each date. 
 hatchback cover most of it; props (1868 street, power switch, 1910s biplane, bubble car, handheld,
 tractor, 1992 brick phone) are built in code. Concorde is the one new hero model, in Blender (owner's
 Mac) or in code, built the week of 14 Dec.
+
+
+## Pipeline: picked 9 Dec, not started (owner, 10 Dec: "put it in the pipeline, but we won't create yet")
+No post dates yet; slot them after #16 using the rotation rules above. Facts and safe wording: `research/2026-12-09-scan.md`.
+
+| Scan # | Video | Kind | Notes |
+|---|---|---|---|
+| 1 | Why plane windows have round corners | Aviation | say "sharp-cornered openings", not "square windows" |
+| 3 | Plane wings bend 25 feet | Aviation | ground test (787, 2010) |
+| 5 | The first digital camera took 23 s per photo | Tech | credit card: Steve Sasson |
+| 8 | The hairs on new tyres | Cars | hatchback + tyre mould hologram |
+| 10 | Airbags beat your blink | Cars | no crash shown; under 1/20 s |
+| 13 | 5 facts about the Boeing 747 | Aviation · 5 facts | needs a 747 hero model |
+| 14 | 5 facts about Toyota | Cars · 5 facts | no Toyota badges on our car; free-licence photos |

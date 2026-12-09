@@ -1,7 +1,7 @@
 # Wait Wut?! studio
 
 Pipeline for the Wait Wut?! short-form channel (FB, IG, TikTok, YouTube Shorts).
-Owner: Yinchii. Content: evergreen + news about aviation, tech, gadgets, cars,
+Owner: Yinchii. Content: evergreen + news about aviation, trains, tech, gadgets, cars, AI,
 told like a friend sharing a story with a friend (never an expert lecturing).
 
 ## How a video gets made

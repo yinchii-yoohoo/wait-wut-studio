@@ -51,6 +51,21 @@ What Yinchii picked and skipped from each shortlist. Scans read this to lean tow
 | 2026-12-07 | 28 | 5 facts: Concorde | picked |
 | 2026-12-07 | 29 | 5 facts: Porsche | picked |
 | 2026-12-07 | 30 | 5 facts: LEGO | picked |
+| 2026-12-09 | 1 | Round plane windows | picked |
+| 2026-12-09 | 2 | Toilet unlocks outside | skipped |
+| 2026-12-09 | 3 | Wings bend 25 ft | picked |
+| 2026-12-09 | 4 | Nitrogen plane tyres | skipped |
+| 2026-12-09 | 5 | First digital camera | picked |
+| 2026-12-09 | 6 | First hard drive | skipped |
+| 2026-12-09 | 7 | Secret key in fob | skipped |
+| 2026-12-09 | 8 | Hairs on new tyres | picked |
+| 2026-12-09 | 9 | First rear-view mirror | skipped |
+| 2026-12-09 | 10 | Airbag vs blink | picked |
+| 2026-12-09 | 11 | Mouse is a camera | skipped |
+| 2026-12-09 | 12 | Phone shoots early | skipped |
+| 2026-12-09 | 13 | 5 facts: Boeing 747 | picked |
+| 2026-12-09 | 14 | 5 facts: Toyota | picked |
+| 2026-12-09 | 15 | 5 facts: Apple | skipped |
 
 Pattern so far: picks = hidden detail on an everyday thing (window hole, fuel arrow, ashtray) and
 "the first X was surprising" tech/toy firsts (wooden mouse, moth bug, 1958 brick). Skips = toy-origin
@@ -62,3 +77,12 @@ and inventor-biography stories, plus small "what's that thing" items without a s
 7 Dec update: he picked 14 of 30, incl. 5 of 6 "5 facts" (BMW, Game Boy, Concorde, Porsche, LEGO; skipped A320),
 all aviation safety/cabin ones except the armrest, and car hidden details (windscreen dots) and car firsts
 (seatbelt, traffic lights). Skipped: word origins (Bluetooth, robot, Wi-Fi), most internet/computer trivia.
+
+
+9 Dec update: picked 7 of 15 (2 aviation, 2 cars, 1 tech first, 5 facts 747 + Toyota); skipped Apple, AI, gadget,
+the hidden-key and toilet-lock ones. No reasons given.
+
+**Owner rule (10 Dec): don't over-lean on picks.** He picks aviation most because those ideas make the most sense,
+not because he wants an aviation-only channel. Use this log to judge the *kind* of fact inside each category
+(hidden detail, surprising first), never to shift the category mix. Every scan keeps a fixed spread across
+aviation, cars, trains, tech, gadgets and AI. Trains joined the channel topics on 10 Dec.
