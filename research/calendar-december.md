@@ -7,7 +7,7 @@ How the order was set:
 - **Dates first:** traffic lights on **Wed 9 Dec** (first one switched on 9 Dec 1868); first text
   "Merry Christmas" in **Christmas week**.
 - **Rotate topics:** never two of the same kind back to back (aviation / cars / tech / toys & gadgets).
-- **"5 facts" series on a rhythm:** roughly every 2–3 days, BMW first.
+- **"5 facts" series: one a week (owner, 11 Dec)**, on Fridays, so each one's performance can be read before the next. BMW first (11 Dec), then the Game Boy (18 Dec).
 - **Spread the calm aviation safety ones** (cabin lights, lightning, oxygen masks) so it doesn't feel scary.
 - **LEGO company 12 days after the 1958 brick video;** Concorde late, so its new model has time.
 
@@ -19,16 +19,18 @@ How the order was set:
 | 4 | Thu 10 Dec | The power symbol is binary (#6) | Tech | v3 rendered 9 Dec (36 s); post Thu 10 Dec |
 | 5 | Fri 11 Dec | 5 facts about BMW (#13) | Cars · 5 facts | v3.1 rendered 11 Dec in the new format (47 s, loops; packages/bmw-5-facts-v3.md) |
 | 6 | Sat 12 Dec | Why cabin lights dim for landing (#1) | Aviation | v2 rendered 11 Dec in the new format (23 s, loops); post Sat 12 Dec (packages/cabin-lights-v2.md) |
-| 7 | Sun 13 Dec | 5 facts about the Game Boy (#15) | Gadgets · 5 facts | to make |
-| 8 | Mon 14 Dec | The black dots on your windscreen (#9) | Cars | to make |
-| 9 | Tue 15 Dec | Planes get hit by lightning (#16) | Aviation | to make |
-| 10 | Wed 16 Dec | 5 facts about Porsche (#29) | Cars · 5 facts | to make |
+| 7 | Sun 13 Dec | The black dots on your windscreen (#9) | Cars | pulled up from 14 Dec (owner, 11 Dec); storyboard next |
+| 8 | Mon 14 Dec | Planes get hit by lightning (#16) | Aviation | pulled up from 15 Dec |
+| 9 | Tue 15 Dec | The first digital camera took 23 s per photo (9 Dec scan #5) | Tech | pulled in from the pipeline; owner to confirm |
+| 10 | Wed 16 Dec | Volvo gave the seatbelt away (#10) | Cars | pulled up from 20 Dec |
 | 11 | Thu 17 Dec | Oxygen masks last minutes (#3) | Aviation | to make |
-| 12 | Fri 18 Dec | 5 facts about LEGO (#30) | Toys · 5 facts | to make |
-| 13 | Sat 19 Dec | Why pilots eat different meals (#17) | Aviation | to make |
-| 14 | Sun 20 Dec | Volvo gave the seatbelt away (#10) | Cars | to make |
-| 15 | Mon 21 Dec | 5 facts about Concorde (#28) | Aviation · 5 facts | needs a Concorde model |
+| 12 | Fri 18 Dec | 5 facts about the Game Boy (#15) | Gadgets · 5 facts | moved from 13 Dec (one 5-facts a week) |
+| 13 | Sat 19 Dec | The hairs on new tyres (9 Dec scan #8) | Cars | pulled in from the pipeline; owner to confirm |
+| 14 | Sun 20 Dec | Why pilots eat different meals (#17) | Aviation | to make |
+| 15 | Mon 21 Dec | Airbags beat your blink (9 Dec scan #10) | Cars | pulled in from the pipeline; owner to confirm |
 | 16 | Tue 22 Dec | The first text said "Merry Christmas" (#4) | Tech | to make, Christmas week |
+
+Later 5-facts, one per Friday: Porsche (#29) 25 Dec, LEGO (#30) 1 Jan, Concorde (#28, needs a Concorde model) after that.
 
 Retention rules (from 12 Dec 2026): every clip still to make follows `docs/GUIDEBOOK.md` sections 1, 8
 and 14–17 (no fixed length, hook on frame 1, silent sting stamp, spoken call to action and loop, no end card). Drafted
