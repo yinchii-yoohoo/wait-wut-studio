@@ -159,8 +159,7 @@ Colours: navy `#0E1530`, orange `#FF4F28` (text on cream: `#D63A14`), cream `#F4
 ## 8. Ending: spoken call to action, no silent card
 
 - **No end card and no silent hold.** Don't end a new job on a line with id `outro` (that turns on
-  the orange `Outro` card and the 4.0 s `END_HOLD`). The voiced comment question is gone too; the
-  comment question lives in the post package captions (section 12).
+  the orange `Outro` card and the 4.0 s `END_HOLD`). The voiced comment question is gone too.
 - Straight after the payoff sentence, in the same breath with no pause and no new card, the last line
   (id `cta`) says: **"Now you know. Follow for one of these every day."** Use "follow" only, so one
   voiceover works on every platform.
@@ -217,29 +216,24 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
    project doc `claude/video-pipeline.md`, and add the clip's line to `docs/performance-log.md`
    (section 18).
 
-## 12. Post package (`packages/<id>.md`, English only)
+## 12. Post package (`packages/<id>.md`, English only, short)
 
-- **Facebook / Instagram Reels:**
-  - the first line is the hook (the contradiction question plus 1 emoji)
-  - 2–3 short sentences with the payoff
-  - end with the comment question
-  - 3–5 topic hashtags at the end
-- **TikTok:**
-  - the same contradiction question in under 100 characters, plus the comment question
-  - 3–5 topic hashtags (for example #aviation #planes #didyouknow)
-  - suggested on-screen cover text
-- **YouTube Shorts:**
-  - Title: the contradiction as a question, keyword up front, under 60 characters, ending in `#shorts`
-  - Description, every time: 2–3 plain sentences that repeat the question, hint at the answer and use
-    the search words, then the two sources. (None of the first 7 Shorts had one.)
-- **Posting setup:**
-  - which frame to use as the cover (time in seconds, usually the hook frame with the question on screen)
-  - first-hour actions (pin a comment, reply to early comments)
-  - suggested posting time
-  - keywords for the caption
-- **Sources:** copied from the job.
+The owner only posts a hook, so the package is short (owner, 11 Dec: the old long packages went
+mostly unused). No long captions, numbered fact lists, accuracy notes or source lists in the post.
+
+- **One hook sentence** for every post: the contradiction as a question, under 60 characters, in the
+  style of the current titles (for example "Why Planes Dim the Cabin Lights to Land 🌙").
+- **YouTube Shorts:** title = the hook sentence plus `#shorts`. Description, every time = the same one
+  sentence. (None of the first 7 Shorts had a description.)
+- **TikTok and Instagram/Facebook Reels:** caption = the same one sentence plus 3–5 topic hashtags
+  (for example #aviation #planes #didyouknow).
+- **Cover frame:** the time in seconds of the frame to use as the cover (usually the hook frame with
+  the question on screen).
+- **Sources** stay in the job's `sources` list in the repo, not in the post.
+- Exception: a "5 facts" clip with CC BY or CC BY-SA photos still adds a short photo credit line to
+  the description, because those licences require it (`public/photos/<id>/CREDITS.md`).
 - Evidence: [YouTube] custom thumbnails matter little for Shorts and hashtags can help but are hard to
-  generalize. The description is cheap search context; this is our recommendation.
+  generalize. A one-line description is cheap search context; this is our recommendation.
 
 ## 13. Checklist before sending a storyboard
 
