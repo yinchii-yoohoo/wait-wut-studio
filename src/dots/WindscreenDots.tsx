@@ -19,16 +19,23 @@ const XF = 0.32;
 const PAINT = "#ECE6DB";
 const ORANGE_TEXT = "#D63A14";
 
-type B = Record<"hook" | "hint" | "sting" | "band" | "uv" | "oven" | "edge" | "payoff" | "cta" | "end", number>;
-const beats = (tl: Timeline): B => ({
+type B = Record<"hook" | "hint" | "sting" | "band" | "uv" | "oven" | "faster" | "edge" | "payoff" | "smooth" | "cta" | "end", number>;
+const beats = (tl: Timeline): B => {
+  const o = beats0(tl);
+  o.smooth = word(tl, "payoff", "glass", o.payoff + 4); // the real-world cut lands on "...the glass comes out smooth"
+  return o;
+};
+const beats0 = (tl: Timeline): B => ({
   hook: beatOf(tl, "hook"),
   hint: beatOf(tl, "hint"),
   sting: beatOf(tl, "sting"),
   band: beatOf(tl, "band"),
   uv: beatOf(tl, "uv"),
   oven: beatOf(tl, "oven"),
+  faster: beatOf(tl, "faster"),
   edge: beatOf(tl, "edge"),
   payoff: beatOf(tl, "payoff"),
+  smooth: 0,
   cta: beatOf(tl, "cta"),
   end: tl.seconds,
 });
@@ -38,12 +45,13 @@ const word = (tl: Timeline, id: string, w: string, fallback: number) => {
   return hit ? hit.start : fallback;
 };
 
-type World = "open" | "kiln" | "section" | "heat" | "drive" | "back";
+type World = "open" | "kiln" | "section" | "oven" | "heat" | "drive" | "back";
 const cuts = (b: B) => ({
   toKiln: b.hint + 0.25,
   toSection: b.sting + 0.15, // the stamp sits over the cut
-  toHeat: b.oven - 0.1,
-  toDrive: b.payoff + Math.min(2.4, (b.cta - b.payoff) * 0.5),
+  toOven: b.oven - 0.1,
+  toHeat: b.faster - 0.1,
+  toDrive: Math.min(b.smooth - 0.1, b.cta - 1.2), // real world for "the glass comes out smooth"
   toBack: b.cta - 0.1,
 });
 const segments = (b: B): { w: World; a: number }[] => {
@@ -52,6 +60,7 @@ const segments = (b: B): { w: World; a: number }[] => {
     { w: "open", a: -1 },
     { w: "kiln", a: c.toKiln },
     { w: "section", a: c.toSection },
+    { w: "oven", a: c.toOven },
     { w: "heat", a: c.toHeat },
     { w: "drive", a: c.toDrive },
     { w: "back", a: c.toBack },
@@ -182,7 +191,7 @@ const HoloGrid: React.FC<{ id: string }> = ({ id }) => (
 );
 
 // ---------------- 2D: the hint, a glass sheet glowing in an oven ----------------
-const Kiln2D: React.FC<{ t: number; from: number }> = ({ t, from }) => {
+const Kiln2D: React.FC<{ t: number; from: number; label?: string; softAt?: number }> = ({ t, from, label = "glass oven · about 600 °C", softAt }) => {
   const k = prog(t, from - 0.2, from + 0.5, Easing.out(Easing.cubic));
   const glow = prog(t, from, from + 1.2);
   const sag = prog(t, from + 0.2, from + 1.8, Easing.inOut(Easing.sin));
@@ -213,7 +222,8 @@ const Kiln2D: React.FC<{ t: number; from: number }> = ({ t, from }) => {
           <path d={glass(1040)} stroke="#0D0D12" strokeWidth={26} fill="none" strokeDasharray="90 400 90 0" />
         </g>
       </svg>
-      <Pill x={540} y={1440} text="glass oven · about 600 °C" color={C.orange} o={prog(t, from + 0.5, from + 0.9)} />
+      <Pill x={540} y={1440} text={label} color={C.orange} o={prog(t, from + 0.5, from + 0.9) * (softAt ? 1 - prog(t, softAt - 0.2, softAt) : 1)} />
+      {softAt ? <Pill x={540} y={1440} text="soft enough to bend" color={C.orange} o={prog(t, softAt, softAt + 0.3)} /> : null}
     </AbsoluteFill>
   );
 };
@@ -309,121 +319,141 @@ const Section2D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) =>
   );
 };
 
-// ---------------- 2D: the oven heat, the wavy line, and the dots ----------------
-// Front view of a patch of glass at the edge: black band at the top, a grid behind the glass (your view).
+// ---------------- 2D: the heat, the wavy line, and the dots ----------------
+// Top: front view of a patch of glass at its edge (black band at the top, a grid behind the glass = your view).
+// Bottom: a heat graph across that edge (left = black band, right = clear glass): first a sudden cliff,
+// then, with the dots, a gentle slope. Thermometers come first (black climbs faster than clear).
 const Heat2D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) => {
-  const hIn = prog(t, b.oven - 0.2, b.oven + 0.4, Easing.out(Easing.cubic));
-  const fasterW = word(tl, "oven", "faster", b.oven + 2.6);
-  const heat = prog(t, b.oven + 0.6, fasterW + 0.8); // the band heats
-  const thermo = prog(t, fasterW - 0.4, fasterW + 1.2);
-  const wavyW = word(tl, "edge", "wavy", b.edge + 1.6);
-  const sharp = prog(t, b.edge - 0.1, b.edge + 0.6); // focus on the hard edge
-  const wobble = prog(t, wavyW - 0.4, wavyW + 0.4) * (1 - prog(t, b.payoff + 0.8, b.payoff + 1.8));
-  const dotsW = word(tl, "payoff", "dots", b.payoff + 0.4);
-  const dots = prog(t, dotsW - 0.1, dotsW + 1.2, Easing.inOut(Easing.cubic));
-  const smooth = word(tl, "payoff", "smooth", b.payoff + 3.0);
-  const ok = prog(t, Math.min(smooth - 0.3, b.payoff + 1.6), Math.min(smooth, b.payoff + 2.0), Easing.out(Easing.back(1.6)));
-  // panel
-  const P = { x: 140, y: 470, w: 800, h: 700, band: 230 };
+  const hIn = prog(t, b.faster - 0.2, b.faster + 0.4, Easing.out(Easing.cubic));
+  const fasterW = word(tl, "faster", "faster", b.faster + 1.6);
+  const heat = prog(t, b.faster + 0.2, fasterW + 0.6); // the band glows hot
+  const thermo = prog(t, b.faster + 0.3, fasterW + 0.9);
+  const hardW = word(tl, "edge", "hard", b.edge + 1.2);
+  const wavyW = word(tl, "edge", "bends", b.edge + 2.4) + 0.5; // the grid starts to wobble on "bends"
+  const graph = prog(t, b.edge - 0.1, b.edge + 0.4); // thermometers -> heat graph
+  const cliff = prog(t, hardW - 0.3, hardW + 0.3); // highlight the sudden jump
+  const wobble = prog(t, wavyW - 0.6, wavyW + 0.3) * (1 - prog(t, b.payoff + 1.0, b.payoff + 2.2));
+  const dotsW = word(tl, "payoff", "dots", b.payoff + 0.3);
+  const dots = prog(t, dotsW - 0.1, dotsW + 1.4, Easing.inOut(Easing.cubic));
+  const gentlyW = word(tl, "payoff", "gently", b.payoff + 3.0);
+  const ramp = prog(t, gentlyW - 0.8, gentlyW + 0.2, Easing.inOut(Easing.cubic)); // the cliff melts into a slope
+  const ok = prog(t, gentlyW + 0.15, gentlyW + 0.55, Easing.out(Easing.back(1.6)));
+  const P = { x: 140, y: 470, w: 800, h: 540, band: 170 };
   const edgeY = P.y + P.band;
   const dotRows = 9, pitch = 26;
-  // grid lines behind the glass bend near the hot edge; the bend spreads out and fades once the dots are in
   const bend = (y: number) => {
     const d = (y - edgeY) / (40 + 160 * dots);
-    return 26 * wobble * Math.exp(-d * d);
+    return 36 * wobble * Math.exp(-d * d);
   };
   const vLines = new Array(13).fill(0).map((_, i) => P.x + 30 + i * 65);
-  const hLines = new Array(7).fill(0).map((_, i) => edgeY + 40 + i * 64);
+  const hLines = new Array(6).fill(0).map((_, i) => edgeY + 40 + i * 64);
+  // heat graph
+  const G = { x: 190, y: 1070, w: 700, h: 210 };
+  const heatAt = (u: number) => {
+    const step = u < 0.42 ? 1 : 0.15; // sudden cliff at the hard edge
+    const slope = u < 0.28 ? 1 : u > 0.72 ? 0.15 : 1 - (0.85 * (u - 0.28)) / 0.44; // gentle fade with the dots
+    return step + (slope - step) * ramp;
+  };
+  let curve = "";
+  for (let i = 0; i <= 80; i++) {
+    const u = i / 80;
+    curve += `${i ? " L" : "M"} ${G.x + u * G.w} ${G.y + G.h - 20 - heatAt(u) * (G.h - 50)}`;
+  }
   return (
     <AbsoluteFill style={{ backgroundColor: HOLO.bg }}>
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         <HoloGrid id="hgrid" />
         <defs>
+          <radialGradient id="ovenGlow" cx="50%" cy="38%" r="55%">
+            <stop offset="0%" stopColor="#FF7A3D" stopOpacity={0.5} />
+            <stop offset="100%" stopColor="#FF4F28" stopOpacity={0} />
+          </radialGradient>
           <clipPath id="panel">
             <rect x={P.x} y={P.y} width={P.w} height={P.h} rx={34} />
           </clipPath>
           <linearGradient id="heatSharp" x1="0" y1="0" x2="0" y2="1">
             <stop offset={0} stopColor="#FF3B1F" />
             <stop offset={P.band / P.h} stopColor="#FF6A2B" />
-            <stop offset={(P.band + 8) / P.h} stopColor="#FFD08A" stopOpacity={0.35} />
-            <stop offset={1} stopColor="#FFD08A" stopOpacity={0.15} />
+            <stop offset={(P.band + 6) / P.h} stopColor="#FFD08A" stopOpacity={0.3} />
+            <stop offset={1} stopColor="#FFD08A" stopOpacity={0.12} />
           </linearGradient>
           <linearGradient id="heatSmooth" x1="0" y1="0" x2="0" y2="1">
             <stop offset={0} stopColor="#FF3B1F" />
-            <stop offset={(P.band - 20) / P.h} stopColor="#FF6A2B" />
-            <stop offset={(P.band + dotRows * pitch + 60) / P.h} stopColor="#FFD08A" stopOpacity={0.3} />
-            <stop offset={1} stopColor="#FFD08A" stopOpacity={0.15} />
+            <stop offset={(P.band - 10) / P.h} stopColor="#FF6A2B" />
+            <stop offset={(P.band + dotRows * pitch + 40) / P.h} stopColor="#FFD08A" stopOpacity={0.3} />
+            <stop offset={1} stopColor="#FFD08A" stopOpacity={0.12} />
           </linearGradient>
         </defs>
         <rect width={1080} height={1920} fill="url(#hgrid)" />
-        <defs>
-          <radialGradient id="ovenGlow" cx="50%" cy="42%" r="55%">
-            <stop offset="0%" stopColor="#FF7A3D" stopOpacity={0.55} />
-            <stop offset="100%" stopColor="#FF4F28" stopOpacity={0} />
-          </radialGradient>
-        </defs>
-        <rect width={1080} height={1920} fill="url(#ovenGlow)" opacity={heat * (1 - 0.6 * sharp) * (0.85 + 0.15 * Math.sin(t * 9))} />
-        <g opacity={hIn} transform={`translate(540,1000) scale(${(0.92 + 0.08 * hIn) * (1 + 0.05 * sharp)}) translate(-540,-1000)`}>
+        <rect width={1080} height={1920} fill="url(#ovenGlow)" opacity={heat * (1 - 0.7 * dots) * (0.85 + 0.15 * Math.sin(t * 9))} />
+        <g opacity={hIn} transform={`translate(540,800) scale(${0.92 + 0.08 * hIn}) translate(-540,-800)`}>
           <g clipPath="url(#panel)">
             <rect x={P.x} y={P.y} width={P.w} height={P.h} fill="#EAF6FF" />
-            {/* the view behind the glass */}
             {vLines.map((x, i) => {
               let d = `M ${x} ${edgeY}`;
               for (let y = edgeY; y <= P.y + P.h; y += 10) d += ` L ${x + bend(y) * (i % 2 ? 1 : -1)} ${y}`;
               return <path key={i} d={d} stroke={C.midnight} strokeWidth={5} fill="none" opacity={0.75} />;
             })}
             {hLines.map((y, i) => {
-              let d = `M ${P.x} ${y + bend(y) * 0.6}`;
+              let d = `M ${P.x} ${y}`;
               for (let x = P.x; x <= P.x + P.w; x += 12) d += ` L ${x} ${y + bend(y) * 0.6 * Math.sin(x / 40)}`;
               return <path key={i} d={d} stroke={C.midnight} strokeWidth={5} fill="none" opacity={0.75} />;
             })}
-            {/* black band */}
             <rect x={P.x} y={P.y} width={P.w} height={P.band} fill="#0A0A0F" />
-            {/* halftone dots fading the band out */}
             {dots > 0
               ? new Array(dotRows).fill(0).map((_, r) =>
                   new Array(Math.ceil(P.w / pitch) + 1).fill(0).map((__, cIdx) => {
-                    const rad = (pitch * 0.6) * (1 - (r + 0.5) / dotRows) * Math.min(1, dots * 1.6 - r * 0.07);
+                    const rad = pitch * 0.6 * (1 - (r + 0.5) / dotRows) * Math.min(1, dots * 1.6 - r * 0.07);
                     if (rad <= 0.4) return null;
                     return <circle key={`${r}-${cIdx}`} cx={P.x + cIdx * pitch + (r % 2 ? pitch / 2 : 0)} cy={edgeY + pitch * 0.5 + r * pitch} r={rad} fill="#0A0A0F" />;
                   }),
                 )
               : null}
-            {/* heat overlay */}
             <rect x={P.x} y={P.y} width={P.w} height={P.h} fill="url(#heatSharp)" opacity={0.75 * heat * (1 - dots)} style={{ mixBlendMode: "screen" }} />
             <rect x={P.x} y={P.y} width={P.w} height={P.h} fill="url(#heatSmooth)" opacity={0.75 * heat * dots} style={{ mixBlendMode: "screen" }} />
           </g>
           <rect x={P.x} y={P.y} width={P.w} height={P.h} rx={34} fill="none" stroke={HOLO.line} strokeWidth={6} />
-          {/* the hard edge marker */}
-          <line x1={P.x - 20} y1={edgeY} x2={P.x + P.w + 20} y2={edgeY} stroke={C.orange} strokeWidth={6} strokeDasharray="20 14" opacity={sharp * (1 - dots)} />
+          <line x1={P.x - 20} y1={edgeY} x2={P.x + P.w + 20} y2={edgeY} stroke={C.orange} strokeWidth={6} strokeDasharray="20 14" opacity={cliff * (1 - dots)} />
         </g>
         {/* thermometers: black vs clear */}
         {[
-          { x: 340, label: "black", v: 0.25 + 0.7 * thermo, c: "#FF3B1F" },
-          { x: 740, label: "clear", v: 0.25 + 0.28 * thermo, c: "#FFB25C" },
+          { x: 380, v: 0.2 + 0.72 * thermo, c: "#FF3B1F" },
+          { x: 700, v: 0.2 + 0.25 * thermo, c: "#FFB25C" },
         ].map((m, i) => {
-          const o = thermo * (1 - sharp);
+          const o = thermo * (1 - graph);
           if (o <= 0) return null;
           return (
             <g key={i} opacity={o}>
-              <rect x={m.x - 20} y={1215} width={40} height={180} rx={20} fill="#1C2D52" stroke={HOLO.line} strokeWidth={4} />
-              <circle cx={m.x} cy={1410} r={36} fill={m.c} stroke={HOLO.line} strokeWidth={4} />
-              <rect x={m.x - 10} y={1215 + 180 * (1 - m.v)} width={20} height={180 * m.v + 18} rx={10} fill={m.c} />
+              <rect x={m.x - 20} y={1070} width={40} height={180} rx={20} fill="#1C2D52" stroke={HOLO.line} strokeWidth={4} />
+              <circle cx={m.x} cy={1265} r={36} fill={m.c} stroke={HOLO.line} strokeWidth={4} />
+              <rect x={m.x - 10} y={1070 + 180 * (1 - m.v)} width={20} height={180 * m.v + 18} rx={10} fill={m.c} />
             </g>
           );
         })}
+        {/* heat graph across the edge */}
+        {graph > 0 ? (
+          <g opacity={graph}>
+            <line x1={G.x} y1={G.y} x2={G.x} y2={G.y + G.h} stroke={HOLO.line} strokeWidth={4} />
+            <line x1={G.x} y1={G.y + G.h} x2={G.x + G.w} y2={G.y + G.h} stroke={HOLO.line} strokeWidth={4} />
+            <path d={curve} stroke={ramp > 0.5 ? "#7BE3A2" : "#FF6A2B"} strokeWidth={10} fill="none" strokeLinejoin="round" strokeLinecap="round" />
+            {cliff * (1 - ramp) > 0 ? <circle cx={G.x + 0.42 * G.w} cy={G.y + G.h / 2} r={54} fill="none" stroke={C.orange} strokeWidth={6} opacity={cliff * (1 - ramp)} /> : null}
+          </g>
+        ) : null}
         {ok > 0 ? (
-          <g transform={`translate(860,1150) scale(${ok})`}>
+          <g transform={`translate(880,980) scale(${ok})`}>
             <circle r={58} fill="#2FB36B" stroke="#fff" strokeWidth={8} />
             <path d="M -24 2 L -6 20 L 26 -16" stroke="#fff" strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
           </g>
         ) : null}
       </svg>
-      <Tag x={395} y={1300} text="black" color="#FF8A6A" o={thermo * (1 - sharp)} />
-      <Tag x={795} y={1300} text="clear" color="#FFD08A" o={thermo * (1 - sharp)} />
-      <Pill x={540} y={1250} text="in the oven" color="#3B2F45" o={hIn * (1 - thermo)} />
-      <Pill x={540} y={1300} text="hot edge → wavy line" color={ORANGE_TEXT} o={sharp * (1 - dots)} />
-      <Pill x={540} y={1300} text="dots spread the heat out" color={C.orange} o={dots} />
+      <Tag x={420} y={1150} text="black" color="#FF8A6A" o={thermo * (1 - graph)} />
+      <Tag x={740} y={1150} text="clear" color="#FFD08A" o={thermo * (1 - graph)} />
+      <Tag x={110} y={1060} text="heat" color={HOLO.line} o={graph} />
+      <Tag x={190} y={1320} text="black" color="#FF8A6A" o={graph} />
+      <Tag x={800} y={1320} text="clear" color="#FFD08A" o={graph} />
+      <Pill x={540} y={1420} text="black heats faster" color={C.orange} o={thermo * (1 - graph)} />
+      <Pill x={540} y={1420} text="sudden jump → wavy glass" color={ORANGE_TEXT} o={cliff * Math.max(0, 1 - ramp * 2)} />
+      <Pill x={540} y={1420} text="gentle fade → smooth glass" color="#2FB36B" o={Math.max(0, ramp * 2 - 1)} />
     </AbsoluteFill>
   );
 };
@@ -452,6 +482,7 @@ const Scene: React.FC<{ b: B; tl: Timeline }> = ({ b, tl }) => {
   );
   const render = (w: World) => {
     if (w === "kiln") return <Kiln2D t={t} from={c.toKiln} />;
+    if (w === "oven") return <Kiln2D t={t} from={c.toOven} label="the bending oven" softAt={word(tl, "oven", "soft", b.oven + 2.2)} />;
     if (w === "section") return <Section2D t={t} b={b} tl={tl} />;
     if (w === "heat") return <Heat2D t={t} b={b} tl={tl} />;
     return real(w);
@@ -491,7 +522,7 @@ export const WindscreenDots: React.FC<ExplainerProps> = (props) => {
   }, [b]);
   const main = (t: number) => {
     const w = worldAt(t, b);
-    return w === "kiln" || w === "section" || w === "heat" ? P.open(0) : P[w](t);
+    return w === "kiln" || w === "section" || w === "oven" || w === "heat" ? P.open(0) : P[w](t);
   };
   const labels: PinnedLabel[] = [
     { from: 1.2, to: c.toKiln - 0.15, text: "windscreen dots", at: () => CORNER.clone(), accent: true },

@@ -24,6 +24,9 @@
     "beat": "outside"
    },
    {
+    "beat": "path"
+   },
+   {
     "beat": "exit"
    },
    {
@@ -72,11 +75,22 @@
    ]
   },
   {
-   "id": "exit",
-   "say": "Then it jumps off the tail and carries on.",
+   "id": "path",
+   "say": "The plane is just one stop on the bolt's path, from one cloud to another cloud or the ground.",
    "pos": "top",
    "emph": [
-    "tail"
+    "one",
+    "stop"
+   ]
+  },
+  {
+   "id": "exit",
+   "say": "So it leaves from another tip, like the tail or a wingtip, because sharp tips are where lightning jumps on and off most easily.",
+   "pos": "top",
+   "emph": [
+    "tail",
+    "sharp",
+    "tips"
    ]
   },
   {
@@ -124,6 +138,10 @@
   {
    "fact": "Commercial planes are struck about one or two times a year on average (US National Weather Service)",
    "url": "https://www.weather.gov/safety/lightning-planes"
+  },
+  {
+   "fact": "The airplane is in the electric circuit between cloud regions of opposite polarity; highest probability of attachment at extremities such as wing tip, nose or rudder (Boeing AERO 'Lightning strikes: protection, inspection and repair')",
+   "url": "https://skybrary.aero/sites/default/files/bookshelf/3354.pdf"
   }
  ],
  "wording": "Calm, no crash imagery or crash history. 'About once a year' is an average per aircraft. Composite jets use metal mesh in the skin; our model is an aluminium A320, so 'metal skin' is fine."

@@ -61,6 +61,10 @@ No fixed length: the content sets it (retention rules from 12 Dec 2026, guideboo
 - Safe area (owner, 5 Dec, after testing on the apps): no text above y 340 or below y 1480,
   nothing right of x 960 (TikTok buttons). `SAFE` in `src/common/Captions.tsx` drives the hook
   title, captions and labels; keep new text inside it.
+- Follow button (owner rule, 11 Dec): every video ends with the follow overlay (`src/common/FollowOverlay.tsx`,
+  shown by `Explainer` on the `cta` line): our real W?! logo as the avatar (`public/brand/avatar.png`),
+  @WaitWut, red "+ Follow" pill; big, centred (y about 1250), pops up 0.5 s before the line, tapped on
+  "follow" (at least 1.2 s after it appears), slow readable change to "✓ Following". Guidebook section 8.
 - Ending (from 12 Dec 2026): no end card and no silent hold. Straight after the payoff, with no pause,
   the last line (id `cta`) says "Now you know. Follow for one of these every day.", then the video cuts
   back to frame 1 so it loops (guidebook section 8). Never end a new job on an `outro` line: that id

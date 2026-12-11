@@ -1,17 +1,19 @@
 {
  "composition": "Lightning",
- "title": "Planes hit by lightning · Mon 14 Dec (about 24 s)",
+ "title": "Lightning v2 · where it leaves, and why (34 s)",
  "tiles": [
-  {"frame": 0, "beat": "Frame 1 (0 s)", "see": "Daytime storm, rain, our airliner flying; a bolt is already striking the nose with a flash. 2-line hook from frame 1.", "line": "Lightning just hit this plane. So why is everyone fine?"},
-  {"frame": 60, "beat": "2 s · Hook", "see": "The bolt is gone; a blue glow starts creeping from the nose over the top of the plane.", "line": "(hook continues)"},
-  {"frame": 115, "beat": "3.2 s · First hint", "see": "Camera follows the glow back along the top of the plane towards the tail ('along the skin').", "line": "Watch where it goes."},
-  {"frame": 140, "beat": "4.4 s · Silent stamp", "see": "'Wait… Wut?!' pops for 0.5 s over the cut, sound effect only.", "line": "(no voice)"},
-  {"frame": 222, "beat": "4.6 s · Explain 1 (2D)", "see": "Hologram top view: a bolt hits the nose, the current runs down both sides of the metal skin; the passengers inside turn green ('around you, not through you').", "line": "It lands on the nose and races along the metal skin."},
-  {"frame": 335, "beat": "7.8 s · Second clue (middle)", "see": "Cut through the fuselage: seats and people inside, the current circling only on the outer ring ('metal shell', 'current stays on the outside', ✓).", "line": "That skin is a shell around you, and the current stays on the outside."},
-  {"frame": 378, "beat": "11.9 s · Back in the storm", "see": "Close on the tail: a second bolt leaves from the top of the fin ('out at the tail').", "line": "Then it jumps off the tail and carries on."},
-  {"frame": 492, "beat": "14.6 s · Fact", "see": "Pull back to the whole plane flying on through the rain: '≈ 1× a year, per airliner, on average'.", "line": "An airliner gets hit about once a year."},
-  {"frame": 585, "beat": "17 s · Payoff (last fifth)", "see": "Out of the cloud into bright sunshine, the plane flying calmly on.", "line": "So inside, you'd see a flash, maybe hear a bang, and the flight just keeps going."},
-  {"frame": 680, "beat": "21.4 s · Call to action", "see": "No pause: back in the storm, the camera settles into the frame-1 view; small follow button taps to ✓ Following.", "line": "Now you know. Follow for one of these every day."},
-  {"frame": 731, "beat": "24.4 s · Last frame -> loop", "see": "Same view as frame 1, so it loops straight into the strike. No end card.", "line": "(loops to frame 1)"}
+  {"frame": 0, "beat": "Frame 1 (0 s)", "see": "Daytime storm, rain, our airliner flying; a bolt already striking the nose. Hook on screen from frame 1.", "line": "Lightning just hit this plane. So why is everyone fine?"},
+  {"frame": 60, "beat": "2 s · Hook", "see": "A blue glow creeps from the nose over the top of the plane.", "line": "(hook continues)"},
+  {"frame": 115, "beat": "3.2 s · First hint", "see": "Camera follows the glow along the top towards the tail ('along the skin').", "line": "Watch where it goes."},
+  {"frame": 215, "beat": "4.6 s · Explain 1", "see": "NEW to-scale hologram (A320: 37.6 m long, 35.8 m span, 4 m wide body): bolt hits the nose, current runs down both sides of the skin, the 6-across passengers turn green.", "line": "It lands on the nose and races along the metal skin."},
+  {"frame": 335, "beat": "7.8 s · Second clue (middle)", "see": "Cut through the body: current circling only on the outer shell; people inside ✓.", "line": "That skin is a shell around you, and the current stays on the outside."},
+  {"frame": 400, "beat": "11.9 s · NEW: the bolt's path", "see": "Side view, to scale: storm cloud above, the bolt comes down into the nose ('in'), runs along the top of the plane... ('the plane: just one stop on the way').", "line": "The plane is just one stop on the bolt's path..."},
+  {"frame": 495, "beat": "14.5 s", "see": "...and leaves from the tip of the tail ('out'), down to a second cloud below.", "line": "...from one cloud to another cloud or the ground."},
+  {"frame": 582, "beat": "17.2 s · Back in the storm", "see": "Close on the real tail: a bolt leaves from the top of the fin ('out at the tail').", "line": "So it leaves from another tip, like the tail or a wingtip,"},
+  {"frame": 660, "beat": "20.2 s · NEW: why the tips", "see": "Top view again: nose, wingtips, tailplane tips and tail glow and spark ('sharp tips: easiest way on and off').", "line": "because sharp tips are where lightning jumps on and off most easily."},
+  {"frame": 770, "beat": "23.8 s · Fact", "see": "The whole plane flying on through the rain: '≈ 1× a year, per airliner, on average'.", "line": "An airliner gets hit about once a year."},
+  {"frame": 845, "beat": "26.2 s · Payoff (last fifth)", "see": "Out of the cloud into bright sunshine, flying calmly on.", "line": "So inside, you'd see a flash, maybe hear a bang, and the flight just keeps going."},
+  {"frame": 930, "beat": "30.6 s · Call to action", "see": "Back in the storm, settling into the frame-1 view. NEW follow button: bigger, centred, W?! logo, taps on 'follow'.", "line": "Now you know. Follow for one of these every day."},
+  {"frame": 1007, "beat": "33.6 s · Last frame -> loop", "see": "Same view as frame 1, so it loops into the strike.", "line": "(loops to frame 1)"}
  ]
 }

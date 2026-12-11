@@ -20,14 +20,23 @@ const BOLT = "#F3EEFF";
 const BOLT_GLOW = "#B9A8FF";
 const CURRENT = "#9FE8FF";
 
-type B = Record<"hook" | "hint" | "sting" | "skin" | "outside" | "exit" | "fact" | "payoff" | "cta" | "end", number>;
-const beats = (tl: Timeline): B => ({
+type B = Record<"hook" | "hint" | "sting" | "skin" | "outside" | "path" | "exit" | "tailW" | "because" | "fact" | "payoff" | "cta" | "end", number>;
+const beats = (tl: Timeline): B => {
+  const o = beats0(tl);
+  o.tailW = word(tl, "exit", "tail", o.exit + 1.2);
+  o.because = word(tl, "exit", "because", o.exit + 3.0);
+  return o;
+};
+const beats0 = (tl: Timeline): B => ({
   hook: beatOf(tl, "hook"),
   hint: beatOf(tl, "hint"),
   sting: beatOf(tl, "sting"),
   skin: beatOf(tl, "skin"),
   outside: beatOf(tl, "outside"),
+  path: beatOf(tl, "path"),
   exit: beatOf(tl, "exit"),
+  tailW: 0,
+  because: 0,
   fact: beatOf(tl, "fact"),
   payoff: beatOf(tl, "payoff"),
   cta: beatOf(tl, "cta"),
@@ -39,11 +48,14 @@ const word = (tl: Timeline, id: string, w: string, fallback: number) => {
   return hit ? hit.start : fallback;
 };
 
-type World = "storm" | "side" | "ring" | "tail" | "sun" | "back";
+type World = "storm" | "side" | "ring" | "path" | "tail" | "tips" | "wide" | "sun" | "back";
 const cuts = (b: B) => ({
   toSide: b.sting + 0.15, // the stamp sits over the cut
   toRing: b.outside - 0.1,
+  toPath: b.path - 0.1,
   toTail: b.exit - 0.1,
+  toTips: b.because - 0.15,
+  toWide: b.fact - 0.1,
   toSun: b.payoff - 0.1,
   toBack: b.cta - 0.1,
 });
@@ -53,7 +65,10 @@ const segments = (b: B): { w: World; a: number }[] => {
     { w: "storm", a: -1 },
     { w: "side", a: c.toSide },
     { w: "ring", a: c.toRing },
+    { w: "path", a: c.toPath },
     { w: "tail", a: c.toTail },
+    { w: "tips", a: c.toTips },
+    { w: "wide", a: c.toWide },
     { w: "sun", a: c.toSun },
     { w: "back", a: c.toBack },
   ];
@@ -85,9 +100,12 @@ const poseFor = (w: World, b: B) => {
     ]);
   else if (w === "tail")
     keys = movesToKeys({ pos: V(-14, 4.2, 9), target: V(-6, 2.0, 0), fov: 40 }, [
-      { from: c.toTail - XF, to: b.fact, pos: V(-13, 3.6, 10.5), target: V(-5.5, 1.6, 0) },
-      // the fact: pull out to the whole plane flying on through the rain
-      { from: b.fact - 0.2, to: c.toSun + XF, pos: V(15, 3.5, 17), target: V(0, 0.7, 0), ease: Easing.inOut(Easing.cubic) },
+      { from: c.toTail - XF, to: c.toTips + XF, pos: V(-13, 3.6, 10.5), target: V(-5.5, 1.6, 0) },
+    ]);
+  else if (w === "wide")
+    // the fact: the whole plane flying on through the rain
+    keys = movesToKeys({ pos: V(16, 3.8, 16), target: V(0, 0.7, 0), fov: 40 }, [
+      { from: c.toWide - XF, to: c.toSun + XF, pos: V(14, 3.2, 17.5), target: V(0.5, 0.8, 0) },
     ]);
   else if (w === "sun")
     keys = movesToKeys({ pos: V(19, 1.4, 12), target: V(3, 0.9, 0), fov: 40 }, [
@@ -234,7 +252,7 @@ const Storm: React.FC<{ t: number; frame: number; b: B; tl: Timeline; mode: "ope
   // strike 1 on frame 1 at the nose; the current runs to the tail through the hint; strike 2 leaves from the tail
   const hit1 = mode === "open" ? 1 - prog(t, 0.55, 0.95) : 0;
   const head = mode === "open" ? prog(t, 0.35, b.sting + 0.1, Easing.inOut(Easing.quad)) : 0;
-  const jumpW = word(tl, "exit", "jumps", b.exit + 0.5);
+  const jumpW = b.tailW;
   const hit2 = mode === "tail" ? prog(t, jumpW - 0.1, jumpW) * (1 - prog(t, jumpW + 0.55, jumpW + 0.95)) : 0;
   const flicker = (x: number) => x * (0.7 + 0.3 * Math.sin(frame * 2.7));
   const flash = Math.max(flicker(hit1), flicker(hit2));
@@ -306,8 +324,44 @@ const zig = (x0: number, y0: number, x1: number, y1: number, seed: number) => {
   return d;
 };
 
-// ---------------- 2D: side view, in at the nose, along the skin, out at the tail ----------------
-// Plane drawn nose UP the screen so it fits the tall frame.
+// ---------------- 2D: the airliner from above, to scale ----------------
+// A320 numbers (length 37.57 m, span 35.8 m, body 3.95 m wide), nose up the screen. K px per metre.
+const TK = 23.4, TX = 540, TY = 520;
+const tp = (sM: number, wM: number) => `${(TX + wM * TK).toFixed(1)} ${(TY + sM * TK).toFixed(1)}`; // s = metres from the nose, w = metres right
+const BODY: [number, number][] = [[0, 0], [0.6, 0.75], [1.5, 1.3], [2.8, 1.72], [4.5, 1.95], [6, 1.975], [27, 1.975], [30, 1.75], [33, 1.25], [35.5, 0.8], [37.57, 0.32]];
+const bodySide = (side: 1 | -1) => "M " + BODY.map(([sM, w]) => tp(sM, side * w)).join(" L ");
+const bodyFill = "M " + BODY.map(([sM, w]) => tp(sM, w)).join(" L ") + " L " + [...BODY].reverse().map(([sM, w]) => tp(sM, -w)).join(" L ") + " Z";
+const wing = (d: 1 | -1) => `M ${tp(13.2, d * 1.9)} L ${tp(21.2, d * 17.9)} L ${tp(22.7, d * 17.9)} L ${tp(19.8, d * 6.3)} L ${tp(19.8, d * 1.9)} Z`;
+const stab = (d: 1 | -1) => `M ${tp(31.2, d * 1.5)} L ${tp(34.6, d * 6.2)} L ${tp(35.8, d * 6.2)} L ${tp(34.4, d * 1.4)} Z`;
+const nacelle = (d: 1 | -1) => `M ${tp(11.2, d * 4.8)} L ${tp(11.2, d * 6.7)} L ${tp(15.8, d * 6.55)} L ${tp(15.8, d * 4.95)} Z`; // hangs ahead of the wing on its pylon
+const TIPS = { nose: [0, 0], tail: [37.3, 0], wingL: [21.9, -17.9], wingR: [21.9, 17.9], stabL: [35.2, -6.2], stabR: [35.2, 6.2] } as const;
+const tipXY = (k: keyof typeof TIPS) => ({ x: TX + TIPS[k][1] * TK, y: TY + TIPS[k][0] * TK });
+
+const TopPlane: React.FC<{ people?: string; skin?: string; skinWidth?: number }> = ({ people = "#C9DBF5", skin = HOLO.line, skinWidth = 5 }) => (
+  <g>
+    {[1, -1].map((d) => (
+      <g key={d}>
+        <path d={wing(d as 1 | -1)} fill={HOLO.fill} fillOpacity={0.2} stroke={HOLO.line} strokeWidth={4} strokeLinejoin="round" />
+        <path d={stab(d as 1 | -1)} fill={HOLO.fill} fillOpacity={0.2} stroke={HOLO.line} strokeWidth={4} strokeLinejoin="round" />
+        <path d={nacelle(d as 1 | -1)} fill="#1C3D6E" stroke={HOLO.line} strokeWidth={3} />
+      </g>
+    ))}
+    <path d={bodyFill} fill={HOLO.fill} fillOpacity={0.25} />
+    {/* fin seen from above */}
+    <path d={`M ${tp(29.5, -0.12)} L ${tp(37.0, -0.12)} L ${tp(37.0, 0.12)} L ${tp(29.5, 0.12)} Z`} fill={HOLO.line} opacity={0.6} />
+    {/* passengers, six across */}
+    {new Array(27).fill(0).map((_, r) =>
+      [-1.55, -1.05, -0.55, 0.55, 1.05, 1.55].map((w, k) => {
+        const [x, y] = tp(7 + r * 0.78, w).split(" ").map(Number);
+        return <circle key={`${r}-${k}`} cx={x} cy={y} r={6} fill={people} opacity={0.9} />;
+      }),
+    )}
+    <path d={bodySide(1)} fill="none" stroke={skin} strokeWidth={skinWidth} strokeLinejoin="round" />
+    <path d={bodySide(-1)} fill="none" stroke={skin} strokeWidth={skinWidth} strokeLinejoin="round" />
+  </g>
+);
+
+// in at the nose, along the skin on both sides, the people inside untouched
 const Side2D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) => {
   const sIn = prog(t, b.sting, b.sting + 0.5, Easing.out(Easing.cubic));
   const noseW = word(tl, "skin", "nose", b.skin + 0.6);
@@ -315,45 +369,115 @@ const Side2D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) => {
   const boltIn = prog(t, noseW - 0.25, noseW) * (1 - prog(t, noseW + 0.6, noseW + 1.0));
   const run = prog(t, racesW - 0.2, racesW + 1.4, Easing.inOut(Easing.quad));
   const safe = prog(t, racesW + 1.0, racesW + 1.5);
-  // fuselage outline (nose at the top): x 540, nose y 560, tail y 1400
-  const L = 400, R = 680, top = 560, bot = 1380;
-  const left = `M 540 ${top} C ${L} ${top + 40} ${L} ${top + 160} ${L} ${top + 240} L ${L} ${bot - 120} C ${L} ${bot - 40} 520 ${bot} 540 ${bot}`;
-  const right = `M 540 ${top} C ${R} ${top + 40} ${R} ${top + 160} ${R} ${top + 240} L ${R} ${bot - 120} C ${R} ${bot - 40} 560 ${bot} 540 ${bot}`;
-  const dash = 1400;
+  const len = 37.6 * TK + 60;
+  const nose = tipXY("nose");
   return (
     <AbsoluteFill style={{ backgroundColor: HOLO.bg }}>
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         <Grid id="lgrid" />
-        <g opacity={sIn} transform={`translate(540,980) scale(${0.92 + 0.08 * sIn}) translate(-540,-980)`}>
-          {/* wings and tailplane */}
-          <path d={`M ${L} 930 L 150 1110 L 150 1160 L ${L} 1060 Z M ${R} 930 L 930 1110 L 930 1160 L ${R} 1060 Z`} fill={HOLO.fill} fillOpacity={0.18} stroke={HOLO.line} strokeWidth={4} />
-          <path d={`M ${L + 40} 1300 L 300 1390 L 300 1420 L ${L + 50} 1360 Z M ${R - 40} 1300 L 780 1390 L 780 1420 L ${R - 50} 1360 Z`} fill={HOLO.fill} fillOpacity={0.18} stroke={HOLO.line} strokeWidth={4} />
-          {/* body */}
-          <path d={`${left} ${right.replace("M 540 " + top, "")}`} fill={HOLO.fill} fillOpacity={0.18} stroke="none" />
-          <path d={left} fill="none" stroke={HOLO.line} strokeWidth={6} />
-          <path d={right} fill="none" stroke={HOLO.line} strokeWidth={6} />
-          {/* people inside: rows of seats with a passenger in each */}
-          {new Array(9).fill(0).map((_, r) =>
-            [470, 510, 570, 610].map((x, k) => (
-              <g key={`${r}-${k}`}>
-                <circle cx={x} cy={760 + r * 62} r={13} fill={safe > 0.5 ? "#7BE3A2" : "#C9DBF5"} opacity={0.9} />
-              </g>
-            )),
-          )}
-          {/* the current running down both sides of the skin */}
-          {[left, right].map((d, i) => (
+        <g opacity={sIn} transform={`translate(540,960) scale(${0.94 + 0.06 * sIn}) translate(-540,-960)`}>
+          <TopPlane people={safe > 0.5 ? "#7BE3A2" : "#C9DBF5"} />
+          {[bodySide(1), bodySide(-1)].map((d, i) => (
             <g key={i}>
-              <path d={d} fill="none" stroke={CURRENT} strokeWidth={14} strokeLinecap="round" strokeDasharray={`${dash * run} ${dash}`} opacity={0.35} />
-              <path d={d} fill="none" stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" strokeDasharray={`${dash * run} ${dash}`} />
+              <path d={d} fill="none" stroke={CURRENT} strokeWidth={18} strokeLinecap="round" strokeDasharray={`${len * run} ${len * 2}`} opacity={0.35} />
+              <path d={d} fill="none" stroke="#FFFFFF" strokeWidth={7} strokeLinecap="round" strokeDasharray={`${len * run} ${len * 2}`} />
             </g>
           ))}
-          {/* bolt into the nose */}
-          {boltIn > 0 ? <path d={zig(760, 300, 540, top, 4 + Math.floor(t * 10))} stroke={BOLT} strokeWidth={10} fill="none" strokeLinejoin="round" opacity={boltIn} /> : null}
-          {boltIn > 0 ? <circle cx={540} cy={top} r={60} fill={BOLT_GLOW} opacity={0.5 * boltIn} /> : null}
+          {boltIn > 0 ? <path d={zig(800, 250, nose.x, nose.y, 4 + Math.floor(t * 10))} stroke={BOLT} strokeWidth={10} fill="none" strokeLinejoin="round" opacity={boltIn} /> : null}
+          {boltIn > 0 ? <circle cx={nose.x} cy={nose.y} r={60} fill={BOLT_GLOW} opacity={0.5 * boltIn} /> : null}
         </g>
       </svg>
-      <Tag x={860} y={760} text="metal skin" o={prog(t, racesW, racesW + 0.4)} />
-      <Pill x={540} y={1440} text="around you, not through you" color="#2FB36B" o={safe} />
+      <Tag x={720} y={640} text="metal skin" o={prog(t, racesW, racesW + 0.4)} />
+      <Pill x={540} y={1450} text="around you, not through you" color="#2FB36B" o={safe} />
+    </AbsoluteFill>
+  );
+};
+
+// ---------------- 2D: side view, the plane is one stop on the bolt's path ----------------
+const SK = 21.8, SX = 960, SY = 1000; // nose on the right
+const sp = (sM: number, hM: number) => `${(SX - sM * SK).toFixed(1)} ${(SY - hM * SK).toFixed(1)}`; // h = metres above the body centre line
+const SIDE_TOP: [number, number][] = [[0, -0.2], [0.8, 0.9], [2.0, 1.55], [3.6, 1.95], [5, 2.05], [28, 2.05], [33, 1.9], [37.57, 1.2]];
+const SIDE_BOT: [number, number][] = [[0, -0.2], [0.8, -1.1], [2.5, -1.75], [5, -2.0], [26, -2.0], [30, -1.6], [34, -0.6], [37.57, 0.75]];
+const sideOutline = "M " + SIDE_TOP.map(([a, h]) => sp(a, h)).join(" L ") + " L " + [...SIDE_BOT].reverse().map(([a, h]) => sp(a, h)).join(" L ") + " Z";
+const sideFin = `M ${sp(27.5, 2.0)} L ${sp(33.6, 7.6)} L ${sp(36.4, 7.6)} L ${sp(37.0, 1.4)} Z`;
+const FIN_TIP_2D = { x: SX - 35.6 * SK, y: SY - 7.6 * SK };
+const skinPath2D = "M " + [sp(0, -0.2), sp(0.8, 0.9), sp(2.0, 1.55), sp(3.6, 1.95), sp(5, 2.05), sp(27.5, 2.05), sp(33.6, 7.6), sp(35.6, 7.6)].join(" L ");
+const Cloud2D: React.FC<{ x: number; y: number; s: number; o: number }> = ({ x, y, s, o }) => (
+  <g transform={`translate(${x},${y}) scale(${s})`} opacity={o}>
+    {[[-120, 10, 80], [-40, -30, 100], [60, -10, 90], [140, 20, 70], [0, 30, 110]].map(([cx, cy, r], i) => (
+      <circle key={i} cx={cx} cy={cy} r={r} fill="#2A3B5E" stroke={HOLO.line} strokeWidth={4} />
+    ))}
+    <rect x={-190} y={30} width={400} height={90} fill="#2A3B5E" />
+  </g>
+);
+const Path2D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) => {
+  const pIn = prog(t, b.path - 0.2, b.path + 0.4, Easing.out(Easing.cubic));
+  const stopW = word(tl, "path", "stop", b.path + 1.2);
+  const cloudW = word(tl, "path", "cloud", b.path + 2.4);
+  const s1 = prog(t, b.path + 0.1, b.path + 0.6); // cloud -> nose
+  const run = prog(t, b.path + 0.5, stopW + 0.6, Easing.inOut(Easing.quad)); // along the skin
+  const s2 = prog(t, stopW + 0.4, stopW + 1.0); // tail -> on down
+  const bolt = (d: string, k: number) => (k > 0 ? <path d={d} stroke={BOLT} strokeWidth={9} fill="none" strokeLinejoin="round" strokeDasharray={`${2000 * k} 4000`} /> : null);
+  const nose = { x: SX + 4, y: SY + 4 };
+  return (
+    <AbsoluteFill style={{ backgroundColor: HOLO.bg }}>
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <Grid id="pgrid" />
+        <g opacity={pIn}>
+          <Cloud2D x={830} y={610} s={0.95} o={1} />
+          <Cloud2D x={300} y={1290} s={0.85} o={prog(t, cloudW - 0.2, cloudW + 0.3) * 0.9 + 0.1} />
+          <path d={sideOutline} fill={HOLO.fill} fillOpacity={0.22} stroke={HOLO.line} strokeWidth={5} strokeLinejoin="round" />
+          <path d={sideFin} fill={HOLO.fill} fillOpacity={0.22} stroke={HOLO.line} strokeWidth={5} strokeLinejoin="round" />
+          {/* wing and engine, seen side-on */}
+          <path d={`M ${sp(12.5, -1.3)} L ${sp(21.5, -0.6)} L ${sp(21.5, -0.9)} L ${sp(13, -1.7)} Z`} fill={HOLO.fill} fillOpacity={0.3} stroke={HOLO.line} strokeWidth={3} />
+          <rect x={SX - 14.4 * SK} y={SY + 1.9 * SK} width={4.4 * SK} height={2.1 * SK} rx={20} fill="#1C3D6E" stroke={HOLO.line} strokeWidth={3} />
+          {/* windows */}
+          {new Array(26).fill(0).map((_, i) => (
+            <rect key={i} x={SX - (6.5 + i * 0.8) * SK} y={SY - 0.75 * SK} width={8} height={11} rx={3} fill="#C9DBF5" opacity={0.85} />
+          ))}
+          {/* the path: cloud -> nose -> along the skin -> tail -> on down */}
+          {bolt(zig(850, 700, nose.x, nose.y, 7), s1)}
+          <path d={skinPath2D} fill="none" stroke={CURRENT} strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${1100 * run} 3000`} opacity={0.4} />
+          <path d={skinPath2D} fill="none" stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${1100 * run} 3000`} />
+          {bolt(zig(FIN_TIP_2D.x, FIN_TIP_2D.y, 320, 1240, 15), s2)}
+        </g>
+      </svg>
+      <Tag x={nose.x - 40} y={nose.y + 90} text="in" o={s1} color="#FFFFFF" />
+      <Tag x={FIN_TIP_2D.x + 70} y={FIN_TIP_2D.y - 40} text="out" o={s2} color="#FFFFFF" />
+      <Pill x={540} y={1445} text="the plane: just one stop on the way" color={C.orange} o={prog(t, stopW - 0.1, stopW + 0.3)} />
+    </AbsoluteFill>
+  );
+};
+
+// ---------------- 2D: why the tips (top view again, tips glowing) ----------------
+const Tips2D: React.FC<{ t: number; from: number }> = ({ t, from }) => {
+  const k = prog(t, from - 0.2, from + 0.4, Easing.out(Easing.cubic));
+  const pulse = 0.6 + 0.4 * Math.sin(t * 8);
+  const keys = Object.keys(TIPS) as (keyof typeof TIPS)[];
+  return (
+    <AbsoluteFill style={{ backgroundColor: HOLO.bg }}>
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <Grid id="tgrid" />
+        <g opacity={k}>
+          <TopPlane />
+          {keys.map((key, i) => {
+            const p = tipXY(key);
+            const on = prog(t, from + 0.2 + i * 0.12, from + 0.5 + i * 0.12);
+            return (
+              <g key={key} opacity={on}>
+                <circle cx={p.x} cy={p.y} r={46 * pulse} fill={CURRENT} opacity={0.35} />
+                <circle cx={p.x} cy={p.y} r={14} fill="#FFFFFF" />
+                {/* little sparks jumping off */}
+                {[0, 1, 2].map((j) => {
+                  const a = rand(i * 5 + j + Math.floor(t * 8)) * Math.PI * 2;
+                  return <line key={j} x1={p.x} y1={p.y} x2={p.x + Math.cos(a) * 60} y2={p.y + Math.sin(a) * 60} stroke="#FFFFFF" strokeWidth={4} strokeLinecap="round" opacity={0.8} />;
+                })}
+              </g>
+            );
+          })}
+        </g>
+      </svg>
+      <Pill x={540} y={1450} text="sharp tips: easiest way on and off" color={C.orange} o={prog(t, from + 0.6, from + 1.0)} />
     </AbsoluteFill>
   );
 };
@@ -429,6 +553,8 @@ const Scene: React.FC<{ b: B; tl: Timeline }> = ({ b, tl }) => {
   const render = (w: World) => {
     if (w === "side") return <Side2D t={t} b={b} tl={tl} />;
     if (w === "ring") return <Ring2D t={t} b={b} tl={tl} />;
+    if (w === "path") return <Path2D t={t} b={b} tl={tl} />;
+    if (w === "tips") return <Tips2D t={t} from={cuts(b).toTips} />;
     if (w === "sun")
       return (
         <SceneCanvas pose={poses[w]} env={0.35}>
@@ -442,7 +568,7 @@ const Scene: React.FC<{ b: B; tl: Timeline }> = ({ b, tl }) => {
     );
   };
   // screen flash on frame 1's strike and the exit strike
-  const jumpW = word(tl, "exit", "jumps", b.exit + 0.5);
+  const jumpW = b.tailW;
   const flash = Math.max(1 - prog(t, 0.05, 0.5), prog(t, jumpW - 0.1, jumpW) * (1 - prog(t, jumpW + 0.1, jumpW + 0.5)));
   let bloom = 0;
   return (
@@ -479,13 +605,13 @@ export const Lightning: React.FC<ExplainerProps> = (props) => {
   }, [b]);
   const main = (t: number) => {
     const w = worldAt(t, b);
-    return w === "side" || w === "ring" ? P.storm(0) : P[w](t);
+    return w === "side" || w === "ring" || w === "path" || w === "tips" ? P.storm(0) : P[w](t);
   };
   const onceW = word(tl, "fact", "once", b.fact + 1.2);
   const labels: PinnedLabel[] = [
     { from: 0.9, to: b.hint - 0.1, text: "lightning", at: () => V(9.5, 8, -3), accent: true },
     { from: b.hint + 0.3, to: c.toSide - 0.1, text: "along the skin", at: () => V(-3, 1.0, 0) },
-    { from: word(tl, "exit", "tail", b.exit + 1.2) - 0.1, to: b.fact - 0.3, text: "out at the tail", at: () => FIN_TIP.clone(), accent: true },
+    { from: b.tailW + 0.1, to: c.toTips - 0.1, text: "out at the tail", at: () => FIN_TIP.clone(), accent: true },
   ];
   return (
     <Explainer

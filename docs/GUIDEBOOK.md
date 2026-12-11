@@ -174,11 +174,14 @@ Colours: navy `#0E1530`, orange `#FF4F28` (text on cream: `#D63A14`), cream `#F4
 - Straight after the payoff sentence, in the same breath with no pause and no new card, the last line
   (id `cta`) says: **"Now you know. Follow for one of these every day."** Use "follow" only, so one
   voiceover works on every platform.
-- A small follow overlay shows over the `cta` line (owner, 11 Dec): `src/common/FollowOverlay.tsx`,
-  drawn automatically by `Explainer` when the job has a `cta` line. YouTube-Shorts look on every platform:
-  avatar + @WaitWut + a red "+ Follow" pill, tapped on the word "follow", turning into a grey
-  "✓ Following" pill; bottom-left inside SAFE, fades out just before the loop. Never reuse the full
-  `Outro` card for it.
+- **Rule (owner, 11 Dec): every video ends with the follow button.** `src/common/FollowOverlay.tsx`,
+  drawn automatically by `Explainer` when the job has a `cta` line, so every new job must end on `cta`.
+  YouTube-Shorts look on every platform: our real logo as the round avatar (`public/brand/avatar.png`,
+  cut from the owner's W?! logo `public/brand/logo-square.png`; never redraw it in text) + @WaitWut + a
+  red "+ Follow" pill. Big and clear, centred across the frame at y about 1250 (inside SAFE). It pops up
+  0.5 s before the `cta` line (`FOLLOW_LEAD`), gets tapped on the word "follow" but never sooner than
+  1.2 s after it appears, and the press, ripple and "✓ Following" change play slowly enough to read.
+  It fades out just before the loop. Never reuse the full `Outro` card for it.
 - After the line, cut straight back so the last frame flows into frame 1 and the Short loops. Match
   the last shot's framing to the opening shot where you can.
 - Evidence: [Our data] the steep drops in the last ~5 s of the ashtray, LEGO and traffic light curves

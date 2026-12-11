@@ -24,6 +24,9 @@
     "beat": "oven"
    },
    {
+    "beat": "edge"
+   },
+   {
     "beat": "payoff"
    },
    {
@@ -70,28 +73,38 @@
   },
   {
    "id": "oven",
-   "say": "But the glass is curved in a hot oven, and black heats up faster than clear.",
+   "say": "To curve it, the glass is baked in an oven until it goes soft.",
    "pos": "top",
    "emph": [
-    "oven,",
+    "oven",
+    "soft."
+   ]
+  },
+  {
+   "id": "faster",
+   "say": "But the black band heats up much faster than the clear glass.",
+   "pos": "top",
+   "emph": [
     "faster"
    ]
   },
   {
    "id": "edge",
-   "say": "A hard black edge would leave a wavy line in your view.",
+   "say": "Where hot meets cool at a hard edge, the glass bends unevenly and looks wavy.",
    "pos": "top",
    "emph": [
-    "wavy"
+    "hard",
+    "wavy."
    ]
   },
   {
    "id": "payoff",
-   "say": "So the dots fade the black out bit by bit, and the glass comes out smooth and clear.",
+   "say": "The dots fix that: they fade from black to clear, so the heat changes gently, and the glass comes out smooth.",
    "pos": "top",
    "emph": [
     "dots",
-    "smooth"
+    "gently,",
+    "smooth."
    ],
    "gap": 0
   },

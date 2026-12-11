@@ -15,7 +15,7 @@ import {
 import * as THREE from "three";
 import { C, FONT, fontsLoaded } from "../brand/brand";
 import { Captions, SAFE, stroke } from "./Captions";
-import { FollowOverlay } from "./FollowOverlay";
+import { FOLLOW_LEAD, FollowOverlay } from "./FollowOverlay";
 import { Outro } from "./Outro";
 import { Pose, projectToScreen } from "./three";
 import { Timeline, beatOf, prog } from "./timeline";
@@ -240,7 +240,7 @@ export const Explainer: React.FC<
       {ctaLine ? (
         <FollowOverlay
           t={t}
-          from={ctaLine.start}
+          from={ctaLine.start - FOLLOW_LEAD}
           tapAt={ctaLine.words?.find((w) => w.text.toLowerCase().startsWith("follow"))?.start ?? ctaLine.start + 1.2}
           end={timeline.seconds}
         />
