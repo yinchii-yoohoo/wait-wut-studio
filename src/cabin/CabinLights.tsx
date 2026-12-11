@@ -36,7 +36,7 @@ const word = (tl: Timeline, id: string, w: string, fallback: number) => {
 };
 
 // ---------------- worlds and cuts ----------------
-const XF = 0.32;
+export const XF = 0.32;
 type World = "ext" | "cabin" | "eye" | "aisle" | "shade" | "safe" | "ext2";
 export const cuts = (b: B, tl: Timeline) => ({
   toCabin: b.dim - 0.45,
@@ -264,20 +264,20 @@ const ext2Pose = (b: B, tl: Timeline) => {
 
 // ---------------- the cabin at night (metres) ----------------
 // looking forward (-z). Seats 3+3, rows 0.81 m. Front bulkhead with the EXIT sign, exit door on the left.
-const ROWS = new Array(9).fill(0).map((_, i) => 0.6 - i * 0.81);
-const FRONT_Z = -7.0;
-const EXIT_SIGN = V(0, 2.02, FRONT_Z + 0.03);
-const EXIT_DOOR = V(-1.72, 1.05, FRONT_Z + 0.55);
+export const ROWS = new Array(9).fill(0).map((_, i) => 0.6 - i * 0.81);
+export const FRONT_Z = -7.0;
+export const EXIT_SIGN = V(0, 2.02, FRONT_Z + 0.03);
+export const EXIT_DOOR = V(-1.72, 1.05, FRONT_Z + 0.55);
 const PILLOW = V(0.45, 0.6, ROWS[0] - 0.02);
-const SHADE_WIN = V(1.94, 1.2, ROWS[3] + 0.1);
-const seatGeoms = () => ({
+export const SHADE_WIN = V(1.94, 1.2, ROWS[3] + 0.1);
+export const seatGeoms = () => ({
   cushion: roundedBoxGeometry(0.44, 0.12, 0.46, 0.04),
   back: roundedBoxGeometry(0.44, 0.74, 0.12, 0.05),
   head: roundedBoxGeometry(0.4, 0.18, 0.02, 0.01),
   arm: roundedBoxGeometry(0.05, 0.06, 0.42, 0.02),
   pillow: new THREE.TorusGeometry(0.1, 0.045, 14, 32, Math.PI * 1.55),
 });
-const Seat: React.FC<{ g: ReturnType<typeof seatGeoms>; x: number; z: number }> = ({ g, x, z }) => (
+export const Seat: React.FC<{ g: ReturnType<typeof seatGeoms>; x: number; z: number }> = ({ g, x, z }) => (
   <group position={[x, 0, z]}>
     <mesh geometry={g.cushion} position={[0, 0.45, 0.02]}>
       <meshStandardMaterial color="#33508F" roughness={0.85} />
@@ -294,7 +294,7 @@ const Seat: React.FC<{ g: ReturnType<typeof seatGeoms>; x: number; z: number }> 
   </group>
 );
 // outside views painted into the windows: night city (cabin) and the wing at dusk (shade shot)
-const nightWindowTex = () =>
+export const nightWindowTex = () =>
   canvasTex(256, 360, (g) => {
     const sky = g.createLinearGradient(0, 40, 0, 320);
     sky.addColorStop(0, "#22336F");
@@ -307,7 +307,7 @@ const nightWindowTex = () =>
       g.fillRect(40 + rand(i + 1) * 176, 250 + rand(i + 2) * 70, 2.5, 2.5);
     }
   });
-const wingViewTex = () =>
+export const wingViewTex = () =>
   canvasTex(512, 720, (g) => {
     const sky = g.createLinearGradient(0, 0, 0, 720);
     sky.addColorStop(0, "#2A3D80");
@@ -350,7 +350,7 @@ const wingViewTex = () =>
     g.fillStyle = glow;
     g.fillRect(420, 360, 100, 100);
   });
-const exitSignTex = () =>
+export const exitSignTex = () =>
   canvasTex(512, 200, (g) => {
     g.fillStyle = "#0E2A1C";
     g.beginPath();
@@ -382,22 +382,24 @@ const exitSignTex = () =>
     g.stroke();
   });
 
-type CabinMode = "cabin" | "aisle" | "shade";
+export type CabinMode = "cabin" | "aisle" | "shade" | "door";
 // 1 = bright cabin, 0 = dimmed for landing
-const litAt = (t: number, b: B, tl: Timeline) => {
+export const litAt = (t: number, b: B, tl: Timeline) => {
   const d = word(tl, "dim", "dim", b.dim + 1.2);
   return 1 - prog(t, d - 0.3, d + 0.5, Easing.inOut(Easing.sin));
 };
-const Cabin: React.FC<{ t: number; b: B; tl: Timeline; mode: CabinMode }> = ({ t, b, tl, mode }) => {
+export const Cabin: React.FC<{ t: number; b: B; tl: Timeline; mode: CabinMode; lit?: number; pillow?: boolean; chaseFrom?: number; hazeAt?: number; shadeAt?: number }> = ({ t, b, tl, mode, lit: litIn, pillow = true, chaseFrom, hazeAt, shadeAt }) => {
   const g = useMemo(seatGeoms, []);
   const tex = useMemo(() => ({ win: nightWindowTex(), wing: wingViewTex(), exit: exitSignTex() }), []);
   const doorG = useMemo(() => roundedBoxGeometry(0.9, 1.75, 0.06, 0.06), []);
   // 1 = bright cabin, 0 = dimmed for landing
-  const lit = mode === "cabin" ? litAt(t, b, tl) : 0;
-  const path = mode === "aisle" ? 1 : mode === "shade" ? 0.6 : 0.55 * (1 - lit);
-  const chase = mode === "aisle" ? (t - b.path) * 1.6 : -10;
-  const haze = mode === "aisle" ? prog(t, word(tl, "path", "smoke", b.path + 3.0) - 0.4, word(tl, "path", "smoke", b.path + 3.0) + 0.6) : 0;
-  const shadeUp = mode === "shade" ? prog(t, b.shade + 0.6, b.shade + 1.5, Easing.inOut(Easing.cubic)) : 0;
+  const lit = litIn ?? (mode === "cabin" ? litAt(t, b, tl) : 0);
+  const path = mode === "aisle" || mode === "door" ? 1 : mode === "shade" ? 0.6 : 0.55 * (1 - lit);
+  const chase = mode === "aisle" || mode === "door" ? (t - (chaseFrom ?? b.path)) * 1.6 : -10;
+  const hz = hazeAt ?? word(tl, "path", "smoke", b.path + 3.0);
+  const haze = mode === "aisle" && hazeAt !== -1 ? prog(t, hz - 0.4, hz + 0.6) : 0;
+  const sa = shadeAt ?? b.shade + 0.6;
+  const shadeUp = mode === "shade" ? prog(t, sa, sa + 0.9, Easing.inOut(Easing.cubic)) : 0;
   const ceil = 0.12 + 1.9 * lit;
   return (
     <>
@@ -476,7 +478,7 @@ const Cabin: React.FC<{ t: number; b: B; tl: Timeline; mode: CabinMode }> = ({ t
       {/* seats, 3 + 3 */}
       {ROWS.map((z, i) => [-1.45, -0.95, -0.45, 0.45, 0.95, 1.45].map((x) => <Seat key={`${i}${x}`} g={g} x={x} z={z} />))}
       {/* a neck pillow on the seat in front (the "nap" gag) */}
-      <mesh geometry={g.pillow} position={PILLOW.toArray()} rotation={[-Math.PI / 2 + 0.35, 0, Math.PI * 0.72]}>
+      <mesh visible={pillow} geometry={g.pillow} position={PILLOW.toArray()} rotation={[-Math.PI / 2 + 0.35, 0, Math.PI * 0.72]}>
         <meshStandardMaterial color="#9C8CE0" roughness={0.95} />
       </mesh>
       {/* floor path lights along both sides of the aisle, a soft chase towards the exit */}
@@ -544,7 +546,7 @@ const cabinPose = (b: B, tl: Timeline, mode: CabinMode) => {
 };
 
 // ---------------- 2D: the eye in the dark ----------------
-const Eye2D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) => {
+export const Eye2D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) => {
   const dark = word(tl, "eyes", "need", b.eyes + 1.2) - 0.1;
   const dk = prog(t, dark - 0.2, dark + 0.3);
   const open = prog(t, dark + 0.2, dark + 2.6, Easing.inOut(Easing.sin)); // slow: that's the point
@@ -590,7 +592,7 @@ const Eye2D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) => {
 };
 
 // ---------------- 2D hologram: the crew picks the safe side ----------------
-const Safe2D: React.FC<{ t: number; from: number }> = ({ t, from }) => {
+export const Safe2D: React.FC<{ t: number; from: number }> = ({ t, from }) => {
   const sIn = prog(t, from - 0.2, from + 0.4, Easing.out(Easing.cubic));
   const hz = prog(t, from + 0.4, from + 0.9);
   const ok = prog(t, from + 1.0, from + 1.4, Easing.out(Easing.back(1.6)));
@@ -652,7 +654,7 @@ const Safe2D: React.FC<{ t: number; from: number }> = ({ t, from }) => {
 };
 
 // ---------------- compositing ----------------
-const Layer: React.FC<{ opacity: number; scale: number; blur: number; children: React.ReactNode }> = ({ opacity, scale, blur, children }) => (
+export const Layer: React.FC<{ opacity: number; scale: number; blur: number; children: React.ReactNode }> = ({ opacity, scale, blur, children }) => (
   <AbsoluteFill style={{ opacity, scale: String(scale), filter: blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : undefined }}>{children}</AbsoluteFill>
 );
 const Scene: React.FC<{ b: B; tl: Timeline }> = ({ b, tl }) => {

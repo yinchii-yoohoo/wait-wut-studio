@@ -14,7 +14,7 @@ import { Explainer, ExplainerProps, FactCard } from "../common/Explainer";
 import { V } from "../common/three";
 import { Timeline, beatOf, prog } from "../common/timeline";
 
-export type B = Record<"hook" | "f1a" | "sting" | "f1b" | "f2" | "f3" | "f4" | "f5" | "outro" | "end", number>;
+export type B = Record<"hook" | "f1a" | "sting" | "f1b" | "f2" | "f3" | "f4" | "f5" | "outro" | "end", number> & { loop: boolean };
 export const beats = (tl: Timeline): B => ({
   hook: beatOf(tl, "hook"),
   f1a: beatOf(tl, "f1a"),
@@ -24,7 +24,9 @@ export const beats = (tl: Timeline): B => ({
   f3: beatOf(tl, "f3"),
   f4: beatOf(tl, "f4"),
   f5: beatOf(tl, "f5"),
-  outro: beatOf(tl, "outro"),
+  // new format (11 Dec): the last line is `cta` and the clip loops; older jobs end on `outro`
+  outro: tl.lines.some((l) => l.id === "cta") ? beatOf(tl, "cta") : beatOf(tl, "outro"),
+  loop: tl.lines.some((l) => l.id === "cta"),
   end: tl.seconds,
 });
 const lineEnd = (tl: Timeline, id: string, fallback: number) => tl.lines.find((x) => x.id === id)?.end ?? fallback;
@@ -69,14 +71,14 @@ type PhotoShot = {
   tilt?: number; // card only, degrees
   labels?: Label[];
 };
-type InsertShot = { kind: "insert"; from: number; to: number; id: "roundel" | "advert" | "flag" | "climb" | "map" | "doorPlan" | "cylinders" };
+type InsertShot = { kind: "insert"; from: number; to: number; id: "roundel" | "advert" | "flag" | "climb" | "map" | "doorPlan" | "cylinders" | "loopRoundel" };
 type Shot = PhotoShot | InsertShot;
 
 const shots = (b: B, tl: Timeline): Shot[] => {
   const advert = word(tl, "f1b", "advert", b.f1b + 1.2) - 0.25;
   const blue = word(tl, "f1b", "blue", b.f1b + 3.0) - 0.3;
   const carried = word(tl, "f2", "carried", b.f2 + 4.0) - 0.15;
-  const small = word(tl, "f3", "small", b.f3 + 2.6) - 0.15;
+  const small = Math.min(word(tl, "f3", "small", 1e9), word(tl, "f3", "british", 1e9), b.f3 + 2.6) - 0.15;
   const licence = Math.min(word(tl, "f3", "built", b.f3 + 4.9) - 0.15, b.f4 - 0.1 - 2.4);
   const door = word(tl, "f4", "door", b.f4 + 2.6) - 0.25;
   const steer = word(tl, "f4", "steering", b.f4 + 5.2) - 0.25;
@@ -123,7 +125,10 @@ const shots = (b: B, tl: Timeline): Shot[] => {
       labels: [{ text: "BMW headquarters, Munich", x: 540, y: 1150, accent: true, delay: 0.3 }],
     },
     { kind: "insert", id: "cylinders", from: cap(b.f5 - 0.1, shaped), to: b.outro - 0.1 },
-    { kind: "photo", p: P.night, from: b.outro - 0.1, to: b.end + 1, mode: "full", focus: [0.5, 0.55], zoom: [1.0, 1.08], pan: [0, 0] },
+    b.loop
+      ? // loop: end on the plain roundel, framed like the badge on frame 1, then the clip starts again
+        { kind: "insert", id: "loopRoundel", from: b.outro - 0.1, to: b.end + 1 }
+      : { kind: "photo", p: P.night, from: b.outro - 0.1, to: b.end + 1, mode: "full", focus: [0.5, 0.55], zoom: [1.0, 1.08], pan: [0, 0] },
   ];
 };
 
@@ -582,7 +587,7 @@ const DoorPlanInsert: React.FC<{ t: number; from: number; to: number; tl: Timeli
 const CylindersInsert: React.FC<{ t: number; from: number; to: number }> = ({ t, from, to }) => {
   const { fps } = useVideoConfig();
   const sIn = pop(t, from, fps, 14);
-  const m = prog(t, from + 1.0, from + 2.0, Easing.inOut(Easing.cubic)); // 0 engine row -> 1 tower cluster
+  const m = prog(t, from + 0.55, from + 1.35, Easing.inOut(Easing.cubic)); // 0 engine row -> 1 tower cluster
   const order = [0, 0.5, 0.75, 0.25]; // firing order 1-3-4-2 as phase offsets
   const cyl = [0, 1, 2, 3].map((i) => {
     const rowX = 540 + (i - 1.5) * 170, rowY = 1100;
@@ -613,7 +618,18 @@ const CylindersInsert: React.FC<{ t: number; from: number; to: number }> = ({ t,
           </g>
         ))}
       </svg>
-      <Pill l={{ text: "an engine's 4 cylinders", x: 540, y: 680, accent: true }} o={prog(t, from + 0.2, from + 0.5) * (1 - prog(t, from + 0.9, from + 1.15))} />
+      <Pill l={{ text: "an engine's 4 cylinders", x: 540, y: 680, accent: true }} o={prog(t, from + 0.1, from + 0.3) * (1 - prog(t, from + 0.5, from + 0.7))} />
+    </AbsoluteFill>
+  );
+};
+
+// last shot of the new format: the roundel grows to the frame-1 badge size, so the loop joins
+const LoopRoundel: React.FC<{ t: number; from: number; to: number }> = ({ t, from }) => {
+  const u = prog(t, from, from + 2.2, Easing.inOut(Easing.cubic));
+  return (
+    <AbsoluteFill>
+      <Backdrop t={t} />
+      <Img src={staticFile(DIR + "bmw.svg")} style={{ position: "absolute", left: 540 - 300, top: 880 - 300, width: 600, height: 600, transform: `scale(${0.75 + 0.55 * u}) rotate(${-8 + 8 * u}deg)`, filter: "drop-shadow(0 24px 40px rgba(14,21,48,0.35))" }} />
     </AbsoluteFill>
   );
 };
@@ -640,6 +656,7 @@ const Scene: React.FC<{ b: B; tl: Timeline }> = ({ b, tl }) => {
             {s.id === "map" ? <MapInsert {...props} /> : null}
             {s.id === "doorPlan" ? <DoorPlanInsert {...props} b={b} tl={tl} /> : null}
             {s.id === "cylinders" ? <CylindersInsert {...props} /> : null}
+            {s.id === "loopRoundel" ? <LoopRoundel {...props} /> : null}
           </AbsoluteFill>
         );
       })}
@@ -652,14 +669,14 @@ const STILL_POSE = { pos: V(0, 0, 5), target: V(0, 0, 0), fov: 40 };
 export const BmwFacts: React.FC<ExplainerProps> = (props) => {
   const tl = props.timeline;
   const b = beats(tl);
-  const y1919 = word(tl, "f2", "1919", b.f2 + 3.6);
+  const y1919 = Math.max(word(tl, "f2", "1919", b.f2 + 3.6), word(tl, "f2", "carried", b.f2 + 4.0) - 0.1); // only over the climb
   const shaped = word(tl, "f5", "shaped", b.f5 + 2.1);
   return (
     <Explainer
       {...props}
       scene={<Scene b={b} tl={tl} />}
       pose={() => STILL_POSE}
-      hook={["5 things you", "didn't know about [BMW]"]}
+      hook={b.loop ? ["You see this badge every day.", "Yet few know [these] 5 facts."] : ["5 things you", "didn't know about [BMW]"]}
       question={["Which one", "surprised you most?"]}
       extras={(t) => (
         <>

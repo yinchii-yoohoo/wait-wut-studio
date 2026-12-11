@@ -1,0 +1,18 @@
+{
+ "composition": "CabinLights2",
+ "title": "Cabin lights v2 · new retention format (about 24 s)",
+ "tiles": [
+  {"frame": 0, "beat": "Frame 1 (0 s)", "see": "Inside the cabin, the lights already dimming, camera moving; 2-line contradiction hook on screen from frame 1.", "line": "Emergencies need light. So why go dark to land?"},
+  {"frame": 48, "beat": "0-2.7 s · Hook", "see": "Push down the aisle as the lights finish dimming ('cabin lights' label).", "line": "(hook continues)"},
+  {"frame": 120, "beat": "2.9 s · First hint", "see": "Quick push to a window: night sky and city lights.", "line": "It's all about your eyes."},
+  {"frame": 135, "beat": "4.4 s · Silent stamp", "see": "'Wait… Wut?!' pops for 0.5 s over the cut, sound effect only, no voice and no pause.", "line": "(no voice)"},
+  {"frame": 204, "beat": "4.6 s · Explain 1 (2D)", "see": "The eye: the switch flips to dark, the pupil opens slowly as the ring fills.", "line": "Coming from a bright cabin, your eyes need time to see in the dark."},
+  {"frame": 276, "beat": "8.6 s · Second clue (middle)", "see": "Low along the dim aisle: floor path lights glow in a soft chase.", "line": "And in the dark, the glowing path..."},
+  {"frame": 339, "beat": "10.5 s", "see": "The camera rises to the EXIT sign.", "line": "...to the exit stands out."},
+  {"frame": 396, "beat": "12.1 s · Explain 3", "see": "The window shade slides up: the wing outside ('window shade').", "line": "Same with the window shade: the crew needs to see outside..."},
+  {"frame": 486, "beat": "14.5 s · Hologram", "see": "Top view: soft orange glow by one engine; that side X, the other side green arrows, 'safe side'.", "line": "...and pick the safe side."},
+  {"frame": 558, "beat": "16.6 s · Payoff (last fifth)", "see": "Back in the real cabin at standing height: the whole glowing path to the EXIT.", "line": "So if you ever had to get out fast, your eyes would already be ready."},
+  {"frame": 654, "beat": "20.7 s · Call to action", "see": "No pause: the camera pulls back up the aisle into the frame-1 framing.", "line": "Now you know. Follow for one of these every day."},
+  {"frame": 708, "beat": "23.6 s · Last frame -> loop", "see": "Same framing as frame 1, so the cut back to the start reads as one loop. No end card.", "line": "(loops to frame 1)"}
+ ]
+}

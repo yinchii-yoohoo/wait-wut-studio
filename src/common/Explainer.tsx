@@ -61,9 +61,13 @@ const Marked: React.FC<{ text: string }> = ({ text }) => (
   </>
 );
 
-export const HookTitle: React.FC<{ t: number; until: number; lines: string[]; top?: number; size?: number }> = ({ t, until, lines, top = SAFE.top, size = 86 }) => {
+export const HookTitle: React.FC<{ t: number; until: number; lines: string[]; top?: number; size?: number }> = ({ t, until, lines, top = SAFE.top, size: sizeIn }) => {
   const { fps } = useVideoConfig();
-  const s = spring({ frame: Math.round(t * fps) - 2, fps, config: { damping: 12, stiffness: 180 } });
+  // readable on frame 1 (guidebook section 14): the pop is already most of the way in at frame 0
+  const s = spring({ frame: Math.round(t * fps) + 7, fps, config: { damping: 12, stiffness: 180 } });
+  // keep each hook line on one line: shrink long lines (about 1700 px / characters), never below 64
+  const longest = Math.max(...lines.map((l) => l.replace(/[[\]]/g, "").length));
+  const size = sizeIn ?? Math.max(64, Math.min(86, Math.floor(1700 / Math.max(longest, 1))));
   const out = 1 - prog(t, until - 0.2, until + 0.05);
   if (t > until + 0.05) return null;
   return (

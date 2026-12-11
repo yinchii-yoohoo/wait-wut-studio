@@ -15,6 +15,8 @@ import { PowerSymbol } from "./power/PowerSymbol";
 import { BmwFacts } from "./bmw/BmwFacts";
 import { CabinLights } from "./cabin/CabinLights";
 import cabinTimeline from "./cabin/default-timeline.json";
+import { CabinLights2 } from "./cabin/CabinLights2";
+import cabin2Timeline from "./cabin/default-timeline-v2.json";
 import bmwTimeline from "./bmw/default-timeline.json";
 import powerTimeline from "./power/default-timeline.json";
 import lego2Timeline from "./lego2/default-timeline.json";
@@ -71,6 +73,16 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         calculateMetadata={metadataFromTimeline}
         defaultProps={{ timeline: lego2Timeline as Timeline, music: null, musicVolume: 0.3, sfx: null, voice: null } satisfies ExplainerProps}
+      />
+      <Composition
+        id="CabinLights2"
+        component={CabinLights2}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={metadataFromTimeline}
+        defaultProps={{ timeline: cabin2Timeline as Timeline, music: null, musicVolume: 0.3, sfx: null, voice: null } satisfies ExplainerProps}
       />
       <Composition
         id="CabinLights"

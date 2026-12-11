@@ -1,0 +1,511 @@
+{
+ "seconds": 33.75,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Emergencies need light. So why go dark to land?",
+   "start": 0.2,
+   "end": 3.783,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Emergencies",
+     "start": 0.2,
+     "end": 1.117
+    },
+    {
+     "text": "need",
+     "start": 1.117,
+     "end": 1.45
+    },
+    {
+     "text": "light.",
+     "start": 1.45,
+     "end": 2.117
+    },
+    {
+     "text": "So",
+     "start": 2.117,
+     "end": 2.283
+    },
+    {
+     "text": "why",
+     "start": 2.283,
+     "end": 2.533
+    },
+    {
+     "text": "go",
+     "start": 2.533,
+     "end": 2.7
+    },
+    {
+     "text": "dark",
+     "start": 2.7,
+     "end": 3.033
+    },
+    {
+     "text": "to",
+     "start": 3.033,
+     "end": 3.2
+    },
+    {
+     "text": "land?",
+     "start": 3.2,
+     "end": 3.783
+    }
+   ]
+  },
+  {
+   "id": "hint",
+   "say": "It's all about your eyes.",
+   "start": 4.083,
+   "end": 6.185,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "eyes."
+   ],
+   "words": [
+    {
+     "text": "It's",
+     "start": 4.083,
+     "end": 4.449
+    },
+    {
+     "text": "all",
+     "start": 4.449,
+     "end": 4.723
+    },
+    {
+     "text": "about",
+     "start": 4.723,
+     "end": 5.18
+    },
+    {
+     "text": "your",
+     "start": 5.18,
+     "end": 5.545
+    },
+    {
+     "text": "eyes.",
+     "start": 5.545,
+     "end": 6.185
+    }
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "",
+   "start": 6.185,
+   "end": 6.685,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [],
+   "silent": true
+  },
+  {
+   "id": "eyes",
+   "say": "Coming from a bright cabin, your eyes need time to see in the dark.",
+   "start": 6.485,
+   "end": 11.92,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "time",
+    "dark."
+   ],
+   "words": [
+    {
+     "text": "Coming",
+     "start": 6.485,
+     "end": 7.038
+    },
+    {
+     "text": "from",
+     "start": 7.038,
+     "end": 7.406
+    },
+    {
+     "text": "a",
+     "start": 7.406,
+     "end": 7.591
+    },
+    {
+     "text": "bright",
+     "start": 7.591,
+     "end": 8.143
+    },
+    {
+     "text": "cabin,",
+     "start": 8.143,
+     "end": 8.88
+    },
+    {
+     "text": "your",
+     "start": 8.88,
+     "end": 9.249
+    },
+    {
+     "text": "eyes",
+     "start": 9.249,
+     "end": 9.617
+    },
+    {
+     "text": "need",
+     "start": 9.617,
+     "end": 9.986
+    },
+    {
+     "text": "time",
+     "start": 9.986,
+     "end": 10.354
+    },
+    {
+     "text": "to",
+     "start": 10.354,
+     "end": 10.539
+    },
+    {
+     "text": "see",
+     "start": 10.539,
+     "end": 10.815
+    },
+    {
+     "text": "in",
+     "start": 10.815,
+     "end": 10.999
+    },
+    {
+     "text": "the",
+     "start": 10.999,
+     "end": 11.276
+    },
+    {
+     "text": "dark.",
+     "start": 11.276,
+     "end": 11.92
+    }
+   ]
+  },
+  {
+   "id": "path",
+   "say": "And in the dark, the glowing path to the exit stands out.",
+   "start": 12.22,
+   "end": 16.915,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "glowing",
+    "exit"
+   ],
+   "words": [
+    {
+     "text": "And",
+     "start": 12.22,
+     "end": 12.502
+    },
+    {
+     "text": "in",
+     "start": 12.502,
+     "end": 12.69
+    },
+    {
+     "text": "the",
+     "start": 12.69,
+     "end": 12.971
+    },
+    {
+     "text": "dark,",
+     "start": 12.971,
+     "end": 13.629
+    },
+    {
+     "text": "the",
+     "start": 13.629,
+     "end": 13.91
+    },
+    {
+     "text": "glowing",
+     "start": 13.91,
+     "end": 14.568
+    },
+    {
+     "text": "path",
+     "start": 14.568,
+     "end": 14.943
+    },
+    {
+     "text": "to",
+     "start": 14.943,
+     "end": 15.131
+    },
+    {
+     "text": "the",
+     "start": 15.131,
+     "end": 15.413
+    },
+    {
+     "text": "exit",
+     "start": 15.413,
+     "end": 15.788
+    },
+    {
+     "text": "stands",
+     "start": 15.788,
+     "end": 16.351
+    },
+    {
+     "text": "out.",
+     "start": 16.351,
+     "end": 16.915
+    }
+   ]
+  },
+  {
+   "id": "shade",
+   "say": "Same with the window shade: the crew needs to see outside and pick the safe side.",
+   "start": 17.215,
+   "end": 23.391,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "shade:",
+    "safe"
+   ],
+   "words": [
+    {
+     "text": "Same",
+     "start": 17.215,
+     "end": 17.584
+    },
+    {
+     "text": "with",
+     "start": 17.584,
+     "end": 17.952
+    },
+    {
+     "text": "the",
+     "start": 17.952,
+     "end": 18.229
+    },
+    {
+     "text": "window",
+     "start": 18.229,
+     "end": 18.782
+    },
+    {
+     "text": "shade:",
+     "start": 18.782,
+     "end": 19.243
+    },
+    {
+     "text": "the",
+     "start": 19.243,
+     "end": 19.519
+    },
+    {
+     "text": "crew",
+     "start": 19.519,
+     "end": 19.888
+    },
+    {
+     "text": "needs",
+     "start": 19.888,
+     "end": 20.349
+    },
+    {
+     "text": "to",
+     "start": 20.349,
+     "end": 20.533
+    },
+    {
+     "text": "see",
+     "start": 20.533,
+     "end": 20.81
+    },
+    {
+     "text": "outside",
+     "start": 20.81,
+     "end": 21.455
+    },
+    {
+     "text": "and",
+     "start": 21.455,
+     "end": 21.732
+    },
+    {
+     "text": "pick",
+     "start": 21.732,
+     "end": 22.1
+    },
+    {
+     "text": "the",
+     "start": 22.1,
+     "end": 22.377
+    },
+    {
+     "text": "safe",
+     "start": 22.377,
+     "end": 22.745
+    },
+    {
+     "text": "side.",
+     "start": 22.745,
+     "end": 23.391
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "So if you ever had to get out fast, your eyes would already be ready.",
+   "start": 23.691,
+   "end": 29.496,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "ready."
+   ],
+   "words": [
+    {
+     "text": "So",
+     "start": 23.691,
+     "end": 23.888
+    },
+    {
+     "text": "if",
+     "start": 23.888,
+     "end": 24.084
+    },
+    {
+     "text": "you",
+     "start": 24.084,
+     "end": 24.38
+    },
+    {
+     "text": "ever",
+     "start": 24.38,
+     "end": 24.773
+    },
+    {
+     "text": "had",
+     "start": 24.773,
+     "end": 25.068
+    },
+    {
+     "text": "to",
+     "start": 25.068,
+     "end": 25.265
+    },
+    {
+     "text": "get",
+     "start": 25.265,
+     "end": 25.56
+    },
+    {
+     "text": "out",
+     "start": 25.56,
+     "end": 25.856
+    },
+    {
+     "text": "fast,",
+     "start": 25.856,
+     "end": 26.544
+    },
+    {
+     "text": "your",
+     "start": 26.544,
+     "end": 26.938
+    },
+    {
+     "text": "eyes",
+     "start": 26.938,
+     "end": 27.332
+    },
+    {
+     "text": "would",
+     "start": 27.332,
+     "end": 27.824
+    },
+    {
+     "text": "already",
+     "start": 27.824,
+     "end": 28.512
+    },
+    {
+     "text": "be",
+     "start": 28.512,
+     "end": 28.709
+    },
+    {
+     "text": "ready.",
+     "start": 28.709,
+     "end": 29.496
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "say": "Now you know. Follow for one of these every day.",
+   "start": 29.496,
+   "end": 33.45,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Now",
+     "start": 29.496,
+     "end": 29.772
+    },
+    {
+     "text": "you",
+     "start": 29.772,
+     "end": 30.048
+    },
+    {
+     "text": "know.",
+     "start": 30.048,
+     "end": 30.692
+    },
+    {
+     "text": "Follow",
+     "start": 30.692,
+     "end": 31.243
+    },
+    {
+     "text": "for",
+     "start": 31.243,
+     "end": 31.519
+    },
+    {
+     "text": "one",
+     "start": 31.519,
+     "end": 31.795
+    },
+    {
+     "text": "of",
+     "start": 31.795,
+     "end": 31.979
+    },
+    {
+     "text": "these",
+     "start": 31.979,
+     "end": 32.439
+    },
+    {
+     "text": "every",
+     "start": 32.439,
+     "end": 32.898
+    },
+    {
+     "text": "day.",
+     "start": 32.898,
+     "end": 33.45
+    }
+   ]
+  }
+ ]
+}

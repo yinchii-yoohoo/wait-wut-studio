@@ -1,0 +1,23 @@
+{
+ "composition": "BmwFacts",
+ "title": "BMW 5 facts v3 · new retention format (about 33 s)",
+ "tiles": [
+  {"frame": 0, "beat": "Frame 1 (0 s)", "see": "Badge photo already pushing in; 2-line hook on screen from frame 1 (was: '5 things you didn't know about BMW').", "line": "You see this badge every day. Yet few know these five facts."},
+  {"frame": 138, "beat": "3.7 s · Fact 1 = first hint", "see": "Plain roundel; a propeller starts spinning over it.", "line": "Number one: that badge isn't a spinning propeller."},
+  {"frame": 183, "beat": "6.0 s · Silent stamp", "see": "'Wait… Wut?!' pops for 0.5 s with the 'myth!' stamp, sound effect only; the voice runs straight on.", "line": "(no voice)"},
+  {"frame": 234, "beat": "6.2 s · Fact 1b", "see": "The 1929 advert idea, redrawn.", "line": "That idea came from an advert in 1929."},
+  {"frame": 300, "beat": "8.5 s", "see": "Bavaria's flag waves; the roundel pops in.", "line": "The blue and white are the colours of Bavaria, BMW's home."},
+  {"frame": 366, "beat": "11.5 s · Fact 2 · photo", "see": "1918 aero engine photo, slow pan.", "line": "Two: BMW started out making aeroplane engines."},
+  {"frame": 420, "beat": "13.5 s · photo card", "see": "Fokker D.VII F card (the 1919 card now waits for the climb).", "line": "In 1919,"},
+  {"frame": 480, "beat": "15.5 s · climb", "see": "Biplane climbs, counter to 9,760 m, Everest below, '1919'.", "line": "one carried a plane almost ten kilometres up, an unofficial world record."},
+  {"frame": 540, "beat": "17.3 s · Fact 3 · photo", "see": "BMW 3/15 (1929) photo.", "line": "Three: BMW's first car, in 1929,"},
+  {"frame": 588, "beat": "19 s · photo card", "see": "Austin Seven card.", "line": "was a British Austin Seven,"},
+  {"frame": 624, "beat": "20.3 s · map", "see": "Licence flies Birmingham -> Eisenach.", "line": "built under licence."},
+  {"frame": 669, "beat": "21.3 s · Fact 4 · photo card", "see": "Yellow Isetta card.", "line": "Four: the Isetta bubble car had one door,"},
+  {"frame": 720, "beat": "23 s · door plan", "see": "Top view: the whole front swings open.", "line": "the whole front,"},
+  {"frame": 777, "beat": "25 s · photo", "see": "Isetta with the door open, 'steering wheel'.", "line": "and the steering wheel swung out with it."},
+  {"frame": 822, "beat": "26.6 s · Fact 5 · photo", "see": "Headquarters photo, tilt up.", "line": "Five: BMW's headquarters in Munich"},
+  {"frame": 888, "beat": "28.5 s · cylinders", "see": "4 cylinders rise into the 4 towers (faster now), '99.5 m'.", "line": "is shaped like four engine cylinders."},
+  {"frame": 984, "beat": "30-33 s · Call to action -> loop", "see": "No pause, no end card: the roundel grows to the frame-1 badge size, then the clip starts again. The night-tower photo is dropped.", "line": "Now you know. Follow for one of these every day."}
+ ]
+}
