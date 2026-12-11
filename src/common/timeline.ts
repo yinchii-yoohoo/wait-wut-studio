@@ -11,6 +11,8 @@ export type Line = {
   captions: boolean;
   emph: string[];
   words: Word[];
+  // true for a stamp with no voice (the "Wait… Wut?!" sting on new jobs, from 11 Dec 2026)
+  silent?: boolean;
 };
 export type Timeline = { seconds: number; lines: Line[] };
 

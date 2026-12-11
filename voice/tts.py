@@ -24,7 +24,9 @@ import numpy as np
 
 SR_OUT = 44100
 LEAD = 0.2  # silence before the first line
-TAIL = 1.2  # room after the last line
+TAIL = 1.2  # room after the last line (older jobs that end on the `outro` card)
+LOOP_TAIL = 0.3  # new jobs end on a spoken `cta` line and loop to frame 1: keep only a breath (owner, 11 Dec)
+STAMP = 0.5  # default length of a silent stamp line (the "Wait... Wut?!" sting, owner 11 Dec)
 END_HOLD = 4.0  # silent end card hold, pulsing "Follow / Subscribe for more" (owner, 5 Dec: longer)
 
 
@@ -62,18 +64,31 @@ def spread_words(text, start, end):
 
 
 def layout(job, durations):
-    """Start/end for every line."""
+    """Start/end for every line.
+    A line with "silent": true (the "Wait... Wut?!" stamp) has no voice: it starts at the previous
+    line's end plus its "offset" (or at "at"), lasts "dur" seconds (default STAMP) and does not push
+    the next line back, so the narration never pauses for it."""
     out = []
     t = LEAD
+    prev_end = LEAD
     for line, dur in zip(job["lines"], durations):
+        if line.get("silent"):
+            start = line["at"] if "at" in line else prev_end + line.get("offset", 0)
+            out.append((start, start + line.get("dur", STAMP)))
+            continue
         if "at" in line:
             start = line["at"]
         else:
             start = t + line.get("pre", 0)
         end = start + dur
         out.append((start, end))
+        prev_end = end
         t = end + line.get("gap", job.get("gap", 0.3))
-    total = job.get("seconds") or round(out[-1][1] + TAIL + (END_HOLD if out and job.get("lines", [{}])[-1].get("id") == "outro" else 0), 2)
+    voiced = [o for o, l in zip(out, job["lines"]) if not l.get("silent")]
+    stamps = [e for (_, e), l in zip(out, job["lines"]) if l.get("silent")]
+    last_end = max(([voiced[-1][1]] if voiced else []) + stamps + [0])
+    tail = TAIL + END_HOLD if job.get("lines", [{}])[-1].get("id") == "outro" else LOOP_TAIL
+    total = job.get("seconds") or round(last_end + tail, 2)
     return out, total
 
 
@@ -179,7 +194,7 @@ def main():
 
     if estimate:
         audios = None
-        durations = [len(words_of(l["say"])) / 2.7 + 0.25 for l in lines]
+        durations = [0 if l.get("silent") else len(words_of(l["say"])) / 2.7 + 0.25 for l in lines]
     else:
         from kokoro_onnx import Kokoro
 
@@ -187,6 +202,9 @@ def main():
         voice, speed = job["voice"], job.get("speed", 1.0)
         audios = []
         for l in lines:
+            if l.get("silent"):
+                audios.append(np.zeros(0))
+                continue
             samples, sr = kokoro.create(l["say"], voice=voice, speed=l.get("speed", speed), lang="en-us")
             audios.append(apply_fx(resample(np.asarray(samples, dtype=np.float64), sr, SR_OUT), l))
         durations = [len(a) / SR_OUT - (0.5 if l.get("echo") else 0) for a, l in zip(audios, lines)]
@@ -212,13 +230,14 @@ def main():
         timeline["lines"].append(
             {
                 "id": l.get("id", ""),
-                "say": l["say"],
+                "say": l.get("say", ""),
                 "start": round(start, 3),
                 "end": round(end, 3),
                 "pos": l.get("pos", "top"),
-                "captions": l.get("captions", True),
+                "captions": False if l.get("silent") else l.get("captions", True),
                 "emph": l.get("emph", []),
-                "words": align(l["say"], start, end, heard),
+                "words": [] if l.get("silent") else align(l["say"], start, end, heard),
+                **({"silent": True} if l.get("silent") else {}),
             }
         )
     json.dump(timeline, open(timeline_out, "w"), indent=1)
@@ -233,6 +252,8 @@ def main():
         for v in job.get("voiceSamples", []):
             sample = []
             for l in lines:
+                if l.get("silent"):
+                    continue
                 s, sr = kokoro.create(l["say"], voice=v, speed=job.get("speed", 1.0), lang="en-us")
                 sample.append(resample(np.asarray(s, dtype=np.float64), sr, SR_OUT))
                 sample.append(np.zeros(int(0.3 * SR_OUT)))

@@ -38,6 +38,7 @@ export const SHADOW = stroke(8);
 export const duckAt = (tl: Timeline, t: number) => {
   let d = 0;
   for (const l of tl.lines) {
+    if (l.silent) continue; // a silent stamp has no voice, so the music stays up
     const a = Math.min(1, Math.max(0, (t - (l.start - 0.15)) / 0.15));
     const b = Math.min(1, Math.max(0, ((l.end + 0.2) - t) / 0.25));
     d = Math.max(d, Math.min(a, b));
@@ -91,13 +92,21 @@ export const HookTitle: React.FC<{ t: number; until: number; lines: string[]; to
   );
 };
 
-export const Sting: React.FC<{ t: number; at: number }> = ({ t, at }) => {
+/** The "Wait… Wut?!" stamp. Older jobs: 1.25 s after a voiced `sting` line, with an orange flash.
+ *  New jobs (`silent`, from 11 Dec 2026): a quick pop over the action, `dur` seconds long (about 0.5 s),
+ *  with only a faint flash so the picture keeps playing underneath. */
+export const Sting: React.FC<{ t: number; at: number; silent?: boolean; dur?: number }> = ({ t, at, silent = false, dur = 0.5 }) => {
   const { fps } = useVideoConfig();
   const local = t - at;
-  if (local < 0 || local > 1.25) return null;
-  const s = spring({ frame: Math.round(local * fps), fps, config: { damping: 10, stiffness: 200 } });
-  const out = 1 - prog(local, 1.0, 1.25);
-  const flash = Math.max(0, 0.55 - local * 2.2);
+  const len = silent ? dur : 1.25;
+  if (!Number.isFinite(at) || local < 0 || local > len) return null;
+  const s = spring({
+    frame: Math.round(local * fps),
+    fps,
+    config: silent ? { damping: 14, stiffness: 420 } : { damping: 10, stiffness: 200 },
+  });
+  const out = silent ? 1 - prog(local, len * 0.7, len) : 1 - prog(local, 1.0, 1.25);
+  const flash = silent ? Math.max(0, 0.18 - local * 1.2) : Math.max(0, 0.55 - local * 2.2);
   return (
     <>
       <AbsoluteFill style={{ backgroundColor: C.orange, opacity: flash }} />
@@ -204,7 +213,8 @@ export const Explainer: React.FC<
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const second = timeline.lines[1]?.start ?? Infinity;
+  const second = timeline.lines.find((l, i) => i > 0 && !l.silent)?.start ?? Infinity;
+  const stingLine = timeline.lines.find((l) => l.id === "sting");
   const p = pose(t);
   return (
     <AbsoluteFill>
@@ -214,7 +224,12 @@ export const Explainer: React.FC<
       ))}
       {extras ? extras(t) : null}
       <HookTitle t={t} until={second} lines={hook} />
-      <Sting t={t} at={beatOf(timeline, "sting")} />
+      <Sting
+        t={t}
+        at={beatOf(timeline, "sting")}
+        silent={stingLine?.silent}
+        dur={stingLine ? stingLine.end - stingLine.start : undefined}
+      />
       <Captions timeline={timeline} />
       <Outro t={t} start={beatOf(timeline, "outro")} end={timeline.lines.find((l) => l.id === "outro")?.end ?? timeline.seconds} question={question} />
       {music ? <Audio src={staticFile(music)} volume={(f) => musicVolume * duckAt(timeline, f / fps)} /> : null}
