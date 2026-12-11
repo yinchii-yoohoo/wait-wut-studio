@@ -13,6 +13,9 @@ const SUN = "#FF7A45";
 
 export const Outro: React.FC<{ t: number; start: number; end?: number; question: [string, string] }> = ({ t, start, end, question }) => {
   const { fps } = useVideoConfig();
+  // New jobs (from 12 Dec 2026) end on a `cta` line with no `outro`, so there is no end card.
+  // beatOf() then gives Infinity, which Remotion's interpolate() rejects, so stop here.
+  if (!Number.isFinite(start)) return null;
   const bg = prog(t, start + 1.1, start + 1.6);
   if (bg <= 0) return null;
   const sp = (at: number, damping = 12, stiffness = 170) =>
