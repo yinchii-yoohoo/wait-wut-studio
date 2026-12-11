@@ -71,23 +71,33 @@ type PhotoShot = {
   tilt?: number; // card only, degrees
   labels?: Label[];
 };
-type InsertShot = { kind: "insert"; from: number; to: number; id: "roundel" | "advert" | "flag" | "climb" | "map" | "doorPlan" | "cylinders" | "loopRoundel" };
+type InsertShot = { kind: "insert"; from: number; to: number; id: "roundel" | "advert" | "flag" | "climb" | "map" | "licence" | "doorPlan" | "cylinders" | "loopRoundel" | "badge" };
 type Shot = PhotoShot | InsertShot;
 
 const shots = (b: B, tl: Timeline): Shot[] => {
   const advert = word(tl, "f1b", "advert", b.f1b + 1.2) - 0.25;
   const blue = word(tl, "f1b", "blue", b.f1b + 3.0) - 0.3;
   const carried = word(tl, "f2", "carried", b.f2 + 4.0) - 0.15;
-  const small = Math.min(word(tl, "f3", "small", 1e9), word(tl, "f3", "british", 1e9), b.f3 + 2.6) - 0.15;
-  const licence = Math.min(word(tl, "f3", "built", b.f3 + 4.9) - 0.15, b.f4 - 0.1 - 2.4);
+  // v3 line: "...in 1929, wasn't even its own design. It was the British Austin Seven, built under licence."
+  const wasnt = word(tl, "f3", "wasnt", 1e9);
+  const small = (wasnt < 1e9 ? wasnt : Math.min(word(tl, "f3", "small", 1e9), word(tl, "f3", "british", 1e9), b.f3 + 2.6)) - 0.15;
+  const itWas = (() => {
+    const l = tl.lines.find((x) => x.id === "f3");
+    const i = l?.words?.findIndex((w, k) => k > 3 && w.text.toLowerCase().replace(/[^a-z]/g, "") === "it") ?? -1;
+    return i >= 0 && l?.words ? l.words[i].start : 1e9;
+  })();
+  const licence = (wasnt < 1e9 ? Math.min(itWas, b.f4 - 3.0) : Math.min(word(tl, "f3", "built", b.f3 + 4.9), b.f4 - 2.3)) - 0.15;
   const door = word(tl, "f4", "door", b.f4 + 2.6) - 0.25;
   const steer = word(tl, "f4", "steering", b.f4 + 5.2) - 0.25;
   const shaped = word(tl, "f5", "shaped", b.f5 + 2.1) - 0.15;
   const cap = (a: number, z: number) => Math.min(z, a + MAX_PHOTO);
   const steerFrom = Math.max(steer, b.f5 - 0.1 - MAX_PHOTO);
   return [
-    { kind: "photo", p: P.logo, from: -1, to: Math.min(b.f1a - 0.2, 2.6), mode: "full", focus: [0.52, 0.36], zoom: [1.04, 1.2], pan: [0, 30] },
-    { kind: "insert", id: "roundel", from: Math.min(b.f1a - 0.2, 2.6), to: advert },
+    b.loop
+      ? // frame 1: the badge, sharp and centred (vector roundel on metallic paint, slow push + glint)
+        { kind: "insert", id: "badge", from: -1, to: Math.min(b.f1a - 0.2, 3.2) }
+      : { kind: "photo", p: P.logo, from: -1, to: Math.min(b.f1a - 0.2, 2.6), mode: "full", focus: [0.52, 0.36], zoom: [1.04, 1.2], pan: [0, 30] },
+    { kind: "insert", id: "roundel", from: Math.min(b.f1a - 0.2, b.loop ? 3.2 : 2.6), to: advert },
     { kind: "insert", id: "advert", from: advert, to: blue },
     { kind: "insert", id: "flag", from: blue, to: b.f2 - 0.1 },
     {
@@ -109,7 +119,7 @@ const shots = (b: B, tl: Timeline): Shot[] => {
       crop: [0.18, 0.18, 0.86, 0.92],
       labels: [{ text: "Austin Seven, Britain", x: 540, y: 1215, accent: true, delay: 0.3 }],
     },
-    { kind: "insert", id: "map", from: cap(cap(b.f3 - 0.1, small), licence), to: b.f4 - 0.1 },
+    { kind: "insert", id: b.loop ? "licence" : "map", from: cap(cap(b.f3 - 0.1, small), licence), to: b.f4 - 0.1 },
     {
       kind: "photo", p: P.isetta, from: b.f4 - 0.1, to: cap(b.f4 - 0.1, door), mode: "card", focus: [0.5, 0.5], zoom: [1.0, 1.07], pan: [0, 0], tilt: -2,
       crop: [0.06, 0.06, 0.92, 0.96],
@@ -127,7 +137,7 @@ const shots = (b: B, tl: Timeline): Shot[] => {
     { kind: "insert", id: "cylinders", from: cap(b.f5 - 0.1, shaped), to: b.outro - 0.1 },
     b.loop
       ? // loop: end on the plain roundel, framed like the badge on frame 1, then the clip starts again
-        { kind: "insert", id: "loopRoundel", from: b.outro - 0.1, to: b.end + 1 }
+        { kind: "insert", id: "badge", from: b.outro - 0.1, to: b.end + 1 }
       : { kind: "photo", p: P.night, from: b.outro - 0.1, to: b.end + 1, mode: "full", focus: [0.5, 0.55], zoom: [1.0, 1.08], pan: [0, 0] },
   ];
 };
@@ -478,7 +488,99 @@ const ClimbInsert: React.FC<{ t: number; tl: Timeline; b: B; from: number; to: n
   );
 };
 
-// fact 3: the licence travels Birmingham (Austin) -> Eisenach (Dixi works, BMW's from 1928)
+// frame 1 (and the last shot, so the loop joins): the roundel as a car badge, sharp at any size.
+// Metallic paint, a chrome bezel, a light glint sweeping across, slow push-in. The real logo, plain.
+const BadgeInsert: React.FC<{ t: number; from: number; to: number; end: number }> = ({ t, from, to, end }) => {
+  const first = from < 0;
+  // frame 1 pushes in from 1.0; the last shot settles back onto exactly the frame-1 size
+  const u = first ? prog(t, 0, to, Easing.out(Easing.quad)) : 1 - prog(t, from, end, Easing.inOut(Easing.cubic));
+  const sc = 1.0 + 0.1 * u;
+  const glint = first ? prog(t, 0.3, 1.6) : prog(t, from + 0.4, from + 1.7);
+  const D = 640;
+  return (
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 900px 1100px at 45% 40%, #5E7A9E 0%, #2E4566 45%, #172742 100%)", overflow: "hidden" }}>
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: 0.35, mixBlendMode: "overlay" }}>
+        <filter id="flake">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width={1080} height={1920} filter="url(#flake)" />
+      </svg>
+      {/* soft reflection band across the paint */}
+      <div style={{ position: "absolute", left: -400, top: 300 + 60 * u, width: 1900, height: 260, background: "linear-gradient(180deg, transparent, rgba(255,255,255,0.14), transparent)", transform: "rotate(-14deg)" }} />
+      <div style={{ position: "absolute", left: 540 - D / 2, top: 900 - D / 2, width: D, height: D, transform: `scale(${sc})` }}>
+        {/* chrome bezel */}
+        <div style={{ position: "absolute", inset: -34, borderRadius: "50%", background: "conic-gradient(from 200deg, #F4F6F8, #8E98A3, #FFFFFF, #6E7884, #E9EDF1, #9AA4AE, #F4F6F8)", boxShadow: "0 30px 60px rgba(5,12,28,0.55), inset 0 0 12px rgba(0,0,0,0.35)" }} />
+        <div style={{ position: "absolute", inset: -8, borderRadius: "50%", background: "#0E1116" }} />
+        <Img src={staticFile(DIR + "bmw.svg")} style={{ position: "absolute", inset: 0, width: D, height: D }} />
+        {/* glint sweep, clipped to the badge */}
+        <div style={{ position: "absolute", inset: -34, borderRadius: "50%", overflow: "hidden", pointerEvents: "none" }}>
+          <div style={{ position: "absolute", top: -200, left: -600 + 1500 * glint, width: 160, height: D + 468, background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent)", transform: "rotate(22deg)" }} />
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// fact 3, explained in three steps: the Austin Seven was designed in Britain -> BMW paid for a licence
+// (permission to build it) -> the same design came out of BMW's factory in Germany as its first car.
+const OldCar: React.FC<{ x: number; y: number; w: number; body: string; trim: string; o: number }> = ({ x, y, w, body, trim, o }) => (
+  <svg width={w} height={w * 0.5} viewBox="0 0 400 200" style={{ position: "absolute", left: x - w / 2, top: y - w * 0.25, opacity: o }}>
+    {/* small 1920s tourer, side view, nose right */}
+    <ellipse cx={92} cy={70} rx={46} ry={15} fill="#3A3F4A" stroke="#13203F" strokeWidth={4} />
+    <path d="M 40 130 L 36 102 Q 38 76 78 74 L 150 74 L 170 40 L 205 38 L 210 74 L 300 78 Q 340 82 352 104 L 360 130 Z" fill={body} stroke="#13203F" strokeWidth={6} strokeLinejoin="round" />
+    <path d="M 176 46 L 200 44 L 203 74 L 160 76 Z" fill="#CFE6FF" stroke="#13203F" strokeWidth={4} />
+    <rect x={300} y={84} width={44} height={30} rx={6} fill={trim} stroke="#13203F" strokeWidth={4} />
+    <line x1={40} y1={118} x2={360} y2={118} stroke={trim} strokeWidth={6} />
+    {[95, 300].map((cx) => (
+      <g key={cx}>
+        <circle cx={cx} cy={140} r={36} fill="#13203F" />
+        <circle cx={cx} cy={140} r={18} fill="#D9DEE6" />
+        <circle cx={cx} cy={140} r={6} fill="#13203F" />
+      </g>
+    ))}
+  </svg>
+);
+const LicenceInsert: React.FC<{ t: number; from: number; to: number }> = ({ t, from, to }) => {
+  const { fps } = useVideoConfig();
+  const out = 1 - prog(t, to - 0.3, to);
+  const a = pop(t, from + 0.05, fps, 13);
+  const docK = prog(t, from + 0.6, from + 1.3, Easing.inOut(Easing.cubic));
+  const bIn = pop(t, from + 1.25, fps, 13);
+  const same = prog(t, from + 1.9, from + 2.2);
+  const step = (n: number, y: number, title: string, sub: string, o: number) => (
+    <div style={{ position: "absolute", left: SAFE.left, top: y, opacity: o, display: "flex", alignItems: "center", gap: 18, fontFamily: FONT }}>
+      <div style={{ width: 56, height: 56, borderRadius: 28, background: C.orange, color: "#fff", fontWeight: 700, fontSize: 34, display: "flex", alignItems: "center", justifyContent: "center" }}>{n}</div>
+      <div>
+        <div style={{ fontWeight: 700, fontSize: 54, color: C.navy, lineHeight: 1.05 }}>{title}</div>
+        <div style={{ fontWeight: 600, fontSize: 36, color: ORANGE_TEXT }}>{sub}</div>
+      </div>
+    </div>
+  );
+  return (
+    <AbsoluteFill style={{ opacity: out }}>
+      <Backdrop t={t} />
+      {/* 1: the British design */}
+      {step(1, 560, "Austin Seven", "designed in Britain, 1922", a)}
+      <OldCar x={470} y={775} w={500 * (0.8 + 0.2 * a)} body="#2E6FB7" trim="#E9EDF3" o={a} />
+      {/* 2: the licence: paid permission to build it */}
+      <div style={{ position: "absolute", left: 800, top: 760 + 230 * docK, width: 120, height: 150, background: "#FFFFFF", borderRadius: 12, boxShadow: "0 12px 26px rgba(14,21,48,0.3)", opacity: Math.min(1, docK * 3) * (1 - prog(t, from + 1.4, from + 1.7) * 0.0), transform: `rotate(${-8 + 8 * docK}deg)` }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 14, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 22, color: C.navy }}>LICENCE</div>
+        {[50, 70, 90].map((yy) => (
+          <div key={yy} style={{ position: "absolute", left: 16, right: 16, top: yy, height: 6, borderRadius: 3, background: "#B9C3D3" }} />
+        ))}
+        <div style={{ position: "absolute", right: 12, bottom: 12, width: 34, height: 34, borderRadius: 17, border: `5px solid ${C.orange}` }} />
+      </div>
+      {step(2, 900, "a licence", "= paid permission to build it", docK > 0.05 ? Math.min(1, docK * 2) : 0)}
+      {/* 3: the same design, built by BMW in Germany */}
+      {step(3, 1060, "BMW 3/15, 1929", "same design, built in Germany", bIn)}
+      <OldCar x={470} y={1305} w={500 * (0.8 + 0.2 * bIn)} body="#F2F4F7" trim="#1C69D4" o={bIn} />
+      <Pill l={{ text: "BMW's first car", x: 760, y: 1210, accent: true }} o={same} />
+    </AbsoluteFill>
+  );
+};
+
+// fact 3 (old v2 cut): the licence travels Birmingham (Austin) -> Eisenach (Dixi works, BMW's from 1928)
 const MapInsert: React.FC<{ t: number; from: number; to: number }> = ({ t, from, to }) => {
   const { fps } = useVideoConfig();
   const A = { x: 270, y: 720 }, Bp = { x: 790, y: 1040 };
@@ -654,6 +756,8 @@ const Scene: React.FC<{ b: B; tl: Timeline }> = ({ b, tl }) => {
             {s.id === "flag" ? <FlagInsert {...props} /> : null}
             {s.id === "climb" ? <ClimbInsert {...props} b={b} tl={tl} /> : null}
             {s.id === "map" ? <MapInsert {...props} /> : null}
+            {s.id === "licence" ? <LicenceInsert {...props} /> : null}
+            {s.id === "badge" ? <BadgeInsert {...props} end={b.end} /> : null}
             {s.id === "doorPlan" ? <DoorPlanInsert {...props} b={b} tl={tl} /> : null}
             {s.id === "cylinders" ? <CylindersInsert {...props} /> : null}
             {s.id === "loopRoundel" ? <LoopRoundel {...props} /> : null}

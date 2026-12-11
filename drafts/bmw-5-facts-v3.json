@@ -74,13 +74,14 @@
   },
   {
    "id": "f3",
-   "say": "Three: BMW's first car, in 1929, was a British Austin Seven, built under licence.",
+   "say": "Three: BMW's first car, in 1929, wasn't even its own design. It was the British Austin Seven, built under licence.",
    "pos": "top",
    "emph": [
     "Three:",
-    "British",
+    "design.",
     "licence."
-   ]
+   ],
+   "gap": 0.6
   },
   {
    "id": "f4",
