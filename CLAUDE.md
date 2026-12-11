@@ -22,7 +22,7 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 The guidebook locks the approved look and workflow: the real subject already moving on frame 1 with a
 2-line contradiction hook -> first hint -> "Wait… Wut?!" before 5 s -> hologram / 2D-in-code explain
 mode -> back to the real world for the payoff -> spoken call to action -> loop back to frame 1.
-25–30 s, hard cap 35 (retention rules from 12 Dec 2026, guidebook sections 1, 8 and 14–18). Never the dark `Studio` backdrop, `chainCamera`, or the first-batch files
+The story sets the length, about 45 s or less (retention rules from 12 Dec 2026, guidebook sections 1, 8 and 14–18). Never the dark `Studio` backdrop, `chainCamera`, or the first-batch files
 (`src/fuel/`, `src/mouse/`, `src/lego/`, `src/plane/`), which the owner rejected.
 
 ## Visual style: docs/STYLE.md (owner's references in docs/style/refs/)
@@ -32,7 +32,7 @@ mode -> back to the real world for the payoff -> spoken call to action -> loop b
   itself, already moving, in its everyday world (no wide establishing shot, no fade from black);
   the hook question and the object must both be clear by 2 s (guidebook section 14).
 - One idea per shot. Drip the answer: a first hint by about 3 s, a second clue at about 12 s,
-  the full answer by 25 s (guidebook section 15).
+  the full answer about 4–5 s before the end (guidebook section 15).
 - Before rendering, send the owner a storyboard: 5-6 preview stills with the
   line under each. Render only after he approves (renders take 15-20 min).
 - People who are credited (inventors etc.): documentary-style credit card with
@@ -55,7 +55,8 @@ mode -> back to the real world for the payoff -> spoken call to action -> loop b
   used to make the video look official.
 
 ## Rules
-- Format: 1080x1920, 30 fps, 9:16, 25–30 s (hard cap 35; script 60–75 spoken words). Hook title
+- Format: 1080x1920, 30 fps, 9:16. The story sets the length: aim for about 45 s or less; past about 50 s only if every second
+  earns its place. Hook title
   and voice from frame 1, a "Wait… Wut?!" beat before 5 s, the spoken call to action at the end.
 - Safe area (owner, 5 Dec, after testing on the apps): no text above y 340 or below y 1480,
   nothing right of x 960 (TikTok buttons). `SAFE` in `src/common/Captions.tsx` drives the hook

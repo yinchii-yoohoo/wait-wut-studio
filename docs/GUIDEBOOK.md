@@ -22,27 +22,33 @@ analytics; **[YouTube]** = YouTube staff or help pages; **[TikTok]** = TikTok's 
 
 ---
 
-## 1. The story (25–30 seconds, hard cap 35)
+## 1. The story (the story sets the length; aim for about 45 s or less)
 
 Tell it to a friend who knows nothing about the topic. One idea per shot.
 
-- **Length:** aim for 25–30 s; never over 35 s. Write the script to 60–75 spoken words, then check the
-  `--estimate` timeline. Over 32 s means cut lines, never speed up the voice.
+- **Length (owner, 11 Dec):** no fixed target; the story sets it. Aim to stay at or under about 45 s.
+  Past about 50 s is too long unless every second earns its place. Check the `--estimate` timeline;
+  if a clip runs long, cut lines, never speed up the voice. The voice runs at about 3 spoken words a
+  second, so 45 s is roughly 125 words (the ashtray clip, our best hold, had 111).
 - **Dropped beats:** no "1–2 everyday lines" beat and no bonus/history beat. A bonus fact stays only if
   it is one line and leads back into the hook.
-- Evidence: [Our data] the two longest clips held worst (1:01 held 53.8%, 0:49 held 44.7%); the best
-  clip held 0:29. [YouTube] says there is no ideal length, so 25–30 s is our call for this format.
+- Evidence: [Our data] the best-held clips ran 39–46 s (ashtray 0:42 held 67.5%, plane window 0:39
+  held 62.0%, LEGO 0:46 held 56.9%); only the 0:49 and 1:01 clips held badly (44.7% and 53.8%), and
+  the 0:49 one also had a weak opening. Seven clips is a small sample, so the opening, pacing and ending
+  rules matter more than the exact length. [YouTube] says there is no ideal length and the story should
+  set it.
 
-Beat map for a 28-second clip:
+Example beat map for a 40-second clip (one possible timing, not a fixed one; the order and the
+first 5 s are what matter):
 
 | Time | Beat (line id) | What the viewer sees | Rules |
 |---|---|---|---|
 | 0.0–2.0 s | `hook` | The real subject, already in motion (section 14) | 2-line contradiction hook title (section 5) from frame 1; the voice reads it from frame 1. No music intro. |
 | 2.0–4.0 s | first hint | Close-up on the part that holds the answer | A partial answer, e.g. "The answer is right here." This line ends the hook title. |
 | 4.0–5.0 s | `sting` | "Wait… Wut?!" art over the cut into explain mode | Must land before 5 s. Voice settings are fixed (section 7). |
-| 5.0–20.0 s | 3–4 explain lines | **Explain mode**: hologram blueprint or a 2D insert drawn in code | Each step reveals part of the answer; second clue at about 12 s (section 15). Orange marks the part that matters. |
-| 20.0–25.0 s | payoff | Back in the real world: one clear answer sentence with visual proof | Full answer by 25 s. Give this line `"gap": 0` so the call to action follows with no pause. |
-| 25.0–28.0 s | `cta` | Spoken call to action, then a cut back to frame 1 | "Now you know. Follow for one of these every day." No end card (section 8). |
+| 5.0–30.0 s | 3–4 explain lines | **Explain mode**: hologram blueprint or a 2D insert drawn in code | Each step reveals part of the answer; second clue at about 12 s (section 15). Orange marks the part that matters. |
+| 30.0–36.0 s | payoff | Back in the real world: one clear answer sentence with visual proof | Full answer about 4–5 s before the end. Give this line `"gap": 0` so the call to action follows with no pause. |
+| 36.0–40.0 s | `cta` | Spoken call to action, then a cut back to frame 1 | "Now you know. Follow for one of these every day." No end card (section 8). |
 
 The hook line is `captions: false` (the hook title shows it). The sting line is also `captions: false`.
 Name the last line `cta`, never `outro`: the `outro` id switches on the old orange end card
@@ -181,9 +187,9 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
 ## 11. Workflow (in this order)
 
 1. **Script:** draft job in `drafts/<id>.json` (copy `jobs/plane-window-v3.json` for the format, but
-   use the beat map in section 1 and end on a `cta` line). 60–75 spoken words.
+   use the beat map in section 1 and end on a `cta` line). Let the story set the length (section 1).
 2. **Estimate timeline:** `python voice/tts.py drafts/<id>.json - src/<dir>/default-timeline.json --estimate`.
-   Check the length: 25–30 s, cut lines if it is over 32 s.
+   Check the length: about 45 s or less; past about 50 s, cut lines unless every one earns its place.
 3. **Build the composition:** copy the structure of `src/plane2/PlaneWindow2.tsx` /
    `src/fuel2/FuelArrow2.tsx`: `beats()`, the scenes, poses, `Scene` with cross-fade `Layer`s, and
    `<Explainer>`. Register it in `src/Root.tsx` with `metadataFromTimeline`. In `beats()`, map the
@@ -235,10 +241,10 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
 
 ## 13. Checklist before sending a storyboard
 
-- [ ] Script is 60–75 spoken words; the estimated timeline is 25–30 s (never over 35 s)
+- [ ] The estimated timeline is about 45 s or less (past about 50 s only if every second earns its place)
 - [ ] Frame 1 shows the real subject already moving; no fade from black, no establishing hold, no empty sky
 - [ ] 2-line contradiction hook title and voice both start on frame 1; question and object clear by 2 s
-- [ ] First hint by about 3 s, sting before 5 s, second clue at about 12 s, full answer by 25 s
+- [ ] First hint by about 3 s, sting before 5 s, second clue at about 12 s, full answer about 4–5 s before the end
 - [ ] A shot, angle or zoom change every 2–3 s; no static shot over 3 s; no line restates the question
 - [ ] No dark studio, no boxes for hero objects, no brand logos
 - [ ] Hero object from the Blender library; props in code, light colours
@@ -269,7 +275,7 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
 - Put a soft whoosh or click on each cut. Keep captions at 4 words or fewer per page.
 - Cut any line that restates the question.
 - Drip the answer instead of saving it: a partial answer at about 3 s, a second clue at about 12 s
-  ("But here's the strange part…"), and the full answer by 25 s. Each clue should make the viewer
+  ("But here's the strange part…"), and the full answer about 4–5 s before the end. Each clue should make the viewer
   want the next one. Never hold the whole answer until the last 3 s.
 - Evidence: [Our data] retention slides steadily through the middle of every clip. [TikTok] fast
   scene changes and movement keep the story moving. [Creator advice] cut slow intros and pauses, move
