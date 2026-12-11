@@ -1,0 +1,529 @@
+{
+ "seconds": 34.67,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Lightning just hit this plane. So why is everyone fine?",
+   "start": 0.2,
+   "end": 4.154,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Lightning",
+     "start": 0.2,
+     "end": 0.912
+    },
+    {
+     "text": "just",
+     "start": 0.912,
+     "end": 1.228
+    },
+    {
+     "text": "hit",
+     "start": 1.228,
+     "end": 1.465
+    },
+    {
+     "text": "this",
+     "start": 1.465,
+     "end": 1.781
+    },
+    {
+     "text": "plane.",
+     "start": 1.781,
+     "end": 2.414
+    },
+    {
+     "text": "So",
+     "start": 2.414,
+     "end": 2.572
+    },
+    {
+     "text": "why",
+     "start": 2.572,
+     "end": 2.809
+    },
+    {
+     "text": "is",
+     "start": 2.809,
+     "end": 2.968
+    },
+    {
+     "text": "everyone",
+     "start": 2.968,
+     "end": 3.6
+    },
+    {
+     "text": "fine?",
+     "start": 3.6,
+     "end": 4.154
+    }
+   ]
+  },
+  {
+   "id": "hint",
+   "say": "Watch where it goes.",
+   "start": 4.454,
+   "end": 6.185,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "goes."
+   ],
+   "words": [
+    {
+     "text": "Watch",
+     "start": 4.454,
+     "end": 4.909
+    },
+    {
+     "text": "where",
+     "start": 4.909,
+     "end": 5.365
+    },
+    {
+     "text": "it",
+     "start": 5.365,
+     "end": 5.547
+    },
+    {
+     "text": "goes.",
+     "start": 5.547,
+     "end": 6.185
+    }
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "",
+   "start": 6.185,
+   "end": 6.685,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [],
+   "silent": true
+  },
+  {
+   "id": "skin",
+   "say": "It lands on the nose and races along the metal skin.",
+   "start": 6.485,
+   "end": 10.809,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "nose",
+    "skin."
+   ],
+   "words": [
+    {
+     "text": "It",
+     "start": 6.485,
+     "end": 6.682
+    },
+    {
+     "text": "lands",
+     "start": 6.682,
+     "end": 7.173
+    },
+    {
+     "text": "on",
+     "start": 7.173,
+     "end": 7.37
+    },
+    {
+     "text": "the",
+     "start": 7.37,
+     "end": 7.664
+    },
+    {
+     "text": "nose",
+     "start": 7.664,
+     "end": 8.058
+    },
+    {
+     "text": "and",
+     "start": 8.058,
+     "end": 8.352
+    },
+    {
+     "text": "races",
+     "start": 8.352,
+     "end": 8.844
+    },
+    {
+     "text": "along",
+     "start": 8.844,
+     "end": 9.335
+    },
+    {
+     "text": "the",
+     "start": 9.335,
+     "end": 9.63
+    },
+    {
+     "text": "metal",
+     "start": 9.63,
+     "end": 10.121
+    },
+    {
+     "text": "skin.",
+     "start": 10.121,
+     "end": 10.809
+    }
+   ]
+  },
+  {
+   "id": "outside",
+   "say": "That skin is a shell around you, and the current stays on the outside.",
+   "start": 11.109,
+   "end": 16.544,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "shell",
+    "outside."
+   ],
+   "words": [
+    {
+     "text": "That",
+     "start": 11.109,
+     "end": 11.46
+    },
+    {
+     "text": "skin",
+     "start": 11.46,
+     "end": 11.811
+    },
+    {
+     "text": "is",
+     "start": 11.811,
+     "end": 11.986
+    },
+    {
+     "text": "a",
+     "start": 11.986,
+     "end": 12.161
+    },
+    {
+     "text": "shell",
+     "start": 12.161,
+     "end": 12.6
+    },
+    {
+     "text": "around",
+     "start": 12.6,
+     "end": 13.126
+    },
+    {
+     "text": "you,",
+     "start": 13.126,
+     "end": 13.652
+    },
+    {
+     "text": "and",
+     "start": 13.652,
+     "end": 13.915
+    },
+    {
+     "text": "the",
+     "start": 13.915,
+     "end": 14.178
+    },
+    {
+     "text": "current",
+     "start": 14.178,
+     "end": 14.791
+    },
+    {
+     "text": "stays",
+     "start": 14.791,
+     "end": 15.229
+    },
+    {
+     "text": "on",
+     "start": 15.229,
+     "end": 15.405
+    },
+    {
+     "text": "the",
+     "start": 15.405,
+     "end": 15.668
+    },
+    {
+     "text": "outside.",
+     "start": 15.668,
+     "end": 16.544
+    }
+   ]
+  },
+  {
+   "id": "exit",
+   "say": "Then it jumps off the tail and carries on.",
+   "start": 16.844,
+   "end": 20.428,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "tail"
+   ],
+   "words": [
+    {
+     "text": "Then",
+     "start": 16.844,
+     "end": 17.243
+    },
+    {
+     "text": "it",
+     "start": 17.243,
+     "end": 17.442
+    },
+    {
+     "text": "jumps",
+     "start": 17.442,
+     "end": 17.939
+    },
+    {
+     "text": "off",
+     "start": 17.939,
+     "end": 18.238
+    },
+    {
+     "text": "the",
+     "start": 18.238,
+     "end": 18.537
+    },
+    {
+     "text": "tail",
+     "start": 18.537,
+     "end": 18.935
+    },
+    {
+     "text": "and",
+     "start": 18.935,
+     "end": 19.233
+    },
+    {
+     "text": "carries",
+     "start": 19.233,
+     "end": 19.93
+    },
+    {
+     "text": "on.",
+     "start": 19.93,
+     "end": 20.428
+    }
+   ]
+  },
+  {
+   "id": "fact",
+   "say": "An airliner gets hit about once a year.",
+   "start": 20.728,
+   "end": 23.941,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "once"
+   ],
+   "words": [
+    {
+     "text": "An",
+     "start": 20.728,
+     "end": 20.911
+    },
+    {
+     "text": "airliner",
+     "start": 20.911,
+     "end": 21.646
+    },
+    {
+     "text": "gets",
+     "start": 21.646,
+     "end": 22.013
+    },
+    {
+     "text": "hit",
+     "start": 22.013,
+     "end": 22.288
+    },
+    {
+     "text": "about",
+     "start": 22.288,
+     "end": 22.747
+    },
+    {
+     "text": "once",
+     "start": 22.747,
+     "end": 23.115
+    },
+    {
+     "text": "a",
+     "start": 23.115,
+     "end": 23.298
+    },
+    {
+     "text": "year.",
+     "start": 23.298,
+     "end": 23.941
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "So inside, you'd see a flash, maybe hear a bang, and the flight just keeps going.",
+   "start": 24.241,
+   "end": 30.417,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "flash,",
+    "going."
+   ],
+   "words": [
+    {
+     "text": "So",
+     "start": 24.241,
+     "end": 24.403
+    },
+    {
+     "text": "inside,",
+     "start": 24.403,
+     "end": 25.135
+    },
+    {
+     "text": "you'd",
+     "start": 25.135,
+     "end": 25.541
+    },
+    {
+     "text": "see",
+     "start": 25.541,
+     "end": 25.785
+    },
+    {
+     "text": "a",
+     "start": 25.785,
+     "end": 25.947
+    },
+    {
+     "text": "flash,",
+     "start": 25.947,
+     "end": 26.597
+    },
+    {
+     "text": "maybe",
+     "start": 26.597,
+     "end": 27.004
+    },
+    {
+     "text": "hear",
+     "start": 27.004,
+     "end": 27.329
+    },
+    {
+     "text": "a",
+     "start": 27.329,
+     "end": 27.491
+    },
+    {
+     "text": "bang,",
+     "start": 27.491,
+     "end": 28.06
+    },
+    {
+     "text": "and",
+     "start": 28.06,
+     "end": 28.304
+    },
+    {
+     "text": "the",
+     "start": 28.304,
+     "end": 28.548
+    },
+    {
+     "text": "flight",
+     "start": 28.548,
+     "end": 29.035
+    },
+    {
+     "text": "just",
+     "start": 29.035,
+     "end": 29.36
+    },
+    {
+     "text": "keeps",
+     "start": 29.36,
+     "end": 29.767
+    },
+    {
+     "text": "going.",
+     "start": 29.767,
+     "end": 30.417
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "say": "Now you know. Follow for one of these every day.",
+   "start": 30.417,
+   "end": 34.37,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Now",
+     "start": 30.417,
+     "end": 30.693
+    },
+    {
+     "text": "you",
+     "start": 30.693,
+     "end": 30.968
+    },
+    {
+     "text": "know.",
+     "start": 30.968,
+     "end": 31.612
+    },
+    {
+     "text": "Follow",
+     "start": 31.612,
+     "end": 32.164
+    },
+    {
+     "text": "for",
+     "start": 32.164,
+     "end": 32.439
+    },
+    {
+     "text": "one",
+     "start": 32.439,
+     "end": 32.715
+    },
+    {
+     "text": "of",
+     "start": 32.715,
+     "end": 32.899
+    },
+    {
+     "text": "these",
+     "start": 32.899,
+     "end": 33.359
+    },
+    {
+     "text": "every",
+     "start": 33.359,
+     "end": 33.819
+    },
+    {
+     "text": "day.",
+     "start": 33.819,
+     "end": 34.37
+    }
+   ]
+  }
+ ]
+}

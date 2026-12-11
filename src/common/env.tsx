@@ -129,7 +129,9 @@ export const Clouds: React.FC<{
   scale?: number;
   opacity?: number;
   seed?: number;
-}> = ({ count = 14, area = [60, 10, 40], center = V(0, -6, -10), speed = 0.03, scale = 1, opacity = 1, seed = 0 }) => {
+  /** storm clouds: [top, underside] colours instead of white */
+  tint?: [string, string];
+}> = ({ count = 14, area = [60, 10, 40], center = V(0, -6, -10), speed = 0.03, scale = 1, opacity = 1, seed = 0, tint }) => {
   const frame = useCurrentFrame();
   const textures = useMemo(() => [1, 2, 3, 4].map(puffTexture), []);
   const clouds = useMemo(
@@ -152,12 +154,12 @@ export const Clouds: React.FC<{
               z: (rand(i * 13 + k + 9) - 0.5) * 0.8,
               size: (1.0 + rand(i * 7 + k) * 0.9) * (0.7 + 0.5 * centre),
               tex: (i + k) % 4,
-              tint: py < 0.25 ? "#E3ECF6" : "#FFFFFF",
+              tint: py < 0.25 ? (tint ? tint[1] : "#E3ECF6") : tint ? tint[0] : "#FFFFFF",
             };
           }),
         };
       }),
-    [count, area, seed, scale],
+    [count, area, seed, scale, tint?.[0], tint?.[1]], // eslint-disable-line react-hooks/exhaustive-deps
   );
   if (opacity <= 0) return null;
   return (
