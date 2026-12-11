@@ -42,8 +42,8 @@ Beat order. Only the first 4–5 s have fixed times; everything after runs as lo
 | 0.0–2.0 s | `hook` | The real subject, already in motion (section 14) | 2-line contradiction hook title (section 5) from frame 1; the voice reads it from frame 1. No music intro. |
 | 2.0–4.0 s | first hint | Close-up on the part that holds the answer | A partial answer, e.g. "The answer is right here." This line ends the hook title. |
 | about 4 s | `sting` stamp | A quick "Wait… Wut?!" stamp (about 0.5 s) over the cut into explain mode | No voice line and no pause: the narration runs straight from the hint into the first explain line, and the picture keeps moving under the stamp. A short sound effect marks it (section 7). |
-| from 5 s | 3–4 explain lines | **Explain mode**: hologram blueprint or a 2D insert drawn in code | Each step reveals part of the answer; second clue at about 12 s (section 15). Orange marks the part that matters. |
-| after the explain lines | payoff | Back in the real world: one clear answer sentence with visual proof | Full answer about 4–5 s before the end. Give this line `"gap": 0` so the call to action follows with no pause. |
+| from 5 s | 3–4 explain lines | **Explain mode**: hologram blueprint or a 2D insert drawn in code | Each step reveals part of the answer; second clue around the middle of the clip (section 15). Orange marks the part that matters. |
+| after the explain lines | payoff | Back in the real world: one clear answer sentence with visual proof | Full answer near the end (roughly the last fifth of the clip), never squeezed into the final seconds. Give this line `"gap": 0` so the call to action follows with no pause. |
 | straight after the payoff | `cta` | Spoken call to action, then a cut back to frame 1 | "Now you know. Follow for one of these every day." No end card (section 8). |
 
 The hook line is `captions: false` (the hook title shows it).
@@ -246,7 +246,7 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
 - [ ] Every line earns its place; nothing padded, no line that restates the question
 - [ ] Frame 1 shows the real subject already moving; no fade from black, no establishing hold, no empty sky
 - [ ] 2-line contradiction hook title and voice both start on frame 1; question and object clear by 2 s
-- [ ] First hint by about 3 s, silent sting stamp (about 0.5 s, no voice) at about 4 s, second clue at about 12 s, full answer about 4–5 s before the end
+- [ ] First hint by about 3 s, silent sting stamp (about 0.5 s, no voice) at about 4 s, second clue around the middle, full answer in roughly the last fifth, follow line straight after with no dead time
 - [ ] A shot, angle or zoom change every 2–3 s; no static shot over 3 s; no line restates the question
 - [ ] No dark studio, no boxes for hero objects, no brand logos
 - [ ] Hero object from the Blender library; props in code, light colours
@@ -276,9 +276,13 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
   changes. A static shot longer than 3 s is a bug.
 - Put a soft whoosh or click on each cut. Keep captions at 4 words or fewer per page.
 - Cut any line that restates the question.
-- Drip the answer instead of saving it: a partial answer at about 3 s, a second clue at about 12 s
-  ("But here's the strange part…"), and the full answer about 4–5 s before the end. Each clue should make the viewer
-  want the next one. Never hold the whole answer until the last 3 s.
+- Drip the answer instead of saving it (owner, 11 Dec: timed to the clip, not to fixed seconds):
+  - first hint within about the first 3 s
+  - a second clue around the middle of the clip ("But here's the strange part…")
+  - the full answer near the end, roughly the last fifth of the clip, with its visual proof
+  - then the follow line and the loop straight after, so nothing drags after the payoff
+- Each clue should make the viewer want the next one. Never hold the whole answer to the very last
+  seconds, and never leave dead time after it.
 - Evidence: [Our data] retention slides steadily through the middle of every clip. [TikTok] fast
   scene changes and movement keep the story moving. [Creator advice] cut slow intros and pauses, move
   the answer ahead of background detail and give the payoff earlier.

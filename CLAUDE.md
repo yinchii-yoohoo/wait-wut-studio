@@ -31,8 +31,9 @@ No fixed length: the content sets it (retention rules from 12 Dec 2026, guideboo
 - Tell it to a friend who knows NOTHING about the topic. Frame 1 shows the real subject
   itself, already moving, in its everyday world (no wide establishing shot, no fade from black);
   the hook question and the object must both be clear by 2 s (guidebook section 14).
-- One idea per shot. Drip the answer: a first hint by about 3 s, a second clue at about 12 s,
-  the full answer about 4–5 s before the end (guidebook section 15).
+- One idea per shot, fast shot changes (every 2–3 s). Drip the answer: a first hint within about 3 s,
+  a second clue around the middle, the full answer in roughly the last fifth, then the follow line
+  straight after with no dead time (guidebook section 15).
 - Before rendering, send the owner a storyboard: 5-6 preview stills with the
   line under each. Render only after he approves (renders take 15-20 min).
 - People who are credited (inventors etc.): documentary-style credit card with
