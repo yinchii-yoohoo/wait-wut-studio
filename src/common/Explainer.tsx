@@ -15,6 +15,7 @@ import {
 import * as THREE from "three";
 import { C, FONT, fontsLoaded } from "../brand/brand";
 import { Captions, SAFE, stroke } from "./Captions";
+import { FollowOverlay } from "./FollowOverlay";
 import { Outro } from "./Outro";
 import { Pose, projectToScreen } from "./three";
 import { Timeline, beatOf, prog } from "./timeline";
@@ -219,6 +220,7 @@ export const Explainer: React.FC<
   const t = frame / fps;
   const second = timeline.lines.find((l, i) => i > 0 && !l.silent)?.start ?? Infinity;
   const stingLine = timeline.lines.find((l) => l.id === "sting");
+  const ctaLine = timeline.lines.find((l) => l.id === "cta"); // new format: small follow button over the call to action
   const p = pose(t);
   return (
     <AbsoluteFill>
@@ -235,6 +237,14 @@ export const Explainer: React.FC<
         dur={stingLine ? stingLine.end - stingLine.start : undefined}
       />
       <Captions timeline={timeline} />
+      {ctaLine ? (
+        <FollowOverlay
+          t={t}
+          from={ctaLine.start}
+          tapAt={ctaLine.words?.find((w) => w.text.toLowerCase().startsWith("follow"))?.start ?? ctaLine.start + 1.2}
+          end={timeline.seconds}
+        />
+      ) : null}
       <Outro t={t} start={beatOf(timeline, "outro")} end={timeline.lines.find((l) => l.id === "outro")?.end ?? timeline.seconds} question={question} />
       {music ? <Audio src={staticFile(music)} volume={(f) => musicVolume * duckAt(timeline, f / fps)} /> : null}
       {sfx ? <Audio src={staticFile(sfx)} volume={0.9} /> : null}
