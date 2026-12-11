@@ -1,0 +1,18 @@
+{
+ "composition": "WindscreenDots",
+ "title": "Windscreen dots · Sun 13 Dec (about 28 s)",
+ "tiles": [
+  {"frame": 0, "beat": "Frame 1 (0 s)", "see": "Extreme close-up of the black band and dot fade at the edge of a windscreen, camera already sliding; 2-line hook on screen from frame 1.", "line": "Every car has these black dots. Nobody knows why."},
+  {"frame": 50, "beat": "1.7 s · Hook", "see": "Pull back: it's the windscreen of a car parked on a sunny street ('windscreen dots' label). Pearl-white car (the fuel video was blue).", "line": "(hook continues)"},
+  {"frame": 115, "beat": "3.2 s · First hint", "see": "Cut to a glowing glass oven: a glass sheet with black edges sagging into its curve, 'glass oven · about 600 °C'.", "line": "The answer starts in a red-hot oven."},
+  {"frame": 150, "beat": "4.9 s · Silent stamp", "see": "'Wait… Wut?!' pops for 0.5 s over the cut, sound effect only.", "line": "(no voice)"},
+  {"frame": 230, "beat": "5.1 s · Explain 1 (2D cut-through)", "see": "Side cut through the edge: car body, orange glue bead, glass. Someone outside sees the glue, then the black band slides over and hides it.", "line": "First, the black band hides the glue that holds the glass in."},
+  {"frame": 320, "beat": "8.6 s · Explain 2", "see": "Sun rays: stopped at the band, glue safe (shield ✓), 'blocks the sun's UV'.", "line": "And it blocks sunlight, which would slowly wear that glue out."},
+  {"frame": 470, "beat": "11.9 s · Second clue (middle)", "see": "Front view of the glass edge glowing in the oven; two thermometers: black climbs fast, clear slowly.", "line": "But the glass is curved in a hot oven, and black heats up faster than clear."},
+  {"frame": 560, "beat": "16.4 s", "see": "Zoom on the hard edge: the grid seen through the glass goes wavy along it ('hot edge → wavy line').", "line": "A hard black edge would leave a wavy line in your view."},
+  {"frame": 650, "beat": "19.9 s · Payoff (last fifth)", "see": "Rows of shrinking dots fill in, the heat becomes a soft fade, the grid straightens, green ✓.", "line": "So the dots fade the black out bit by bit..."},
+  {"frame": 715, "beat": "22.3 s · Payoff, real world", "see": "The car driving down the street, low front three-quarter ('smooth, clear glass').", "line": "...and the glass comes out smooth and clear."},
+  {"frame": 780, "beat": "24.7 s · Call to action", "see": "No pause: the camera swoops back in to the windscreen edge; small YouTube-style follow button taps to ✓ Following.", "line": "Now you know. Follow for one of these every day."},
+  {"frame": 832, "beat": "27.7 s · Last frame -> loop", "see": "Same close-up as frame 1, so it loops. No end card.", "line": "(loops to frame 1)"}
+ ]
+}

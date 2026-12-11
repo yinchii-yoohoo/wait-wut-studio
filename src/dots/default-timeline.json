@@ -1,0 +1,595 @@
+{
+ "seconds": 39.49,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Every car has these black dots. Nobody knows why.",
+   "start": 0.2,
+   "end": 3.783,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Every",
+     "start": 0.2,
+     "end": 0.598
+    },
+    {
+     "text": "car",
+     "start": 0.598,
+     "end": 0.837
+    },
+    {
+     "text": "has",
+     "start": 0.837,
+     "end": 1.076
+    },
+    {
+     "text": "these",
+     "start": 1.076,
+     "end": 1.474
+    },
+    {
+     "text": "black",
+     "start": 1.474,
+     "end": 1.872
+    },
+    {
+     "text": "dots.",
+     "start": 1.872,
+     "end": 2.43
+    },
+    {
+     "text": "Nobody",
+     "start": 2.43,
+     "end": 2.907
+    },
+    {
+     "text": "knows",
+     "start": 2.907,
+     "end": 3.306
+    },
+    {
+     "text": "why.",
+     "start": 3.306,
+     "end": 3.783
+    }
+   ]
+  },
+  {
+   "id": "hint",
+   "say": "The answer starts in a red-hot oven.",
+   "start": 4.083,
+   "end": 6.926,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "red-hot",
+    "oven."
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 4.083,
+     "end": 4.35
+    },
+    {
+     "text": "answer",
+     "start": 4.35,
+     "end": 4.883
+    },
+    {
+     "text": "starts",
+     "start": 4.883,
+     "end": 5.416
+    },
+    {
+     "text": "in",
+     "start": 5.416,
+     "end": 5.593
+    },
+    {
+     "text": "a",
+     "start": 5.593,
+     "end": 5.771
+    },
+    {
+     "text": "red-hot",
+     "start": 5.771,
+     "end": 6.304
+    },
+    {
+     "text": "oven.",
+     "start": 6.304,
+     "end": 6.926
+    }
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "",
+   "start": 6.926,
+   "end": 7.426,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [],
+   "silent": true
+  },
+  {
+   "id": "band",
+   "say": "First, the black band hides the glue that holds the glass in.",
+   "start": 7.226,
+   "end": 11.92,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "hides",
+    "glue"
+   ],
+   "words": [
+    {
+     "text": "First,",
+     "start": 7.226,
+     "end": 7.921
+    },
+    {
+     "text": "the",
+     "start": 7.921,
+     "end": 8.182
+    },
+    {
+     "text": "black",
+     "start": 8.182,
+     "end": 8.617
+    },
+    {
+     "text": "band",
+     "start": 8.617,
+     "end": 8.965
+    },
+    {
+     "text": "hides",
+     "start": 8.965,
+     "end": 9.399
+    },
+    {
+     "text": "the",
+     "start": 9.399,
+     "end": 9.66
+    },
+    {
+     "text": "glue",
+     "start": 9.66,
+     "end": 10.008
+    },
+    {
+     "text": "that",
+     "start": 10.008,
+     "end": 10.356
+    },
+    {
+     "text": "holds",
+     "start": 10.356,
+     "end": 10.79
+    },
+    {
+     "text": "the",
+     "start": 10.79,
+     "end": 11.051
+    },
+    {
+     "text": "glass",
+     "start": 11.051,
+     "end": 11.486
+    },
+    {
+     "text": "in.",
+     "start": 11.486,
+     "end": 11.92
+    }
+   ]
+  },
+  {
+   "id": "uv",
+   "say": "And it blocks sunlight, which would slowly wear that glue out.",
+   "start": 12.22,
+   "end": 16.544,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "sunlight,"
+   ],
+   "words": [
+    {
+     "text": "And",
+     "start": 12.22,
+     "end": 12.452
+    },
+    {
+     "text": "it",
+     "start": 12.452,
+     "end": 12.606
+    },
+    {
+     "text": "blocks",
+     "start": 12.606,
+     "end": 13.07
+    },
+    {
+     "text": "sunlight,",
+     "start": 13.07,
+     "end": 13.919
+    },
+    {
+     "text": "which",
+     "start": 13.919,
+     "end": 14.305
+    },
+    {
+     "text": "would",
+     "start": 14.305,
+     "end": 14.691
+    },
+    {
+     "text": "slowly",
+     "start": 14.691,
+     "end": 15.155
+    },
+    {
+     "text": "wear",
+     "start": 15.155,
+     "end": 15.463
+    },
+    {
+     "text": "that",
+     "start": 15.463,
+     "end": 15.772
+    },
+    {
+     "text": "glue",
+     "start": 15.772,
+     "end": 16.081
+    },
+    {
+     "text": "out.",
+     "start": 16.081,
+     "end": 16.544
+    }
+   ]
+  },
+  {
+   "id": "oven",
+   "say": "But the glass is curved in a hot oven, and black heats up faster than clear.",
+   "start": 16.844,
+   "end": 23.02,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "oven,",
+    "faster"
+   ],
+   "words": [
+    {
+     "text": "But",
+     "start": 16.844,
+     "end": 17.125
+    },
+    {
+     "text": "the",
+     "start": 17.125,
+     "end": 17.406
+    },
+    {
+     "text": "glass",
+     "start": 17.406,
+     "end": 17.874
+    },
+    {
+     "text": "is",
+     "start": 17.874,
+     "end": 18.061
+    },
+    {
+     "text": "curved",
+     "start": 18.061,
+     "end": 18.622
+    },
+    {
+     "text": "in",
+     "start": 18.622,
+     "end": 18.81
+    },
+    {
+     "text": "a",
+     "start": 18.81,
+     "end": 18.997
+    },
+    {
+     "text": "hot",
+     "start": 18.997,
+     "end": 19.277
+    },
+    {
+     "text": "oven,",
+     "start": 19.277,
+     "end": 19.932
+    },
+    {
+     "text": "and",
+     "start": 19.932,
+     "end": 20.213
+    },
+    {
+     "text": "black",
+     "start": 20.213,
+     "end": 20.681
+    },
+    {
+     "text": "heats",
+     "start": 20.681,
+     "end": 21.149
+    },
+    {
+     "text": "up",
+     "start": 21.149,
+     "end": 21.336
+    },
+    {
+     "text": "faster",
+     "start": 21.336,
+     "end": 21.897
+    },
+    {
+     "text": "than",
+     "start": 21.897,
+     "end": 22.272
+    },
+    {
+     "text": "clear.",
+     "start": 22.272,
+     "end": 23.02
+    }
+   ]
+  },
+  {
+   "id": "edge",
+   "say": "A hard black edge would leave a wavy line in your view.",
+   "start": 23.32,
+   "end": 28.015,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "wavy"
+   ],
+   "words": [
+    {
+     "text": "A",
+     "start": 23.32,
+     "end": 23.516
+    },
+    {
+     "text": "hard",
+     "start": 23.516,
+     "end": 23.907
+    },
+    {
+     "text": "black",
+     "start": 23.907,
+     "end": 24.396
+    },
+    {
+     "text": "edge",
+     "start": 24.396,
+     "end": 24.787
+    },
+    {
+     "text": "would",
+     "start": 24.787,
+     "end": 25.276
+    },
+    {
+     "text": "leave",
+     "start": 25.276,
+     "end": 25.765
+    },
+    {
+     "text": "a",
+     "start": 25.765,
+     "end": 25.961
+    },
+    {
+     "text": "wavy",
+     "start": 25.961,
+     "end": 26.352
+    },
+    {
+     "text": "line",
+     "start": 26.352,
+     "end": 26.743
+    },
+    {
+     "text": "in",
+     "start": 26.743,
+     "end": 26.939
+    },
+    {
+     "text": "your",
+     "start": 26.939,
+     "end": 27.33
+    },
+    {
+     "text": "view.",
+     "start": 27.33,
+     "end": 28.015
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "So the dots fade the black out bit by bit, and the glass comes out smooth and clear.",
+   "start": 28.315,
+   "end": 35.231,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "dots",
+    "smooth"
+   ],
+   "words": [
+    {
+     "text": "So",
+     "start": 28.315,
+     "end": 28.51
+    },
+    {
+     "text": "the",
+     "start": 28.51,
+     "end": 28.802
+    },
+    {
+     "text": "dots",
+     "start": 28.802,
+     "end": 29.192
+    },
+    {
+     "text": "fade",
+     "start": 29.192,
+     "end": 29.581
+    },
+    {
+     "text": "the",
+     "start": 29.581,
+     "end": 29.874
+    },
+    {
+     "text": "black",
+     "start": 29.874,
+     "end": 30.361
+    },
+    {
+     "text": "out",
+     "start": 30.361,
+     "end": 30.653
+    },
+    {
+     "text": "bit",
+     "start": 30.653,
+     "end": 30.945
+    },
+    {
+     "text": "by",
+     "start": 30.945,
+     "end": 31.14
+    },
+    {
+     "text": "bit,",
+     "start": 31.14,
+     "end": 31.724
+    },
+    {
+     "text": "and",
+     "start": 31.724,
+     "end": 32.017
+    },
+    {
+     "text": "the",
+     "start": 32.017,
+     "end": 32.309
+    },
+    {
+     "text": "glass",
+     "start": 32.309,
+     "end": 32.796
+    },
+    {
+     "text": "comes",
+     "start": 32.796,
+     "end": 33.283
+    },
+    {
+     "text": "out",
+     "start": 33.283,
+     "end": 33.575
+    },
+    {
+     "text": "smooth",
+     "start": 33.575,
+     "end": 34.16
+    },
+    {
+     "text": "and",
+     "start": 34.16,
+     "end": 34.452
+    },
+    {
+     "text": "clear.",
+     "start": 34.452,
+     "end": 35.231
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "say": "Now you know. Follow for one of these every day.",
+   "start": 35.231,
+   "end": 39.185,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Now",
+     "start": 35.231,
+     "end": 35.507
+    },
+    {
+     "text": "you",
+     "start": 35.507,
+     "end": 35.783
+    },
+    {
+     "text": "know.",
+     "start": 35.783,
+     "end": 36.427
+    },
+    {
+     "text": "Follow",
+     "start": 36.427,
+     "end": 36.978
+    },
+    {
+     "text": "for",
+     "start": 36.978,
+     "end": 37.254
+    },
+    {
+     "text": "one",
+     "start": 37.254,
+     "end": 37.53
+    },
+    {
+     "text": "of",
+     "start": 37.53,
+     "end": 37.714
+    },
+    {
+     "text": "these",
+     "start": 37.714,
+     "end": 38.174
+    },
+    {
+     "text": "every",
+     "start": 38.174,
+     "end": 38.634
+    },
+    {
+     "text": "day.",
+     "start": 38.634,
+     "end": 39.185
+    }
+   ]
+  }
+ ]
+}

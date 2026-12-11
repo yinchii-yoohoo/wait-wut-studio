@@ -83,6 +83,100 @@ const HINGE_CONTROL: Record<string, keyof HatchbackControls> = {
 const LIGHTS = /^HB_(DRL|LightBlade|AmberIndicator|ReverseLamp)/;
 const deg = THREE.MathUtils.degToRad;
 
+// Windscreen frit (black ceramic band + dot-matrix fade), drawn in the shader so the dots stay crisp in
+// extreme close-ups. The glass has no UVs, so each vertex gets its distance to the glass edge, measured in
+// the glass's own plane (u across, v up the slope); the fragment shader measures the distance to the outline and draws: solid black inside
+// BAND, then halftone dots shrinking to nothing over FADE. Sizes in metres (real bands are ~5-10 cm).
+const BAND = 0.075, FADE = 0.07, PITCH = 0.0075;
+const addFrit = (m: THREE.Mesh) => {
+  const g = m.geometry;
+  const pos = g.attributes.position;
+  g.computeBoundingBox();
+  const bb = g.boundingBox!;
+  // slope direction: from the bottom edge (front, low) to the top edge (rear, high), in local x/y
+  const a = new THREE.Vector2(bb.max.x, bb.min.y), b = new THREE.Vector2(bb.min.x, bb.max.y);
+  const dir = b.clone().sub(a).normalize();
+  const uv: THREE.Vector2[] = [];
+  for (let i = 0; i < pos.count; i++) {
+    const v = (pos.getX(i) - a.x) * dir.x + (pos.getY(i) - a.y) * dir.y;
+    uv.push(new THREE.Vector2(pos.getZ(i), v));
+  }
+  // convex hull of the glass outline (monotone chain)
+  const pts = uv.map((p) => p.clone()).sort((p, q) => p.x - q.x || p.y - q.y);
+  const cross = (o: THREE.Vector2, p: THREE.Vector2, q: THREE.Vector2) => (p.x - o.x) * (q.y - o.y) - (p.y - o.y) * (q.x - o.x);
+  const lower: THREE.Vector2[] = [], upper: THREE.Vector2[] = [];
+  for (const p of pts) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop();
+    lower.push(p);
+  }
+  for (let i = pts.length - 1; i >= 0; i--) {
+    const p = pts[i];
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop();
+    upper.push(p);
+  }
+  const hull = lower.slice(0, -1).concat(upper.slice(0, -1));
+  // the outline goes to the shader (distance per pixel: the glass has long thin triangles at the edges, so a
+  // per-vertex distance came out jagged). Resample to at most 48 points.
+  const N = 48;
+  const step = Math.max(1, Math.ceil(hull.length / N));
+  const poly = hull.filter((_, i) => i % step === 0).slice(0, N);
+  while (poly.length < N) poly.push(poly[poly.length - 1].clone());
+  const fu = new Float32Array(pos.count), fv = new Float32Array(pos.count);
+  for (let i = 0; i < pos.count; i++) {
+    fu[i] = uv[i].x;
+    fv[i] = uv[i].y;
+  }
+  g.setAttribute("aU", new THREE.BufferAttribute(fu, 1));
+  g.setAttribute("aV", new THREE.BufferAttribute(fv, 1));
+  const mats = Array.isArray(m.material) ? m.material : [m.material];
+  for (const mat of mats as THREE.MeshStandardMaterial[]) {
+    mat.transparent = true;
+    mat.onBeforeCompile = (sh) => {
+      sh.vertexShader = sh.vertexShader
+        .replace("#include <common>", "#include <common>\nattribute float aU; attribute float aV; varying vec2 vUV2;")
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvUV2 = vec2(aU, aV);");
+      sh.uniforms.uPoly = { value: poly };
+      sh.fragmentShader = sh.fragmentShader
+        .replace(
+          "#include <common>",
+          `#include <common>
+          varying vec2 vUV2;
+          uniform vec2 uPoly[${N}];
+          float fritEdge(vec2 p) {
+            float d = 1e9;
+            for (int i = 0; i < ${N}; i++) {
+              vec2 a = uPoly[i], b = uPoly[(i + 1) % ${N}];
+              vec2 ab = b - a;
+              float h = clamp(dot(p - a, ab) / max(dot(ab, ab), 1e-10), 0.0, 1.0);
+              d = min(d, length(p - a - ab * h));
+            }
+            return d;
+          }`,
+        )
+        .replace(
+          "#include <alphamap_fragment>",
+          `#include <alphamap_fragment>
+          {
+            float vEdge = fritEdge(vUV2);
+            float band = ${BAND.toFixed(4)}, fade = ${FADE.toFixed(4)}, pitch = ${PITCH.toFixed(4)};
+            float k = clamp((vEdge - band) / fade, 0.0, 1.0);
+            // staggered dot grid; dot radius shrinks from touching (k=0) to nothing (k=1)
+            vec2 q = vUV2 / pitch;
+            q.x += 0.5 * mod(floor(q.y), 2.0);
+            vec2 c = fract(q) - 0.5;
+            float r = 0.62 * (1.0 - k);
+            float aa = fwidth(length(c)) * 1.2;
+            float dotm = 1.0 - smoothstep(r - aa, r + aa, length(c));
+            float f = vEdge < band ? 1.0 : (k >= 1.0 ? 0.0 : dotm);
+            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.025), f);
+            diffuseColor.a = mix(diffuseColor.a, 1.0, f);
+          }`,
+        );
+    };
+    mat.needsUpdate = true;
+  }
+};
+
 export const BlenderHatchback: React.FC<{
   layers?: HatchbackLayers;
   controls?: HatchbackControls;
@@ -94,7 +188,9 @@ export const BlenderHatchback: React.FC<{
   paint?: string;
   /** 0..1 hologram "explain mode": see-through blue skin with glowing edges; the fuel parts glow orange */
   holo?: number;
-}> = ({ layers = {}, controls = {}, lights = 1, arrowGlow = 0, paint, holo = 0 }) => {
+  /** windscreen frit: black ceramic edge band fading into halftone dots (windscreen-dots video) */
+  frit?: boolean;
+}> = ({ layers = {}, controls = {}, lights = 1, arrowGlow = 0, paint, holo = 0, frit = false }) => {
   const gltf = useLoader(GLTFLoader, staticFile("models/hatchback-car.glb"));
   const rig = useMemo(() => {
     const scene = gltf.scene.clone(true);
@@ -134,14 +230,32 @@ export const BlenderHatchback: React.FC<{
           mat.envMapIntensity = 0.3;
           mat.depthWrite = false;
         }
+        // model fix (11 Dec): the quarter-glass mesh runs the whole side (x -1.45..0.77) and lays dark privacy
+        // glass with a stepped front edge over the door windows. Keep only the real quarter light, behind the
+        // rear door glass (which ends at x -1.0).
+        if (/^Glass_Quarter_/.test(name)) {
+          mat.onBeforeCompile = (sh) => {
+            sh.vertexShader = sh.vertexShader
+              .replace("#include <common>", "#include <common>\nvarying float vLocalX;")
+              .replace("#include <begin_vertex>", "#include <begin_vertex>\nvLocalX = position.x;");
+            sh.fragmentShader = sh.fragmentShader
+              .replace("#include <common>", "#include <common>\nvarying float vLocalX;")
+              .replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nif (vLocalX > -0.99) discard;");
+          };
+          mat.customProgramCacheKey = () => "quarter-glass-trim";
+        }
       }
       // multi-material parts load as a group of sub-meshes: take the layer from the nearest named ancestor
       let layer: string | undefined;
       for (let p: THREE.Object3D | null = o; p && !layer; p = p.parent) layer = layerOf(p.name.replace(/\.\d+$/, "")) ?? layerOf(p.name.replace(/_\d+$/, ""));
       meshes.push({ o, layer: layer ?? "Other" });
     });
+    if (frit) scene.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh && /^Windscreen/.test(o.name)) addFrit(m);
+    });
     return { scene, meshes, hinges, wheels, steers, lamps, paints, wheel: wheel as { o: THREE.Object3D; q0: THREE.Quaternion } | null, arrow: arrow as THREE.MeshStandardMaterial | null };
-  }, [gltf]);
+  }, [gltf, frit]);
 
   // hologram look, built once on first use: blue see-through fill + edge lines; fuel parts orange
   const holoRig = useMemo(() => {

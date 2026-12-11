@@ -1,0 +1,120 @@
+{
+ "id": "windscreen-dots",
+ "composition": "WindscreenDots",
+ "voice": "af_heart",
+ "speed": 1.05,
+ "gap": 0.3,
+ "music": {
+  "seed": 131,
+  "drop": {
+   "beat": "sting"
+  },
+  "volume": 0.35,
+  "style": "soft"
+ },
+ "sfx": {
+  "hits": [
+   {
+    "beat": "sting"
+   },
+   {
+    "beat": "band"
+   },
+   {
+    "beat": "oven"
+   },
+   {
+    "beat": "payoff"
+   },
+   {
+    "beat": "cta"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Every car has these black dots. Nobody knows why.",
+   "captions": false
+  },
+  {
+   "id": "hint",
+   "say": "The answer starts in a red-hot oven.",
+   "pos": "top",
+   "emph": [
+    "red-hot",
+    "oven."
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "",
+   "silent": true
+  },
+  {
+   "id": "band",
+   "say": "First, the black band hides the glue that holds the glass in.",
+   "pos": "top",
+   "emph": [
+    "hides",
+    "glue"
+   ]
+  },
+  {
+   "id": "uv",
+   "say": "And it blocks sunlight, which would slowly wear that glue out.",
+   "pos": "top",
+   "emph": [
+    "sunlight,"
+   ]
+  },
+  {
+   "id": "oven",
+   "say": "But the glass is curved in a hot oven, and black heats up faster than clear.",
+   "pos": "top",
+   "emph": [
+    "oven,",
+    "faster"
+   ]
+  },
+  {
+   "id": "edge",
+   "say": "A hard black edge would leave a wavy line in your view.",
+   "pos": "top",
+   "emph": [
+    "wavy"
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "So the dots fade the black out bit by bit, and the glass comes out smooth and clear.",
+   "pos": "top",
+   "emph": [
+    "dots",
+    "smooth"
+   ],
+   "gap": 0
+  },
+  {
+   "id": "cta",
+   "say": "Now you know. Follow for one of these every day.",
+   "pos": "top",
+   "captions": true
+  }
+ ],
+ "sources": [
+  {
+   "fact": "The frit band is baked-on ceramic paint; it protects the urethane sealant from UV; windshields are bent in a hot oven and the dot-matrix gradient evens out the temperature, minimizing distortion (engineer at Pittsburgh Glass Works)",
+   "url": "https://jalopnik.com/heres-what-those-little-dots-are-on-the-edges-of-your-c-1791075995"
+  },
+  {
+   "fact": "Black frit absorbs more radiant heat than clear glass during bending; the abrupt thermal gradient causes optical distortion along the inner edge of the band (the 'burn line'); the dot fadeout spreads the temperature change over a wider area",
+   "url": "https://patents.google.com/patent/US10780674B2/en"
+  },
+  {
+   "fact": "Frit helps the glass bond with the polyurethane adhesive, hides the sealant and protects it from UV",
+   "url": "https://www.slashgear.com/1715621/little-black-dots-car-windows-windshield-explained"
+  }
+ ],
+ "wording": "The dots matter when the glass is made (bent in the oven), not while driving in the sun. Don't claim the dots cool the windscreen on the road."
+}
