@@ -31,7 +31,7 @@ How the order was set:
 | 16 | Tue 22 Dec | The first text said "Merry Christmas" (#4) | Tech | to make, Christmas week |
 
 Retention rules (from 12 Dec 2026): every clip still to make follows `docs/GUIDEBOOK.md` sections 1, 8
-and 14–18 (about 45 s or less, contradiction hook on frame 1, spoken call to action and loop, no end card). Drafted
+and 14–18 (no fixed length, contradiction hook on frame 1, spoken call to action and loop, no end card). Drafted
 openings for cabin lights (12 Dec), windscreen dots (14 Dec) and lightning (15 Dec) are in guidebook
 section 17; the "5 facts" clips get re-angled into one contradiction first (section 16).
 

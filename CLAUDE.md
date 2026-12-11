@@ -22,7 +22,7 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 The guidebook locks the approved look and workflow: the real subject already moving on frame 1 with a
 2-line contradiction hook -> first hint -> "Wait… Wut?!" before 5 s -> hologram / 2D-in-code explain
 mode -> back to the real world for the payoff -> spoken call to action -> loop back to frame 1.
-The story sets the length, about 45 s or less (retention rules from 12 Dec 2026, guidebook sections 1, 8 and 14–18). Never the dark `Studio` backdrop, `chainCamera`, or the first-batch files
+No fixed length: the content sets it (retention rules from 12 Dec 2026, guidebook sections 1, 8 and 14–18). Never the dark `Studio` backdrop, `chainCamera`, or the first-batch files
 (`src/fuel/`, `src/mouse/`, `src/lego/`, `src/plane/`), which the owner rejected.
 
 ## Visual style: docs/STYLE.md (owner's references in docs/style/refs/)
@@ -55,8 +55,7 @@ The story sets the length, about 45 s or less (retention rules from 12 Dec 2026,
   used to make the video look official.
 
 ## Rules
-- Format: 1080x1920, 30 fps, 9:16. The story sets the length: aim for about 45 s or less; past about 50 s only if every second
-  earns its place. Hook title
+- Format: 1080x1920, 30 fps, 9:16. No fixed length: the content sets it (cut lines that add nothing, no padding). Hook title
   and voice from frame 1, a "Wait… Wut?!" beat before 5 s, the spoken call to action at the end.
 - Safe area (owner, 5 Dec, after testing on the apps): no text above y 340 or below y 1480,
   nothing right of x 960 (TikTok buttons). `SAFE` in `src/common/Captions.tsx` drives the hook

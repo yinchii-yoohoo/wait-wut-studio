@@ -22,33 +22,29 @@ analytics; **[YouTube]** = YouTube staff or help pages; **[TikTok]** = TikTok's 
 
 ---
 
-## 1. The story (the story sets the length; aim for about 45 s or less)
+## 1. The story (the content sets the length)
 
 Tell it to a friend who knows nothing about the topic. One idea per shot.
 
-- **Length (owner, 11 Dec):** no fixed target; the story sets it. Aim to stay at or under about 45 s.
-  Past about 50 s is too long unless every second earns its place. Check the `--estimate` timeline;
-  if a clip runs long, cut lines, never speed up the voice. The voice runs at about 3 spoken words a
-  second, so 45 s is roughly 125 words (the ashtray clip, our best hold, had 111).
+- **Length (owner, 11 Dec):** no fixed length. The content sets it: say what the story needs, cut any
+  line that adds nothing, and don't pad. Never speed up the voice to make a clip shorter.
 - **Dropped beats:** no "1–2 everyday lines" beat and no bonus/history beat. A bonus fact stays only if
   it is one line and leads back into the hook.
 - Evidence: [Our data] the best-held clips ran 39–46 s (ashtray 0:42 held 67.5%, plane window 0:39
   held 62.0%, LEGO 0:46 held 56.9%); only the 0:49 and 1:01 clips held badly (44.7% and 53.8%), and
   the 0:49 one also had a weak opening. Seven clips is a small sample, so the opening, pacing and ending
-  rules matter more than the exact length. [YouTube] says there is no ideal length and the story should
-  set it.
+  rules matter more than the length. [YouTube] says there is no ideal length and the story should set it.
 
-Example beat map for a 40-second clip (one possible timing, not a fixed one; the order and the
-first 5 s are what matter):
+Beat order. Only the first 5 s have fixed times; everything after runs as long as the content needs:
 
 | Time | Beat (line id) | What the viewer sees | Rules |
 |---|---|---|---|
 | 0.0–2.0 s | `hook` | The real subject, already in motion (section 14) | 2-line contradiction hook title (section 5) from frame 1; the voice reads it from frame 1. No music intro. |
 | 2.0–4.0 s | first hint | Close-up on the part that holds the answer | A partial answer, e.g. "The answer is right here." This line ends the hook title. |
 | 4.0–5.0 s | `sting` | "Wait… Wut?!" art over the cut into explain mode | Must land before 5 s. Voice settings are fixed (section 7). |
-| 5.0–30.0 s | 3–4 explain lines | **Explain mode**: hologram blueprint or a 2D insert drawn in code | Each step reveals part of the answer; second clue at about 12 s (section 15). Orange marks the part that matters. |
-| 30.0–36.0 s | payoff | Back in the real world: one clear answer sentence with visual proof | Full answer about 4–5 s before the end. Give this line `"gap": 0` so the call to action follows with no pause. |
-| 36.0–40.0 s | `cta` | Spoken call to action, then a cut back to frame 1 | "Now you know. Follow for one of these every day." No end card (section 8). |
+| from 5 s | 3–4 explain lines | **Explain mode**: hologram blueprint or a 2D insert drawn in code | Each step reveals part of the answer; second clue at about 12 s (section 15). Orange marks the part that matters. |
+| after the explain lines | payoff | Back in the real world: one clear answer sentence with visual proof | Full answer about 4–5 s before the end. Give this line `"gap": 0` so the call to action follows with no pause. |
+| straight after the payoff | `cta` | Spoken call to action, then a cut back to frame 1 | "Now you know. Follow for one of these every day." No end card (section 8). |
 
 The hook line is `captions: false` (the hook title shows it). The sting line is also `captions: false`.
 Name the last line `cta`, never `outro`: the `outro` id switches on the old orange end card
@@ -189,7 +185,7 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
 1. **Script:** draft job in `drafts/<id>.json` (copy `jobs/plane-window-v3.json` for the format, but
    use the beat map in section 1 and end on a `cta` line). Let the story set the length (section 1).
 2. **Estimate timeline:** `python voice/tts.py drafts/<id>.json - src/<dir>/default-timeline.json --estimate`.
-   Check the length: about 45 s or less; past about 50 s, cut lines unless every one earns its place.
+   Read it through and cut any line that adds nothing; no padding (section 1).
 3. **Build the composition:** copy the structure of `src/plane2/PlaneWindow2.tsx` /
    `src/fuel2/FuelArrow2.tsx`: `beats()`, the scenes, poses, `Scene` with cross-fade `Layer`s, and
    `<Explainer>`. Register it in `src/Root.tsx` with `metadataFromTimeline`. In `beats()`, map the
@@ -241,7 +237,7 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
 
 ## 13. Checklist before sending a storyboard
 
-- [ ] The estimated timeline is about 45 s or less (past about 50 s only if every second earns its place)
+- [ ] Every line earns its place; nothing padded, no line that restates the question
 - [ ] Frame 1 shows the real subject already moving; no fade from black, no establishing hold, no empty sky
 - [ ] 2-line contradiction hook title and voice both start on frame 1; question and object clear by 2 s
 - [ ] First hint by about 3 s, sting before 5 s, second clue at about 12 s, full answer about 4–5 s before the end
