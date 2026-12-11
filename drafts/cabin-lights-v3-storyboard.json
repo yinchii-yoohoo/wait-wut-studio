@@ -1,0 +1,19 @@
+{
+ "composition": "CabinLights3",
+ "title": "Cabin lights v3 · nap line back, longer (about 36 s)",
+ "tiles": [
+  {"frame": 0, "beat": "Frame 1 (0 s)", "see": "Inside the cabin, the lights already dimming, camera moving; the original hook on screen.", "line": "Why do planes turn the lights down to land?"},
+  {"frame": 160, "beat": "2.9 s · Nap gag (back)", "see": "Camera drops onto a neck pillow on the seat; 'nap time? 😴' pops up and gets crossed out.", "line": "And no, it's not so you can take a nap."},
+  {"frame": 200, "beat": "5.9 s · After the stamp", "see": "2D eye in a bright cabin ('bright cabin').", "line": "It's all about your eyes."},
+  {"frame": 330, "beat": "7.6 s", "see": "The switch flips to dark; the pupil slowly opens, the ring fills ('eyes adjusting…', 'takes time').", "line": "Step from a bright room into the dark, and for a moment you can barely see. Your eyes need time to adjust."},
+  {"frame": 450, "beat": "13.7 s · NEW: real world", "see": "Our airliner on a dusk approach over city lights, landing lights on ('take-off & landing').", "line": "That's why crews dim the lights for take-off and landing, especially at night."},
+  {"frame": 560, "beat": "17.4 s · Second clue", "see": "Low along the dim aisle, the floor path lights run ahead ('floor path lights')...", "line": "Then, if you ever had to get out fast, your eyes are ready..."},
+  {"frame": 650, "beat": "20 s", "see": "...rising to the glowing EXIT sign.", "line": "...and the glowing path to the exit stands out."},
+  {"frame": 730, "beat": "23.5 s", "see": "A window shade slides up: the wing and the dusk outside.", "line": "Same with the window shades: open, so everyone can see outside,"},
+  {"frame": 820, "beat": "26.5 s", "see": "Hologram top view: trouble on one side (✗), the crew uses the safe side ('safe side').", "line": "and the crew can pick the safe side."},
+  {"frame": 885, "beat": "28.8 s · Payoff (last fifth)", "see": "Standing in the aisle, the whole glowing path to EXIT; 'nap time? 😴' crossed out again.", "line": "So it's not nap time."},
+  {"frame": 945, "beat": "30.6 s", "see": "A new angle from above the wing: the plane on short final, flaps out, every window lit, the city below. Calm.", "line": "It's your eyes getting a head start, just in case."},
+  {"frame": 1000, "beat": "32.9 s · Call to action", "see": "Back in the cabin heading to the frame-1 view; the NEW big centred follow button with the W?! logo.", "line": "Now you know. Follow for one of these every day."},
+  {"frame": 1077, "beat": "36 s · Last frame -> loop", "see": "Same cabin view as frame 1, so it loops.", "line": "(loops to frame 1)"}
+ ]
+}
