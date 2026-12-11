@@ -15,6 +15,16 @@
  "sfx": {
   "hits": [
    {
+    "at": 0,
+    "kind": "thunder"
+   },
+   {
+    "beat": "exit",
+    "word": "tail",
+    "offset": -0.1,
+    "kind": "thunder-far"
+   },
+   {
     "beat": "sting"
    },
    {

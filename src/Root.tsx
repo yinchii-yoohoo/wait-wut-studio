@@ -16,6 +16,8 @@ import { BmwFacts } from "./bmw/BmwFacts";
 import { CabinLights } from "./cabin/CabinLights";
 import cabinTimeline from "./cabin/default-timeline.json";
 import { CabinLights2 } from "./cabin/CabinLights2";
+import { CabinLights3 } from "./cabin/CabinLights3";
+import cabinTimeline3 from "./cabin/default-timeline-v3.json";
 import { WindscreenDots } from "./dots/WindscreenDots";
 import { Lightning } from "./lightning/Lightning";
 import lightningTimeline from "./lightning/default-timeline.json";
@@ -97,6 +99,16 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         calculateMetadata={metadataFromTimeline}
         defaultProps={{ timeline: dotsTimeline as Timeline, music: null, musicVolume: 0.35, sfx: null, voice: null } satisfies ExplainerProps}
+      />
+      <Composition
+        id="CabinLights3"
+        component={CabinLights3}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={metadataFromTimeline}
+        defaultProps={{ timeline: cabinTimeline3 as Timeline, music: null, musicVolume: 0.35, sfx: null, voice: null } satisfies ExplainerProps}
       />
       <Composition
         id="CabinLights2"

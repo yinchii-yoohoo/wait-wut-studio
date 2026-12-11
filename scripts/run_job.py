@@ -68,6 +68,13 @@ def prep():
         """A time is a number, or {"beat": id, "offset": s}."""
         if isinstance(spec, (int, float)):
             return float(spec)
+        if "at" in spec:
+            return float(spec["at"])
+        if "word" in spec:  # the start of a word in that line, e.g. {"beat": "exit", "word": "tail"}
+            line = next(l for l in timeline["lines"] if l.get("id") == spec["beat"])
+            for w in line.get("words", []):
+                if "".join(ch for ch in w["text"].lower() if ch.isalnum() or ch == "-").startswith(spec["word"]):
+                    return w["start"] + spec.get("offset", 0)
         return beats[spec["beat"]] + spec.get("offset", 0)
 
     # music, with the drop on the chosen beat
@@ -77,9 +84,11 @@ def prep():
          "--seed", str(m.get("seed", 1)), "--style", m.get("style", "soft"), "--out", f"public/{music}"])
 
     # sound effects
-    hits = [beat_time(h) for h in job.get("sfx", {}).get("hits", [])]
+    # a hit is a time ({"beat": id, "offset": s} or a number) with an optional "kind" (e.g. "thunder")
+    raw_hits = job.get("sfx", {}).get("hits", [])
+    hits = [f"{beat_time(h):.3f}" + (f":{h['kind']}" if isinstance(h, dict) and h.get("kind") else "") for h in raw_hits]
     if hits:
-        run([sys.executable, "music/compose.py", "--sfx", "--hits", ",".join(f"{h:.3f}" for h in hits),
+        run([sys.executable, "music/compose.py", "--sfx", "--hits", ",".join(hits),
              "--seconds", str(seconds), "--out", f"public/{sfx}"])
 
     props = {

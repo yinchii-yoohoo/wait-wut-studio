@@ -156,7 +156,7 @@ const WIN_N = V(0, 0.15, 1).normalize();
 const PITCH = 0.05; // nose slightly up on the approach
 const planeWorld = (v: THREE.Vector3) => v.clone().applyEuler(new THREE.Euler(0, 0, PITCH));
 
-const Exterior: React.FC<{ t: number; b: B }> = ({ t }) => (
+export const Exterior: React.FC<{ t: number; b: B }> = ({ t }) => (
   <>
     <DuskSky />
     <CityLights y={-40} shift={t * 9} />
@@ -231,7 +231,7 @@ const Runway: React.FC = () => {
     </>
   );
 };
-const Exterior2: React.FC<{ t: number; b: B; from: number }> = ({ t, b, from }) => {
+export const Exterior2: React.FC<{ t: number; b: B; from: number }> = ({ t, b, from }) => {
   // descend and touch down about 1.6 s in, then roll on
   const k = prog(t, from - 0.4, from + 1.6, Easing.out(Easing.quad));
   const alt = 3.2 * (1 - k);
@@ -268,7 +268,7 @@ export const ROWS = new Array(9).fill(0).map((_, i) => 0.6 - i * 0.81);
 export const FRONT_Z = -7.0;
 export const EXIT_SIGN = V(0, 2.02, FRONT_Z + 0.03);
 export const EXIT_DOOR = V(-1.72, 1.05, FRONT_Z + 0.55);
-const PILLOW = V(0.45, 0.6, ROWS[0] - 0.02);
+export const PILLOW = V(0.45, 0.6, ROWS[0] - 0.02);
 export const SHADE_WIN = V(1.94, 1.2, ROWS[3] + 0.1);
 export const seatGeoms = () => ({
   cushion: roundedBoxGeometry(0.44, 0.12, 0.46, 0.04),
@@ -546,8 +546,8 @@ const cabinPose = (b: B, tl: Timeline, mode: CabinMode) => {
 };
 
 // ---------------- 2D: the eye in the dark ----------------
-export const Eye2D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) => {
-  const dark = word(tl, "eyes", "need", b.eyes + 1.2) - 0.1;
+export const Eye2D: React.FC<{ t: number; b: B; tl: Timeline; darkAt?: number }> = ({ t, b, tl, darkAt }) => {
+  const dark = darkAt ?? word(tl, "eyes", "need", b.eyes + 1.2) - 0.1;
   const dk = prog(t, dark - 0.2, dark + 0.3);
   const open = prog(t, dark + 0.2, dark + 2.6, Easing.inOut(Easing.sin)); // slow: that's the point
   const pupil = 34 + 62 * open;
@@ -716,7 +716,7 @@ const Scene: React.FC<{ b: B; tl: Timeline }> = ({ b, tl }) => {
   );
 };
 
-const NapPill: React.FC<{ t: number; from: number; to: number }> = ({ t, from, to }) => {
+export const NapPill: React.FC<{ t: number; from: number; to: number }> = ({ t, from, to }) => {
   const o = prog(t, from, from + 0.3) * (1 - prog(t, to - 0.3, to));
   const x = prog(t, from + 0.7, from + 1.0, Easing.out(Easing.back(1.8)));
   if (o <= 0) return null;

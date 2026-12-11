@@ -256,15 +256,61 @@ def impact():
     return np.sin(ph) * np.exp(-t * 4.5)
 
 
+def thunder(rng, dur=3.6, near=1.0):
+    """A close lightning strike made in code (owned, no samples): a sharp bright crack with crackles,
+    a low boom, then a rolling rumble that swells and fades. near=1 is a close strike, lower is farther."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    white = rng.uniform(-1, 1, n)
+    # crack: bright noise, very fast attack, ~80 ms decay, plus a burst of crackles in the first 0.35 s
+    crack = highpass(white, 1800) * np.exp(-t * 28) * near
+    pops = np.zeros(n)
+    for _ in range(int(40 * near)):
+        a = int(rng.uniform(0, 0.35) * SR)
+        m = int(rng.uniform(0.002, 0.008) * SR)
+        if a + m < n:
+            pops[a : a + m] += rng.uniform(-1, 1, m) * np.exp(-np.arange(m) / (m / 3)) * rng.uniform(0.4, 1.0)
+    pops = highpass(pops, 900) * np.exp(-t * 6)
+    # boom: low sine sweep under the crack
+    f = 34 + 55 * np.exp(-t * 9)
+    boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 3.2) * (0.8 + 0.2 * near)
+    # rumble: brown noise through a low-pass, with slow random swells, rising then rolling away
+    brown = np.cumsum(white)
+    brown = brown - lowpass(brown, 8)
+    brown /= np.max(np.abs(brown)) + 1e-9
+    rum = lowpass(brown, 180) + 0.35 * bandpass(white, 120, 420)
+    swell = np.ones(n)
+    for _ in range(5):
+        c = rng.uniform(0.25, dur * 0.7)
+        w = rng.uniform(0.25, 0.7)
+        swell += rng.uniform(0.3, 0.9) * np.exp(-((t - c) / w) ** 2)
+    rum_env = (1 - np.exp(-t * 7)) * np.exp(-t * 0.9) * swell
+    rumble = rum / (np.max(np.abs(rum)) + 1e-9) * rum_env
+    out = 0.9 * crack + 0.6 * pops + 0.8 * boom + 0.75 * rumble
+    fade = np.clip((dur - t) / 0.6, 0, 1)
+    return out * fade / (np.max(np.abs(out)) + 1e-9)
+
+
 def make_sfx(seconds, hits, seed):
+    """hits: floats (a whoosh into the time; the first also gets an impact) or (time, kind) pairs.
+    kind 'thunder' = a close lightning strike starting at that time, 'thunder-far' = a softer one."""
     rng = np.random.default_rng(seed + 1000)
     n = int(seconds * SR)
     buf = np.zeros(n)
-    for k, h in enumerate(hits):
+    k = 0
+    for h in hits:
+        kind = None
+        if isinstance(h, tuple):
+            h, kind = h
+        if kind in ("thunder", "thunder-far"):
+            near = 1.0 if kind == "thunder" else 0.55
+            place(buf, (1.25 if near == 1.0 else 0.7) * thunder(rng, 3.6 if near == 1.0 else 3.0, near), max(0, h))
+            continue
         w = whoosh(rng, 0.55)
         place(buf, 0.9 * w, max(0, h - 0.5))
         if k == 0:
             place(buf, 1.0 * impact(), h)
+        k += 1
     buf = np.tanh(buf * 1.2) * 0.6
     return np.stack([buf, buf], axis=1)
 
@@ -280,7 +326,15 @@ if __name__ == "__main__":
     ap.add_argument("--style", default="soft", choices=["soft", "punchy"])
     a = ap.parse_args()
     if a.sfx:
-        hits = [float(x) for x in a.hits.split(",") if x]
+        hits = []
+        for x in a.hits.split(","):
+            if not x:
+                continue
+            if ":" in x:  # "time:kind", e.g. 0.000:thunder
+                tm, kind = x.split(":", 1)
+                hits.append((float(tm), kind))
+            else:
+                hits.append(float(x))
         write_wav(a.out, make_sfx(a.seconds, hits, a.seed))
         print("sfx", a.out, hits)
     else:
