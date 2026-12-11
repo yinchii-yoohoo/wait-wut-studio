@@ -173,7 +173,7 @@ export const CabinLights2: React.FC<ExplainerProps> = (props) => {
       {...props}
       scene={<Scene b={b} tl={tl} />}
       pose={main}
-      hook={["Emergencies need light.", "So why go [dark] to land?"]}
+      hook={["Why do planes turn", "the lights [down] to land?"]} // owner, 11 Dec: the original v1 question reads clearer
       question={["", ""]}
       labels={labels}
     />

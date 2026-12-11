@@ -3,7 +3,7 @@
  "lines": [
   {
    "id": "hook",
-   "say": "Emergencies need light. So why go dark to land?",
+   "say": "Why do planes turn the lights down to land?",
    "start": 0.2,
    "end": 3.783,
    "pos": "top",
@@ -11,48 +11,48 @@
    "emph": [],
    "words": [
     {
-     "text": "Emergencies",
+     "text": "Why",
      "start": 0.2,
-     "end": 1.117
+     "end": 0.491
     },
     {
-     "text": "need",
-     "start": 1.117,
-     "end": 1.45
+     "text": "do",
+     "start": 0.491,
+     "end": 0.684
     },
     {
-     "text": "light.",
-     "start": 1.45,
-     "end": 2.117
+     "text": "planes",
+     "start": 0.684,
+     "end": 1.265
     },
     {
-     "text": "So",
-     "start": 2.117,
-     "end": 2.283
+     "text": "turn",
+     "start": 1.265,
+     "end": 1.653
     },
     {
-     "text": "why",
-     "start": 2.283,
-     "end": 2.533
+     "text": "the",
+     "start": 1.653,
+     "end": 1.943
     },
     {
-     "text": "go",
-     "start": 2.533,
-     "end": 2.7
+     "text": "lights",
+     "start": 1.943,
+     "end": 2.524
     },
     {
-     "text": "dark",
-     "start": 2.7,
-     "end": 3.033
+     "text": "down",
+     "start": 2.524,
+     "end": 2.912
     },
     {
      "text": "to",
-     "start": 3.033,
-     "end": 3.2
+     "start": 2.912,
+     "end": 3.105
     },
     {
      "text": "land?",
-     "start": 3.2,
+     "start": 3.105,
      "end": 3.783
     }
    ]
