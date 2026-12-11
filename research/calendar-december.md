@@ -18,7 +18,7 @@ How the order was set:
 | 3 | Wed 9 Dec | Traffic lights are older than cars (#25) | Cars | v3 rendered 8 Dec (new ending); post Wed 9 Dec |
 | 4 | Thu 10 Dec | The power symbol is binary (#6) | Tech | v3 rendered 9 Dec (36 s); post Thu 10 Dec |
 | 5 | Fri 11 Dec | 5 facts about BMW (#13) | Cars · 5 facts | v3.1 rendered 11 Dec in the new format (47 s, loops; packages/bmw-5-facts-v3.md) |
-| 6 | Sat 12 Dec | Why cabin lights dim for landing (#1) | Aviation | v2 (new format) re-rendering 11 Dec; post Sat 12 Dec (packages/cabin-lights-v2.md) |
+| 6 | Sat 12 Dec | Why cabin lights dim for landing (#1) | Aviation | v2 rendered 11 Dec in the new format (23 s, loops); post Sat 12 Dec (packages/cabin-lights-v2.md) |
 | 7 | Sun 13 Dec | 5 facts about the Game Boy (#15) | Gadgets · 5 facts | to make |
 | 8 | Mon 14 Dec | The black dots on your windscreen (#9) | Cars | to make |
 | 9 | Tue 15 Dec | Planes get hit by lightning (#16) | Aviation | to make |
