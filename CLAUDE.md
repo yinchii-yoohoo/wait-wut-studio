@@ -73,7 +73,6 @@ No fixed length: the content sets it (retention rules from 12 Dec 2026, guideboo
   hook sentence (the contradiction question) used as the YouTube title (+ `#shorts`) and description,
   and as the TikTok/Reels caption with 3–5 hashtags, plus the cover frame time. No long captions or
   source lists in the post; sources stay in the job (guidebook section 12).
-- Performance log: after each render add the clip's line to `docs/performance-log.md` (guidebook section 18).
 - Facts: only facts checked against a primary source or two independent
   reliable sources. No leaks or rumours. Keep a source list per video.
 - Visuals: 3D motion graphics built in code (Remotion + three.js). No footage

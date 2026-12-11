@@ -10,7 +10,7 @@ If something here conflicts with an older file (`src/fuel/`, `src/mouse/`, `src/
 the guidebook wins. Those are the first batch, which the owner rejected (dark studio, hard to follow).
 Never copy them.
 
-**Retention rules (from 12 Dec 2026).** Sections 1, 2, 4, 5, 7, 8, 11, 12, 13, 14, 15, 17 and 18 carry the production
+**Retention rules (from 12 Dec 2026).** Sections 1, 2, 4, 5, 7, 8, 11, 12, 13, 14, 15 and 17 carry the production
 rules from the 11 Dec performance analysis (Claude Doc "Wait Wut?! performance analysis and render
 hand-off"). Clips stalled at about 1,000 views because viewers left in the first 1 to 2 s (YouTube:
 54.3% swiped away; TikTok: 35 to 41% gone by 2 s), the middle had nothing pulling people forward, and
@@ -215,8 +215,7 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
    committed copy, not your latest edits), and check `git show HEAD:jobs/<id>.json` has the final lines before pushing. GitHub renders the video to
    `renders/<id>/`.
 7. **Deliver** the MP4 and the post package (section 12). Note the delivery in the
-   project doc `claude/video-pipeline.md`, and add the clip's line to `docs/performance-log.md`
-   (section 18).
+   project doc `claude/video-pipeline.md`.
 
 ## 12. Post package (`packages/<id>.md`, English only, short)
 
@@ -288,8 +287,8 @@ mostly unused). No long captions, numbered fact lists, accuracy notes or source 
 - The owner is testing two formats against each other (11 Dec): some days a single-question clip
   (the contradiction pattern in sections 1 and 14), some days a "5 facts about [brand]" clip in its
   current format. A "5 facts" clip is not re-angled into one question.
-- Note the format of every clip in `docs/performance-log.md` (`question` or `5-facts`) so the two can
-  be compared.
+- `docs/performance-log.md` has a Format column (`question` or `5-facts`) for comparing the two. It is
+  optional: nothing requires filling it in.
 
 ## 17. Drafted openings for the next three clips
 
@@ -306,9 +305,3 @@ under 6 words and change them if the sourced facts point elsewhere.
 
 Note: `cabin-lights` was already rendered on 10 Dec in the old format (36 s, silent end card). Using
 this opening for 12 Dec means a new version and the owner's approval of its storyboard first.
-
-## 18. Performance log
-
-- After each render, add one line to `docs/performance-log.md`: date, clip, format (`question` or
-  `5-facts`), length, hook text, stayed-to-watch, average viewed, views at 48 hours (fill in the
-  numbers at 48 hours).
