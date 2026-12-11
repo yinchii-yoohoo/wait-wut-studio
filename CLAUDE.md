@@ -19,18 +19,21 @@ told like a friend sharing a story with a friend (never an expert lecturing).
    loudness to -14 LUFS.
 
 ## READ FIRST: docs/GUIDEBOOK.md (every video follows it; reference build plane-window-v3)
-The guidebook locks the approved look and workflow: bright real world -> dolly-through cross-fade
--> "Wait… Wut?!" -> hologram / 2D-in-code explain mode -> back to the real world -> end card with a
-silent follow hold. Never the dark `Studio` backdrop, `chainCamera`, or the first-batch files
+The guidebook locks the approved look and workflow: the real subject already moving on frame 1 with a
+2-line contradiction hook -> first hint -> a silent 0.5 s "Wait… Wut?!" stamp at about 4 s -> hologram / 2D-in-code explain
+mode -> back to the real world for the payoff -> spoken call to action -> loop back to frame 1.
+No fixed length: the content sets it (retention rules from 12 Dec 2026, guidebook sections 1, 8 and 14–17). Never the dark `Studio` backdrop, `chainCamera`, or the first-batch files
 (`src/fuel/`, `src/mouse/`, `src/lego/`, `src/plane/`), which the owner rejected.
 
 ## Visual style: docs/STYLE.md (owner's references in docs/style/refs/)
 
 ## Storytelling rules (from owner feedback on the first batch)
-- Tell it to a friend who knows NOTHING about the topic. Open in the everyday
-  world, then zoom in: plane flying -> cabin -> window; kid playing -> brick;
-  today's mouse -> time rewinds -> 1964; car at the pump -> dashboard.
-- One idea per shot, and show the familiar thing before the detail.
+- Tell it to a friend who knows NOTHING about the topic. Frame 1 shows the real subject
+  itself, already moving, in its everyday world (no wide establishing shot, no fade from black);
+  the hook question and the object must both be clear by 2 s (guidebook section 14).
+- One idea per shot, fast shot changes (every 2–3 s). Drip the answer: a first hint within about 3 s,
+  a second clue around the middle, the full answer in roughly the last fifth, then the follow line
+  straight after with no dead time (guidebook section 15).
 - Before rendering, send the owner a storyboard: 5-6 preview stills with the
   line under each. Render only after he approves (renders take 15-20 min).
 - People who are credited (inventors etc.): documentary-style credit card with
@@ -45,7 +48,7 @@ silent follow hold. Never the dark `Studio` backdrop, `chainCamera`, or the firs
 - Exception (owner, 8 Dec): the "5 facts" series only may mix REAL photos with the animation for
   history facts (too many objects to model in 3D). Every other video stays animation only.
   Real photos: free licences only (public domain, CC0, CC BY, CC BY-SA from Wikimedia Commons etc.),
-  each file's licence and credit recorded in `public/photos/<id>/CREDITS.md` and the post description;
+  each file's licence and credit recorded in `public/photos/<id>/CREDITS.md` and a short credit line in the post description;
   never Google images, other creators' clips, press-site "editorial use" photos or a brand's own ads/videos.
   No photo appears twice in a video, and no photo stays on screen long: about 2-2.5 s each, always with
   movement (slow push/pan, parallax cut-out), broken up with animated labels, counters and 3D/2D inserts.
@@ -53,18 +56,23 @@ silent follow hold. Never the dark `Studio` backdrop, `chainCamera`, or the firs
   used to make the video look official.
 
 ## Rules
-- Format: 1080x1920, 30 fps, 9:16. Hook in the first second, a "Wait… Wut?!"
-  beat at the reveal, comment-bait question at the end.
+- Format: 1080x1920, 30 fps, 9:16. No fixed length: the content sets it (cut lines that add nothing, no padding). Hook title
+  and voice from frame 1, a silent "Wait… Wut?!" stamp (about 0.5 s, sound effect only) at about 4 s, the spoken call to action at the end.
 - Safe area (owner, 5 Dec, after testing on the apps): no text above y 340 or below y 1480,
   nothing right of x 960 (TikTok buttons). `SAFE` in `src/common/Captions.tsx` drives the hook
   title, captions and labels; keep new text inside it.
-- Ending: the voiced question, then the bright orange end card holds silently for 4 s with a pulsing
-  "+ Follow / Subscribe" button, "for more" (no voice; `END_HOLD` 4.0 in `voice/tts.py`, `Outro` in `src/common/Outro.tsx`).
+- Ending (from 12 Dec 2026): no end card and no silent hold. Straight after the payoff, with no pause,
+  the last line (id `cta`) says "Now you know. Follow for one of these every day.", then the video cuts
+  back to frame 1 so it loops (guidebook section 8). Never end a new job on an `outro` line: that id
+  turns on the retired orange `Outro` card (`src/common/Outro.tsx`) and the 4.0 s `END_HOLD` in
+  `voice/tts.py`, which stay only for re-renders of older jobs.
 - Music: subtle background music in every video (`style: soft`, volume 0.35, ducked under the voice).
 - Cover: NOT needed (owner, 6 Dec: he uses a frame of the video as the cover). Don't add a `cover` key to
   new jobs; the post package names a good frame time instead. `src/common/Cover.tsx` stays for if he asks again.
-- Post package per video (`packages/<id>.md`): English only (no Thai post), titles, captions and
-  hashtags per platform (Facebook/Instagram Reels, YouTube Shorts, TikTok) plus the posting setup.
+- Post package per video (`packages/<id>.md`): English only (no Thai post), short (owner, 11 Dec): one
+  hook sentence (the contradiction question) used as the YouTube title (+ `#shorts`) and description,
+  and as the TikTok/Reels caption with 3–5 hashtags, plus the cover frame time. No long captions or
+  source lists in the post; sources stay in the job (guidebook section 12).
 - Facts: only facts checked against a primary source or two independent
   reliable sources. No leaks or rumours. Keep a source list per video.
 - Visuals: 3D motion graphics built in code (Remotion + three.js). No footage
@@ -74,7 +82,7 @@ silent follow hold. Never the dark `Studio` backdrop, `chainCamera`, or the firs
 - Brand colours in `src/brand/brand.ts`. Video font: Fredoka (OFL). The logo
   font is Canva-licensed, so the logo itself is used as an image.
 - Remotion skills are in `.claude/skills` (3D rules: `remotion-markup/3d.md`). For the 2D layer
-  (hook title, captions, fact cards, labels, end card) use the `impeccable` skill's polish/typeset/
+  (hook title, captions, fact cards, labels) use the `impeccable` skill's polish/typeset/
   colorize passes; it does not apply to 3D models.
 - Airliner detail (doors, window surrounds, cheatline, panel seams, flap lines) is painted on
   canvas textures in `src/common/airliner.tsx`; clouds are noise-textured billboard puffs.
@@ -85,12 +93,14 @@ silent follow hold. Never the dark `Studio` backdrop, `chainCamera`, or the firs
   `src/fuel2/FuelArrow2.tsx`: a beats() map from line ids, real-world and explain scenes, cameras from
   `movesToKeys` + `keysPose` + `float` (+ `logZoom` for zooms), a `Scene` that cross-fades `Layer`s between
   worlds, wrapped in `<Explainer>` (hook title with [orange] words, sting, captions, pinned labels,
-  FactCards, outro question, audio). Register it in `src/Root.tsx` with `metadataFromTimeline` and a
+  FactCards, audio; new videos end on the `cta` line, guidebook section 1). Register it in `src/Root.tsx` with `metadataFromTimeline` and a
   `default-timeline.json` made by `python voice/tts.py drafts/<id>.json - src/<dir>/default-timeline.json --estimate`.
 - Shared parts: `src/common/three.tsx` (smooth camera paths, logZoom, projection, rounded boxes; `Studio` is retired),
   `src/common/Explainer.tsx`, `src/common/Captions.tsx`, `src/common/Outro.tsx`.
 - Preview stills before pushing: `FRAMES="60,300" RENDER_FLAGS="--browser-executable=$(which google-chrome) --is-production=false" python scripts/run_job.py jobs/<id>.json --estimate`
-- Line ids `sting` and `outro` are special (sting art "Wait… Wut?!", voice still says "Wait... what?!" + end card). The line right after the hook ends the hook title.
+- Line ids `sting` and `outro` are special (sting art "Wait… Wut?!"; from 11 Dec the sting is a silent 0.5 s stamp,
+  `{"id": "sting", "say": "", "silent": true}` with no voice, guidebook section 7; `outro` = the
+  retired end card, so new jobs end on a `cta` line instead). The first voiced line after the hook ends the hook title.
 - No shaded bands at the top/bottom of the frame: the video is one piece.
 - Draft jobs live in `drafts/` (not watched by GitHub). Move a job into `jobs/` only after the
   owner approves the storyboard; that push starts the render.
@@ -172,7 +182,7 @@ silent follow hold. Never the dark `Studio` backdrop, `chainCamera`, or the firs
 - Status: owner approved the models 7 Dec ("very good, almost there"); traffic-light storyboard v2 sent 7 Dec.
 
 ## Voice settings
-- Voice `af_heart`, speed 1.05. The "Wait... what?!" line always uses
+- Voice `af_heart`, speed 1.05. New videos have no spoken sting (guidebook section 7). For re-renders of older jobs, the "Wait... what?!" line uses
   `"pitchAfterPause": 2, "tailGain": 1, "pre": 0.2, "gap": 0.5` (owner's pick, option 1).
 
 ## Rendering in the cloud workspace (not GitHub)

@@ -30,6 +30,12 @@ How the order was set:
 | 15 | Mon 21 Dec | 5 facts about Concorde (#28) | Aviation · 5 facts | needs a Concorde model |
 | 16 | Tue 22 Dec | The first text said "Merry Christmas" (#4) | Tech | to make, Christmas week |
 
+Retention rules (from 12 Dec 2026): every clip still to make follows `docs/GUIDEBOOK.md` sections 1, 8
+and 14–17 (no fixed length, hook on frame 1, silent sting stamp, spoken call to action and loop, no end card). Drafted
+openings for cabin lights (12 Dec), windscreen dots (14 Dec) and lightning (15 Dec) are in guidebook
+section 17. The "5 facts" clips keep their five-fact structure and are not turned into one question
+(guidebook section 16: the owner is comparing the two formats).
+
 Production: storyboards go out in posting order, 2–3 days ahead of each date. Models: the airliner and
 hatchback cover most of it; props (1868 street, power switch, 1910s biplane, bubble car, handheld,
 tractor, 1992 brick phone) are built in code. Concorde is the one new hero model, in Blender (owner's
