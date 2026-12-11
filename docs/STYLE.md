@@ -5,17 +5,19 @@ first batch (3 Dec 2026) and his two reference images in `docs/style/refs/`
 (reference only; never put them in a video).
 
 ## The story shape
-1. **Start in the real, everyday world** (a plane flying, a kid playing, a desk
-   with today's mouse, a car at the pump). The viewer knows nothing; show the
-   familiar thing first, then zoom in. One idea per shot.
-2. **Hook question on screen in the first second.**
+1. **Start on the real subject, already moving** (from 12 Dec 2026, GUIDEBOOK section 14):
+   frame 1 shows the object the question is about, in its everyday world, mid-move. No
+   wide establishing shot, no fade from black. One idea per shot.
+2. **Hook on screen and voiced from frame 1:** a 2-line contradiction ("Everyone knows X. /
+   So why…?", GUIDEBOOK section 5).
 3. **Break it apart** at the reveal (ref 01): the real object comes apart in
    motion, parts flying outward with speed and motion blur while the core
    stays readable.
 4. **Explain in "blueprint" mode** (ref 02): the parts become clean glowing
    wireframes floating in space, with small callout labels, measurement lines
    and a grid. Highlight the one part that matters in orange.
-5. **Put it back together** as the real object, then the end-card question.
+5. **Put it back together** as the real object for the payoff, then the spoken call to
+   action and a cut back to frame 1 so it loops (no end card, GUIDEBOOK section 8).
 - Time jumps (e.g. today's mouse -> 1964) use a rewind / time-machine effect.
 
 ## Realism (owner decision 3 Dec: animation only, suitable for all ages)
@@ -41,8 +43,8 @@ first batch (3 Dec 2026) and his two reference images in `docs/style/refs/`
 
 ## Layout, ending, cover (owner, 5 Dec)
 - Text stays inside the safe area: y 340-1480, x 70-960 (`SAFE` in Captions.tsx).
-- Ending: voiced comment question, then a bright orange end card holds 4 s in silence with a
-  pulsing "+ Follow / Subscribe" button and "for more" (GUIDEBOOK section 8).
+- Ending (from 12 Dec 2026): no end card. Straight after the payoff the voice says "Now you know.
+  Follow for one of these every day.", then the video loops back to frame 1 (GUIDEBOOK section 8).
 - Cover: one template for every video (`src/common/Cover.tsx`): the subject in a light 3D
   scene, the question big at the top with orange key words, an orange-ringed zoom bubble on
   the detail that answers it, and the navy "Wait Wut?!" badge at the bottom. Key content stays
