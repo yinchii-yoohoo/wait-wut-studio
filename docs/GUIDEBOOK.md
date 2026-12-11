@@ -68,6 +68,14 @@ There are two looks, used in this order:
 The bright orange end card (`src/common/Outro.tsx`) is retired for new videos (section 8). The
 component stays in the repo for re-renders of older jobs.
 
+**Never:**
+- the dark studio backdrop (`Studio` in `three.tsx`: dark radial gradient + glowing floor); it's the rejected first-batch look
+- dark grey voids
+- boxes standing in for hero objects
+- photos, footage, scans or photoreal assets
+- real brand logos, badges or grilles
+- bands or borders at the top or bottom of the frame
+
 ## 3. 3D models
 
 - **Hero objects come from the Blender library**, one file per object (`blender/<Name>.blend` →
@@ -286,7 +294,7 @@ mostly unused). No long captions, numbered fact lists, accuracy notes or source 
 
 - The owner is testing two formats against each other (11 Dec): some days a single-question clip
   (the contradiction pattern in sections 1 and 14), some days a "5 facts about [brand]" clip in its
-  current format. A "5 facts" clip is not re-angled into one question.
+  current format. A "5 facts" clip keeps its five-fact structure and is not turned into one question.
 - `docs/performance-log.md` has a Format column (`question` or `5-facts`) for comparing the two. It is
   optional: nothing requires filling it in.
 

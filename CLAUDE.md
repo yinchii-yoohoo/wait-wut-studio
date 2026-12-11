@@ -22,7 +22,7 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 The guidebook locks the approved look and workflow: the real subject already moving on frame 1 with a
 2-line contradiction hook -> first hint -> a silent 0.5 s "Wait… Wut?!" stamp at about 4 s -> hologram / 2D-in-code explain
 mode -> back to the real world for the payoff -> spoken call to action -> loop back to frame 1.
-No fixed length: the content sets it (retention rules from 12 Dec 2026, guidebook sections 1, 8 and 14–18). Never the dark `Studio` backdrop, `chainCamera`, or the first-batch files
+No fixed length: the content sets it (retention rules from 12 Dec 2026, guidebook sections 1, 8 and 14–17). Never the dark `Studio` backdrop, `chainCamera`, or the first-batch files
 (`src/fuel/`, `src/mouse/`, `src/lego/`, `src/plane/`), which the owner rejected.
 
 ## Visual style: docs/STYLE.md (owner's references in docs/style/refs/)
