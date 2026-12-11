@@ -20,7 +20,7 @@ told like a friend sharing a story with a friend (never an expert lecturing).
 
 ## READ FIRST: docs/GUIDEBOOK.md (every video follows it; reference build plane-window-v3)
 The guidebook locks the approved look and workflow: the real subject already moving on frame 1 with a
-2-line contradiction hook -> first hint -> "Wait… Wut?!" before 5 s -> hologram / 2D-in-code explain
+2-line contradiction hook -> first hint -> a silent 0.5 s "Wait… Wut?!" stamp at about 4 s -> hologram / 2D-in-code explain
 mode -> back to the real world for the payoff -> spoken call to action -> loop back to frame 1.
 No fixed length: the content sets it (retention rules from 12 Dec 2026, guidebook sections 1, 8 and 14–18). Never the dark `Studio` backdrop, `chainCamera`, or the first-batch files
 (`src/fuel/`, `src/mouse/`, `src/lego/`, `src/plane/`), which the owner rejected.
@@ -56,7 +56,7 @@ No fixed length: the content sets it (retention rules from 12 Dec 2026, guideboo
 
 ## Rules
 - Format: 1080x1920, 30 fps, 9:16. No fixed length: the content sets it (cut lines that add nothing, no padding). Hook title
-  and voice from frame 1, a "Wait… Wut?!" beat before 5 s, the spoken call to action at the end.
+  and voice from frame 1, a silent "Wait… Wut?!" stamp (about 0.5 s, sound effect only) at about 4 s, the spoken call to action at the end.
 - Safe area (owner, 5 Dec, after testing on the apps): no text above y 340 or below y 1480,
   nothing right of x 960 (TikTok buttons). `SAFE` in `src/common/Captions.tsx` drives the hook
   title, captions and labels; keep new text inside it.
@@ -97,7 +97,8 @@ No fixed length: the content sets it (retention rules from 12 Dec 2026, guideboo
 - Shared parts: `src/common/three.tsx` (smooth camera paths, logZoom, projection, rounded boxes; `Studio` is retired),
   `src/common/Explainer.tsx`, `src/common/Captions.tsx`, `src/common/Outro.tsx`.
 - Preview stills before pushing: `FRAMES="60,300" RENDER_FLAGS="--browser-executable=$(which google-chrome) --is-production=false" python scripts/run_job.py jobs/<id>.json --estimate`
-- Line ids `sting` and `outro` are special (sting art "Wait… Wut?!", voice still says "Wait... what?!"; `outro` = the
+- Line ids `sting` and `outro` are special (sting art "Wait… Wut?!"; from 11 Dec the sting is a silent 0.5 s stamp with
+  no voice line, guidebook section 7, which needs a small code change first; `outro` = the
   retired end card, so new jobs end on a `cta` line instead). The line right after the hook ends the hook title.
 - No shaded bands at the top/bottom of the frame: the video is one piece.
 - Draft jobs live in `drafts/` (not watched by GitHub). Move a job into `jobs/` only after the
@@ -180,7 +181,7 @@ No fixed length: the content sets it (retention rules from 12 Dec 2026, guideboo
 - Status: owner approved the models 7 Dec ("very good, almost there"); traffic-light storyboard v2 sent 7 Dec.
 
 ## Voice settings
-- Voice `af_heart`, speed 1.05. The "Wait... what?!" line always uses
+- Voice `af_heart`, speed 1.05. New videos have no spoken sting (guidebook section 7). For re-renders of older jobs, the "Wait... what?!" line uses
   `"pitchAfterPause": 2, "tailGain": 1, "pre": 0.2, "gap": 0.5` (owner's pick, option 1).
 
 ## Rendering in the cloud workspace (not GitHub)

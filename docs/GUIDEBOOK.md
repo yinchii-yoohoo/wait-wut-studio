@@ -35,18 +35,18 @@ Tell it to a friend who knows nothing about the topic. One idea per shot.
   the 0:49 one also had a weak opening. Seven clips is a small sample, so the opening, pacing and ending
   rules matter more than the length. [YouTube] says there is no ideal length and the story should set it.
 
-Beat order. Only the first 5 s have fixed times; everything after runs as long as the content needs:
+Beat order. Only the first 4–5 s have fixed times; everything after runs as long as the content needs:
 
 | Time | Beat (line id) | What the viewer sees | Rules |
 |---|---|---|---|
 | 0.0–2.0 s | `hook` | The real subject, already in motion (section 14) | 2-line contradiction hook title (section 5) from frame 1; the voice reads it from frame 1. No music intro. |
 | 2.0–4.0 s | first hint | Close-up on the part that holds the answer | A partial answer, e.g. "The answer is right here." This line ends the hook title. |
-| 4.0–5.0 s | `sting` | "Wait… Wut?!" art over the cut into explain mode | Must land before 5 s. Voice settings are fixed (section 7). |
+| about 4 s | `sting` stamp | A quick "Wait… Wut?!" stamp (about 0.5 s) over the cut into explain mode | No voice line and no pause: the narration runs straight from the hint into the first explain line, and the picture keeps moving under the stamp. A short sound effect marks it (section 7). |
 | from 5 s | 3–4 explain lines | **Explain mode**: hologram blueprint or a 2D insert drawn in code | Each step reveals part of the answer; second clue at about 12 s (section 15). Orange marks the part that matters. |
 | after the explain lines | payoff | Back in the real world: one clear answer sentence with visual proof | Full answer about 4–5 s before the end. Give this line `"gap": 0` so the call to action follows with no pause. |
 | straight after the payoff | `cta` | Spoken call to action, then a cut back to frame 1 | "Now you know. Follow for one of these every day." No end card (section 8). |
 
-The hook line is `captions: false` (the hook title shows it). The sting line is also `captions: false`.
+The hook line is `captions: false` (the hook title shows it).
 Name the last line `cta`, never `outro`: the `outro` id switches on the old orange end card
 (`src/common/Outro.tsx`) and the 4.0 s `END_HOLD` in `voice/tts.py`. Real people still get a
 documentary credit card and single numbers a FactCard (section 5), inside the explain or payoff beats.
@@ -141,13 +141,19 @@ Colours: navy `#0E1530`, orange `#FF4F28` (text on cream: `#D63A14`), cream `#F4
 
 - Kokoro `af_heart`, speed 1.05, gap 0.3 s (the payoff line uses `"gap": 0`, section 1).
 - The voice starts reading the hook on frame 1. No music intro before it.
-- The `sting` line is always
-  `"say": "Wait... what?!", "pre": 0.2, "gap": 0.5, "pitchAfterPause": 2, "tailGain": 1`.
-  On-screen text reads **"Wait… Wut?!"** (channel name); the voice still says "Wait... what?!" (owner, 5 Dec).
+- **The sting is a silent stamp (owner, 11 Dec):** the spoken "Wait... what?!" cost time and lost
+  viewers. The on-screen **"Wait… Wut?!"** (channel name) now pops for about 0.5 s with a short sound
+  effect, laid over the action: no voice line, no gap, the visuals and the narration never pause.
+  The old voiced line (`"say": "Wait... what?!", "pre": 0.2, "gap": 0.5, "pitchAfterPause": 2,
+  "tailGain": 1`) stays only for re-renders of older jobs.
+- **Not built yet:** the current `Sting` in `src/common/Explainer.tsx` times itself from a voiced
+  `sting` line and shows for 1.25 s with an orange flash, and the music drop and sting SFX are keyed to
+  that line. A silent 0.5 s stamp needs a small code change first (a way to place the stamp without a
+  voice line, plus a shorter `Sting`). Until then, don't build a new clip on this rule.
 - **Subtle background music in every video** (owner, 5 Dec): `music/compose.py` style `soft` (warm pad + pluck,
-  light pulse after the drop on the sting), job `"music": {"seed": N, "drop": {"beat": "sting"}, "volume": 0.35, "style": "soft"}`.
+  light pulse after the drop on the sting stamp), job `"music": {"seed": N, "drop": {"beat": "sting"}, "volume": 0.35, "style": "soft"}`.
   `Explainer` ducks it under every voice line (`duckAt`, -45 %) and lets it come up in the gaps.
-- SFX: a hit on the sting, sting +0.9 s, the explain "pop", and the `cta`, plus a soft whoosh or click
+- SFX: a short hit on the sting stamp, the explain "pop", and the `cta`, plus a soft whoosh or click
   on each cut (section 15).
 
 ## 8. Ending: spoken call to action, no silent card
@@ -240,7 +246,7 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
 - [ ] Every line earns its place; nothing padded, no line that restates the question
 - [ ] Frame 1 shows the real subject already moving; no fade from black, no establishing hold, no empty sky
 - [ ] 2-line contradiction hook title and voice both start on frame 1; question and object clear by 2 s
-- [ ] First hint by about 3 s, sting before 5 s, second clue at about 12 s, full answer about 4–5 s before the end
+- [ ] First hint by about 3 s, silent sting stamp (about 0.5 s, no voice) at about 4 s, second clue at about 12 s, full answer about 4–5 s before the end
 - [ ] A shot, angle or zoom change every 2–3 s; no static shot over 3 s; no line restates the question
 - [ ] No dark studio, no boxes for hero objects, no brand logos
 - [ ] Hero object from the Blender library; props in code, light colours
@@ -290,7 +296,7 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
 ## 17. Drafted openings for the next three clips
 
 Each is built on the ashtray contradiction pattern: motion and the subject in frame 1, a first hint
-by 3 s, the sting before 5 s, and the spoken call to action and the loop at the end. Facts in the
+by 3 s, the silent sting stamp at about 4 s, and the spoken call to action and the loop at the end. Facts in the
 explain section still need two sources before render. The hint lines are working drafts; keep each
 under 6 words and change them if the sourced facts point elsewhere.
 

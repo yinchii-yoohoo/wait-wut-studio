@@ -51,10 +51,10 @@ first batch (3 Dec 2026) and his two reference images in `docs/style/refs/`
   in the centre 3:4 crop (y 240-1680) so profile grids don't cut it.
 
 ## Sound
-- Voice: Kokoro `af_heart`. The sting line keeps the original "Wait..." and
+- Voice: Kokoro `af_heart`. On older videos the sting line keeps the original "Wait..." and
   raises only "what" (`pitchAfterPause`, value per Decisions).
-- On-screen sting text reads **"Wait… Wut?!"** (channel name, owner 5 Dec); the voice still
-  says "Wait... what?!".
+- On-screen sting text reads **"Wait… Wut?!"** (channel name, owner 5 Dec). From 11 Dec it is a
+  silent stamp of about 0.5 s with a sound effect, no voice (GUIDEBOOK section 7).
 - Subtle background music in every video, ducked under the voice (GUIDEBOOK section 7).
 
 ## Quality toolkit (adopted 3 Dec 2026)
@@ -79,6 +79,6 @@ first batch (3 Dec 2026) and his two reference images in `docs/style/refs/`
 - Explain mode: **B, hologram** (deep blue #0B1A3A, cyan wireframe #7FD8FF,
   glow, grid, orange for the part that matters). Used only for the
   break-apart / explain beats; the rest of the video is daylight.
-- Sting voice: **option 1**: "Wait... what?!" with `"pitchAfterPause": 2,
+- Sting voice (older videos only; new videos have a silent stamp from 11 Dec): **option 1**: "Wait... what?!" with `"pitchAfterPause": 2,
   "tailGain": 1` at normal speed (1.05), no echo. Owner says it's not yet what
   he imagined, so revisit if a better voice tool appears.
