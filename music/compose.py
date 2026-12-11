@@ -302,6 +302,14 @@ def make_sfx(seconds, hits, seed):
         kind = None
         if isinstance(h, tuple):
             h, kind = h
+        if kind and kind.startswith("sample="):
+            # a recorded sound (CC0, see public/sfx/CREDITS.md), already trimmed and levelled; 16-bit wav at SR
+            path = kind.split("=", 1)[1]
+            w = wave.open(path)
+            assert w.getframerate() == SR, f"{path}: resample to {SR} Hz"
+            a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, w.getnchannels()).mean(axis=1) / 32768.0
+            place(buf, a, max(0, h))
+            continue
         if kind in ("thunder", "thunder-far"):
             near = 1.0 if kind == "thunder" else 0.55
             place(buf, (1.25 if near == 1.0 else 0.7) * thunder(rng, 3.6 if near == 1.0 else 3.0, near), max(0, h))
