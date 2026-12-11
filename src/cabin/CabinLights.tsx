@@ -592,10 +592,11 @@ export const Eye2D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl })
 };
 
 // ---------------- 2D hologram: the crew picks the safe side ----------------
-export const Safe2D: React.FC<{ t: number; from: number }> = ({ t, from }) => {
+export const Safe2D: React.FC<{ t: number; from: number; quick?: boolean }> = ({ t, from, quick = false }) => {
+  const q = quick ? 0.5 : 0; // v2: show the trouble and the safe side sooner
   const sIn = prog(t, from - 0.2, from + 0.4, Easing.out(Easing.cubic));
-  const hz = prog(t, from + 0.4, from + 0.9);
-  const ok = prog(t, from + 1.0, from + 1.4, Easing.out(Easing.back(1.6)));
+  const hz = prog(t, from + 0.4 - q * 0.4, from + 0.9 - q * 0.6);
+  const ok = prog(t, from + 1.0 - q, from + 1.4 - q, Easing.out(Easing.back(1.6)));
   const pulse = 0.6 + 0.4 * Math.sin(t * 6);
   const doors = [-330, -40, 330]; // y positions along the fuselage (nose up)
   return (

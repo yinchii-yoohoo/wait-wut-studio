@@ -38,7 +38,7 @@ const cuts = (b: B, tl: Timeline) => ({
   toEye: b.sting + 0.15, // the stamp sits over the cut
   toAisle: b.path - 0.1,
   toShade: b.shade - 0.1,
-  toSafe: word(tl, "shade", "pick", b.shade + 3.0) - 0.6,
+  toSafe: Math.min(word(tl, "shade", "crew", b.shade + 2.0) - 0.2, b.payoff - 2.6), // the safe-side reveal needs ~2.5 s on screen
   toDoor: b.payoff - 0.1,
   toBack: b.cta - 0.1,
 });
@@ -120,7 +120,7 @@ const Scene: React.FC<{ b: B; tl: Timeline }> = ({ b, tl }) => {
     if (w === "eye") return <Eye2D t={t} b={b1} tl={tl} />;
     if (w === "aisle") return cabin(w, "aisle", { chaseFrom: b.path, hazeAt: -1 });
     if (w === "shade") return cabin(w, "shade", { shadeAt: b.shade + 0.3 });
-    if (w === "safe") return <Safe2D t={t} from={c.toSafe} />;
+    if (w === "safe") return <Safe2D t={t} from={c.toSafe} quick />;
     if (w === "door") return cabin(w, "door", { chaseFrom: b.payoff - 1 });
     return cabin(w, "cabin", { lit: 0 });
   };
