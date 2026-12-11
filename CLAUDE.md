@@ -99,9 +99,9 @@ No fixed length: the content sets it (retention rules from 12 Dec 2026, guideboo
 - Shared parts: `src/common/three.tsx` (smooth camera paths, logZoom, projection, rounded boxes; `Studio` is retired),
   `src/common/Explainer.tsx`, `src/common/Captions.tsx`, `src/common/Outro.tsx`.
 - Preview stills before pushing: `FRAMES="60,300" RENDER_FLAGS="--browser-executable=$(which google-chrome) --is-production=false" python scripts/run_job.py jobs/<id>.json --estimate`
-- Line ids `sting` and `outro` are special (sting art "Wait… Wut?!"; from 11 Dec the sting is a silent 0.5 s stamp with
-  no voice line, guidebook section 7, which needs a small code change first; `outro` = the
-  retired end card, so new jobs end on a `cta` line instead). The line right after the hook ends the hook title.
+- Line ids `sting` and `outro` are special (sting art "Wait… Wut?!"; from 11 Dec the sting is a silent 0.5 s stamp,
+  `{"id": "sting", "say": "", "silent": true}` with no voice, guidebook section 7; `outro` = the
+  retired end card, so new jobs end on a `cta` line instead). The first voiced line after the hook ends the hook title.
 - No shaded bands at the top/bottom of the frame: the video is one piece.
 - Draft jobs live in `drafts/` (not watched by GitHub). Move a job into `jobs/` only after the
   owner approves the storyboard; that push starts the render.

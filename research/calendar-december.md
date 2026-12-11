@@ -33,7 +33,7 @@ How the order was set:
 Retention rules (from 12 Dec 2026): every clip still to make follows `docs/GUIDEBOOK.md` sections 1, 8
 and 14–18 (no fixed length, contradiction hook on frame 1, spoken call to action and loop, no end card). Drafted
 openings for cabin lights (12 Dec), windscreen dots (14 Dec) and lightning (15 Dec) are in guidebook
-section 17; the "5 facts" clips get re-angled into one contradiction first (section 16).
+section 17. The "5 facts" clips keep their current format (guidebook section 16: the owner is comparing the two formats).
 
 Production: storyboards go out in posting order, 2–3 days ahead of each date. Models: the airliner and
 hatchback cover most of it; props (1868 street, power switch, 1910s biplane, bubble car, handheld,

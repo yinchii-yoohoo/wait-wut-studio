@@ -10,7 +10,7 @@ If something here conflicts with an older file (`src/fuel/`, `src/mouse/`, `src/
 the guidebook wins. Those are the first batch, which the owner rejected (dark studio, hard to follow).
 Never copy them.
 
-**Retention rules (from 12 Dec 2026).** Sections 1, 2, 4, 5, 7, 8, 11, 12, 13 and 14 to 18 carry the production
+**Retention rules (from 12 Dec 2026).** Sections 1, 2, 4, 5, 7, 8, 11, 12, 13, 14, 15, 17 and 18 carry the production
 rules from the 11 Dec performance analysis (Claude Doc "Wait Wut?! performance analysis and render
 hand-off"). Clips stalled at about 1,000 views because viewers left in the first 1 to 2 s (YouTube:
 54.3% swiped away; TikTok: 35 to 41% gone by 2 s), the middle had nothing pulling people forward, and
@@ -146,10 +146,13 @@ Colours: navy `#0E1530`, orange `#FF4F28` (text on cream: `#D63A14`), cream `#F4
   effect, laid over the action: no voice line, no gap, the visuals and the narration never pause.
   The old voiced line (`"say": "Wait... what?!", "pre": 0.2, "gap": 0.5, "pitchAfterPause": 2,
   "tailGain": 1`) stays only for re-renders of older jobs.
-- **Not built yet:** the current `Sting` in `src/common/Explainer.tsx` times itself from a voiced
-  `sting` line and shows for 1.25 s with an orange flash, and the music drop and sting SFX are keyed to
-  that line. A silent 0.5 s stamp needs a small code change first (a way to place the stamp without a
-  voice line, plus a shorter `Sting`). Until then, don't build a new clip on this rule.
+- **How to place it:** put a silent line right after the hint line:
+  `{"id": "sting", "say": "", "silent": true}`. `voice/tts.py` gives it no voice, starts it where the
+  hint ends (add `"offset": s` to move it, or `"at": s` for a fixed time), keeps it 0.5 s long (`"dur"`
+  to change) and does not push the next line back, so the narration carries straight on. `Explainer`
+  shows the quick pop with only a faint orange flash, and the music doesn't duck for it. The music drop
+  and the SFX hit keep working with `{"beat": "sting"}`. Older jobs with a voiced `sting` line still
+  get the 1.25 s version.
 - **Subtle background music in every video** (owner, 5 Dec): `music/compose.py` style `soft` (warm pad + pluck,
   light pulse after the drop on the sting stamp), job `"music": {"seed": N, "drop": {"beat": "sting"}, "volume": 0.35, "style": "soft"}`.
   `Explainer` ducks it under every voice line (`duckAt`, -45 %) and lets it come up in the gaps.
@@ -169,9 +172,9 @@ Colours: navy `#0E1530`, orange `#FF4F28` (text on cream: `#D63A14`), cream `#F4
   the last shot's framing to the opening shot where you can.
 - Evidence: [Our data] the steep drops in the last ~5 s of the ashtray, LEGO and traffic light curves
   sit exactly on the silent card. [Creator advice] each loop or replay counts as a new Short view.
-- Known gap: `voice/tts.py` still adds `TAIL` (1.2 s of room) after the last line when the job has no
-  `seconds`, so a render ends with about 1.2 s of picture after the `cta` line. Keep the last shot
-  moving through it and matched to frame 1 until the code is changed.
+- A job that ends on `cta` keeps only 0.3 s after the line (`LOOP_TAIL` in `voice/tts.py`; owner,
+  11 Dec), so the loop back to frame 1 has no dead pause. Older jobs that end on `outro` keep their
+  1.2 s plus the 4.0 s hold.
 
 ## 9. Cover
 
@@ -205,7 +208,6 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
    - Under each still: the beat title in orange `#D63A14`, one line of what we see, then the
      voice line in quotes.
    - Include a still of frame 1 (it must show the subject moving and the hook title).
-   - For a "5 facts" clip, flag the re-angled contradiction to the owner here (section 16).
    - Send the sheet. **No render until the owner approves.**
 5. **Smoothness check (optional, for camera changes):** a local preview clip of the cuts, rendered
    with `--concurrency=1` (higher concurrency tiles frames in the cloud workspace).
@@ -281,15 +283,13 @@ mostly unused). No long captions, numbered fact lists, accuracy notes or source 
   scene changes and movement keep the story moving. [Creator advice] cut slow intros and pauses, move
   the answer ahead of background detail and give the payoff earlier.
 
-## 16. Topics: lead with an aviation series
+## 16. Two formats, side by side
 
-- Aviation and everyday-object contradictions perform best. Prioritise the aviation dates in the
-  calendar (`research/calendar-december.md`): cabin lights (12 Dec), lightning (15 Dec), oxygen masks
-  (17 Dec), pilot meals (19 Dec), Concorde (21 Dec).
-- The "5 facts about [brand]" clips (BMW, Game Boy, Porsche, LEGO, Volvo, Concorde) have no single
-  question to hook on. Re-angle each into one contradiction before scripting, for example one
-  surprising fact framed as "So why…?". Flag it to the owner at the storyboard step.
-- Evidence: [Our data] plane window had the most views (1.4K) and held 62.0%; ashtray held 67.5%.
+- The owner is testing two formats against each other (11 Dec): some days a single-question clip
+  (the contradiction pattern in sections 1 and 14), some days a "5 facts about [brand]" clip in its
+  current format. A "5 facts" clip is not re-angled into one question.
+- Note the format of every clip in `docs/performance-log.md` (`question` or `5-facts`) so the two can
+  be compared.
 
 ## 17. Drafted openings for the next three clips
 
@@ -307,23 +307,8 @@ under 6 words and change them if the sourced facts point elsewhere.
 Note: `cabin-lights` was already rendered on 10 Dec in the old format (36 s, silent end card). Using
 this opening for 12 Dec means a new version and the owner's approval of its storyboard first.
 
-## 18. Measuring and keeping the system steady
+## 18. Performance log
 
-- Judge each new clip 48 hours after posting against the baseline below, and decide only after 5
-  clips on these rules. Then change one thing at a time so the effect is visible.
-- Keep posting one clip a day. [YouTube] says posting time and volume don't drive traction, quality does.
-- Don't delete and repost a weak Short; YouTube says this can look like spam.
-- After each render, add one line to `docs/performance-log.md`: date, clip, length, hook text,
-  stayed-to-watch, average viewed, views at 48 hours (fill in the numbers at 48 hours).
-
-| Metric (where) | Baseline (11 Dec) | Target for the new clips |
-|---|---|---|
-| Stayed to watch (YouTube Studio, How viewers engaged) | 45.7% | 55% or higher |
-| Average percentage viewed (YouTube Studio) | 44.7–67.5% | 70% or higher |
-| Viewers still watching at 2 s (TikTok retention) | 59–65% | 75% or higher |
-| Drop in the last 5 s (YouTube retention curve) | Steep on 3 of 6 clips | No step at the end; the curve can pass 100% if people replay |
-| Views at 48 hours (YouTube) | 478–1.4K | At least one clip past 3K |
-
-The targets are our own working goals. No stay-to-watch percentage guarantees wider reach, and the
-common "60 to 70% stayed" figure is a creator rule of thumb, not an official number. Compare each clip
-with Wait Wut?!'s own earlier clips of similar length.
+- After each render, add one line to `docs/performance-log.md`: date, clip, format (`question` or
+  `5-facts`), length, hook text, stayed-to-watch, average viewed, views at 48 hours (fill in the
+  numbers at 48 hours).
