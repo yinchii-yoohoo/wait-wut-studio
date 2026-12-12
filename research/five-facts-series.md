@@ -16,8 +16,11 @@ Never repeat a subject listed here. Rotate brands, aircraft, gadgets and compani
 | 7 | Boeing 747 | aircraft | 2026-12-09 scan #13 | picked 9 Dec |
 | 8 | Toyota | car brand | 2026-12-09 scan #14 | picked 9 Dec |
 | 9 | Apple (company) | tech company | 2026-12-09 scan #15 | skipped 9 Dec |
+| 10 | Shinkansen | train | 2026-12-12 scan #13 | pitched 12 Dec |
+| 11 | Volkswagen Beetle | car | 2026-12-12 scan #14 | pitched 12 Dec |
+| 12 | Sony Walkman | gadget | 2026-12-12 scan #15 | pitched 12 Dec |
 
 Note: the 7 Dec extra run asked for BMW again; it was already #1, so it wasn't repeated (still open to pick).
 
-Ideas for next scans (not yet used): trains (added 10 Dec): Shinkansen, Flying Scotsman, Eurostar / Channel Tunnel, London Underground, Orient Express; others: Logitech, Rubik's Cube, Tesla,
-Sony Walkman, Volkswagen Beetle, Boeing 737, Honda, Nokia.
+Ideas for next scans (not yet used): trains (added 10 Dec): Flying Scotsman, Eurostar / Channel Tunnel, London Underground, Orient Express; others: Logitech, Rubik's Cube, Tesla,
+Boeing 737, Honda, Nokia.
