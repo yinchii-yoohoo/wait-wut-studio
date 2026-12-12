@@ -16,6 +16,7 @@ import * as THREE from "three";
 import { C, FONT, fontsLoaded } from "../brand/brand";
 import { Captions, SAFE, stroke } from "./Captions";
 import { FOLLOW_LEAD, FollowOverlay } from "./FollowOverlay";
+import { LookProvider, outline, useLook } from "./look";
 import { Outro } from "./Outro";
 import { Pose, projectToScreen } from "./three";
 import { Timeline, beatOf, prog } from "./timeline";
@@ -26,6 +27,8 @@ export type ExplainerProps = {
   musicVolume?: number;
   sfx: string | null;
   voice: string | null;
+  /** "v2" turns on the v2 look (thin outlines, minimal labels); missing = v1. Set by run_job from the job. */
+  style?: string;
 };
 
 export const metadataFromTimeline: CalculateMetadataFunction<ExplainerProps> = ({ props }) => ({
@@ -64,6 +67,7 @@ const Marked: React.FC<{ text: string }> = ({ text }) => (
 
 export const HookTitle: React.FC<{ t: number; until: number; lines: string[]; top?: number; size?: number }> = ({ t, until, lines, top = SAFE.top, size: sizeIn }) => {
   const { fps } = useVideoConfig();
+  const look = useLook();
   // readable on frame 1 (guidebook section 14): the pop is already most of the way in at frame 0
   const s = spring({ frame: Math.round(t * fps) + 7, fps, config: { damping: 12, stiffness: 180 } });
   // keep each hook line on one line: shrink long lines (about 1700 px / characters), never below 64
@@ -82,7 +86,7 @@ export const HookTitle: React.FC<{ t: number; until: number; lines: string[]; to
           fontSize: size,
           lineHeight: 1.08,
           color: C.offWhite,
-          textShadow: SHADOW,
+          textShadow: look.name === "v1" ? SHADOW : outline(look.hookStroke),
           textAlign: "center",
           padding: "0 60px",
         }}
@@ -146,7 +150,68 @@ export type PinnedLabel = {
   accent?: boolean;
 };
 
-const LabelView: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = ({ t, pose, l }) => {
+const LabelView: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = (props) => {
+  const look = useLook();
+  return look.labels === "line" ? <LineLabel {...props} /> : <PillLabel {...props} />;
+};
+
+/** v2 label: small ringed dot, a 2 px leader that draws out, then bare text with a thin outline. */
+const LineLabel: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = ({ t, pose, l }) => {
+  const draw = prog(t, l.from, l.from + 0.3);
+  const textIn = prog(t, l.from + 0.15, l.from + 0.45);
+  const out = 1 - prog(t, l.to - 0.25, l.to);
+  if (draw <= 0 || out <= 0) return null;
+  const pt = projectToScreen(pose, l.at(t));
+  if (pt.behind || pt.x < 30 || pt.x > 1050 || pt.y < 380 || pt.y > 1700) return null;
+  const size = 42;
+  const w = l.text.length * size * 0.5 + 10;
+  const run = 70; // horizontal leg of the leader
+  const rise = 46; // diagonal rise before the horizontal leg
+  const right = pt.x + rise + run + w < SAFE.right;
+  const sx = right ? 1 : -1;
+  // lead up and out; lead down instead when going up would run into the captions at the top
+  const sy = pt.y - rise - size < SAFE.top + 150 ? -1 : 1;
+  const ex = pt.x + sx * (rise + run * draw);
+  const ey = pt.y - sy * rise;
+  const col = l.accent ? C.orange : C.offWhite;
+  return (
+    <div style={{ position: "absolute", inset: 0, opacity: out }}>
+      <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
+        <polyline
+          points={`${pt.x},${pt.y} ${pt.x + sx * rise * Math.min(1, draw * 2)},${pt.y - sy * rise * Math.min(1, draw * 2)} ${draw > 0.5 ? `${ex},${ey}` : ""}`}
+          fill="none"
+          stroke={col}
+          strokeWidth={2.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={{ filter: "drop-shadow(0 0 2px rgba(14,21,48,0.9))" }}
+        />
+        <circle cx={pt.x} cy={pt.y} r={7} fill={col} stroke={C.midnight} strokeWidth={2.5} />
+      </svg>
+      <div
+        style={{
+          position: "absolute",
+          top: ey - size * 0.62,
+          left: right ? ex + 12 : undefined,
+          right: right ? undefined : 1080 - ex + 12,
+          opacity: textIn,
+          transform: `translateX(${(1 - textIn) * 14 * sx}px)`,
+          fontFamily: FONT,
+          fontWeight: 600,
+          fontSize: size,
+          color: col,
+          textShadow: outline(3),
+          whiteSpace: "nowrap",
+          letterSpacing: 0.3,
+        }}
+      >
+        {l.text}
+      </div>
+    </div>
+  );
+};
+
+const PillLabel: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = ({ t, pose, l }) => {
   const o = Math.min(prog(t, l.from, l.from + 0.35), 1 - prog(t, l.to - 0.3, l.to));
   if (o <= 0) return null;
   const pt = projectToScreen(pose, l.at(t));
@@ -188,20 +253,37 @@ const LabelView: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = ({ t, pos
 /** A big 2D fact card (for years, names, numbers). */
 export const FactCard: React.FC<{ t: number; from: number; to: number; big: string; small: string; top?: number; bigSize?: number }> = ({ t, from, to, big, small, top = 1120, bigSize = 190 }) => {
   const { fps } = useVideoConfig();
+  const look = useLook();
+  const sh = look.name === "v1" ? SHADOW : outline(look.factStroke);
   if (t < from || t > to) return null;
   const s = spring({ frame: Math.round((t - from) * fps), fps, config: { damping: 12, stiffness: 170 } });
   const out = 1 - prog(t, to - 0.3, to);
   return (
     <AbsoluteFill style={{ alignItems: "center", paddingTop: top }}>
       <div style={{ opacity: Math.min(s, out), transform: `scale(${0.7 + 0.3 * s})`, textAlign: "center", fontFamily: FONT }}>
-        <div style={{ fontWeight: 700, fontSize: bigSize, lineHeight: 1, color: C.orange, textShadow: SHADOW }}>{big}</div>
-        <div style={{ fontWeight: 600, fontSize: 54, lineHeight: 1.15, color: C.offWhite, textShadow: SHADOW, marginTop: 10, maxWidth: 880, marginLeft: "auto", marginRight: "auto" }}>{small}</div>
+        <div style={{ fontWeight: 700, fontSize: bigSize, lineHeight: 1, color: C.orange, textShadow: sh }}>{big}</div>
+        <div style={{ fontWeight: 600, fontSize: 54, lineHeight: 1.15, color: C.offWhite, textShadow: sh, marginTop: 10, maxWidth: 880, marginLeft: "auto", marginRight: "auto" }}>{small}</div>
       </div>
     </AbsoluteFill>
   );
 };
 
 export const Explainer: React.FC<
+  ExplainerProps & {
+    scene: React.ReactNode;
+    pose: (t: number) => Pose;
+    hook: string[];
+    question: [string, string];
+    labels?: PinnedLabel[];
+    extras?: (t: number) => React.ReactNode;
+  }
+> = (props) => (
+  <LookProvider name={props.style}>
+    <ExplainerBody {...props} />
+  </LookProvider>
+);
+
+const ExplainerBody: React.FC<
   ExplainerProps & {
     scene: React.ReactNode;
     pose: (t: number) => Pose;

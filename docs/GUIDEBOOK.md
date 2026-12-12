@@ -265,6 +265,8 @@ mostly unused). No long captions, numbered fact lists, accuracy notes or source 
 - [ ] Credit card for people; FactCard for one number; facts double-sourced
 - [ ] Ends on the `cta` line "Now you know. Follow for one of these every day."; no `outro` line, no end card; last shot matches frame 1
 - [ ] No cover key in the job
+- [ ] Script written with the `hook-writer` skill; `python scripts/check_pacing.py drafts/<id>.json` shows no FAIL
+- [ ] `"style": "v2"` set unless the owner wants this clip in the old look; a mechanism story uses the exploded view (section 18)
 
 ## 14. Frame 1 to second 2: the opening
 
@@ -319,3 +321,46 @@ under 6 words and change them if the sourced facts point elsewhere.
 
 Note: `cabin-lights` was already rendered on 10 Dec in the old format (36 s, silent end card). Using
 this opening for 12 Dec means a new version and the owner's approval of its storyboard first.
+
+## 18. Style v2 (from 13 Dec 2026): exploded views, thin text, real sound effects
+
+Everything in this section is **opt-in per job** with `"style": "v2"`, so the owner can compare and go
+back. A job without `style` renders exactly as before (v1). Full code revert: the branch `pre-v2` on
+GitHub is `main` as it was before v2 (`git checkout pre-v2 -- src scripts music voice`).
+
+**Look (v2):** `src/common/look.ts`. Captions and the hook title keep Fredoka but get a thinner navy
+outline (4-5 px instead of 7-8); pinned labels lose the filled pill and become a small ringed dot, a
+2 px leader that draws out, and bare text (orange for the answer). Labels lead downwards when going up
+would run into the captions. Demo: composition `ExplodeDemo`.
+
+**Exploded view** (`src/common/exploded.tsx`, owner idea 12 Dec: "explode, slow-mo camera turn,
+explain, put it back, action carries on"). Use it when the answer is a mechanism inside an object.
+- Two line ids drive it: `explode` (parts come apart; the voice explains the key part) and `assemble`
+  (snap back; the next line is the action carrying on). Keep `explode` to 2-3 s of voice.
+- Build the object from parts in code (or a Blender glb split by node), each with an `offset` (where it
+  flies to), optional `spin`, `label` and `anchor`. Inner parts slide out sideways so they are seen;
+  the shell parts move along the long axis. Keep the spread inside the frame's middle 70 %.
+- `slowmo()` gives the scene time for the action around it (20 % speed), `orbitBlend()` swings the camera
+  round the object in one slow continuous move and hands back to the main camera, `explodeLabels()`
+  names the parts one by one after they land and clears them before the snap. Mark the answer part
+  `accent`.
+- Sound, in the job: `{"beat": "explode", "kind": "explode"}`, a `{"beat": "explode", "offset": 0.3 + 0.07 n,
+  "kind": "part*0.5"}` per part, `{"beat": "assemble", "offset": 0.42, "kind": "assemble"}` and a
+  `click-firm` on top of it.
+
+**Sound effects library** (`public/sfx/`, CC0, credits in `public/sfx/CREDITS.md`). A job hit's `kind` can
+be any role in `public/sfx/library.json` (`whoosh`, `click-soft`, `click-firm`, `tick`, `pop`, `drop`,
+`impact-soft`, `impact`, `confirm`, `open`, `close`, `key`...) or an alias (`cut`, `explode`, `assemble`,
+`part`, `label`, `land`, `reveal`, `stamp`). Add `*0.6` for a quieter hit. Variants rotate so repeats
+never sound the same; whooshes are lined up so they peak just before the hit, everything else starts on
+it. Hits without a `kind` keep the old code-made whoosh. Check timing with the `sfx-sync` skill:
+`python .claude/skills/sfx-sync/scripts/audio-check.py public/audio/<id>-sfx.wav --events 4.2:explode:0.15,6.1:assemble`.
+
+**Script:** write it with the `hook-writer` skill (three hook kinds, scored), then run
+`python scripts/check_pacing.py drafts/<id>.json` before the storyboard (no FAIL allowed).
+
+**People (coming):** rigged Mixamo characters for "a person doing the everyday action" shots, loaded in
+code. Until they are in `public/models/characters/`, use the Victorian `Person` or leave people out.
+
+**Measuring it:** log v1 vs v2 clips in `docs/performance-log.md` (Stayed to watch, average viewed). If v2
+does worse over 4-5 clips, drop `"style": "v2"` from new jobs; nothing else needs to change.

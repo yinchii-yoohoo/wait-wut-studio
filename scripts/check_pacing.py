@@ -1,0 +1,134 @@
+"""Pacing check before a storyboard or render (13 Dec 2026; guidebook sections 1, 7, 13-15, 18).
+
+  python scripts/check_pacing.py drafts/<id>.json            # estimates the timeline (no voice needed)
+  python scripts/check_pacing.py drafts/<id>.json --strict   # exit 1 on any FAIL (for CI or a pre-push habit)
+
+Reads the job and an estimated timeline (voice/tts.py --estimate) and prints PASS / WARN / FAIL lines:
+the opening (hook on frame 1, first hint, silent sting about 4 s), voice pacing (no dead air, no long
+single lines), the ending (cta, no outro), sound on the cuts, and the v2 exploded-view sound.
+It checks the job file only: shot changes inside the composition still need a look at the stills.
+"""
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+strict = "--strict" in sys.argv
+if not args:
+    sys.exit(__doc__)
+job_path = args[0]
+job = json.load(open(job_path))
+
+with tempfile.TemporaryDirectory() as d:
+    tl_path = os.path.join(d, "tl.json")
+    subprocess.run([sys.executable, os.path.join(ROOT, "voice", "tts.py"), job_path, "-", tl_path, "--estimate"],
+                   check=True, capture_output=True)
+    tl = json.load(open(tl_path))
+
+lines = tl["lines"]
+by_id = {l["id"]: l for l in lines}
+voiced = [l for l in lines if not l.get("silent")]
+results = []
+
+
+def note(level, msg):
+    results.append((level, msg))
+
+
+def beat_time(h):
+    if isinstance(h, (int, float)):
+        return float(h)
+    if "at" in h:
+        return float(h["at"])
+    b = by_id.get(h.get("beat"))
+    return (b["start"] if b else float("nan")) + float(h.get("offset", 0))
+
+
+# ---- opening
+if not lines or lines[0]["id"] != "hook":
+    note("FAIL", "first line must be `hook` (voice from frame 1)")
+elif lines[0]["start"] > 0.3:
+    note("FAIL", f"hook starts at {lines[0]['start']:.2f} s; it must start on frame 1 (no music intro)")
+else:
+    note("PASS", "hook voiced from frame 1")
+if voiced and voiced[0]["id"] == "hook":
+    hook_len = voiced[0]["end"] - voiced[0]["start"]
+    words = len(voiced[0]["say"].split())
+    lvl = "PASS" if hook_len <= 3.2 and words <= 14 else "WARN"
+    note(lvl, f"hook line {hook_len:.1f} s, {words} words (aim: under about 3 s, 14 words, question clear by 2 s)")
+if len(voiced) > 1:
+    hint = voiced[1]
+    note("PASS" if hint["start"] <= 4.0 else "WARN", f"first hint `{hint['id']}` starts at {hint['start']:.1f} s (aim: by about 3-4 s)")
+sting = by_id.get("sting")
+if not sting:
+    note("WARN", "no `sting` line (the silent Wait… Wut?! stamp)")
+elif not sting.get("silent"):
+    note("FAIL", "`sting` is voiced; new jobs use the silent stamp {\"id\": \"sting\", \"say\": \"\", \"silent\": true}")
+else:
+    note("PASS" if 3.0 <= sting["start"] <= 6.0 else "WARN", f"silent sting at {sting['start']:.1f} s (aim: about 4 s)")
+
+# ---- voice pacing
+gaps = [(a["id"], b["id"], b["start"] - a["end"]) for a, b in zip(voiced, voiced[1:])]
+dead = [g for g in gaps if g[2] > 0.6]
+if dead:
+    for a, b, g in dead:
+        note("WARN", f"{g:.2f} s of silence between `{a}` and `{b}` (dead air; aim under 0.6 s unless a visual beat fills it)")
+else:
+    note("PASS", "no voice gap over 0.6 s")
+for l in voiced:
+    dur = l["end"] - l["start"]
+    if dur > 6.0:
+        note("WARN", f"`{l['id']}` runs {dur:.1f} s in one line; split it so a new shot can land on each part")
+wps = sum(len(l["say"].split()) for l in voiced) / max(0.1, sum(l["end"] - l["start"] for l in voiced))
+note("PASS" if wps >= 2.4 else "WARN", f"{wps:.1f} words per second while talking (aim 2.4+; cut filler words, never speed the voice)")
+
+# ---- ending
+if "outro" in by_id:
+    note("FAIL", "`outro` line found: that turns on the retired end card + 4 s hold. End on `cta`.")
+if lines and lines[-1]["id"] != "cta":
+    note("FAIL", f"last line is `{lines[-1]['id']}`; new jobs end on `cta` (\"Now you know. Follow for one of these every day.\")")
+elif lines:
+    pay = voiced[-2] if len(voiced) > 1 else None
+    if pay:
+        g = by_id["cta"]["start"] - pay["end"]
+        note("PASS" if g <= 0.15 else "WARN", f"payoff `{pay['id']}` -> cta gap {g:.2f} s (give the payoff \"gap\": 0)")
+        frac = pay["start"] / tl["seconds"]
+        note("PASS" if frac >= 0.6 else "WARN", f"payoff starts at {frac:.0%} of the clip (aim: roughly the last fifth to third)")
+note("PASS" if tl["seconds"] <= 50 else "WARN", f"estimated length {tl['seconds']:.1f} s")
+
+# ---- sound
+hits = job.get("sfx", {}).get("hits", [])
+times = sorted(beat_time(h) for h in hits)
+cuts = [l for l in voiced[1:] if l["id"] != "cta"]
+missing = [l["id"] for l in cuts if not any(abs(t - l["start"]) <= 0.45 for t in times)]
+share = 1 - len(missing) / max(1, len(cuts))
+lvl = "PASS" if share >= 0.6 else "WARN"
+note(lvl, f"{share:.0%} of line changes have a sound within 0.45 s (aim 60%+; whoosh or click on each cut)"
+     + (f"; none at: {', '.join(missing)}" if missing and lvl == "WARN" else ""))
+if not hits:
+    note("FAIL", "no sound effects at all")
+kinds = {h.get("kind", "") for h in hits if isinstance(h, dict)}
+style = job.get("style", "v1")
+if style == "v2":
+    note("PASS", "style v2 (thin text, minimal labels)")
+    if "explode" in by_id or "assemble" in by_id:
+        if not ({"explode", "whoosh"} & {k.split("*")[0] for k in kinds}):
+            note("WARN", "exploded view without an `explode` whoosh hit")
+        if not ({"assemble", "drop", "click-firm"} & {k.split("*")[0] for k in kinds}):
+            note("WARN", "exploded view without an `assemble` snap hit")
+else:
+    note("WARN", "style v1 (old look). Add \"style\": \"v2\" for the new look, or keep v1 on purpose")
+
+# ---- report
+order = {"FAIL": 0, "WARN": 1, "PASS": 2}
+for lvl, msg in sorted(results, key=lambda r: order[r[0]]):
+    print(f"{lvl:4}  {msg}")
+fails = sum(1 for r in results if r[0] == "FAIL")
+warns = sum(1 for r in results if r[0] == "WARN")
+print(f"\n{os.path.basename(job_path)}: {fails} fail, {warns} warn, {len(results) - fails - warns} pass")
+sys.exit(1 if strict and fails else 0)

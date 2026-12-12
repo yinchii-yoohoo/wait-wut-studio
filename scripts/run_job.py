@@ -97,6 +97,7 @@ def prep():
         "musicVolume": m.get("volume", 0.35),
         "sfx": sfx if hits else None,
         "voice": None if estimate else voice,
+        "style": job.get("style", "v1"),  # v2 look is opt-in per job (13 Dec); missing = the old v1 render
     }
     props.update(job.get("props", {}))
     json.dump(props, open(props_path, "w"))

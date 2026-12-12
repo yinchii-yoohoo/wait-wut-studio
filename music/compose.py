@@ -14,6 +14,8 @@ get its own track.
 """
 
 import argparse
+import json
+import os
 import wave
 
 import numpy as np
@@ -291,6 +293,38 @@ def thunder(rng, dur=3.6, near=1.0):
     return out * fade / (np.max(np.abs(out)) + 1e-9)
 
 
+LIB_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", "sfx")
+WHOOSH_ROLES = ("whoosh", "open")
+_lib = None
+
+
+def _library():
+    global _lib
+    if _lib is None:
+        p = os.path.join(LIB_DIR, "library.json")
+        _lib = json.load(open(p)) if os.path.exists(p) else {"roles": {}, "aliases": {}}
+    return _lib
+
+
+def lib_role(kind):
+    """role name for a hit kind ('drop*0.6' -> 'drop'; aliases like 'explode' -> 'whoosh'), or None"""
+    name = kind.split("*")[0]
+    lib = _library()
+    name = lib.get("aliases", {}).get(name, name)
+    return name if name in lib["roles"] else None
+
+
+def lib_pick(kind, k):
+    """(mono signal, peak seconds, gain): variants rotate so repeats never sound identical"""
+    role = _library()["roles"][lib_role(kind)]
+    v = role["variants"][k % len(role["variants"])]
+    w = wave.open(os.path.join(LIB_DIR, v["file"]))
+    assert w.getframerate() == SR, f"{v['file']}: resample to {SR} Hz"
+    a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, w.getnchannels()).mean(axis=1) / 32768.0
+    gain = role.get("gain", 1.0) * (float(kind.split("*")[1]) if "*" in kind else 1.0)
+    return a, v.get("peakMs", 0) / 1000.0, gain
+
+
 def make_sfx(seconds, hits, seed):
     """hits: floats (a whoosh into the time; the first also gets an impact) or (time, kind) pairs.
     kind 'thunder' = a close lightning strike starting at that time, 'thunder-far' = a softer one."""
@@ -298,6 +332,7 @@ def make_sfx(seconds, hits, seed):
     n = int(seconds * SR)
     buf = np.zeros(n)
     k = 0
+    used = {}  # library role -> times used, to rotate variants
     for h in hits:
         kind = None
         if isinstance(h, tuple):
@@ -309,6 +344,15 @@ def make_sfx(seconds, hits, seed):
             assert w.getframerate() == SR, f"{path}: resample to {SR} Hz"
             a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, w.getnchannels()).mean(axis=1) / 32768.0
             place(buf, a, max(0, h))
+            continue
+        if kind and lib_role(kind):
+            # a role from the CC0 library in public/sfx (13 Dec): "whoosh", "click-firm", "drop", "explode"...
+            # optional gain suffix: "drop*0.6"
+            role = lib_role(kind)
+            sig, peak, gain = lib_pick(kind, used.get(role, 0))
+            used[role] = used.get(role, 0) + 1
+            start = h - peak - 0.15 if role in WHOOSH_ROLES else h
+            place(buf, gain * sig, max(0, start))
             continue
         if kind in ("thunder", "thunder-far"):
             near = 1.0 if kind == "thunder" else 0.55

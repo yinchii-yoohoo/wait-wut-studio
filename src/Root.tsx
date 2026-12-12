@@ -32,6 +32,7 @@ import { PlaneWindow, planeWindowMetadata } from "./plane/PlaneWindow";
 import defaultTimeline from "./plane/default-timeline.json";
 import { Timeline } from "./common/timeline";
 import { TestHook } from "./test/TestHook";
+import { DEMO_TIMELINE, ExplodeDemo } from "./test/ExplodeDemo";
 import { StyleTest } from "./style/StyleTest";
 import { AirlinerTest } from "./style/AirlinerTest";
 import { AirplaneTest } from "./style/AirplaneTest";
@@ -185,6 +186,15 @@ export const RemotionRoot: React.FC = () => {
       <Still id="Lego2Cover" component={Lego2Cover} width={1080} height={1920} />
       <Still id="FirstBugCover" component={FirstBugCover} width={1080} height={1920} />
       <Still id="AshtrayCover" component={AshtrayCover} width={1080} height={1920} />
+      <Composition
+        id="ExplodeDemo"
+        component={ExplodeDemo}
+        durationInFrames={Math.ceil(DEMO_TIMELINE.seconds * 30)}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ timeline: DEMO_TIMELINE, music: null, musicVolume: 0.3, sfx: null, voice: null, style: "v2" }}
+      />
       <Composition id="AirlinerTest" component={AirlinerTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="AirplaneTest" component={AirplaneTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="VictorianTest" component={VictorianTest} durationInFrames={64} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />

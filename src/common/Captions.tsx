@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FONT } from "../brand/brand";
+import { outline, useLook } from "./look";
 import { CaptionPos, Line, Timeline, Word } from "./timeline";
 
 // Where captions sit. Chosen per line so they never cover the thing the
@@ -46,6 +47,7 @@ export const STROKE = stroke(7);
 
 const CaptionPage: React.FC<{ line: Line; page: Word[]; t: number }> = ({ line, page, t }) => {
   const { fps } = useVideoConfig();
+  const look = useLook();
   const pageStart = page[0].start;
   const enter = spring({ frame: Math.round((t - pageStart) * fps), fps, config: { damping: 14, stiffness: 220 } });
   return (
@@ -75,10 +77,10 @@ const CaptionPage: React.FC<{ line: Line; page: Word[]; t: number }> = ({ line, 
             style={{
               fontFamily: FONT,
               fontWeight: 700,
-              fontSize: 80,
+              fontSize: look.captionSize,
               lineHeight: 1.12,
               color: emph ? C.orange : C.offWhite,
-              textShadow: STROKE,
+              textShadow: look.name === "v1" ? STROKE : outline(look.captionStroke),
               opacity: shown ? 1 : 0.0,
               display: "inline-block",
               transform: `scale(${shown ? 0.85 + 0.15 * pop + (active ? 0.08 : 0) : 0.85}) translateY(${active ? -4 : 0}px)`,
