@@ -84,7 +84,7 @@ Thin text and minimal labels (`src/common/look.ts`), exploded views (`src/common
   back to frame 1 so it loops (guidebook section 8). Never end a new job on an `outro` line: that id
   turns on the retired orange `Outro` card (`src/common/Outro.tsx`) and the 4.0 s `END_HOLD` in
   `voice/tts.py`, which stay only for re-renders of older jobs.
-- Music: subtle background music in every video (`style: soft`, volume 0.35, ducked under the voice).
+- Music: subtle background music in every video (`style: soft`, volume 0.35, ducked under the voice). Owner confirmed soft over bright, 13 Dec.
 - Cover: NOT needed (owner, 6 Dec: he uses a frame of the video as the cover). Don't add a `cover` key to
   new jobs; the post package names a good frame time instead. `src/common/Cover.tsx` stays for if he asks again.
 - Post package per video (`packages/<id>.md`): English only (no Thai post), short (owner, 11 Dec): one
@@ -200,7 +200,10 @@ Thin text and minimal labels (`src/common/look.ts`), exploded views (`src/common
 - Status: owner approved the models 7 Dec ("very good, almost there"); traffic-light storyboard v2 sent 7 Dec.
 
 ## Voice settings
-- Voice `af_heart`, speed 1.05. New videos have no spoken sting (guidebook section 7). For re-renders of older jobs, the "Wait... what?!" line uses
+- OWNER'S PICK (13 Dec 2026, sample C): every NEW job uses `"voice": "af_heart+af_bella:0.35", "speed": 1.05,
+  "delivery": "expressive"` with `"music": {"style": "soft"}` (he kept the soft music; `bright` stays available
+  but is not the default). Older jobs keep what they have.
+- Voice `af_heart`, speed 1.05 (the old setting, for re-renders of older jobs). New videos have no spoken sting (guidebook section 7). For re-renders of older jobs, the "Wait... what?!" line uses
   `"pitchAfterPause": 2, "tailGain": 1, "pre": 0.2, "gap": 0.5` (owner's pick, option 1).
 
 ## Rendering in the cloud workspace (not GitHub)

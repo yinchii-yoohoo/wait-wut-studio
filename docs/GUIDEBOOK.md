@@ -364,3 +364,7 @@ code. Until they are in `public/models/characters/`, use the Victorian `Person` 
 
 **Measuring it:** log v1 vs v2 clips in `docs/performance-log.md` (Stayed to watch, average viewed). If v2
 does worse over 4-5 clips, drop `"style": "v2"` from new jobs; nothing else needs to change.
+
+**Audio pick (owner, 13 Dec 2026):** voice sample C for every new job: `"voice": "af_heart+af_bella:0.35"`,
+`"speed": 1.05`, `"delivery": "expressive"`. Music stays `"style": "soft"` (the `bright` style exists but the owner
+preferred soft).
