@@ -957,8 +957,9 @@ const poseFor = (w: World, b: B): ((t: number) => Pose) => {
       // from the recorder, a big fast pull-out to the whole bench: the camera is as big as the toaster beside it
       return path([
         { t: a, pos: WIN.clone().add(V(0.0, 0.05, 0.26)), tgt: WIN },
-        { t: b.who + 1.0, pos: V(-0.16, BENCH + 0.56, 2.5), tgt: V(-0.2, BENCH + 0.13, 0), ease: Easing.out(Easing.cubic) },
-        { t: z - 0.4, pos: V(-0.3, BENCH + 0.48, 2.1), tgt: V(-0.16, BENCH + 0.12, 0), ease: lin },
+        { t: b.who + 0.9, pos: V(-0.62, BENCH + 0.6, 2.4), tgt: V(-0.26, BENCH + 0.13, 0), ease: Easing.out(Easing.quad) },
+        // then a steady arc across the bench (toaster and camera slide past each other) until the fly-in, never stopping
+        { t: z - 0.4, pos: V(0.45, BENCH + 0.44, 2.1), tgt: V(-0.1, BENCH + 0.12, 0), ease: lin },
         { t: z + 0.2, pos: V(0.3, CAM_Y + 0.22, 0.85), tgt: V(0, CAM_Y + 0.08, 0), ease: Easing.in(Easing.cubic) },
       ]);
     case "bench": {
@@ -1111,7 +1112,7 @@ const Holo2D: React.FC<{ t: number; b: B }> = ({ t, b }) => {
   // the whole hologram keeps drifting: a slow zoom and a little parallax between picture and cassette
   const u = prog(t, a, z + 0.2, lin);
   const zoom = 1 + 0.12 * u;
-  const tilt = -1.2 + 2.4 * u;
+  const tilt = -2.2 + 4.4 * u;
   const bits = useMemo(() => Array.from({ length: 22 }, (_, i) => ((Math.sin(i * 12.9898) * 43758.5453) % 1 > 0 ? "1" : "0")), []);
   const picY = 760 - 10 * u, cassY = 1190 + 6 * u;
   const scanY = picY - 210 + 4.2 * rows;
@@ -1146,7 +1147,7 @@ const Holo2D: React.FC<{ t: number; b: B }> = ({ t, b }) => {
             {/* bits pour from the picture into the cassette */}
             {bits.map((bit, i) => {
               const top = picY + 215, bot = cassY - 125;
-              const y = top + (((t * 300 + i * 29) % (bot - top)) + (bot - top)) % (bot - top);
+              const y = top + (((t * 420 + i * 29) % (bot - top)) + (bot - top)) % (bot - top);
               const x = 540 + Math.sin(i * 1.7 + t * 2) * 60;
               const o = (run > 0 && run < 1 ? 1 : 0.25) * Math.min(1, (y - top) / 30) * Math.min(1, (bot - y) / 30);
               return (
