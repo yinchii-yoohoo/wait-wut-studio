@@ -1,0 +1,262 @@
+{
+ "id": "first-digital-camera",
+ "composition": "FirstCamera",
+ "style": "v2",
+ "voice": "af_heart+af_bella:0.35",
+ "speed": 1.05,
+ "delivery": "expressive",
+ "gap": 0.3,
+ "music": {
+  "seed": 175,
+  "drop": {
+   "beat": "sting"
+  },
+  "volume": 0.35,
+  "style": "soft"
+ },
+ "hookOptions": [
+  {
+   "kind": "cold open",
+   "say": "This camera needs 23 seconds for one photo.",
+   "title": [
+    "This camera needs",
+    "[23 seconds] per photo."
+   ],
+   "frame1": "close orbit on the 1975 camera mid-recording: tape reels turning, red REC lamp, a bench stopwatch counting up",
+   "score": 11
+  },
+  {
+   "kind": "contradiction",
+   "say": "Photos are instant. So why did the first one take 23 seconds?",
+   "title": [
+    "Photos are instant.",
+    "So why did this take [23 s]?"
+   ],
+   "frame1": "a phone snapping a photo with a flash, whip-pan to the 1975 camera whirring",
+   "score": 10
+  },
+  {
+   "kind": "you",
+   "say": "You take a photo in a blink. The first digital camera needed 23 seconds.",
+   "title": [
+    "You take a photo in a blink.",
+    "This one took [23 seconds]."
+   ],
+   "frame1": "a hand tapping a phone shutter button, the shot freezing",
+   "score": 9
+  }
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "say": "This camera needs 23 seconds for one photo.",
+   "captions": false
+  },
+  {
+   "id": "hint",
+   "say": "And the slow part isn't the picture.",
+   "pos": "top",
+   "emph": [
+    "isn't"
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "",
+   "silent": true
+  },
+  {
+   "id": "who",
+   "say": "Kodak engineer Steve Sasson built it in 1975. It was the size of a toaster.",
+   "pos": "top",
+   "emph": [
+    "1975.",
+    "toaster."
+   ]
+  },
+  {
+   "id": "explode",
+   "say": "Inside: a movie-camera lens, a tiny sensor, and a tape deck.",
+   "pos": "top",
+   "emph": [
+    "tape",
+    "deck."
+   ]
+  },
+  {
+   "id": "assemble",
+   "say": "Click. The photo itself is taken in a blink.",
+   "pos": "top",
+   "emph": [
+    "blink."
+   ]
+  },
+  {
+   "id": "tape",
+   "say": "But then it all has to be written onto a cassette tape, bit by bit.",
+   "pos": "top",
+   "emph": [
+    "cassette",
+    "tape,"
+   ]
+  },
+  {
+   "id": "pixels",
+   "say": "Just ten thousand black-and-white pixels, and that took 23 seconds.",
+   "pos": "top",
+   "emph": [
+    "ten",
+    "thousand",
+    "23"
+   ]
+  },
+  {
+   "id": "tv",
+   "say": "To see it, you played the tape back on a TV.",
+   "pos": "top",
+   "emph": [
+    "TV."
+   ]
+  },
+  {
+   "id": "bosses",
+   "say": "Kodak's bosses weren't sure anyone would want one.",
+   "pos": "top",
+   "emph": [
+    "want"
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "So the slow part was never the photo. It was the tape.",
+   "pos": "top",
+   "emph": [
+    "tape."
+   ],
+   "gap": 0
+  },
+  {
+   "id": "cta",
+   "say": "Now you know. Follow for one of these every day.",
+   "pos": "top",
+   "captions": true
+  }
+ ],
+ "sfx": {
+  "hits": [
+   {
+    "at": 0.0,
+    "kind": "tick*0.6"
+   },
+   {
+    "beat": "hint",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "sting",
+    "kind": "stamp"
+   },
+   {
+    "beat": "who",
+    "word": "1975",
+    "kind": "pop"
+   },
+   {
+    "beat": "explode",
+    "kind": "explode"
+   },
+   {
+    "beat": "explode",
+    "offset": 0.3,
+    "kind": "part*0.5"
+   },
+   {
+    "beat": "explode",
+    "offset": 0.37,
+    "kind": "part*0.5"
+   },
+   {
+    "beat": "explode",
+    "offset": 0.44,
+    "kind": "part*0.5"
+   },
+   {
+    "beat": "explode",
+    "offset": 0.51,
+    "kind": "part*0.5"
+   },
+   {
+    "beat": "explode",
+    "offset": 0.58,
+    "kind": "part*0.5"
+   },
+   {
+    "beat": "explode",
+    "offset": 0.65,
+    "kind": "part*0.5"
+   },
+   {
+    "beat": "assemble",
+    "offset": 0.42,
+    "kind": "assemble"
+   },
+   {
+    "beat": "assemble",
+    "offset": 0.42,
+    "kind": "click-firm"
+   },
+   {
+    "beat": "tape",
+    "kind": "cut"
+   },
+   {
+    "beat": "pixels",
+    "kind": "tick"
+   },
+   {
+    "beat": "tv",
+    "kind": "cut"
+   },
+   {
+    "beat": "tv",
+    "word": "tv",
+    "kind": "toggle-on"
+   },
+   {
+    "beat": "bosses",
+    "kind": "cut"
+   },
+   {
+    "beat": "payoff",
+    "kind": "reveal"
+   },
+   {
+    "beat": "cta",
+    "kind": "whoosh"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "fact": "Built by Kodak engineer Steven Sasson, December 1975; 8 lb, toaster-sized; 100 x 100 pixel CCD (0.01 MP); 23 seconds to record to a digital cassette; viewed on a separate TV (IEEE Milestone 'Handheld Digital Camera, 1975')",
+   "url": "https://ethw.org/Milestones:Handheld_Digital_Camera,_1975"
+  },
+  {
+   "fact": "3.6 kg, toaster-sized; Fairchild CCD, 100 x 100 black-and-white; Sasson: 50 ms to capture, 23 s to record to tape; 30 images per cassette; Motorola A/D converter, DRAM buffer, Kodak XL55 movie-camera lens, 16 AA batteries; playback unit to a TV; executives didn't see a market",
+   "url": "https://spectrum.ieee.org/first-digital-camera-history"
+  },
+  {
+   "fact": "8-pound, toaster-size, black-and-white image on a digital cassette at 0.01 megapixels (AP via NBC News, 2005)",
+   "url": "https://www.nbcnews.com/id/wbna9261340"
+  },
+  {
+   "fact": "Transfer to the cassette took 23 seconds; executives couldn't see why anyone would look at photos on a TV (TechRadar)",
+   "url": "https://techradar.com/news/cameras/photography-video-capture/how-kodak-invented-the-digital-camera-in-1975-364822"
+  },
+  {
+   "fact": "Kodak management reaction: curiosity and skepticism (Sasson to PetaPixel)",
+   "url": "https://petapixel.com/how-steve-sasson-invented-the-digital-camera/"
+  }
+ ],
+ "wording": "Say 'built', not 'invented the digital camera' as a sole claim; on screen 'widely credited as the first handheld digital camera'. Don't claim the camera bankrupted Kodak (Snopes: the story is more nuanced). The first photo was of a real person (Joy Marshall): never show her; the TV shows a blocky picture of the potted plant on the bench."
+}

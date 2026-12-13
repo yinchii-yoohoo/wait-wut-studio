@@ -1,0 +1,740 @@
+{
+ "seconds": 48.91,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "This camera needs 23 seconds for one photo.",
+   "start": 0.2,
+   "end": 3.413,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "This",
+     "start": 0.2,
+     "end": 0.538
+    },
+    {
+     "text": "camera",
+     "start": 0.538,
+     "end": 1.046
+    },
+    {
+     "text": "needs",
+     "start": 1.046,
+     "end": 1.468
+    },
+    {
+     "text": "23",
+     "start": 1.468,
+     "end": 1.637
+    },
+    {
+     "text": "seconds",
+     "start": 1.637,
+     "end": 2.229
+    },
+    {
+     "text": "for",
+     "start": 2.229,
+     "end": 2.483
+    },
+    {
+     "text": "one",
+     "start": 2.483,
+     "end": 2.737
+    },
+    {
+     "text": "photo.",
+     "start": 2.737,
+     "end": 3.413
+    }
+   ]
+  },
+  {
+   "id": "hint",
+   "say": "And the slow part isn't the picture.",
+   "start": 3.713,
+   "end": 6.556,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "isn't"
+   ],
+   "words": [
+    {
+     "text": "And",
+     "start": 3.713,
+     "end": 3.979
+    },
+    {
+     "text": "the",
+     "start": 3.979,
+     "end": 4.246
+    },
+    {
+     "text": "slow",
+     "start": 4.246,
+     "end": 4.601
+    },
+    {
+     "text": "part",
+     "start": 4.601,
+     "end": 4.957
+    },
+    {
+     "text": "isn't",
+     "start": 4.957,
+     "end": 5.401
+    },
+    {
+     "text": "the",
+     "start": 5.401,
+     "end": 5.667
+    },
+    {
+     "text": "picture.",
+     "start": 5.667,
+     "end": 6.556
+    }
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "",
+   "start": 6.556,
+   "end": 7.056,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [],
+   "silent": true
+  },
+  {
+   "id": "who",
+   "say": "Kodak engineer Steve Sasson built it in 1975. It was the size of a toaster.",
+   "start": 6.856,
+   "end": 12.661,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "1975.",
+    "toaster."
+   ],
+   "words": [
+    {
+     "text": "Kodak",
+     "start": 6.856,
+     "end": 7.295
+    },
+    {
+     "text": "engineer",
+     "start": 7.295,
+     "end": 7.999
+    },
+    {
+     "text": "Steve",
+     "start": 7.999,
+     "end": 8.439
+    },
+    {
+     "text": "Sasson",
+     "start": 8.439,
+     "end": 8.967
+    },
+    {
+     "text": "built",
+     "start": 8.967,
+     "end": 9.406
+    },
+    {
+     "text": "it",
+     "start": 9.406,
+     "end": 9.582
+    },
+    {
+     "text": "in",
+     "start": 9.582,
+     "end": 9.758
+    },
+    {
+     "text": "1975.",
+     "start": 9.758,
+     "end": 10.374
+    },
+    {
+     "text": "It",
+     "start": 10.374,
+     "end": 10.55
+    },
+    {
+     "text": "was",
+     "start": 10.55,
+     "end": 10.814
+    },
+    {
+     "text": "the",
+     "start": 10.814,
+     "end": 11.078
+    },
+    {
+     "text": "size",
+     "start": 11.078,
+     "end": 11.43
+    },
+    {
+     "text": "of",
+     "start": 11.43,
+     "end": 11.606
+    },
+    {
+     "text": "a",
+     "start": 11.606,
+     "end": 11.781
+    },
+    {
+     "text": "toaster.",
+     "start": 11.781,
+     "end": 12.661
+    }
+   ]
+  },
+  {
+   "id": "explode",
+   "say": "Inside: a movie-camera lens, a tiny sensor, and a tape deck.",
+   "start": 12.961,
+   "end": 17.285,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "tape",
+    "deck."
+   ],
+   "words": [
+    {
+     "text": "Inside:",
+     "start": 12.961,
+     "end": 13.416
+    },
+    {
+     "text": "a",
+     "start": 13.416,
+     "end": 13.568
+    },
+    {
+     "text": "movie-camera",
+     "start": 13.568,
+     "end": 14.402
+    },
+    {
+     "text": "lens,",
+     "start": 14.402,
+     "end": 14.933
+    },
+    {
+     "text": "a",
+     "start": 14.933,
+     "end": 15.085
+    },
+    {
+     "text": "tiny",
+     "start": 15.085,
+     "end": 15.389
+    },
+    {
+     "text": "sensor,",
+     "start": 15.389,
+     "end": 16.071
+    },
+    {
+     "text": "and",
+     "start": 16.071,
+     "end": 16.299
+    },
+    {
+     "text": "a",
+     "start": 16.299,
+     "end": 16.451
+    },
+    {
+     "text": "tape",
+     "start": 16.451,
+     "end": 16.754
+    },
+    {
+     "text": "deck.",
+     "start": 16.754,
+     "end": 17.285
+    }
+   ]
+  },
+  {
+   "id": "assemble",
+   "say": "Click. The photo itself is taken in a blink.",
+   "start": 17.585,
+   "end": 21.169,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "blink."
+   ],
+   "words": [
+    {
+     "text": "Click.",
+     "start": 17.585,
+     "end": 18.284
+    },
+    {
+     "text": "The",
+     "start": 18.284,
+     "end": 18.547
+    },
+    {
+     "text": "photo",
+     "start": 18.547,
+     "end": 18.984
+    },
+    {
+     "text": "itself",
+     "start": 18.984,
+     "end": 19.508
+    },
+    {
+     "text": "is",
+     "start": 19.508,
+     "end": 19.683
+    },
+    {
+     "text": "taken",
+     "start": 19.683,
+     "end": 20.12
+    },
+    {
+     "text": "in",
+     "start": 20.12,
+     "end": 20.295
+    },
+    {
+     "text": "a",
+     "start": 20.295,
+     "end": 20.469
+    },
+    {
+     "text": "blink.",
+     "start": 20.469,
+     "end": 21.169
+    }
+   ]
+  },
+  {
+   "id": "tape",
+   "say": "But then it all has to be written onto a cassette tape, bit by bit.",
+   "start": 21.469,
+   "end": 27.274,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "cassette",
+    "tape,"
+   ],
+   "words": [
+    {
+     "text": "But",
+     "start": 21.469,
+     "end": 21.769
+    },
+    {
+     "text": "then",
+     "start": 21.769,
+     "end": 22.169
+    },
+    {
+     "text": "it",
+     "start": 22.169,
+     "end": 22.369
+    },
+    {
+     "text": "all",
+     "start": 22.369,
+     "end": 22.67
+    },
+    {
+     "text": "has",
+     "start": 22.67,
+     "end": 22.97
+    },
+    {
+     "text": "to",
+     "start": 22.97,
+     "end": 23.17
+    },
+    {
+     "text": "be",
+     "start": 23.17,
+     "end": 23.37
+    },
+    {
+     "text": "written",
+     "start": 23.37,
+     "end": 24.071
+    },
+    {
+     "text": "onto",
+     "start": 24.071,
+     "end": 24.471
+    },
+    {
+     "text": "a",
+     "start": 24.471,
+     "end": 24.672
+    },
+    {
+     "text": "cassette",
+     "start": 24.672,
+     "end": 25.472
+    },
+    {
+     "text": "tape,",
+     "start": 25.472,
+     "end": 26.173
+    },
+    {
+     "text": "bit",
+     "start": 26.173,
+     "end": 26.473
+    },
+    {
+     "text": "by",
+     "start": 26.473,
+     "end": 26.673
+    },
+    {
+     "text": "bit.",
+     "start": 26.673,
+     "end": 27.274
+    }
+   ]
+  },
+  {
+   "id": "pixels",
+   "say": "Just ten thousand black-and-white pixels, and that took 23 seconds.",
+   "start": 27.574,
+   "end": 31.528,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "ten",
+    "thousand",
+    "23"
+   ],
+   "words": [
+    {
+     "text": "Just",
+     "start": 27.574,
+     "end": 27.838
+    },
+    {
+     "text": "ten",
+     "start": 27.838,
+     "end": 28.035
+    },
+    {
+     "text": "thousand",
+     "start": 28.035,
+     "end": 28.562
+    },
+    {
+     "text": "black-and-white",
+     "start": 28.562,
+     "end": 29.419
+    },
+    {
+     "text": "pixels,",
+     "start": 29.419,
+     "end": 30.012
+    },
+    {
+     "text": "and",
+     "start": 30.012,
+     "end": 30.21
+    },
+    {
+     "text": "that",
+     "start": 30.21,
+     "end": 30.473
+    },
+    {
+     "text": "took",
+     "start": 30.473,
+     "end": 30.737
+    },
+    {
+     "text": "23",
+     "start": 30.737,
+     "end": 30.869
+    },
+    {
+     "text": "seconds.",
+     "start": 30.869,
+     "end": 31.528
+    }
+   ]
+  },
+  {
+   "id": "tv",
+   "say": "To see it, you played the tape back on a TV.",
+   "start": 31.828,
+   "end": 36.152,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "TV."
+   ],
+   "words": [
+    {
+     "text": "To",
+     "start": 31.828,
+     "end": 32.05
+    },
+    {
+     "text": "see",
+     "start": 32.05,
+     "end": 32.382
+    },
+    {
+     "text": "it,",
+     "start": 32.382,
+     "end": 32.937
+    },
+    {
+     "text": "you",
+     "start": 32.937,
+     "end": 33.269
+    },
+    {
+     "text": "played",
+     "start": 33.269,
+     "end": 33.934
+    },
+    {
+     "text": "the",
+     "start": 33.934,
+     "end": 34.267
+    },
+    {
+     "text": "tape",
+     "start": 34.267,
+     "end": 34.71
+    },
+    {
+     "text": "back",
+     "start": 34.71,
+     "end": 35.154
+    },
+    {
+     "text": "on",
+     "start": 35.154,
+     "end": 35.376
+    },
+    {
+     "text": "a",
+     "start": 35.376,
+     "end": 35.597
+    },
+    {
+     "text": "TV.",
+     "start": 35.597,
+     "end": 36.152
+    }
+   ]
+  },
+  {
+   "id": "bosses",
+   "say": "Kodak's bosses weren't sure anyone would want one.",
+   "start": 36.452,
+   "end": 39.665,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "want"
+   ],
+   "words": [
+    {
+     "text": "Kodak's",
+     "start": 36.452,
+     "end": 36.952
+    },
+    {
+     "text": "bosses",
+     "start": 36.952,
+     "end": 37.38
+    },
+    {
+     "text": "weren't",
+     "start": 37.38,
+     "end": 37.88
+    },
+    {
+     "text": "sure",
+     "start": 37.88,
+     "end": 38.165
+    },
+    {
+     "text": "anyone",
+     "start": 38.165,
+     "end": 38.594
+    },
+    {
+     "text": "would",
+     "start": 38.594,
+     "end": 38.951
+    },
+    {
+     "text": "want",
+     "start": 38.951,
+     "end": 39.236
+    },
+    {
+     "text": "one.",
+     "start": 39.236,
+     "end": 39.665
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "So the slow part was never the photo. It was the tape.",
+   "start": 39.965,
+   "end": 44.659,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "tape."
+   ],
+   "words": [
+    {
+     "text": "So",
+     "start": 39.965,
+     "end": 40.165
+    },
+    {
+     "text": "the",
+     "start": 40.165,
+     "end": 40.464
+    },
+    {
+     "text": "slow",
+     "start": 40.464,
+     "end": 40.864
+    },
+    {
+     "text": "part",
+     "start": 40.864,
+     "end": 41.263
+    },
+    {
+     "text": "was",
+     "start": 41.263,
+     "end": 41.563
+    },
+    {
+     "text": "never",
+     "start": 41.563,
+     "end": 42.062
+    },
+    {
+     "text": "the",
+     "start": 42.062,
+     "end": 42.362
+    },
+    {
+     "text": "photo.",
+     "start": 42.362,
+     "end": 43.161
+    },
+    {
+     "text": "It",
+     "start": 43.161,
+     "end": 43.361
+    },
+    {
+     "text": "was",
+     "start": 43.361,
+     "end": 43.66
+    },
+    {
+     "text": "the",
+     "start": 43.66,
+     "end": 43.96
+    },
+    {
+     "text": "tape.",
+     "start": 43.96,
+     "end": 44.659
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "say": "Now you know. Follow for one of these every day.",
+   "start": 44.659,
+   "end": 48.613,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Now",
+     "start": 44.659,
+     "end": 44.935
+    },
+    {
+     "text": "you",
+     "start": 44.935,
+     "end": 45.211
+    },
+    {
+     "text": "know.",
+     "start": 45.211,
+     "end": 45.855
+    },
+    {
+     "text": "Follow",
+     "start": 45.855,
+     "end": 46.406
+    },
+    {
+     "text": "for",
+     "start": 46.406,
+     "end": 46.682
+    },
+    {
+     "text": "one",
+     "start": 46.682,
+     "end": 46.958
+    },
+    {
+     "text": "of",
+     "start": 46.958,
+     "end": 47.142
+    },
+    {
+     "text": "these",
+     "start": 47.142,
+     "end": 47.602
+    },
+    {
+     "text": "every",
+     "start": 47.602,
+     "end": 48.061
+    },
+    {
+     "text": "day.",
+     "start": 48.061,
+     "end": 48.613
+    }
+   ]
+  }
+ ]
+}

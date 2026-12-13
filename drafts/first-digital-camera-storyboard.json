@@ -1,0 +1,19 @@
+{
+ "composition": "FirstCamera",
+ "title": "First digital camera · style v2 (about 34 s)",
+ "tiles": [
+  {"frame": 0, "beat": "Frame 1 (0 s) · cold open", "see": "The 1975 camera mid-recording: tape reels turning, red REC light, the bench stopwatch already racing. Hook title on screen.", "line": "This camera needs 23 seconds for one photo."},
+  {"frame": 45, "beat": "1.5 s", "see": "Camera slides past the reels ('cassette tape'); the stopwatch hits 23.0 and turns green.", "line": "(hook continues)"},
+  {"frame": 110, "beat": "2.7 s · First hint", "see": "Push in on the tape deck.", "line": "And the slow part isn't the picture."},
+  {"frame": 200, "beat": "4.9 s · After the stamp", "see": "Wide: the camera next to a toaster ('toaster'); credit card Steve Sasson · Kodak engineer · built it 1975.", "line": "Kodak engineer Steve Sasson built it in 1975. It was the size of a toaster."},
+  {"frame": 338, "beat": "9.1 s · EXPLODED VIEW (v2)", "see": "Slow motion, camera swings round, the camera comes apart: Movie lens, Sensor 100 × 100 px, Converter, Memory chips, Tape recorder (orange), 16 AA batteries.", "line": "Inside: a movie-camera lens, a tiny sensor, and a tape deck."},
+  {"frame": 405, "beat": "12.4 s", "see": "Snap back together with a click; the sensor flashes: the photo is taken in a blink.", "line": "Click. The photo itself is taken in a blink."},
+  {"frame": 520, "beat": "15.1 s · Second clue (middle)", "see": "Hologram: bits stream from the memory chips into a cassette, 'one bit at a time', the timer crawling up.", "line": "But then it all has to be written onto a cassette tape, bit by bit."},
+  {"frame": 640, "beat": "19.4 s", "see": "The 100 × 100 picture of the plant fills row by row ('100 × 100 = 10,000 pixels'); the timer reaches 23 s.", "line": "Just ten thousand black-and-white pixels, and that took 23 seconds."},
+  {"frame": 730, "beat": "22.3 s", "see": "Back in the lab: the old TV switches on and shows the blocky plant ('playback on a TV').", "line": "To see it, you played the tape back on a TV."},
+  {"frame": 800, "beat": "25.6 s", "see": "A manager in a suit (Mixamo character) studies the TV, thinking.", "line": "Kodak's bosses weren't sure anyone would want one."},
+  {"frame": 900, "beat": "28 s · Payoff (last fifth)", "see": "Close on the turning tape ('the slow part').", "line": "So the slow part was never the photo. It was the tape."},
+  {"frame": 975, "beat": "31.3 s · Call to action", "see": "Camera glides back to the frame-1 view; the big follow button with the W?! logo.", "line": "Now you know. Follow for one of these every day."},
+  {"frame": 1031, "beat": "34.4 s · Loop", "see": "Same framing as frame 1, so it loops into the stopwatch racing again.", "line": "(loops to frame 1)"}
+ ]
+}
