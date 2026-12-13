@@ -33,6 +33,7 @@ import defaultTimeline from "./plane/default-timeline.json";
 import { Timeline } from "./common/timeline";
 import { TestHook } from "./test/TestHook";
 import { DEMO_TIMELINE, ExplodeDemo } from "./test/ExplodeDemo";
+import { PeopleTest } from "./test/PeopleTest";
 import { StyleTest } from "./style/StyleTest";
 import { AirlinerTest } from "./style/AirlinerTest";
 import { AirplaneTest } from "./style/AirplaneTest";
@@ -195,6 +196,7 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={{ timeline: DEMO_TIMELINE, music: null, musicVolume: 0.3, sfx: null, voice: null, style: "v2" }}
       />
+      <Composition id="PeopleTest" component={PeopleTest} durationInFrames={150} fps={30} width={1080} height={1920} />
       <Composition id="AirlinerTest" component={AirlinerTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="AirplaneTest" component={AirplaneTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="VictorianTest" component={VictorianTest} durationInFrames={64} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />

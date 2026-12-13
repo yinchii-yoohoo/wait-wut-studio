@@ -29,6 +29,15 @@ No fixed length: the content sets it (retention rules from 12 Dec 2026, guideboo
 Thin text and minimal labels (`src/common/look.ts`), exploded views (`src/common/exploded.tsx`, demo
 `ExplodeDemo`), CC0 sound library (`public/sfx/`, job hit `kind` = a role in `public/sfx/library.json`),
 `hook-writer` skill for scripts, `scripts/check_pacing.py` before every storyboard. Revert point: branch `pre-v2`.
+- People: `src/common/people.tsx` -> `<Person who="remy|pete|megan|kate|louise" t={t} acts={[{clip: "Walking", from: 0}]} />`,
+  14 shared Mixamo clips (Idle, Walking, SittingIdle, SittingTalking, Typing, Talking, TalkingOnPhone, Pointing (seated),
+  Surprised, PickingUpObject, LookingAround, Tripping, Driving, Thinking), cross-faded, scaled to `height` (1.75 m).
+  Test comp `PeopleTest`. Licence notes in public/models/LICENSES.md (keep the repo private). More clips: the owner's
+  Mixamo account in Chrome, FBX Binary, Without Skin, 30 fps; convert in Blender into mixamo-animations.glb (NLA clips).
+- Voice: `"delivery": "expressive"` in a job (voice/delivery.py): speed/pitch by role (hook, hint, payoff, cta),
+  presence EQ + compression; `"voice": "af_heart+af_bella:0.35"` blends voices. Missing = the old delivery.
+- Music: `"music": {"style": "bright"}`: mallet hook with call-and-response, plucky bass, snaps and shaker, a stop +
+  riser into the payoff (default: the line before `cta`), bell button at the end. `soft` stays the default.
 
 ## Visual style: docs/STYLE.md (owner's references in docs/style/refs/)
 

@@ -200,10 +200,22 @@ def main():
 
         kokoro = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")
         voice, speed = job["voice"], job.get("speed", 1.0)
+        expressive = job.get("delivery") == "expressive"  # opt-in (13 Dec): voice/delivery.py
+        if expressive:
+            import os
+
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import delivery
+
+            voice = delivery.voice_style(kokoro, voice)
+            line_roles = delivery.roles(lines)
         audios = []
-        for l in lines:
+        for n, l in enumerate(lines):
             if l.get("silent"):
                 audios.append(np.zeros(0))
+                continue
+            if expressive:
+                audios.append(apply_fx(delivery.say(kokoro, l, line_roles[n], voice, speed, SR_OUT, resample), l))
                 continue
             samples, sr = kokoro.create(l["say"], voice=voice, speed=l.get("speed", speed), lang="en-us")
             audios.append(apply_fx(resample(np.asarray(samples, dtype=np.float64), sr, SR_OUT), l))
@@ -218,6 +230,8 @@ def main():
             i = int(start * SR_OUT)
             j = min(len(buf), i + len(a))
             buf[i:j] += a[: j - i]
+        if job.get("delivery") == "expressive":
+            buf = delivery.presence(buf, SR_OUT)
         speech = buf[np.abs(buf) > 1e-4]
         rms = np.sqrt(np.mean(speech**2)) if len(speech) else 1
         buf *= 10 ** (-16 / 20) / max(rms, 1e-6)

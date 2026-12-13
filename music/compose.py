@@ -233,6 +233,160 @@ def compose(seconds, drop, seed, style="soft"):
     return st, meta
 
 
+# ---------------------------------------------------------------- "bright" style (13 Dec 2026)
+# Owner: the soft bed is a bit boring. "bright" is a curious, bouncy explainer groove: a mallet hook
+# that comes back with variations, a plucky bass that moves, snaps and a shaker, a riser and a short stop
+# before the payoff, and a little button at the end. Opt-in: job "music": {"style": "bright"}.
+def mallet(freq, dur, rng):
+    """Marimba-like: wooden partials (1, 3.93, 9.2) with fast decay and a soft knock."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    sig = (np.sin(2 * np.pi * freq * t) * np.exp(-t * 7)
+           + 0.35 * np.sin(2 * np.pi * freq * 3.93 * t) * np.exp(-t * 22)
+           + 0.12 * np.sin(2 * np.pi * freq * 9.2 * t) * np.exp(-t * 45))
+    knock = lowpass(rng.uniform(-1, 1, n), 2500) * np.exp(-t * 300) * 0.15
+    return (sig + knock) * env_adsr(n, 0.002, 0.0, 1.0, min(0.06, dur * 0.3))
+
+
+def bell(freq, dur):
+    """Glockenspiel sparkle for answers and the button."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * freq * t) + 0.4 * np.sin(2 * np.pi * freq * 2.76 * t) * np.exp(-t * 3)
+            + 0.2 * np.sin(2 * np.pi * freq * 5.4 * t) * np.exp(-t * 6)) * np.exp(-t * 2.2)
+
+
+def pizz(freq, dur):
+    """Short plucked bass: round body, quick decay."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    sig = np.sin(2 * np.pi * freq * t) + 0.5 * np.sin(4 * np.pi * freq * t) * np.exp(-t * 14)
+    return lowpass(sig, 900) * np.exp(-t * 6) * env_adsr(n, 0.004, 0.0, 1.0, 0.04)
+
+
+def snap(rng):
+    n = int(0.12 * SR)
+    t = np.arange(n) / SR
+    return bandpass(rng.uniform(-1, 1, n), 1800, 6000) * np.exp(-t * 60)
+
+
+def shaker(rng, accent=False):
+    n = int(0.07 * SR)
+    t = np.arange(n) / SR
+    e = np.minimum(1, t / 0.012) * np.exp(-t * 55)
+    return highpass(rng.uniform(-1, 1, n), 6000) * e * (1 if accent else 0.55)
+
+
+def riser(dur, rng):
+    """Noise sweep that opens up into the hit."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    noise = rng.uniform(-1, 1, n)
+    out = np.zeros(n)
+    steps = 12
+    for k in range(steps):
+        a, b = k * n // steps, (k + 1) * n // steps
+        lo = 400 + 5000 * (k / steps) ** 2
+        out[a:b] = bandpass(noise[a:b], lo, lo * 2.2)
+    return out * (t / dur) ** 2
+
+
+def compose_bright(seconds, drop, seed, payoff=None):
+    rng = np.random.default_rng(seed)
+    mode = "major" if seed % 3 else "minor"
+    scale = SCALES[mode]
+    key = 60 + int(rng.integers(0, 7))  # C4..F#4
+    prog = PROGS[mode][int(rng.integers(0, 4))]
+    bpm = float(rng.choice([112, 116, 120]))
+    beat = 60 / bpm
+    bar = beat * 4
+    step = beat / 4  # 16th
+    n = int((seconds + 2) * SR)
+    L = {k: np.zeros(n) for k in ("mallet", "bell", "bass", "kick", "snap", "shaker", "fx", "pad")}
+    bars = int(np.ceil((seconds + 1) / bar))
+    stop_a = stop_b = None
+    if payoff is not None:
+        # a half-bar stop right before the payoff (everything but the riser drops out), then back in
+        stop_b = payoff
+        stop_a = payoff - bar / 2
+
+    # the hook: a 2-bar rhythm of 16th steps with scale-degree moves, reused with a twist every 4 bars
+    rhythm = [0, 3, 6, 8, 10, 14, 16, 19, 22, 24, 27]
+    shape = [int(x) for x in rng.choice([0, 1, 2, 4, 2, 1, 0, -1, 0, 2, 4], size=len(rhythm), replace=False)]
+
+    def in_stop(tt):
+        return stop_a is not None and stop_a <= tt < stop_b
+
+    for b in range(bars):
+        t0 = b * bar
+        deg = prog[b % len(prog)]
+        ch = chord(scale, key, deg)
+        after = t0 >= drop
+        # pad, quiet, for warmth under everything
+        place(L["pad"], pad([midi_hz(x - 12) for x in ch], bar + 0.3), t0)
+        # mallet hook: the 2-bar phrase; bars 3-4 of every 4 answer it a step higher (call and response)
+        phrase_bar = b % 2
+        lift = 2 if (b // 2) % 2 else 0
+        for i, s16 in enumerate(rhythm):
+            if (s16 >= 16) != bool(phrase_bar):
+                continue
+            tt = t0 + (s16 - 16 * phrase_bar) * step
+            if in_stop(tt) or (not after and i % 2):  # thinner before the drop
+                continue
+            d = shape[i] + lift + deg
+            note = key + 12 + scale[d % 7] + 12 * (d // 7)
+            place(L["mallet"], mallet(midi_hz(note), step * 3, rng), tt)
+        # bass: root on 1, octave on the "and" of 2, fifth on 3, walk-up into the next bar
+        if after:
+            pattern = [(0, 0), (6, 12), (8, 7), (12, 0), (14, 2 if rng.random() < 0.5 else 4)]
+            for s16, iv in pattern:
+                tt = t0 + s16 * step
+                if not in_stop(tt):
+                    place(L["bass"], pizz(midi_hz(ch[0] - 24 + iv), step * 2.5), tt)
+        for q in range(4):
+            tq = t0 + q * beat
+            if after and not in_stop(tq):
+                if q in (0, 2) or (q == 1 and rng.random() < 0.35):
+                    place(L["kick"], kick(), tq + (step * 2 if q == 1 else 0))
+                if q in (1, 3):
+                    place(L["snap"], snap(rng), tq)
+            for s in range(4):
+                ts = tq + s * step
+                if not in_stop(ts):
+                    place(L["shaker"], shaker(rng, accent=(s == 2)) * (1 if after else 0.5), ts)
+
+    # sparkle on the drop and on the payoff, riser into the payoff, a button at the end
+    place(L["bell"], bell(midi_hz(key + 24 + scale[4]), 1.5), drop)
+    if payoff is not None:
+        r = riser(bar / 2 + 0.2, rng)
+        place(L["fx"], r, payoff - bar / 2 - 0.2)
+        place(L["kick"], kick() * 1.2, payoff)
+        for k, d in enumerate((0, 2, 4)):
+            place(L["bell"], bell(midi_hz(key + 24 + scale[d]), 1.6) * 0.7, payoff + k * step)
+    end = seconds - 0.6
+    for d in (0, 4, 7):
+        place(L["bell"], bell(midi_hz(key + 12 + d), 1.2) * 0.5, end)
+
+    g = dict(mallet=0.55, bell=0.22, bass=0.6, kick=0.55, snap=0.22, shaker=0.12, fx=0.18, pad=0.18)
+    duck = 1 - np.clip(lowpass(np.abs(L["kick"]), 20) * 3, 0, 0.5) * 0.5
+    mix = sum(g[k] * L[k] * (duck if k in ("pad", "bass", "mallet") else 1) for k in g)
+    pre = lowpass(mix, 2200)
+    t = np.arange(n) / SR
+    open_amt = np.clip((t - (drop - 0.25)) / 0.25, 0, 1)
+    mix = pre * (1 - open_amt) + mix * open_amt
+    d = int(0.011 * SR)
+    left = mix + 0.12 * np.roll(L["mallet"], d) + 0.08 * L["shaker"]
+    right = mix + 0.12 * np.roll(L["mallet"], -d) - 0.04 * L["shaker"]
+    st = np.stack([left, right], axis=1)[: int(seconds * SR)]
+    st = np.tanh(st * 1.3)
+    rms = np.sqrt(np.mean(st**2))
+    st *= 10 ** (-16 / 20) / max(rms, 1e-6)
+    f_in, f_out = int(0.03 * SR), int(0.5 * SR)
+    st[:f_in] *= np.linspace(0, 1, f_in)[:, None]
+    st[-f_out:] *= np.linspace(1, 0, f_out)[:, None]
+    return st, dict(mode=mode, key=key, bpm=bpm, prog=prog, style="bright")
+
+
 # ---------------------------------------------------------------- sfx
 def whoosh(rng, dur=0.6):
     n = int(dur * SR)
@@ -375,7 +529,8 @@ if __name__ == "__main__":
     ap.add_argument("--sfx", action="store_true")
     ap.add_argument("--hits", type=str, default="")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--style", default="soft", choices=["soft", "punchy"])
+    ap.add_argument("--style", default="soft", choices=["soft", "punchy", "bright"])
+    ap.add_argument("--payoff", type=float, default=None, help="bright style: stop + riser into this time")
     a = ap.parse_args()
     if a.sfx:
         hits = []
@@ -390,6 +545,9 @@ if __name__ == "__main__":
         write_wav(a.out, make_sfx(a.seconds, hits, a.seed))
         print("sfx", a.out, hits)
     else:
-        st, meta = compose(a.seconds, a.drop, a.seed, a.style)
+        if a.style == "bright":
+            st, meta = compose_bright(a.seconds, a.drop, a.seed, a.payoff)
+        else:
+            st, meta = compose(a.seconds, a.drop, a.seed, a.style)
         write_wav(a.out, st)
         print("music", a.out, meta)

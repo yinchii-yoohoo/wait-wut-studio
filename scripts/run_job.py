@@ -80,8 +80,14 @@ def prep():
     # music, with the drop on the chosen beat
     m = job.get("music", {})
     drop = beat_time(m.get("drop", 0))
+    extra = []
+    if m.get("style") == "bright":  # 13 Dec: stop + riser into the payoff (default: the line before the cta)
+        ids = [l["id"] for l in timeline["lines"] if not l.get("silent")]
+        pay = m.get("payoff") or ({"beat": ids[-2]} if len(ids) > 1 and ids[-1] == "cta" else None)
+        if pay:
+            extra = ["--payoff", f"{beat_time(pay):.3f}"]
     run([sys.executable, "music/compose.py", "--seconds", str(seconds), "--drop", str(drop),
-         "--seed", str(m.get("seed", 1)), "--style", m.get("style", "soft"), "--out", f"public/{music}"])
+         "--seed", str(m.get("seed", 1)), "--style", m.get("style", "soft"), "--out", f"public/{music}"] + extra)
 
     # sound effects
     # a hit is a time ({"beat": id, "offset": s} or a number) with an optional "kind" (e.g. "thunder")

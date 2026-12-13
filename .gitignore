@@ -10,3 +10,4 @@ out
 public/audio/
 /models/
 renders/
+__pycache__/
