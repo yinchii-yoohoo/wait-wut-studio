@@ -1,0 +1,11 @@
+# Sources for first-digital-camera
+
+- {'fact': "Built by Kodak engineer Steven Sasson, December 1975; 8 lb, toaster-sized; 100 x 100 pixel CCD (0.01 MP); 23 seconds to record to a digital cassette; viewed on a separate TV (IEEE Milestone 'Handheld Digital Camera, 1975')", 'url': 'https://ethw.org/Milestones:Handheld_Digital_Camera,_1975'}
+- {'fact': "3.6 kg, toaster-sized; Fairchild CCD, 100 x 100 black-and-white; Sasson: 50 ms to capture, 23 s to record to tape; 30 images per cassette; Motorola A/D converter, DRAM buffer, Kodak XL55 movie-camera lens, 16 AA batteries; playback unit to a TV; executives didn't see a market", 'url': 'https://spectrum.ieee.org/first-digital-camera-history'}
+- {'fact': '8-pound, toaster-size, black-and-white image on a digital cassette at 0.01 megapixels (AP via NBC News, 2005)', 'url': 'https://www.nbcnews.com/id/wbna9261340'}
+- {'fact': "Transfer to the cassette took 23 seconds; executives couldn't see why anyone would look at photos on a TV (TechRadar)", 'url': 'https://techradar.com/news/cameras/photography-video-capture/how-kodak-invented-the-digital-camera-in-1975-364822'}
+- {'fact': 'Kodak management reaction: curiosity and skepticism (Sasson to PetaPixel)', 'url': 'https://petapixel.com/how-steve-sasson-invented-the-digital-camera/'}
+- {'fact': "Patent 4,131,919 granted 1978 (Sasson and Gareth Lloyd); never went beyond the prototype stage; Sasson guessed digital would rival film between 1990 and 1995 and Kodak mothballed it; digital photography didn't reach the mainstream for about 20 years", 'url': 'https://spectrum.ieee.org/how-the-digital-camera-transformed-our-concept-of-history'}
+- {'fact': "Kodak patented Sasson's device in 1978 but did not put it into production; Kodak earned substantial sums from the patent and kept developing digital cameras later (nuance)", 'url': 'https://www.snopes.com/fact-check/eastman-kodak-invented-first-digital-camera/'}
+- {'fact': 'Eastman Kodak filed for Chapter 11 bankruptcy protection on 19 Jan 2012, after the shift to the digital technology it pioneered (AP)', 'url': 'https://phys.org/news/2012-01-trailblazer-kodak-chapter.pdf'}
+- {'fact': 'January 2012: Kodak files for Chapter 11 bankruptcy protection (CBC timeline)', 'url': 'https://www.cbc.ca/1.1291452'}
