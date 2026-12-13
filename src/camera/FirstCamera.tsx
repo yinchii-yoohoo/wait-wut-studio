@@ -4,8 +4,9 @@
 // memory chips, cassette recorder (the answer), batteries -> snap back, click: the photo in a blink -> 2D: bits
 // stream from the memory chips onto the tape, a 100 x 100 picture fills row by row while the timer crawls to
 // 23 s -> real world: the tape played back on an old TV, a blocky picture of the plant -> a manager in a suit
-// thinks it over by the TV -> payoff: close on the turning tape -> cta: back to the frame-1 framing, stopwatch
-// reset, so it loops.
+// thinks it over by the TV -> a box comes down over the camera: patented 1978, never sold -> 2D timeline to
+// 2012 (digital takes over, Kodak files for bankruptcy) -> payoff on the boxed camera -> cta: the box lifts off,
+// back to the frame-1 framing, stopwatch reset, so it loops.
 // Our own camera design built in code (the real one was a metal frame of boards with a movie lens and a
 // cassette deck); no brand marks anywhere. Units: metres. Bench top y = BENCH; the camera's lens points +x.
 import React, { useMemo } from "react";
@@ -29,7 +30,7 @@ const TV = V(-1.35, BENCH, -0.05);
 const TOASTER = V(-0.46, BENCH, 0.04);
 const WATCH = V(0.16, BENCH, 0.24);
 
-type B = Record<"hook" | "hint" | "sting" | "who" | "explode" | "assemble" | "tape" | "pixels" | "tv" | "bosses" | "payoff" | "cta" | "end", number>;
+type B = Record<"hook" | "hint" | "sting" | "who" | "explode" | "assemble" | "tape" | "pixels" | "answer" | "tv" | "bosses" | "shelf" | "later" | "twist" | "payoff" | "cta" | "end", number>;
 const beats = (tl: Timeline): B => ({
   hook: beatOf(tl, "hook"),
   hint: beatOf(tl, "hint"),
@@ -39,8 +40,12 @@ const beats = (tl: Timeline): B => ({
   assemble: beatOf(tl, "assemble"),
   tape: beatOf(tl, "tape"),
   pixels: beatOf(tl, "pixels"),
+  answer: beatOf(tl, "answer"),
   tv: beatOf(tl, "tv"),
   bosses: beatOf(tl, "bosses"),
+  shelf: beatOf(tl, "shelf"),
+  later: beatOf(tl, "later"),
+  twist: beatOf(tl, "twist"),
   payoff: beatOf(tl, "payoff"),
   cta: beatOf(tl, "cta"),
   end: tl.seconds,
@@ -51,13 +56,16 @@ const word = (tl: Timeline, id: string, w: string, fallback: number) => {
   return hit ? hit.start : fallback;
 };
 
-type World = "open" | "who" | "bench" | "tape" | "tv" | "boss" | "payoff" | "back";
+type World = "open" | "who" | "bench" | "tape" | "answer" | "tv" | "boss" | "shelf" | "timeline" | "payoff" | "back";
 const cuts = (b: B) => ({
   toWho: b.sting + 0.15, // the stamp sits over the cut
   toBench: b.explode - 0.45, // close on the camera for the exploded view
   toTape: b.tape - 0.1,
+  toAnswer: b.answer - 0.1,
   toTv: b.tv - 0.1,
   toBoss: b.bosses - 0.1,
+  toShelf: b.shelf - 0.1,
+  toTimeline: b.later - 0.1,
   toPayoff: b.payoff - 0.1,
   toBack: b.cta - 0.1,
 });
@@ -68,8 +76,11 @@ const segments = (b: B): { w: World; a: number }[] => {
     { w: "who", a: c.toWho },
     { w: "bench", a: c.toBench },
     { w: "tape", a: c.toTape },
+    { w: "answer", a: c.toAnswer },
     { w: "tv", a: c.toTv },
     { w: "boss", a: c.toBoss },
+    { w: "shelf", a: c.toShelf },
+    { w: "timeline", a: c.toTimeline },
     { w: "payoff", a: c.toPayoff },
     { w: "back", a: c.toBack },
   ];
@@ -495,15 +506,19 @@ const Lab: React.FC<{ t: number; b: B; tl: Timeline; showBoss: boolean }> = ({ t
       <group position={[CAM.x, CAM.y, CAM.z]}>
         <ExplodedView t={t} timing={ex} parts={cameraParts(reel, rec, sensorGlow)} />
       </group>
+      <ShelfBox t={t} down={[b.shelf + 0.2, b.shelf + 1.2]} up={[b.cta + 0.4, b.cta + 1.3]} stampAt={word(tl, "shelf", "never", b.shelf + 2.0)} />
       <group position={[PLANT.x, PLANT.y, PLANT.z]}>
         <Plant />
       </group>
       <group position={[TOASTER.x, TOASTER.y, TOASTER.z]} rotation={[0, 0.25, 0]}>
         <Toaster />
       </group>
-      <group position={[WATCH.x, WATCH.y, WATCH.z]} rotation={[0, 0.55, 0]}>
-        <Stopwatch secs={secs} done={done} />
-      </group>
+      {/* the stopwatch steps aside while the box is down (it would cover the stamp) */}
+      {t < b.shelf || t > b.cta + 0.4 ? (
+        <group position={[WATCH.x, WATCH.y, WATCH.z]} rotation={[0, 0.55, 0]}>
+          <Stopwatch secs={secs} done={done} />
+        </group>
+      ) : null}
       <group position={[TV.x, TV.y, TV.z]} rotation={[0, 0.35, 0]}>
         <OldTV rows={rows} on={tvOn} t={t} />
       </group>
@@ -548,10 +563,20 @@ const poseFor = (w: World, b: B) => {
     keys = movesToKeys({ pos: V(-2.6, 1.5, 2.7), target: V(-0.95, 1.15, 0.5), fov: 44 }, [
       { from: c.toBoss - XF, to: c.toPayoff + XF, pos: V(-2.4, 1.45, 2.45), target: V(-0.95, 1.15, 0.5) },
     ]);
-  else if (w === "payoff")
-    // close on the tape turning
+  else if (w === "answer")
+    // close on the tape turning: the answer
     keys = movesToKeys({ pos: V(-0.06, CAM_Y + 0.17, 0.36), target: V(-0.06, CAM_Y + 0.11, 0.05), fov: 38 }, [
-      { from: c.toPayoff - XF, to: c.toBack + XF, pos: V(0.0, CAM_Y + 0.16, 0.3), target: V(-0.06, CAM_Y + 0.11, 0.05) },
+      { from: c.toAnswer - XF, to: c.toTv + XF, pos: V(0.0, CAM_Y + 0.16, 0.3), target: V(-0.06, CAM_Y + 0.11, 0.05) },
+    ]);
+  else if (w === "shelf")
+    // a cardboard box comes down over the camera: patented, never sold
+    keys = movesToKeys({ pos: V(0.45, CAM_Y + 0.42, 2.05), target: V(0, CAM_Y + 0.12, 0), fov: 38 }, [
+      { from: c.toShelf - XF, to: c.toTimeline + XF, pos: V(0.3, CAM_Y + 0.36, 1.8), target: V(0.02, CAM_Y + 0.08, 0) },
+    ]);
+  else if (w === "payoff")
+    // the boxed camera, pushing in slowly on the stamp
+    keys = movesToKeys({ pos: V(-0.35, CAM_Y + 0.3, 1.75), target: V(0.02, CAM_Y + 0.05, 0), fov: 38 }, [
+      { from: c.toPayoff - XF, to: c.toBack + XF, pos: V(-0.25, CAM_Y + 0.24, 1.55), target: V(0.02, CAM_Y + 0.05, 0) },
     ]);
   else
     keys = movesToKeys({ pos: V(0.4, CAM_Y + 0.25, 0.7), target: V(0, CAM_Y + 0.08, 0.05), fov: 38 }, [
@@ -667,6 +692,134 @@ const Credit: React.FC<{ t: number; from: number; to: number; name: string; role
   );
 };
 
+/** a cardboard box lowered over the camera on the shelf line, lifted off again on the cta for the loop */
+const ShelfBox: React.FC<{ t: number; down: [number, number]; up: [number, number]; stampAt: number }> = ({ t, down, up, stampAt }) => {
+  const k = prog(t, down[0], down[1], Easing.out(Easing.bounce)) * (1 - prog(t, up[0], up[1], Easing.in(Easing.cubic)));
+  const stamp = prog(t, stampAt - 0.05, stampAt + 0.12);
+  const tex = useCanvasTex(512, 300, `stamp-${stamp > 0.5}`, (g) => {
+    g.fillStyle = "#C79A62";
+    g.fillRect(0, 0, 512, 300);
+    g.fillStyle = "rgba(90,60,30,0.25)";
+    for (let i = 0; i < 40; i++) g.fillRect((i * 97) % 512, (i * 53) % 300, 60, 2);
+    g.strokeStyle = "#1E2A4A";
+    g.lineWidth = 6;
+    g.font = "bold 58px monospace";
+    g.textAlign = "center";
+    g.fillStyle = "#1E2A4A";
+    g.fillText("PROTOTYPE", 256, 110);
+    g.font = "bold 40px monospace";
+    g.fillText("PATENT 1978", 256, 170);
+    if (stamp > 0.5) {
+      g.save();
+      g.translate(256, 230);
+      g.rotate(-0.12);
+      g.strokeStyle = "#C8321C";
+      g.lineWidth = 8;
+      g.strokeRect(-150, -38, 300, 76);
+      g.fillStyle = "#C8321C";
+      g.font = "bold 52px sans-serif";
+      g.fillText("NOT FOR SALE", 0, 18);
+      g.restore();
+    }
+  });
+  if (k <= 0.001) return null;
+  const y = CAM_Y + 0.02 + (1 - k) * 1.1;
+  return (
+    <group position={[0.02, y, 0]}>
+      <mesh geometry={box(0.5, 0.3, 0.32, 0.01)}>
+        <meshStandardMaterial color="#C79A62" roughness={0.9} />
+      </mesh>
+      <mesh position={[0, 0, 0.162]}>
+        <planeGeometry args={[0.44, 0.26]} />
+        <meshStandardMaterial map={tex} roughness={0.9} />
+      </mesh>
+      {/* tape strip across the top */}
+      <mesh position={[0, 0.151, 0]}>
+        <boxGeometry args={[0.08, 0.004, 0.33]} />
+        <meshStandardMaterial color="#D9C08A" roughness={0.6} />
+      </mesh>
+    </group>
+  );
+};
+
+// ---------------- 2D: what happened next, a timeline ----------------
+const Timeline2D: React.FC<{ t: number; b: B; tl: Timeline }> = ({ t, b, tl }) => {
+  const k = prog(t, b.later - 0.2, b.later + 0.4, Easing.out(Easing.cubic));
+  const twentyW = word(tl, "later", "twenty", b.later + 0.5);
+  const tookW = word(tl, "later", "took", b.later + 1.4);
+  const y2012 = word(tl, "twist", "2012", b.twist + 0.5);
+  const bankW = word(tl, "twist", "bankruptcy", b.twist + 2.2);
+  // year counter: 1978 -> 1998 on "twenty", -> 2012 on "2012"
+  const year = Math.round(
+    t < y2012 - 0.4 ? 1978 + 20 * prog(t, twentyW - 0.2, twentyW + 0.9, Easing.inOut(Easing.cubic)) : 1998 + 14 * prog(t, y2012 - 0.4, y2012 + 0.3, Easing.inOut(Easing.cubic)),
+  );
+  const stops = [
+    { y: 1975, label: "1975 · built", at: b.later - 0.2 },
+    { y: 1978, label: "1978 · patent, never sold", at: b.later - 0.1 },
+    { y: 1998, label: "~1995–2000 · digital takes over", at: twentyW + 0.6 },
+    { y: 2012, label: "2012 · Kodak files for bankruptcy", at: y2012 + 0.1 },
+  ];
+  const yToPx = (yr: number) => 640 + ((yr - 1975) / (2012 - 1975)) * 700;
+  const cams = prog(t, tookW - 0.3, tookW + 0.8);
+  const film = prog(t, bankW - 0.4, bankW + 0.2);
+  return (
+    <AbsoluteFill style={{ backgroundColor: HOLO.bg }}>
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <pattern id="lgrid2" width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M 60 0 L 0 0 0 60" fill="none" stroke={HOLO.grid} strokeWidth={1.5} opacity={0.55} />
+          </pattern>
+        </defs>
+        <rect width={1080} height={1920} fill="url(#lgrid2)" />
+        <g opacity={k}>
+          <text x={540} y={560} fill={C.orange} fontSize={150} fontFamily={FONT} fontWeight={700} textAnchor="middle">
+            {year}
+          </text>
+          <line x1={200} y1={yToPx(1975)} x2={200} y2={yToPx(1975) + 700 * Math.min(1, (year - 1975) / 37 + 0.1)} stroke={HOLO.line} strokeWidth={6} />
+          {stops.map((st, i) => {
+            const o = prog(t, st.at, st.at + 0.3);
+            if (o <= 0) return null;
+            const py = yToPx(st.y);
+            return (
+              <g key={i} opacity={o}>
+                <circle cx={200} cy={py} r={18} fill={i === 3 ? C.orange : HOLO.line} />
+                <text x={245} y={py + 16} fill="#FFFFFF" fontSize={46} fontFamily={FONT} fontWeight={700}>
+                  {st.label}
+                </text>
+              </g>
+            );
+          })}
+          {/* digital cameras and phones popping up along the 'took over' stop */}
+          {Array.from({ length: 9 }, (_, i) => {
+            const o = Math.max(0, Math.min(1, cams * 9 - i));
+            const x = 300 + (i % 5) * 120, y = yToPx(1998) + 50 + Math.floor(i / 5) * 90;
+            return (
+              <g key={i} opacity={o} transform={`translate(${x},${y}) scale(${0.6 + 0.4 * o})`}>
+                {i % 2 ? (
+                  <rect x={-22} y={-38} width={44} height={76} rx={9} fill="none" stroke={HOLO.line} strokeWidth={4} />
+                ) : (
+                  <>
+                    <rect x={-36} y={-24} width={72} height={48} rx={8} fill="none" stroke={HOLO.line} strokeWidth={4} />
+                    <circle r={13} fill="none" stroke={HOLO.line} strokeWidth={4} />
+                  </>
+                )}
+              </g>
+            );
+          })}
+          {/* a roll of film fading out on 'bankruptcy' */}
+          {film > 0 ? (
+            <g transform={`translate(800,${yToPx(2012) + 110})`} opacity={1 - 0.6 * film}>
+              <rect x={-60} y={-45} width={120} height={90} rx={16} fill="none" stroke="#C9DBF5" strokeWidth={5} />
+              <rect x={60} y={-20} width={70} height={40} fill="none" stroke="#C9DBF5" strokeWidth={5} />
+              <line x1={-80} y1={-60} x2={150} y2={60} stroke={C.orange} strokeWidth={8 * film} />
+            </g>
+          ) : null}
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 const Layer: React.FC<{ opacity: number; scale: number; blur: number; children: React.ReactNode }> = ({ opacity, scale, blur, children }) => (
   <AbsoluteFill style={{ opacity, scale: String(scale), filter: blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : undefined }}>{children}</AbsoluteFill>
 );
@@ -686,6 +839,8 @@ const Scene: React.FC<{ b: B; tl: Timeline }> = ({ b, tl }) => {
   const render = (w: World) =>
     w === "tape" ? (
       <Tape2D t={t} b={b} tl={tl} />
+    ) : w === "timeline" ? (
+      <Timeline2D t={t} b={b} tl={tl} />
     ) : (
       <SceneCanvas pose={poses[w]} env={0.35}>
         <Lab t={t} b={b} tl={tl} showBoss={w === "boss"} />
@@ -726,7 +881,7 @@ export const FirstCamera: React.FC<ExplainerProps> = (props) => {
   }, [b]);
   const main = (t: number) => {
     const w = worldAt(t, b);
-    return w === "tape" ? P.open(0) : P[w](t);
+    return w === "tape" || w === "timeline" ? P.open(0) : P[w](t);
   };
   const ex = { at: b.explode, back: b.assemble };
   const toWorld = (local: THREE.Vector3) => local.clone().add(CAM);
@@ -736,7 +891,7 @@ export const FirstCamera: React.FC<ExplainerProps> = (props) => {
     { from: sizeW, to: c.toBench - 0.1, text: "toaster", at: () => TOASTER.clone().add(V(0, 0.2, 0)) },
     ...explodeLabels(cameraParts(0, 0, 0), ex, toWorld),
     { from: c.toTv + 0.4, to: c.toBoss - 0.1, text: "playback on a TV", at: () => TV.clone().add(V(0, 0.42, 0.2)) },
-    { from: c.toPayoff + 0.3, to: c.toBack - 0.1, text: "the slow part", at: () => V(-0.06, CAM_Y + 0.12, 0.06), accent: true },
+    { from: c.toAnswer + 0.3, to: c.toTv - 0.1, text: "the slow part", at: () => V(-0.06, CAM_Y + 0.12, 0.06), accent: true },
   ];
   return (
     <Explainer

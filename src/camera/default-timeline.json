@@ -1,5 +1,5 @@
 {
- "seconds": 48.91,
+ "seconds": 65.56,
  "lines": [
   {
    "id": "hook",
@@ -482,131 +482,10 @@
    ]
   },
   {
-   "id": "tv",
-   "say": "To see it, you played the tape back on a TV.",
-   "start": 31.828,
-   "end": 36.152,
-   "pos": "top",
-   "captions": true,
-   "emph": [
-    "TV."
-   ],
-   "words": [
-    {
-     "text": "To",
-     "start": 31.828,
-     "end": 32.05
-    },
-    {
-     "text": "see",
-     "start": 32.05,
-     "end": 32.382
-    },
-    {
-     "text": "it,",
-     "start": 32.382,
-     "end": 32.937
-    },
-    {
-     "text": "you",
-     "start": 32.937,
-     "end": 33.269
-    },
-    {
-     "text": "played",
-     "start": 33.269,
-     "end": 33.934
-    },
-    {
-     "text": "the",
-     "start": 33.934,
-     "end": 34.267
-    },
-    {
-     "text": "tape",
-     "start": 34.267,
-     "end": 34.71
-    },
-    {
-     "text": "back",
-     "start": 34.71,
-     "end": 35.154
-    },
-    {
-     "text": "on",
-     "start": 35.154,
-     "end": 35.376
-    },
-    {
-     "text": "a",
-     "start": 35.376,
-     "end": 35.597
-    },
-    {
-     "text": "TV.",
-     "start": 35.597,
-     "end": 36.152
-    }
-   ]
-  },
-  {
-   "id": "bosses",
-   "say": "Kodak's bosses weren't sure anyone would want one.",
-   "start": 36.452,
-   "end": 39.665,
-   "pos": "top",
-   "captions": true,
-   "emph": [
-    "want"
-   ],
-   "words": [
-    {
-     "text": "Kodak's",
-     "start": 36.452,
-     "end": 36.952
-    },
-    {
-     "text": "bosses",
-     "start": 36.952,
-     "end": 37.38
-    },
-    {
-     "text": "weren't",
-     "start": 37.38,
-     "end": 37.88
-    },
-    {
-     "text": "sure",
-     "start": 37.88,
-     "end": 38.165
-    },
-    {
-     "text": "anyone",
-     "start": 38.165,
-     "end": 38.594
-    },
-    {
-     "text": "would",
-     "start": 38.594,
-     "end": 38.951
-    },
-    {
-     "text": "want",
-     "start": 38.951,
-     "end": 39.236
-    },
-    {
-     "text": "one.",
-     "start": 39.236,
-     "end": 39.665
-    }
-   ]
-  },
-  {
-   "id": "payoff",
+   "id": "answer",
    "say": "So the slow part was never the photo. It was the tape.",
-   "start": 39.965,
-   "end": 44.659,
+   "start": 31.828,
+   "end": 36.522,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -615,124 +494,496 @@
    "words": [
     {
      "text": "So",
-     "start": 39.965,
-     "end": 40.165
+     "start": 31.828,
+     "end": 32.028
     },
     {
      "text": "the",
-     "start": 40.165,
-     "end": 40.464
+     "start": 32.028,
+     "end": 32.327
     },
     {
      "text": "slow",
-     "start": 40.464,
-     "end": 40.864
+     "start": 32.327,
+     "end": 32.727
     },
     {
      "text": "part",
-     "start": 40.864,
-     "end": 41.263
+     "start": 32.727,
+     "end": 33.126
     },
     {
      "text": "was",
-     "start": 41.263,
-     "end": 41.563
+     "start": 33.126,
+     "end": 33.426
     },
     {
      "text": "never",
-     "start": 41.563,
-     "end": 42.062
+     "start": 33.426,
+     "end": 33.925
     },
     {
      "text": "the",
-     "start": 42.062,
-     "end": 42.362
+     "start": 33.925,
+     "end": 34.225
     },
     {
      "text": "photo.",
-     "start": 42.362,
-     "end": 43.161
+     "start": 34.225,
+     "end": 35.024
     },
     {
      "text": "It",
-     "start": 43.161,
-     "end": 43.361
+     "start": 35.024,
+     "end": 35.224
     },
     {
      "text": "was",
-     "start": 43.361,
-     "end": 43.66
+     "start": 35.224,
+     "end": 35.523
     },
     {
      "text": "the",
-     "start": 43.66,
-     "end": 43.96
+     "start": 35.523,
+     "end": 35.823
     },
     {
      "text": "tape.",
-     "start": 43.96,
+     "start": 35.823,
+     "end": 36.522
+    }
+   ]
+  },
+  {
+   "id": "tv",
+   "say": "To see it, you played the tape back on a TV.",
+   "start": 36.822,
+   "end": 41.146,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "TV."
+   ],
+   "words": [
+    {
+     "text": "To",
+     "start": 36.822,
+     "end": 37.044
+    },
+    {
+     "text": "see",
+     "start": 37.044,
+     "end": 37.377
+    },
+    {
+     "text": "it,",
+     "start": 37.377,
+     "end": 37.931
+    },
+    {
+     "text": "you",
+     "start": 37.931,
+     "end": 38.264
+    },
+    {
+     "text": "played",
+     "start": 38.264,
+     "end": 38.929
+    },
+    {
+     "text": "the",
+     "start": 38.929,
+     "end": 39.261
+    },
+    {
+     "text": "tape",
+     "start": 39.261,
+     "end": 39.705
+    },
+    {
+     "text": "back",
+     "start": 39.705,
+     "end": 40.148
+    },
+    {
+     "text": "on",
+     "start": 40.148,
+     "end": 40.37
+    },
+    {
+     "text": "a",
+     "start": 40.37,
+     "end": 40.592
+    },
+    {
+     "text": "TV.",
+     "start": 40.592,
+     "end": 41.146
+    }
+   ]
+  },
+  {
+   "id": "bosses",
+   "say": "Kodak's bosses weren't sure anyone would want one.",
+   "start": 41.446,
+   "end": 44.659,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "want"
+   ],
+   "words": [
+    {
+     "text": "Kodak's",
+     "start": 41.446,
+     "end": 41.946
+    },
+    {
+     "text": "bosses",
+     "start": 41.946,
+     "end": 42.374
+    },
+    {
+     "text": "weren't",
+     "start": 42.374,
+     "end": 42.874
+    },
+    {
+     "text": "sure",
+     "start": 42.874,
+     "end": 43.16
+    },
+    {
+     "text": "anyone",
+     "start": 43.16,
+     "end": 43.588
+    },
+    {
+     "text": "would",
+     "start": 43.588,
+     "end": 43.945
+    },
+    {
+     "text": "want",
+     "start": 43.945,
+     "end": 44.231
+    },
+    {
+     "text": "one.",
+     "start": 44.231,
      "end": 44.659
+    }
+   ]
+  },
+  {
+   "id": "shelf",
+   "say": "So Kodak patented it in 1978, but never put it on sale.",
+   "start": 44.959,
+   "end": 49.654,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "patented",
+    "never"
+   ],
+   "words": [
+    {
+     "text": "So",
+     "start": 44.959,
+     "end": 45.155
+    },
+    {
+     "text": "Kodak",
+     "start": 45.155,
+     "end": 45.644
+    },
+    {
+     "text": "patented",
+     "start": 45.644,
+     "end": 46.426
+    },
+    {
+     "text": "it",
+     "start": 46.426,
+     "end": 46.622
+    },
+    {
+     "text": "in",
+     "start": 46.622,
+     "end": 46.817
+    },
+    {
+     "text": "1978,",
+     "start": 46.817,
+     "end": 47.502
+    },
+    {
+     "text": "but",
+     "start": 47.502,
+     "end": 47.795
+    },
+    {
+     "text": "never",
+     "start": 47.795,
+     "end": 48.284
+    },
+    {
+     "text": "put",
+     "start": 48.284,
+     "end": 48.578
+    },
+    {
+     "text": "it",
+     "start": 48.578,
+     "end": 48.773
+    },
+    {
+     "text": "on",
+     "start": 48.773,
+     "end": 48.969
+    },
+    {
+     "text": "sale.",
+     "start": 48.969,
+     "end": 49.654
+    }
+   ]
+  },
+  {
+   "id": "later",
+   "say": "About twenty years later, digital cameras took over.",
+   "start": 49.954,
+   "end": 53.167,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "took",
+    "over."
+   ],
+   "words": [
+    {
+     "text": "About",
+     "start": 49.954,
+     "end": 50.282
+    },
+    {
+     "text": "twenty",
+     "start": 50.282,
+     "end": 50.675
+    },
+    {
+     "text": "years",
+     "start": 50.675,
+     "end": 51.003
+    },
+    {
+     "text": "later,",
+     "start": 51.003,
+     "end": 51.527
+    },
+    {
+     "text": "digital",
+     "start": 51.527,
+     "end": 51.986
+    },
+    {
+     "text": "cameras",
+     "start": 51.986,
+     "end": 52.445
+    },
+    {
+     "text": "took",
+     "start": 52.445,
+     "end": 52.708
+    },
+    {
+     "text": "over.",
+     "start": 52.708,
+     "end": 53.167
+    }
+   ]
+  },
+  {
+   "id": "twist",
+   "say": "And in 2012, Kodak, the film giant, filed for bankruptcy.",
+   "start": 53.467,
+   "end": 57.42,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "2012,",
+    "bankruptcy."
+   ],
+   "words": [
+    {
+     "text": "And",
+     "start": 53.467,
+     "end": 53.678
+    },
+    {
+     "text": "in",
+     "start": 53.678,
+     "end": 53.82
+    },
+    {
+     "text": "2012,",
+     "start": 53.82,
+     "end": 54.314
+    },
+    {
+     "text": "Kodak,",
+     "start": 54.314,
+     "end": 54.879
+    },
+    {
+     "text": "the",
+     "start": 54.879,
+     "end": 55.091
+    },
+    {
+     "text": "film",
+     "start": 55.091,
+     "end": 55.373
+    },
+    {
+     "text": "giant,",
+     "start": 55.373,
+     "end": 55.938
+    },
+    {
+     "text": "filed",
+     "start": 55.938,
+     "end": 56.291
+    },
+    {
+     "text": "for",
+     "start": 56.291,
+     "end": 56.503
+    },
+    {
+     "text": "bankruptcy.",
+     "start": 56.503,
+     "end": 57.42
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "The tape made it slow. Kodak made it wait.",
+   "start": 57.72,
+   "end": 61.304,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "slow.",
+    "wait."
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 57.72,
+     "end": 58.003
+    },
+    {
+     "text": "tape",
+     "start": 58.003,
+     "end": 58.38
+    },
+    {
+     "text": "made",
+     "start": 58.38,
+     "end": 58.758
+    },
+    {
+     "text": "it",
+     "start": 58.758,
+     "end": 58.946
+    },
+    {
+     "text": "slow.",
+     "start": 58.946,
+     "end": 59.606
+    },
+    {
+     "text": "Kodak",
+     "start": 59.606,
+     "end": 60.078
+    },
+    {
+     "text": "made",
+     "start": 60.078,
+     "end": 60.455
+    },
+    {
+     "text": "it",
+     "start": 60.455,
+     "end": 60.644
+    },
+    {
+     "text": "wait.",
+     "start": 60.644,
+     "end": 61.304
     }
    ]
   },
   {
    "id": "cta",
    "say": "Now you know. Follow for one of these every day.",
-   "start": 44.659,
-   "end": 48.613,
+   "start": 61.304,
+   "end": 65.257,
    "pos": "top",
    "captions": true,
    "emph": [],
    "words": [
     {
      "text": "Now",
-     "start": 44.659,
-     "end": 44.935
+     "start": 61.304,
+     "end": 61.58
     },
     {
      "text": "you",
-     "start": 44.935,
-     "end": 45.211
+     "start": 61.58,
+     "end": 61.855
     },
     {
      "text": "know.",
-     "start": 45.211,
-     "end": 45.855
+     "start": 61.855,
+     "end": 62.499
     },
     {
      "text": "Follow",
-     "start": 45.855,
-     "end": 46.406
+     "start": 62.499,
+     "end": 63.051
     },
     {
      "text": "for",
-     "start": 46.406,
-     "end": 46.682
+     "start": 63.051,
+     "end": 63.327
     },
     {
      "text": "one",
-     "start": 46.682,
-     "end": 46.958
+     "start": 63.327,
+     "end": 63.602
     },
     {
      "text": "of",
-     "start": 46.958,
-     "end": 47.142
+     "start": 63.602,
+     "end": 63.786
     },
     {
      "text": "these",
-     "start": 47.142,
-     "end": 47.602
+     "start": 63.786,
+     "end": 64.246
     },
     {
      "text": "every",
-     "start": 47.602,
-     "end": 48.061
+     "start": 64.246,
+     "end": 64.706
     },
     {
      "text": "day.",
-     "start": 48.061,
-     "end": 48.613
+     "start": 64.706,
+     "end": 65.257
     }
    ]
   }

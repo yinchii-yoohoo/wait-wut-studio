@@ -111,6 +111,14 @@
    ]
   },
   {
+   "id": "answer",
+   "say": "So the slow part was never the photo. It was the tape.",
+   "pos": "top",
+   "emph": [
+    "tape."
+   ]
+  },
+  {
    "id": "tv",
    "say": "To see it, you played the tape back on a TV.",
    "pos": "top",
@@ -127,11 +135,39 @@
    ]
   },
   {
-   "id": "payoff",
-   "say": "So the slow part was never the photo. It was the tape.",
+   "id": "shelf",
+   "say": "So Kodak patented it in 1978, but never put it on sale.",
    "pos": "top",
    "emph": [
-    "tape."
+    "patented",
+    "never"
+   ]
+  },
+  {
+   "id": "later",
+   "say": "About twenty years later, digital cameras took over.",
+   "pos": "top",
+   "emph": [
+    "took",
+    "over."
+   ]
+  },
+  {
+   "id": "twist",
+   "say": "And in 2012, Kodak, the film giant, filed for bankruptcy.",
+   "pos": "top",
+   "emph": [
+    "2012,",
+    "bankruptcy."
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "The tape made it slow. Kodak made it wait.",
+   "pos": "top",
+   "emph": [
+    "slow.",
+    "wait."
    ],
    "gap": 0
   },
@@ -227,12 +263,34 @@
     "kind": "cut"
    },
    {
-    "beat": "payoff",
+    "beat": "cta",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "answer",
     "kind": "reveal"
    },
    {
-    "beat": "cta",
+    "beat": "shelf",
+    "kind": "cut"
+   },
+   {
+    "beat": "shelf",
+    "word": "never",
+    "kind": "stamp"
+   },
+   {
+    "beat": "later",
     "kind": "whoosh"
+   },
+   {
+    "beat": "twist",
+    "word": "2012",
+    "kind": "pop"
+   },
+   {
+    "beat": "payoff",
+    "kind": "reveal"
    }
   ]
  },
@@ -256,7 +314,23 @@
   {
    "fact": "Kodak management reaction: curiosity and skepticism (Sasson to PetaPixel)",
    "url": "https://petapixel.com/how-steve-sasson-invented-the-digital-camera/"
+  },
+  {
+   "fact": "Patent 4,131,919 granted 1978 (Sasson and Gareth Lloyd); never went beyond the prototype stage; Sasson guessed digital would rival film between 1990 and 1995 and Kodak mothballed it; digital photography didn't reach the mainstream for about 20 years",
+   "url": "https://spectrum.ieee.org/how-the-digital-camera-transformed-our-concept-of-history"
+  },
+  {
+   "fact": "Kodak patented Sasson's device in 1978 but did not put it into production; Kodak earned substantial sums from the patent and kept developing digital cameras later (nuance)",
+   "url": "https://www.snopes.com/fact-check/eastman-kodak-invented-first-digital-camera/"
+  },
+  {
+   "fact": "Eastman Kodak filed for Chapter 11 bankruptcy protection on 19 Jan 2012, after the shift to the digital technology it pioneered (AP)",
+   "url": "https://phys.org/news/2012-01-trailblazer-kodak-chapter.pdf"
+  },
+  {
+   "fact": "January 2012: Kodak files for Chapter 11 bankruptcy protection (CBC timeline)",
+   "url": "https://www.cbc.ca/1.1291452"
   }
  ],
- "wording": "Say 'built', not 'invented the digital camera' as a sole claim; on screen 'widely credited as the first handheld digital camera'. Don't claim the camera bankrupted Kodak (Snopes: the story is more nuanced). The first photo was of a real person (Joy Marshall): never show her; the TV shows a blocky picture of the potted plant on the bench."
+ "wording": "Say 'built', not 'invented the digital camera' as a sole claim; on screen 'widely credited as the first handheld digital camera'. Don't claim the camera bankrupted Kodak (Snopes: the story is more nuanced). The first photo was of a real person (Joy Marshall): never show her; the TV shows a blocky picture of the potted plant on the bench. The ending states facts in order (patent, never sold, digital took over ~20 years later, bankruptcy 2012) and never says the camera alone caused the bankruptcy."
 }
