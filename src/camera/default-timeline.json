@@ -1,5 +1,5 @@
 {
- "seconds": 47.43,
+ "seconds": 45.58,
  "lines": [
   {
    "id": "hook",
@@ -510,83 +510,57 @@
   },
   {
    "id": "bosses",
-   "say": "Kodak's bosses weren't sure anyone wanted one, so it was never sold.",
+   "say": "Kodak's bosses weren't sure anyone wanted one.",
    "start": 33.489,
-   "end": 38.183,
+   "end": 36.331,
    "pos": "top",
    "captions": true,
    "emph": [
-    "never",
-    "sold."
+    "wanted"
    ],
    "words": [
     {
      "text": "Kodak's",
      "start": 33.489,
-     "end": 34.028
+     "end": 33.963
     },
     {
      "text": "bosses",
-     "start": 34.028,
-     "end": 34.489
+     "start": 33.963,
+     "end": 34.369
     },
     {
      "text": "weren't",
-     "start": 34.489,
-     "end": 35.028
+     "start": 34.369,
+     "end": 34.843
     },
     {
      "text": "sure",
-     "start": 35.028,
-     "end": 35.336
+     "start": 34.843,
+     "end": 35.113
     },
     {
      "text": "anyone",
-     "start": 35.336,
-     "end": 35.798
+     "start": 35.113,
+     "end": 35.519
     },
     {
      "text": "wanted",
-     "start": 35.798,
-     "end": 36.259
+     "start": 35.519,
+     "end": 35.925
     },
     {
-     "text": "one,",
-     "start": 36.259,
-     "end": 36.721
-    },
-    {
-     "text": "so",
-     "start": 36.721,
-     "end": 36.875
-    },
-    {
-     "text": "it",
-     "start": 36.875,
-     "end": 37.029
-    },
-    {
-     "text": "was",
-     "start": 37.029,
-     "end": 37.26
-    },
-    {
-     "text": "never",
-     "start": 37.26,
-     "end": 37.645
-    },
-    {
-     "text": "sold.",
-     "start": 37.645,
-     "end": 38.183
+     "text": "one.",
+     "start": 35.925,
+     "end": 36.331
     }
    ]
   },
   {
    "id": "payoff",
    "say": "So the slow part was never the photo. It was the tape.",
-   "start": 38.483,
-   "end": 43.178,
+   "start": 36.631,
+   "end": 41.326,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -595,124 +569,124 @@
    "words": [
     {
      "text": "So",
-     "start": 38.483,
-     "end": 38.683
+     "start": 36.631,
+     "end": 36.831
     },
     {
      "text": "the",
-     "start": 38.683,
-     "end": 38.983
+     "start": 36.831,
+     "end": 37.131
     },
     {
      "text": "slow",
-     "start": 38.983,
-     "end": 39.382
+     "start": 37.131,
+     "end": 37.53
     },
     {
      "text": "part",
-     "start": 39.382,
-     "end": 39.782
+     "start": 37.53,
+     "end": 37.93
     },
     {
      "text": "was",
-     "start": 39.782,
-     "end": 40.081
+     "start": 37.93,
+     "end": 38.23
     },
     {
      "text": "never",
-     "start": 40.081,
-     "end": 40.581
+     "start": 38.23,
+     "end": 38.729
     },
     {
      "text": "the",
-     "start": 40.581,
-     "end": 40.88
+     "start": 38.729,
+     "end": 39.029
     },
     {
      "text": "photo.",
-     "start": 40.88,
-     "end": 41.68
+     "start": 39.029,
+     "end": 39.828
     },
     {
      "text": "It",
-     "start": 41.68,
-     "end": 41.879
+     "start": 39.828,
+     "end": 40.027
     },
     {
      "text": "was",
-     "start": 41.879,
-     "end": 42.179
+     "start": 40.027,
+     "end": 40.327
     },
     {
      "text": "the",
-     "start": 42.179,
-     "end": 42.479
+     "start": 40.327,
+     "end": 40.627
     },
     {
      "text": "tape.",
-     "start": 42.479,
-     "end": 43.178
+     "start": 40.627,
+     "end": 41.326
     }
    ]
   },
   {
    "id": "cta",
    "say": "Now you know. Follow for one of these every day.",
-   "start": 43.178,
-   "end": 47.131,
+   "start": 41.326,
+   "end": 45.28,
    "pos": "top",
    "captions": true,
    "emph": [],
    "words": [
     {
      "text": "Now",
-     "start": 43.178,
-     "end": 43.454
+     "start": 41.326,
+     "end": 41.602
     },
     {
      "text": "you",
-     "start": 43.454,
-     "end": 43.729
+     "start": 41.602,
+     "end": 41.878
     },
     {
      "text": "know.",
-     "start": 43.729,
-     "end": 44.373
+     "start": 41.878,
+     "end": 42.521
     },
     {
      "text": "Follow",
-     "start": 44.373,
-     "end": 44.925
+     "start": 42.521,
+     "end": 43.073
     },
     {
      "text": "for",
-     "start": 44.925,
-     "end": 45.201
+     "start": 43.073,
+     "end": 43.349
     },
     {
      "text": "one",
-     "start": 45.201,
-     "end": 45.476
+     "start": 43.349,
+     "end": 43.625
     },
     {
      "text": "of",
-     "start": 45.476,
-     "end": 45.66
+     "start": 43.625,
+     "end": 43.808
     },
     {
      "text": "these",
-     "start": 45.66,
-     "end": 46.12
+     "start": 43.808,
+     "end": 44.268
     },
     {
      "text": "every",
-     "start": 46.12,
-     "end": 46.58
+     "start": 44.268,
+     "end": 44.728
     },
     {
      "text": "day.",
-     "start": 46.58,
-     "end": 47.131
+     "start": 44.728,
+     "end": 45.28
     }
    ]
   }

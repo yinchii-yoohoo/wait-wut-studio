@@ -20,7 +20,7 @@
    "say": "This camera needs 23 seconds for one photo.",
    "title": [
     "This camera needs",
-    "[23 seconds] per photo."
+    "[23 seconds] for one photo."
    ],
    "frame1": "close orbit on the 1975 camera mid-recording: tape reels turning, red REC lamp, a bench stopwatch counting up",
    "score": 11
@@ -54,7 +54,7 @@
   },
   {
    "id": "hint",
-   "say": "And the slow part isn't the picture.",
+   "say": "The slow part isn't the picture.",
    "pos": "top",
    "emph": [
     "isn't"
@@ -67,20 +67,19 @@
   },
   {
    "id": "who",
-   "say": "Kodak engineer Steve Sasson built it in 1975. It was the size of a toaster.",
+   "say": "Kodak engineer Steve Sasson built it in 1975.",
    "pos": "top",
    "emph": [
-    "1975.",
-    "toaster."
+    "1975."
    ]
   },
   {
    "id": "explode",
-   "say": "Inside: a movie-camera lens, a tiny sensor, and a tape deck.",
+   "say": "Inside: a movie-camera lens, a tiny sensor, and a tape recorder.",
    "pos": "top",
    "emph": [
     "tape",
-    "deck."
+    "recorder."
    ]
   },
   {
@@ -111,14 +110,6 @@
    ]
   },
   {
-   "id": "answer",
-   "say": "So the slow part was never the photo. It was the tape.",
-   "pos": "top",
-   "emph": [
-    "tape."
-   ]
-  },
-  {
    "id": "tv",
    "say": "To see it, you played the tape back on a TV.",
    "pos": "top",
@@ -128,46 +119,18 @@
   },
   {
    "id": "bosses",
-   "say": "Kodak's bosses weren't sure anyone would want one.",
+   "say": "Kodak's bosses weren't sure anyone wanted one.",
    "pos": "top",
    "emph": [
-    "want"
-   ]
-  },
-  {
-   "id": "shelf",
-   "say": "So Kodak patented it in 1978, but never put it on sale.",
-   "pos": "top",
-   "emph": [
-    "patented",
-    "never"
-   ]
-  },
-  {
-   "id": "later",
-   "say": "About twenty years later, digital cameras took over.",
-   "pos": "top",
-   "emph": [
-    "took",
-    "over."
-   ]
-  },
-  {
-   "id": "twist",
-   "say": "And in 2012, Kodak, the film giant, filed for bankruptcy.",
-   "pos": "top",
-   "emph": [
-    "2012,",
-    "bankruptcy."
+    "wanted"
    ]
   },
   {
    "id": "payoff",
-   "say": "The tape made it slow. Kodak made it wait.",
+   "say": "So the slow part was never the photo. It was the tape.",
    "pos": "top",
    "emph": [
-    "slow.",
-    "wait."
+    "tape."
    ],
    "gap": 0
   },
@@ -185,6 +148,11 @@
     "kind": "tick*0.6"
    },
    {
+    "beat": "hook",
+    "word": "23",
+    "kind": "whoosh"
+   },
+   {
     "beat": "hint",
     "kind": "whoosh"
    },
@@ -194,7 +162,11 @@
    },
    {
     "beat": "who",
-    "word": "1975",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "who",
+    "word": "built",
     "kind": "pop"
    },
    {
@@ -233,25 +205,30 @@
    },
    {
     "beat": "assemble",
-    "offset": 0.42,
+    "offset": -0.08,
     "kind": "assemble"
    },
    {
-    "beat": "assemble",
-    "offset": 0.42,
-    "kind": "click-firm"
+    "beat": "tape",
+    "kind": "whoosh"
    },
    {
     "beat": "tape",
-    "kind": "cut"
+    "word": "cassette",
+    "kind": "click-firm"
    },
    {
     "beat": "pixels",
     "kind": "tick"
    },
    {
+    "beat": "pixels",
+    "word": "23",
+    "kind": "pop"
+   },
+   {
     "beat": "tv",
-    "kind": "cut"
+    "kind": "whoosh"
    },
    {
     "beat": "tv",
@@ -260,37 +237,37 @@
    },
    {
     "beat": "bosses",
-    "kind": "cut"
+    "kind": "whoosh"
+   },
+   {
+    "beat": "payoff",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "payoff",
+    "word": "tape",
+    "kind": "reveal"
    },
    {
     "beat": "cta",
     "kind": "whoosh"
    },
    {
-    "beat": "answer",
-    "kind": "reveal"
-   },
-   {
-    "beat": "shelf",
-    "kind": "cut"
-   },
-   {
-    "beat": "shelf",
-    "word": "never",
-    "kind": "stamp"
-   },
-   {
-    "beat": "later",
+    "beat": "tape",
+    "word": "cassette",
+    "offset": 0.6,
     "kind": "whoosh"
    },
    {
-    "beat": "twist",
-    "word": "2012",
-    "kind": "pop"
+    "beat": "tape",
+    "offset": 0.2,
+    "kind": "open"
    },
    {
-    "beat": "payoff",
-    "kind": "reveal"
+    "beat": "assemble",
+    "word": "click",
+    "offset": -0.02,
+    "kind": "click-firm"
    }
   ]
  },
@@ -332,5 +309,5 @@
    "url": "https://www.cbc.ca/1.1291452"
   }
  ],
- "wording": "Say 'built', not 'invented the digital camera' as a sole claim; on screen 'widely credited as the first handheld digital camera'. Don't claim the camera bankrupted Kodak (Snopes: the story is more nuanced). The first photo was of a real person (Joy Marshall): never show her; the TV shows a blocky picture of the potted plant on the bench. The ending states facts in order (patent, never sold, digital took over ~20 years later, bankruptcy 2012) and never says the camera alone caused the bankruptcy."
+ "wording": "Say 'built', not 'invented the digital camera' as a sole claim. The first photo was of a real person (Joy Marshall): never show her; the TV shows a blocky picture of the potted plant on the bench. v3 (13 Dec): owner cut the ending at the bosses line; the 'never sold' line was cut too (owner, 13 Dec). The cassette must read as a real compact cassette (label, window, two hubs, brown tape)."
 }

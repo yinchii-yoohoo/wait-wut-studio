@@ -4,11 +4,11 @@
 //  open: macro track along the running camera (frame 1 already moving) -> whip down -> the stopwatch lands on
 //  23.0, pull back past it to the camera -> whip -> low on the lens, crane up and over to the tape recorder,
 //  smash zoom under the stamp -> pull out wide: toaster-sized, toast pops, credit card -> push through -> exploded
-//  orbit -> punch: parts slam back, shutter flash, push into the lens -> whip up -> the recorder door drops open, a
+//  orbit -> punch: shutter blades snap shut on "Click", parts slam back, push into the lens -> whip up -> the recorder door drops open, a
 //  real compact cassette spins out to camera, goes back in -> whip: bits stream into the recorder -> glitch to the
 //  hologram: the picture builds row by row into a cassette, timer to 23 s -> whip: the cassette slides into the
-//  playback box, the TV rolls on -> the manager at the TV, camera arcs round her -> whip: a box drops over the camera
-//  (NOT FOR SALE) -> punch: the box yanks off, slam in on the cassette (the payoff) -> pull back to frame 1 (loop).
+//  playback box, the TV rolls on -> the manager at the TV, camera arcs round her -> punch: slam in on the cassette
+//  (the payoff) -> pull back to frame 1 (loop). v3.1: no 'never sold' line or box; shutter blades close on "Click".
 // Our own camera design built in code (the real one was a metal frame of boards with a movie lens and a
 // cassette deck); no brand marks anywhere. Units: metres. Bench top y = BENCH; the camera's lens points +x.
 import React, { useMemo } from "react";
@@ -48,7 +48,7 @@ type B = {
   hook: number; hint: number; sting: number; who: number; explode: number; assemble: number; tape: number;
   pixels: number; tv: number; bosses: number; payoff: number; cta: number; end: number;
   w23: number; isnt: number; built: number; y1975: number; cass: number; px23: number; ten: number; tvW: number;
-  so: number; never: number; photo: number; tapeW: number; follow: number;
+  click: number; photo: number; tapeW: number; follow: number;
 };
 const word = (tl: Timeline, id: string, w: string, fallback: number) => {
   const l = tl.lines.find((x) => x.id === id);
@@ -71,8 +71,7 @@ const beats = (tl: Timeline): B => {
     px23: word(tl, "pixels", "23", o.pixels + 3.2),
     ten: word(tl, "pixels", "ten", o.pixels + 0.3),
     tvW: word(tl, "tv", "tv", o.tv + 2.1),
-    so: word(tl, "bosses", "so", o.bosses + 2.5),
-    never: word(tl, "bosses", "never", o.bosses + 3.0),
+    click: word(tl, "assemble", "click", o.assemble),
     photo: word(tl, "payoff", "photo", o.payoff + 1.5),
     tapeW: word(tl, "payoff", "tape", o.payoff + 2.6),
     follow: word(tl, "cta", "follow", o.cta + 0.8),
@@ -80,7 +79,7 @@ const beats = (tl: Timeline): B => {
 };
 
 // ---------------- shots and the transitions into them ----------------
-type World = "open" | "watch" | "lens" | "who" | "bench" | "click" | "eject" | "bits" | "holo" | "tv" | "boss" | "shelf" | "payoff";
+type World = "open" | "watch" | "lens" | "who" | "bench" | "click" | "eject" | "bits" | "holo" | "tv" | "boss" | "payoff";
 type Tr = "none" | "cut" | "punch" | "whipL" | "whipR" | "whipU" | "whipD" | "push" | "glitch";
 const TR_HALF: Record<Tr, number> = { none: 0, cut: 0, punch: 0, whipL: 0.13, whipR: 0.13, whipU: 0.13, whipD: 0.13, push: 0.24, glitch: 0.12 };
 const segments = (b: B): { w: World; a: number; tr: Tr }[] => [
@@ -95,7 +94,6 @@ const segments = (b: B): { w: World; a: number; tr: Tr }[] => [
   { w: "holo", a: b.pixels - 0.1, tr: "glitch" },
   { w: "tv", a: b.tv - 0.1, tr: "whipL" },
   { w: "boss", a: b.bosses - 0.1, tr: "whipR" },
-  { w: "shelf", a: b.so - 0.15, tr: "whipL" },
   { w: "payoff", a: b.payoff - 0.05, tr: "punch" },
 ];
 const worldAt = (t: number, b: B): World => {
@@ -103,6 +101,10 @@ const worldAt = (t: number, b: B): World => {
   for (const x of segments(b)) if (t >= x.a) w = x.w;
   return w;
 };
+
+/** exploded-view timing: the parts finish snapping back just before "Click", so the shutter can be seen on the word */
+const SNAP_EARLY = 0.5;
+const exT = (b: B) => ({ at: b.explode, back: b.assemble - SNAP_EARLY });
 
 // ---------------- materials ----------------
 const M = {
@@ -450,8 +452,28 @@ const Frame: React.FC = () => {
 };
 
 
+/** a six-blade iris in the lens front (lens-local: the lens axis is +y); k 0 = open (blades hidden at the rim), 1 = shut */
+const Iris: React.FC<{ k: number }> = ({ k }) => {
+  if (k < 0.01) return null;
+  const R = 0.031;
+  const inner = R - (R + 0.005) * k; // the blades' inner edge moves from the rim past the centre
+  const len = R - inner;
+  return (
+    <group position={[0, 0.0402, 0]}>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <group key={i} rotation={[0, (i * Math.PI) / 3, 0]}>
+          <mesh position={[inner + len / 2, 0, 0.004]} rotation={[0, 0.5, 0]}>
+            <boxGeometry args={[len, 0.0005, 0.024]} />
+            <meshStandardMaterial color="#D3D9E0" metalness={0.7} roughness={0.25} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+};
+
 /** the camera, assembled; parts each in place, for the exploded view */
-const cameraParts = (reel: number, rec: number, sensorGlow: number, door: number, eject: number, spin: number): ExplodePart[] => [
+const cameraParts = (reel: number, rec: number, sensorGlow: number, door: number, eject: number, spin: number, iris: number): ExplodePart[] => [
   { id: "frame", node: <Frame />, offset: V(0, 0, 0) },
   {
     id: "lens",
@@ -465,9 +487,15 @@ const cameraParts = (reel: number, rec: number, sensorGlow: number, door: number
           <cylinderGeometry args={[0.041, 0.041, 0.018, 32]} />
           {M.chrome}
         </mesh>
-        <mesh position={[0, 0.0405, 0]}>
-          <cylinderGeometry args={[0.03, 0.03, 0.002, 32]} />
-          {M.glass}
+        {/* dark inside of the lens, the shutter blades (an iris that snaps shut and open on "Click"), the glass */}
+        <mesh position={[0, 0.0394, 0]}>
+          <cylinderGeometry args={[0.031, 0.031, 0.0006, 32]} />
+          <meshStandardMaterial color="#07080A" roughness={0.5} />
+        </mesh>
+        <Iris k={iris} />
+        <mesh position={[0, 0.0418, 0]}>
+          <cylinderGeometry args={[0.03, 0.03, 0.0016, 32]} />
+          <meshStandardMaterial color="#9DC6E8" roughness={0.05} metalness={0.2} transparent opacity={0.22} />
         </mesh>
       </group>
     ),
@@ -780,7 +808,7 @@ const Bits3D: React.FC<{ t: number; on: number }> = ({ t, on }) => {
 
 // ---------------- the lab bench (every 3D shot is this one set, seen from a new place) ----------------
 const Lab: React.FC<{ t: number; b: B; showBoss: boolean }> = ({ t, b, showBoss }) => {
-  const ex = { at: b.explode, back: b.assemble };
+  const ex = exT(b);
   const st = slowmo(t, ex.at - 0.3, ex.back + CLOSE + 0.2, 0.2);
   // the stopwatch: races 0 -> 23 s through the hook (frame 1 already counting), lands on "23", resets for the loop
   const race = prog(t, 0, b.w23 + 0.08, Easing.in(Easing.quad));
@@ -791,7 +819,10 @@ const Lab: React.FC<{ t: number; b: B; showBoss: boolean }> = ({ t, b, showBoss 
   const rec = recording && Math.floor(t * 3) % 2 === 0 ? 1 : 0;
   const reel = st * 7;
   const snap = b.assemble + CLOSE;
-  const sensorGlow = Math.max(0, 1 - Math.abs(t - (snap + 0.02)) / 0.12);
+  void snap;
+  const sensorGlow = Math.max(0, 1 - Math.abs(t - (b.click + 0.1)) / 0.12);
+  // the shutter: blades close on "Click" and spring open again
+  const iris = prog(t, b.click - 0.03, b.click + 0.08, Easing.in(Easing.quad)) * (1 - prog(t, b.click + 0.14, b.click + 0.36, Easing.out(Easing.cubic)));
   // the cassette comes out on the tape line, turns once towards us, goes back in
   const door = prog(t, b.tape + 0.15, b.tape + 0.45, Easing.out(Easing.cubic)) * (1 - prog(t, b.cass + 0.5, b.cass + 0.72, Easing.in(Easing.cubic)));
   const out = prog(t, b.tape + 0.35, b.cass - 0.05, Easing.out(Easing.cubic));
@@ -802,7 +833,6 @@ const Lab: React.FC<{ t: number; b: B; showBoss: boolean }> = ({ t, b, showBoss 
   const rows = 100 * prog(t, b.tvW - 0.1, b.tvW + 0.5);
   const roll = 1.6 * (1 - prog(t, b.tvW - 0.1, b.tvW + 0.9, Easing.out(Easing.cubic)));
   const bitsOn = t > b.cass + 0.35 && t < b.pixels + 0.2 ? 1 : 0;
-  const boxOn = t > b.so - 0.2 && t < b.payoff + 0.4;
   return (
     <>
       <color attach="background" args={["#EFE3CC"]} />
@@ -840,21 +870,18 @@ const Lab: React.FC<{ t: number; b: B; showBoss: boolean }> = ({ t, b, showBoss 
       </mesh>
       {/* the camera, lens to the plant */}
       <group position={[CAM.x, CAM.y, CAM.z]}>
-        <ExplodedView t={t} timing={ex} parts={cameraParts(reel, rec, sensorGlow, door, eject, out)} />
+        <ExplodedView t={t} timing={ex} parts={cameraParts(reel, rec, sensorGlow, door, eject, out, iris)} />
       </group>
       <Bits3D t={t} on={bitsOn} />
-      {boxOn ? <ShelfBox t={t} down={[b.so - 0.15, b.so + 0.45]} up={[b.payoff - 0.02, b.payoff + 0.3]} stampAt={Math.max(b.never, b.so + 0.5)} /> : null}
       <group position={[PLANT.x, PLANT.y, PLANT.z]}>
         <Plant />
       </group>
       <group position={[TOASTER.x, TOASTER.y, TOASTER.z]} rotation={[0, 0.25, 0]}>
         <ToasterPop pop={toast} />
       </group>
-      {!boxOn ? (
-        <group position={[WATCH.x, WATCH.y, WATCH.z]} rotation={[0, WATCH_ROT, 0]}>
-          <Stopwatch secs={secs} done={done} />
-        </group>
-      ) : null}
+      <group position={[WATCH.x, WATCH.y, WATCH.z]} rotation={[0, WATCH_ROT, 0]}>
+        <Stopwatch secs={secs} done={done} />
+      </group>
       <group position={[TV.x, TV.y, TV.z]} rotation={[0, TV_ROT, 0]}>
         <OldTV rows={rows} on={tvOn} roll={roll} t={t} />
         <group position={[PB_LOCAL.x, PB_LOCAL.y, PB_LOCAL.z]}>
@@ -939,15 +966,15 @@ const poseFor = (w: World, b: B): ((t: number) => Pose) => {
         { t: a - 0.2, pos: V(0.85, CAM_Y + 0.28, 1.35), tgt: V(0, CAM_Y + 0.06, 0) },
         { t: b.explode, pos: V(0.75, CAM_Y + 0.25, 1.2), tgt: V(0, CAM_Y + 0.06, 0) },
       ]);
-      const ex = { at: b.explode, back: b.assemble };
+      const ex = exT(b);
       return (t: number): Pose => orbitBlend({ ...main(t), fov: 50 }, t, ex, CAM.clone().add(V(0, 0.24, 0)), { radius: 1.45, startAngle: 0.55, sweep: -1.55, height: 0.22, lift: 0.14 });
     }
     case "click":
-      // from the front: the parts slam back together, shutter flash, then we push into the lens
+      // close on the lens: the shutter blades snap shut on "Click" and spring open, then we push into the lens
       return path([
-        { t: a, pos: V(1.05, CAM_Y + 0.16, 0.42), tgt: V(0, CAM_Y + 0.12, 0), fov: 44 },
-        { t: b.assemble + 0.75, pos: V(0.62, CAM_Y + 0.05, 0.2), tgt: V(0.12, CAM_Y + 0.02, 0), fov: 40, ease: Easing.out(Easing.cubic) },
-        { t: z - 0.3, pos: V(0.5, CAM_Y + 0.02, 0.12), tgt: V(0.15, CAM_Y + 0.0, 0), fov: 40, ease: lin },
+        { t: a, pos: V(0.6, CAM_Y + 0.05, 0.19), tgt: V(0.2, CAM_Y + 0.0, 0), fov: 40 },
+        { t: b.click + 0.5, pos: V(0.53, CAM_Y + 0.035, 0.15), tgt: V(0.2, CAM_Y + 0.0, 0), fov: 40, ease: Easing.out(Easing.cubic) },
+        { t: z - 0.3, pos: V(0.46, CAM_Y + 0.02, 0.1), tgt: V(0.2, CAM_Y + 0.0, 0), fov: 40, ease: lin },
         { t: z + 0.15, pos: V(0.33, CAM_Y + 0.0, 0.03), tgt: V(0.2, CAM_Y, 0), fov: 36, ease: Easing.in(Easing.cubic) },
       ]);
     case "eject": {
@@ -985,14 +1012,9 @@ const poseFor = (w: World, b: B): ((t: number) => Pose) => {
         return { pos: p.pos, target: p.target, fov: 44 };
       };
     }
-    case "shelf":
-      return path([
-        { t: a - 0.15, pos: V(0.55, CAM_Y + 0.46, 2.15), tgt: V(0, CAM_Y + 0.12, 0) },
-        { t: z + 0.1, pos: V(0.3, CAM_Y + 0.33, 1.7), tgt: V(0.02, CAM_Y + 0.1, 0), ease: Easing.out(Easing.quad) },
-      ]);
     case "payoff":
     default:
-      // the box yanks off, we slam in on the cassette (the slow part), then pull back to frame 1 for the loop
+      // from the bench, we slam in on the cassette (the slow part), then pull back to frame 1 for the loop
       return path([
         { t: a, pos: V(0.12, CAM_Y + 0.22, 0.95), tgt: V(-0.03, CAM_Y + 0.12, 0) },
         { t: b.payoff + 0.75, pos: WIN.clone().add(V(0.04, 0.035, 0.3)), tgt: WIN, ease: Easing.inOut(Easing.cubic) },
@@ -1030,55 +1052,6 @@ const Credit: React.FC<{ t: number; from: number; to: number; name: string; role
   );
 };
 
-/** a cardboard box lowered over the camera on the shelf line, lifted off again on the cta for the loop */
-const ShelfBox: React.FC<{ t: number; down: [number, number]; up: [number, number]; stampAt: number }> = ({ t, down, up, stampAt }) => {
-  const k = prog(t, down[0], down[1], Easing.out(Easing.bounce)) * (1 - prog(t, up[0], up[1], Easing.in(Easing.cubic)));
-  const stamp = prog(t, stampAt - 0.05, stampAt + 0.12);
-  const tex = useCanvasTex(512, 300, `stamp-${stamp > 0.5}`, (g) => {
-    g.fillStyle = "#C79A62";
-    g.fillRect(0, 0, 512, 300);
-    g.fillStyle = "rgba(90,60,30,0.25)";
-    for (let i = 0; i < 40; i++) g.fillRect((i * 97) % 512, (i * 53) % 300, 60, 2);
-    g.strokeStyle = "#1E2A4A";
-    g.lineWidth = 6;
-    g.font = "bold 58px monospace";
-    g.textAlign = "center";
-    g.fillStyle = "#1E2A4A";
-    g.fillText("PROTOTYPE", 256, 110);
-    g.font = "bold 40px monospace";
-    g.fillText("PATENT 1978", 256, 170);
-    if (stamp > 0.5) {
-      g.save();
-      g.translate(256, 230);
-      g.rotate(-0.12);
-      g.strokeStyle = "#C8321C";
-      g.lineWidth = 8;
-      g.strokeRect(-150, -38, 300, 76);
-      g.fillStyle = "#C8321C";
-      g.font = "bold 52px sans-serif";
-      g.fillText("NOT FOR SALE", 0, 18);
-      g.restore();
-    }
-  });
-  if (k <= 0.001) return null;
-  const y = CAM_Y + 0.05 + (1 - k) * 1.1;
-  return (
-    <group position={[0.02, y, 0]}>
-      <mesh geometry={box(0.5, 0.3, 0.32, 0.01)}>
-        <meshStandardMaterial color="#C79A62" roughness={0.9} />
-      </mesh>
-      <mesh position={[0, 0, 0.162]}>
-        <planeGeometry args={[0.44, 0.26]} />
-        <meshStandardMaterial map={tex} roughness={0.9} />
-      </mesh>
-      {/* tape strip across the top */}
-      <mesh position={[0, 0.151, 0]}>
-        <boxGeometry args={[0.08, 0.004, 0.33]} />
-        <meshStandardMaterial color="#D9C08A" roughness={0.6} />
-      </mesh>
-    </group>
-  );
-};
 
 // ---------------- 2D hologram: the picture builds row by row and pours into a (real-looking) cassette ----------------
 /** a compact cassette in hologram line style; mm coordinates scaled to width `w`, centred on 0,0 */
@@ -1293,7 +1266,7 @@ const Scene: React.FC<{ b: B; poses: Record<World, (t: number) => Pose> }> = ({ 
       </SceneCanvas>
     );
   // white flashes: the shutter (the parts snap together), and a soft one on the push-through
-  const shutter = Math.max(0, 1 - Math.abs(t - (b.assemble + CLOSE + 0.02)) / 0.12);
+  const shutter = 0.4 * Math.max(0, 1 - Math.abs(t - (b.click + 0.12)) / 0.07);
   const pushFlash = segs.filter((s) => s.tr === "push").reduce((m, s) => Math.max(m, Math.max(0, 1 - Math.abs(t - s.a) / 0.12)), 0);
   const glitch = segs.filter((s) => s.tr === "glitch").reduce((m, s) => Math.max(m, Math.abs(t - s.a) < TR_HALF.glitch ? Math.sin(Math.PI * ((t - s.a + TR_HALF.glitch) / (2 * TR_HALF.glitch))) : 0), 0);
   return (
@@ -1337,12 +1310,12 @@ export const FirstCamera: React.FC<ExplainerProps> = (props) => {
     const w = worldAt(t, b);
     return w === "holo" ? P.open(0) : P[w](t);
   };
-  const ex = { at: b.explode, back: b.assemble };
+  const ex = exT(b);
   const toWorld = (local: THREE.Vector3) => local.clone().add(CAM);
   const cassOut = () => WIN.clone().add(V(0, 0.032 + CH / 2 + 0.006, 0.115));
   const labels: PinnedLabel[] = [
     { from: b.built + 0.25, to: b.explode - 0.45, text: "size of a toaster", at: () => TOASTER.clone().add(V(0, 0.3, 0)) },
-    ...explodeLabels(cameraParts(0, 0, 0, 0, 0, 0), ex, toWorld),
+    ...explodeLabels(cameraParts(0, 0, 0, 0, 0, 0, 0), ex, toWorld),
     { from: b.cass - 0.25, to: b.cass + 0.4, text: "cassette tape", at: cassOut, accent: true },
     { from: b.tvW + 0.1, to: b.bosses - 0.2, text: "playback on a TV", at: () => tvAt(V(0, 0.44, 0.2)) },
     { from: b.tapeW - 0.25, to: b.cta - 0.1, text: "the slow part", at: () => WIN.clone().add(V(HUB_X, HUB_Y - 0.004, 0.012)), accent: true },
