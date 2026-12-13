@@ -16,7 +16,7 @@
   "hits": [
    {
     "at": 0,
-    "kind": "thunder"
+    "kind": "sample=public/sfx/recorded/thunder-strike-foad.wav*2"
    },
    {
     "beat": "exit",
@@ -51,7 +51,8 @@
   {
    "id": "hook",
    "say": "Lightning just hit this plane. So why is everyone fine?",
-   "captions": false
+   "captions": false,
+   "pre": 0.35
   },
   {
    "id": "hint",
