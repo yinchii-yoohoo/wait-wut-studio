@@ -1,96 +1,161 @@
 {
- "composition": "FirstCamera",
- "title": "First digital camera v2 \u00b7 what happened next (about 46 s)",
- "tiles": [
+ "title": "First digital camera v3 · about 35 s · 13 moving shots",
+ "fps": 30,
+ "perPage": 5,
+ "shots": [
   {
-   "frame": 0,
-   "beat": "Frame 1 (0 s) \u00b7 cold open",
-   "see": "The 1975 camera mid-recording, reels turning, the stopwatch racing. Hook on screen.",
-   "line": "This camera needs 23 seconds for one photo."
+   "n": 1,
+   "name": "Cold open",
+   "from": 0.0,
+   "to": 1.19,
+   "tr": "frame 1, already moving",
+   "move": "fast macro track along the running camera: lens, circuit boards, onto the tape recorder; reels turning, REC lamp blinking.",
+   "line": "This camera needs 23 seconds…"
   },
   {
-   "frame": 110,
-   "beat": "2.7 s \u00b7 First hint",
-   "see": "Push in on the tape deck.",
-   "line": "And the slow part isn't the picture."
+   "n": 2,
+   "name": "The stopwatch",
+   "from": 1.19,
+   "to": 3.15,
+   "tr": "whip down (motion blur)",
+   "move": "punch in as the stopwatch lands on 23.0 and turns green, then pull back and up past it to the camera.",
+   "line": "…for one photo."
   },
   {
-   "frame": 200,
-   "beat": "4.9 s \u00b7 After the stamp",
-   "see": "The camera next to a toaster; credit card Steve Sasson \u00b7 Kodak engineer \u00b7 1975.",
-   "line": "Kodak engineer Steve Sasson built it in 1975. It was the size of a toaster."
+   "n": 3,
+   "name": "First hint",
+   "from": 3.15,
+   "to": 4.85,
+   "tr": "whip sideways",
+   "move": "low and close on the lens (the picture), then crane up and over it to the tape recorder; smash zoom under the Wait… Wut?! stamp.",
+   "line": "The slow part isn't the picture."
   },
   {
-   "frame": 338,
-   "beat": "9.1 s \u00b7 Exploded view",
-   "see": "Comes apart: movie lens, sensor, converter, memory chips, tape recorder (orange), 16 AA batteries.",
-   "line": "Inside: a movie-camera lens, a tiny sensor, and a tape deck."
+   "n": 4,
+   "name": "Who and how big",
+   "from": 4.85,
+   "to": 7.55,
+   "tr": "hard cut under the stamp",
+   "move": "big fast pull-out from the recorder to the whole bench; toast pops out of the toaster next to it; credit card slides in.",
+   "line": "Kodak engineer Steve Sasson built it in 1975."
   },
   {
-   "frame": 405,
-   "beat": "12.4 s",
-   "see": "Snaps back with a click; the sensor flashes.",
+   "n": 5,
+   "name": "Exploded view",
+   "from": 7.55,
+   "to": 11.95,
+   "tr": "push-through (fly into the shot)",
+   "move": "parts burst apart while the camera orbits about 90° and rises; labels pop as each part is named.",
+   "line": "Inside: a movie-camera lens, a tiny sensor, and a tape recorder."
+  },
+  {
+   "n": 6,
+   "name": "Click",
+   "from": 11.95,
+   "to": 14.57,
+   "tr": "punch-in cut",
+   "move": "from the front: parts slam back together, shutter flash, then a push right into the lens.",
    "line": "Click. The photo itself is taken in a blink."
   },
   {
-   "frame": 520,
-   "beat": "15.1 s \u00b7 Second clue",
-   "see": "Hologram: bits stream into a cassette, one bit at a time, timer climbing.",
-   "line": "But then it all has to be written onto a cassette tape, bit by bit."
+   "n": 7,
+   "name": "The real cassette",
+   "from": 14.57,
+   "to": 17.11,
+   "tr": "whip up",
+   "move": "the recorder door drops open, a real compact cassette spins out towards us and turns to face camera, then slides back in.",
+   "line": "But then it all has to be written onto a cassette tape,"
   },
   {
-   "frame": 640,
-   "beat": "19.4 s",
-   "see": "The 100 \u00d7 100 picture fills row by row; 23 s on the timer.",
+   "n": 8,
+   "name": "Bit by bit",
+   "from": 17.11,
+   "to": 18.39,
+   "tr": "whip sideways",
+   "move": "tracking shot left to right: glowing 0s and 1s fly from the memory board into the cassette.",
+   "line": "…bit by bit."
+  },
+  {
+   "n": 9,
+   "name": "Hologram: 10,000 pixels",
+   "from": 18.39,
+   "to": 22.72,
+   "tr": "glitch cut (3D → hologram)",
+   "move": "slow zoom and drift: the picture builds row by row behind a scan line, bits pour into the cassette, timer races and pops green on 23.",
    "line": "Just ten thousand black-and-white pixels, and that took 23 seconds."
   },
   {
-   "frame": 720,
-   "beat": "22.3 s \u00b7 The answer",
-   "see": "Close on the turning tape ('the slow part').",
-   "line": "So the slow part was never the photo. It was the tape."
-  },
-  {
-   "frame": 830,
-   "beat": "25.8 s",
-   "see": "The old TV shows the blocky plant.",
+   "n": 10,
+   "name": "Playback on a TV",
+   "from": 22.72,
+   "to": 25.43,
+   "tr": "whip sideways",
+   "move": "the cassette drops into the playback box, then we rise onto the old TV as the picture rolls in and locks.",
    "line": "To see it, you played the tape back on a TV."
   },
   {
-   "frame": 900,
-   "beat": "29.1 s",
-   "see": "The manager by the TV, thinking.",
-   "line": "Kodak's bosses weren't sure anyone would want one."
+   "n": 11,
+   "name": "The bosses",
+   "from": 25.43,
+   "to": 27.93,
+   "tr": "whip sideways",
+   "move": "camera arcs round the manager at the TV, past her shoulder onto the blocky picture.",
+   "line": "Kodak's bosses weren't sure anyone wanted one,"
   },
   {
-   "frame": 1030,
-   "beat": "31.5 s \u00b7 NEW",
-   "see": "A cardboard box drops over the camera: PROTOTYPE \u00b7 PATENT 1978, stamped NOT FOR SALE.",
-   "line": "So Kodak patented it in 1978, but never put it on sale."
+   "n": 12,
+   "name": "Never sold",
+   "from": 27.93,
+   "to": 29.48,
+   "tr": "whip sideways",
+   "move": "a box drops over the camera with a bounce; NOT FOR SALE stamps on “never”.",
+   "line": "…so it was never sold."
   },
   {
-   "frame": 1095,
-   "beat": "35 s \u00b7 NEW",
-   "see": "Timeline, year counter 1978 \u2192 1998: digital cameras and phones pop up ('digital takes over').",
-   "line": "About twenty years later, digital cameras took over."
+   "n": 13,
+   "name": "Payoff + loop",
+   "from": 29.48,
+   "to": 35.42,
+   "tr": "punch-in cut",
+   "times": [
+    29.75,
+    31.9,
+    33.9
+   ],
+   "move": "the box yanks off, we slam in on the turning cassette (“the slow part”), follow button, then pull back to the exact frame 1 so it loops.",
+   "line": "So the slow part was never the photo. It was the tape. / Now you know. Follow for one of these every day."
+  }
+ ],
+ "transitions": [
+  {
+   "name": "Whip (shots 1→2, also 2→3, 6→7, 7→8, 9→10, 10→11, 11→12)",
+   "at": 1.19,
+   "step": 0.0667,
+   "note": "The picture flies out with real directional motion blur and the next shot flies in from the other side: reads as the camera whipping round, about 0.26 s."
   },
   {
-   "frame": 1200,
-   "beat": "37.5 s \u00b7 NEW twist",
-   "see": "The counter rolls to 2012: 'Kodak files for bankruptcy', a roll of film crossed out.",
-   "line": "And in 2012, Kodak, the film giant, filed for bankruptcy."
+   "name": "Hard cut under the stamp (3→4)",
+   "at": 4.85,
+   "step": 0.1,
+   "note": "The silent Wait… Wut?! stamp hides the cut; the next shot starts at full speed pulling out."
   },
   {
-   "frame": 1250,
-   "beat": "40.5 s \u00b7 Payoff",
-   "see": "Back on the boxed camera, slow push in.",
-   "line": "The tape made it slow. Kodak made it wait."
+   "name": "Push-through (4→5)",
+   "at": 7.55,
+   "step": 0.0667,
+   "note": "The wide shot flies in at the camera, then rushes past us with a short flash and the exploded view settles in from slightly further back."
   },
   {
-   "frame": 1320,
-   "beat": "43 s \u00b7 Call to action",
-   "see": "The box lifts off, back to the frame-1 view; follow button.",
-   "line": "Now you know. Follow for one of these every day."
+   "name": "Punch-in (5→6, 12→13)",
+   "at": 11.95,
+   "step": 0.0667,
+   "note": "A hard cut that lands 16% too close and settles back in 0.28 s: a hit on the beat."
+  },
+  {
+   "name": "Glitch match cut (8→9)",
+   "at": 18.39,
+   "step": 0.04,
+   "note": "3D cassette to hologram cassette: a sideways jitter, brightness kick and scan lines for 0.24 s."
   }
  ]
 }

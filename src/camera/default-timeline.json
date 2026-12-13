@@ -1,5 +1,5 @@
 {
- "seconds": 65.56,
+ "seconds": 47.43,
  "lines": [
   {
    "id": "hook",
@@ -54,9 +54,9 @@
   },
   {
    "id": "hint",
-   "say": "And the slow part isn't the picture.",
+   "say": "The slow part isn't the picture.",
    "start": 3.713,
-   "end": 6.556,
+   "end": 6.185,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -64,47 +64,42 @@
    ],
    "words": [
     {
-     "text": "And",
+     "text": "The",
      "start": 3.713,
-     "end": 3.979
-    },
-    {
-     "text": "the",
-     "start": 3.979,
-     "end": 4.246
+     "end": 3.969
     },
     {
      "text": "slow",
-     "start": 4.246,
-     "end": 4.601
+     "start": 3.969,
+     "end": 4.31
     },
     {
      "text": "part",
-     "start": 4.601,
-     "end": 4.957
+     "start": 4.31,
+     "end": 4.651
     },
     {
      "text": "isn't",
-     "start": 4.957,
-     "end": 5.401
+     "start": 4.651,
+     "end": 5.077
     },
     {
      "text": "the",
-     "start": 5.401,
-     "end": 5.667
+     "start": 5.077,
+     "end": 5.333
     },
     {
      "text": "picture.",
-     "start": 5.667,
-     "end": 6.556
+     "start": 5.333,
+     "end": 6.185
     }
    ]
   },
   {
    "id": "sting",
    "say": "",
-   "start": 6.556,
-   "end": 7.056,
+   "start": 6.185,
+   "end": 6.685,
    "pos": "top",
    "captions": false,
    "emph": [],
@@ -113,167 +108,131 @@
   },
   {
    "id": "who",
-   "say": "Kodak engineer Steve Sasson built it in 1975. It was the size of a toaster.",
-   "start": 6.856,
-   "end": 12.661,
+   "say": "Kodak engineer Steve Sasson built it in 1975.",
+   "start": 6.485,
+   "end": 9.698,
    "pos": "top",
    "captions": true,
    "emph": [
-    "1975.",
-    "toaster."
+    "1975."
    ],
    "words": [
     {
      "text": "Kodak",
-     "start": 6.856,
-     "end": 7.295
+     "start": 6.485,
+     "end": 6.887
     },
     {
      "text": "engineer",
-     "start": 7.295,
-     "end": 7.999
+     "start": 6.887,
+     "end": 7.529
     },
     {
      "text": "Steve",
-     "start": 7.999,
-     "end": 8.439
+     "start": 7.529,
+     "end": 7.931
     },
     {
      "text": "Sasson",
-     "start": 8.439,
-     "end": 8.967
+     "start": 7.931,
+     "end": 8.413
     },
     {
      "text": "built",
-     "start": 8.967,
-     "end": 9.406
+     "start": 8.413,
+     "end": 8.815
     },
     {
      "text": "it",
-     "start": 9.406,
-     "end": 9.582
+     "start": 8.815,
+     "end": 8.975
     },
     {
      "text": "in",
-     "start": 9.582,
-     "end": 9.758
+     "start": 8.975,
+     "end": 9.136
     },
     {
      "text": "1975.",
-     "start": 9.758,
-     "end": 10.374
-    },
-    {
-     "text": "It",
-     "start": 10.374,
-     "end": 10.55
-    },
-    {
-     "text": "was",
-     "start": 10.55,
-     "end": 10.814
-    },
-    {
-     "text": "the",
-     "start": 10.814,
-     "end": 11.078
-    },
-    {
-     "text": "size",
-     "start": 11.078,
-     "end": 11.43
-    },
-    {
-     "text": "of",
-     "start": 11.43,
-     "end": 11.606
-    },
-    {
-     "text": "a",
-     "start": 11.606,
-     "end": 11.781
-    },
-    {
-     "text": "toaster.",
-     "start": 11.781,
-     "end": 12.661
+     "start": 9.136,
+     "end": 9.698
     }
    ]
   },
   {
    "id": "explode",
-   "say": "Inside: a movie-camera lens, a tiny sensor, and a tape deck.",
-   "start": 12.961,
-   "end": 17.285,
+   "say": "Inside: a movie-camera lens, a tiny sensor, and a tape recorder.",
+   "start": 9.998,
+   "end": 14.322,
    "pos": "top",
    "captions": true,
    "emph": [
     "tape",
-    "deck."
+    "recorder."
    ],
    "words": [
     {
      "text": "Inside:",
-     "start": 12.961,
-     "end": 13.416
+     "start": 9.998,
+     "end": 10.423
     },
     {
      "text": "a",
-     "start": 13.416,
-     "end": 13.568
+     "start": 10.423,
+     "end": 10.565
     },
     {
      "text": "movie-camera",
-     "start": 13.568,
-     "end": 14.402
+     "start": 10.565,
+     "end": 11.345
     },
     {
      "text": "lens,",
-     "start": 14.402,
-     "end": 14.933
+     "start": 11.345,
+     "end": 11.841
     },
     {
      "text": "a",
-     "start": 14.933,
-     "end": 15.085
+     "start": 11.841,
+     "end": 11.983
     },
     {
      "text": "tiny",
-     "start": 15.085,
-     "end": 15.389
+     "start": 11.983,
+     "end": 12.267
     },
     {
      "text": "sensor,",
-     "start": 15.389,
-     "end": 16.071
+     "start": 12.267,
+     "end": 12.904
     },
     {
      "text": "and",
-     "start": 16.071,
-     "end": 16.299
+     "start": 12.904,
+     "end": 13.117
     },
     {
      "text": "a",
-     "start": 16.299,
-     "end": 16.451
+     "start": 13.117,
+     "end": 13.259
     },
     {
      "text": "tape",
-     "start": 16.451,
-     "end": 16.754
+     "start": 13.259,
+     "end": 13.542
     },
     {
-     "text": "deck.",
-     "start": 16.754,
-     "end": 17.285
+     "text": "recorder.",
+     "start": 13.542,
+     "end": 14.322
     }
    ]
   },
   {
    "id": "assemble",
    "say": "Click. The photo itself is taken in a blink.",
-   "start": 17.585,
-   "end": 21.169,
+   "start": 14.622,
+   "end": 18.206,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -282,56 +241,56 @@
    "words": [
     {
      "text": "Click.",
-     "start": 17.585,
-     "end": 18.284
+     "start": 14.622,
+     "end": 15.321
     },
     {
      "text": "The",
-     "start": 18.284,
-     "end": 18.547
+     "start": 15.321,
+     "end": 15.584
     },
     {
      "text": "photo",
-     "start": 18.547,
-     "end": 18.984
+     "start": 15.584,
+     "end": 16.021
     },
     {
      "text": "itself",
-     "start": 18.984,
-     "end": 19.508
+     "start": 16.021,
+     "end": 16.545
     },
     {
      "text": "is",
-     "start": 19.508,
-     "end": 19.683
+     "start": 16.545,
+     "end": 16.72
     },
     {
      "text": "taken",
-     "start": 19.683,
-     "end": 20.12
+     "start": 16.72,
+     "end": 17.157
     },
     {
      "text": "in",
-     "start": 20.12,
-     "end": 20.295
+     "start": 17.157,
+     "end": 17.332
     },
     {
      "text": "a",
-     "start": 20.295,
-     "end": 20.469
+     "start": 17.332,
+     "end": 17.506
     },
     {
      "text": "blink.",
-     "start": 20.469,
-     "end": 21.169
+     "start": 17.506,
+     "end": 18.206
     }
    ]
   },
   {
    "id": "tape",
    "say": "But then it all has to be written onto a cassette tape, bit by bit.",
-   "start": 21.469,
-   "end": 27.274,
+   "start": 18.506,
+   "end": 24.311,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -341,86 +300,86 @@
    "words": [
     {
      "text": "But",
-     "start": 21.469,
-     "end": 21.769
+     "start": 18.506,
+     "end": 18.806
     },
     {
      "text": "then",
-     "start": 21.769,
-     "end": 22.169
+     "start": 18.806,
+     "end": 19.206
     },
     {
      "text": "it",
-     "start": 22.169,
-     "end": 22.369
+     "start": 19.206,
+     "end": 19.406
     },
     {
      "text": "all",
-     "start": 22.369,
-     "end": 22.67
+     "start": 19.406,
+     "end": 19.707
     },
     {
      "text": "has",
-     "start": 22.67,
-     "end": 22.97
+     "start": 19.707,
+     "end": 20.007
     },
     {
      "text": "to",
-     "start": 22.97,
-     "end": 23.17
+     "start": 20.007,
+     "end": 20.207
     },
     {
      "text": "be",
-     "start": 23.17,
-     "end": 23.37
+     "start": 20.207,
+     "end": 20.407
     },
     {
      "text": "written",
-     "start": 23.37,
-     "end": 24.071
+     "start": 20.407,
+     "end": 21.108
     },
     {
      "text": "onto",
-     "start": 24.071,
-     "end": 24.471
+     "start": 21.108,
+     "end": 21.508
     },
     {
      "text": "a",
-     "start": 24.471,
-     "end": 24.672
+     "start": 21.508,
+     "end": 21.709
     },
     {
      "text": "cassette",
-     "start": 24.672,
-     "end": 25.472
+     "start": 21.709,
+     "end": 22.509
     },
     {
      "text": "tape,",
-     "start": 25.472,
-     "end": 26.173
+     "start": 22.509,
+     "end": 23.21
     },
     {
      "text": "bit",
-     "start": 26.173,
-     "end": 26.473
+     "start": 23.21,
+     "end": 23.51
     },
     {
      "text": "by",
-     "start": 26.473,
-     "end": 26.673
+     "start": 23.51,
+     "end": 23.711
     },
     {
      "text": "bit.",
-     "start": 26.673,
-     "end": 27.274
+     "start": 23.711,
+     "end": 24.311
     }
    ]
   },
   {
    "id": "pixels",
    "say": "Just ten thousand black-and-white pixels, and that took 23 seconds.",
-   "start": 27.574,
-   "end": 31.528,
+   "start": 24.611,
+   "end": 28.565,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -431,134 +390,61 @@
    "words": [
     {
      "text": "Just",
-     "start": 27.574,
-     "end": 27.838
+     "start": 24.611,
+     "end": 24.875
     },
     {
      "text": "ten",
-     "start": 27.838,
-     "end": 28.035
+     "start": 24.875,
+     "end": 25.072
     },
     {
      "text": "thousand",
-     "start": 28.035,
-     "end": 28.562
+     "start": 25.072,
+     "end": 25.6
     },
     {
      "text": "black-and-white",
-     "start": 28.562,
-     "end": 29.419
+     "start": 25.6,
+     "end": 26.456
     },
     {
      "text": "pixels,",
-     "start": 29.419,
-     "end": 30.012
+     "start": 26.456,
+     "end": 27.049
     },
     {
      "text": "and",
-     "start": 30.012,
-     "end": 30.21
+     "start": 27.049,
+     "end": 27.247
     },
     {
      "text": "that",
-     "start": 30.21,
-     "end": 30.473
+     "start": 27.247,
+     "end": 27.51
     },
     {
      "text": "took",
-     "start": 30.473,
-     "end": 30.737
+     "start": 27.51,
+     "end": 27.774
     },
     {
      "text": "23",
-     "start": 30.737,
-     "end": 30.869
+     "start": 27.774,
+     "end": 27.906
     },
     {
      "text": "seconds.",
-     "start": 30.869,
-     "end": 31.528
-    }
-   ]
-  },
-  {
-   "id": "answer",
-   "say": "So the slow part was never the photo. It was the tape.",
-   "start": 31.828,
-   "end": 36.522,
-   "pos": "top",
-   "captions": true,
-   "emph": [
-    "tape."
-   ],
-   "words": [
-    {
-     "text": "So",
-     "start": 31.828,
-     "end": 32.028
-    },
-    {
-     "text": "the",
-     "start": 32.028,
-     "end": 32.327
-    },
-    {
-     "text": "slow",
-     "start": 32.327,
-     "end": 32.727
-    },
-    {
-     "text": "part",
-     "start": 32.727,
-     "end": 33.126
-    },
-    {
-     "text": "was",
-     "start": 33.126,
-     "end": 33.426
-    },
-    {
-     "text": "never",
-     "start": 33.426,
-     "end": 33.925
-    },
-    {
-     "text": "the",
-     "start": 33.925,
-     "end": 34.225
-    },
-    {
-     "text": "photo.",
-     "start": 34.225,
-     "end": 35.024
-    },
-    {
-     "text": "It",
-     "start": 35.024,
-     "end": 35.224
-    },
-    {
-     "text": "was",
-     "start": 35.224,
-     "end": 35.523
-    },
-    {
-     "text": "the",
-     "start": 35.523,
-     "end": 35.823
-    },
-    {
-     "text": "tape.",
-     "start": 35.823,
-     "end": 36.522
+     "start": 27.906,
+     "end": 28.565
     }
    ]
   },
   {
    "id": "tv",
    "say": "To see it, you played the tape back on a TV.",
-   "start": 36.822,
-   "end": 41.146,
+   "start": 28.865,
+   "end": 33.189,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -567,423 +453,266 @@
    "words": [
     {
      "text": "To",
-     "start": 36.822,
-     "end": 37.044
+     "start": 28.865,
+     "end": 29.087
     },
     {
      "text": "see",
-     "start": 37.044,
-     "end": 37.377
+     "start": 29.087,
+     "end": 29.419
     },
     {
      "text": "it,",
-     "start": 37.377,
-     "end": 37.931
+     "start": 29.419,
+     "end": 29.974
     },
     {
      "text": "you",
-     "start": 37.931,
-     "end": 38.264
+     "start": 29.974,
+     "end": 30.306
     },
     {
      "text": "played",
-     "start": 38.264,
-     "end": 38.929
+     "start": 30.306,
+     "end": 30.971
     },
     {
      "text": "the",
-     "start": 38.929,
-     "end": 39.261
+     "start": 30.971,
+     "end": 31.304
     },
     {
      "text": "tape",
-     "start": 39.261,
-     "end": 39.705
+     "start": 31.304,
+     "end": 31.748
     },
     {
      "text": "back",
-     "start": 39.705,
-     "end": 40.148
+     "start": 31.748,
+     "end": 32.191
     },
     {
      "text": "on",
-     "start": 40.148,
-     "end": 40.37
+     "start": 32.191,
+     "end": 32.413
     },
     {
      "text": "a",
-     "start": 40.37,
-     "end": 40.592
+     "start": 32.413,
+     "end": 32.635
     },
     {
      "text": "TV.",
-     "start": 40.592,
-     "end": 41.146
+     "start": 32.635,
+     "end": 33.189
     }
    ]
   },
   {
    "id": "bosses",
-   "say": "Kodak's bosses weren't sure anyone would want one.",
-   "start": 41.446,
-   "end": 44.659,
+   "say": "Kodak's bosses weren't sure anyone wanted one, so it was never sold.",
+   "start": 33.489,
+   "end": 38.183,
    "pos": "top",
    "captions": true,
    "emph": [
-    "want"
+    "never",
+    "sold."
    ],
    "words": [
     {
      "text": "Kodak's",
-     "start": 41.446,
-     "end": 41.946
+     "start": 33.489,
+     "end": 34.028
     },
     {
      "text": "bosses",
-     "start": 41.946,
-     "end": 42.374
+     "start": 34.028,
+     "end": 34.489
     },
     {
      "text": "weren't",
-     "start": 42.374,
-     "end": 42.874
+     "start": 34.489,
+     "end": 35.028
     },
     {
      "text": "sure",
-     "start": 42.874,
-     "end": 43.16
+     "start": 35.028,
+     "end": 35.336
     },
     {
      "text": "anyone",
-     "start": 43.16,
-     "end": 43.588
+     "start": 35.336,
+     "end": 35.798
     },
     {
-     "text": "would",
-     "start": 43.588,
-     "end": 43.945
+     "text": "wanted",
+     "start": 35.798,
+     "end": 36.259
     },
     {
-     "text": "want",
-     "start": 43.945,
-     "end": 44.231
+     "text": "one,",
+     "start": 36.259,
+     "end": 36.721
     },
     {
-     "text": "one.",
-     "start": 44.231,
-     "end": 44.659
-    }
-   ]
-  },
-  {
-   "id": "shelf",
-   "say": "So Kodak patented it in 1978, but never put it on sale.",
-   "start": 44.959,
-   "end": 49.654,
-   "pos": "top",
-   "captions": true,
-   "emph": [
-    "patented",
-    "never"
-   ],
-   "words": [
-    {
-     "text": "So",
-     "start": 44.959,
-     "end": 45.155
-    },
-    {
-     "text": "Kodak",
-     "start": 45.155,
-     "end": 45.644
-    },
-    {
-     "text": "patented",
-     "start": 45.644,
-     "end": 46.426
+     "text": "so",
+     "start": 36.721,
+     "end": 36.875
     },
     {
      "text": "it",
-     "start": 46.426,
-     "end": 46.622
+     "start": 36.875,
+     "end": 37.029
     },
     {
-     "text": "in",
-     "start": 46.622,
-     "end": 46.817
-    },
-    {
-     "text": "1978,",
-     "start": 46.817,
-     "end": 47.502
-    },
-    {
-     "text": "but",
-     "start": 47.502,
-     "end": 47.795
+     "text": "was",
+     "start": 37.029,
+     "end": 37.26
     },
     {
      "text": "never",
-     "start": 47.795,
-     "end": 48.284
+     "start": 37.26,
+     "end": 37.645
     },
     {
-     "text": "put",
-     "start": 48.284,
-     "end": 48.578
-    },
-    {
-     "text": "it",
-     "start": 48.578,
-     "end": 48.773
-    },
-    {
-     "text": "on",
-     "start": 48.773,
-     "end": 48.969
-    },
-    {
-     "text": "sale.",
-     "start": 48.969,
-     "end": 49.654
-    }
-   ]
-  },
-  {
-   "id": "later",
-   "say": "About twenty years later, digital cameras took over.",
-   "start": 49.954,
-   "end": 53.167,
-   "pos": "top",
-   "captions": true,
-   "emph": [
-    "took",
-    "over."
-   ],
-   "words": [
-    {
-     "text": "About",
-     "start": 49.954,
-     "end": 50.282
-    },
-    {
-     "text": "twenty",
-     "start": 50.282,
-     "end": 50.675
-    },
-    {
-     "text": "years",
-     "start": 50.675,
-     "end": 51.003
-    },
-    {
-     "text": "later,",
-     "start": 51.003,
-     "end": 51.527
-    },
-    {
-     "text": "digital",
-     "start": 51.527,
-     "end": 51.986
-    },
-    {
-     "text": "cameras",
-     "start": 51.986,
-     "end": 52.445
-    },
-    {
-     "text": "took",
-     "start": 52.445,
-     "end": 52.708
-    },
-    {
-     "text": "over.",
-     "start": 52.708,
-     "end": 53.167
-    }
-   ]
-  },
-  {
-   "id": "twist",
-   "say": "And in 2012, Kodak, the film giant, filed for bankruptcy.",
-   "start": 53.467,
-   "end": 57.42,
-   "pos": "top",
-   "captions": true,
-   "emph": [
-    "2012,",
-    "bankruptcy."
-   ],
-   "words": [
-    {
-     "text": "And",
-     "start": 53.467,
-     "end": 53.678
-    },
-    {
-     "text": "in",
-     "start": 53.678,
-     "end": 53.82
-    },
-    {
-     "text": "2012,",
-     "start": 53.82,
-     "end": 54.314
-    },
-    {
-     "text": "Kodak,",
-     "start": 54.314,
-     "end": 54.879
-    },
-    {
-     "text": "the",
-     "start": 54.879,
-     "end": 55.091
-    },
-    {
-     "text": "film",
-     "start": 55.091,
-     "end": 55.373
-    },
-    {
-     "text": "giant,",
-     "start": 55.373,
-     "end": 55.938
-    },
-    {
-     "text": "filed",
-     "start": 55.938,
-     "end": 56.291
-    },
-    {
-     "text": "for",
-     "start": 56.291,
-     "end": 56.503
-    },
-    {
-     "text": "bankruptcy.",
-     "start": 56.503,
-     "end": 57.42
+     "text": "sold.",
+     "start": 37.645,
+     "end": 38.183
     }
    ]
   },
   {
    "id": "payoff",
-   "say": "The tape made it slow. Kodak made it wait.",
-   "start": 57.72,
-   "end": 61.304,
+   "say": "So the slow part was never the photo. It was the tape.",
+   "start": 38.483,
+   "end": 43.178,
    "pos": "top",
    "captions": true,
    "emph": [
-    "slow.",
-    "wait."
+    "tape."
    ],
    "words": [
     {
-     "text": "The",
-     "start": 57.72,
-     "end": 58.003
+     "text": "So",
+     "start": 38.483,
+     "end": 38.683
     },
     {
-     "text": "tape",
-     "start": 58.003,
-     "end": 58.38
+     "text": "the",
+     "start": 38.683,
+     "end": 38.983
     },
     {
-     "text": "made",
-     "start": 58.38,
-     "end": 58.758
+     "text": "slow",
+     "start": 38.983,
+     "end": 39.382
     },
     {
-     "text": "it",
-     "start": 58.758,
-     "end": 58.946
+     "text": "part",
+     "start": 39.382,
+     "end": 39.782
     },
     {
-     "text": "slow.",
-     "start": 58.946,
-     "end": 59.606
+     "text": "was",
+     "start": 39.782,
+     "end": 40.081
     },
     {
-     "text": "Kodak",
-     "start": 59.606,
-     "end": 60.078
+     "text": "never",
+     "start": 40.081,
+     "end": 40.581
     },
     {
-     "text": "made",
-     "start": 60.078,
-     "end": 60.455
+     "text": "the",
+     "start": 40.581,
+     "end": 40.88
     },
     {
-     "text": "it",
-     "start": 60.455,
-     "end": 60.644
+     "text": "photo.",
+     "start": 40.88,
+     "end": 41.68
     },
     {
-     "text": "wait.",
-     "start": 60.644,
-     "end": 61.304
+     "text": "It",
+     "start": 41.68,
+     "end": 41.879
+    },
+    {
+     "text": "was",
+     "start": 41.879,
+     "end": 42.179
+    },
+    {
+     "text": "the",
+     "start": 42.179,
+     "end": 42.479
+    },
+    {
+     "text": "tape.",
+     "start": 42.479,
+     "end": 43.178
     }
    ]
   },
   {
    "id": "cta",
    "say": "Now you know. Follow for one of these every day.",
-   "start": 61.304,
-   "end": 65.257,
+   "start": 43.178,
+   "end": 47.131,
    "pos": "top",
    "captions": true,
    "emph": [],
    "words": [
     {
      "text": "Now",
-     "start": 61.304,
-     "end": 61.58
+     "start": 43.178,
+     "end": 43.454
     },
     {
      "text": "you",
-     "start": 61.58,
-     "end": 61.855
+     "start": 43.454,
+     "end": 43.729
     },
     {
      "text": "know.",
-     "start": 61.855,
-     "end": 62.499
+     "start": 43.729,
+     "end": 44.373
     },
     {
      "text": "Follow",
-     "start": 62.499,
-     "end": 63.051
+     "start": 44.373,
+     "end": 44.925
     },
     {
      "text": "for",
-     "start": 63.051,
-     "end": 63.327
+     "start": 44.925,
+     "end": 45.201
     },
     {
      "text": "one",
-     "start": 63.327,
-     "end": 63.602
+     "start": 45.201,
+     "end": 45.476
     },
     {
      "text": "of",
-     "start": 63.602,
-     "end": 63.786
+     "start": 45.476,
+     "end": 45.66
     },
     {
      "text": "these",
-     "start": 63.786,
-     "end": 64.246
+     "start": 45.66,
+     "end": 46.12
     },
     {
      "text": "every",
-     "start": 64.246,
-     "end": 64.706
+     "start": 46.12,
+     "end": 46.58
     },
     {
      "text": "day.",
-     "start": 64.706,
-     "end": 65.257
+     "start": 46.58,
+     "end": 47.131
     }
    ]
   }
