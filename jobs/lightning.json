@@ -155,5 +155,12 @@
    "url": "https://skybrary.aero/sites/default/files/bookshelf/3354.pdf"
   }
  ],
- "wording": "Calm, no crash imagery or crash history. 'About once a year' is an average per aircraft. Composite jets use metal mesh in the skin; our model is an aluminium A320, so 'metal skin' is fine."
+ "wording": "Calm, no crash imagery or crash history. 'About once a year' is an average per aircraft. Composite jets use metal mesh in the skin; our model is an aluminium A320, so 'metal skin' is fine.",
+ "postSfx": [
+  {
+   "at": 0,
+   "sample": "public/sfx/recorded/thunder-strike-foad.wav",
+   "gain": 0.8
+  }
+ ]
 }

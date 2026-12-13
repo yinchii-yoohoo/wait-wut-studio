@@ -116,8 +116,25 @@ def prep():
 def finish(raw):
     # loudness for social platforms (about -14 LUFS, peaks under -1.5 dB)
     final = f"renders/{jid}.mp4"
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-c:v", "copy",
-         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", final])
+    post = job.get("postSfx", [])
+    if not post:
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-c:v", "copy",
+             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", final])
+    else:
+        # recorded hits laid on AFTER the loudness pass (13 Dec: inside the sfx bus the opening thunder
+        # was capped and came out ~7 dB under the approved preview). {"at": s, "sample": wav, "gain": g}
+        ins = ["-i", raw]
+        for h in post:
+            ins += ["-i", h["sample"]]
+        chain = "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,aformat=channel_layouts=stereo[a0];"
+        for i, h in enumerate(post, 1):
+            ms = int(round(h.get("at", 0) * 1000))
+            chain += (f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,"
+                      f"volume={h.get('gain', 1.0)},adelay={ms}:all=1[a{i}];")
+        chain += "".join(f"[a{i}]" for i in range(len(post) + 1))
+        chain += f"amix=inputs={len(post) + 1}:duration=first:normalize=0,alimiter=limit=0.84:attack=2:release=60:level=0[m]"
+        run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", chain, "-map", "0:v", "-map", "[m]",
+             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", final])
 
     # cover (one template for every video: src/common/Cover.tsx), rendered as a still
     if job.get("cover"):
