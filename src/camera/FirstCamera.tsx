@@ -22,6 +22,7 @@ import { HOLO } from "../common/env";
 import { Person } from "../common/people";
 import { Pose, SceneCanvas, V, float, roundedBoxGeometry } from "../common/three";
 import { Timeline, beatOf, prog } from "../common/timeline";
+import { CutScene, Seg, lin, path } from "../common/cuts";
 
 const BENCH = 0.9;
 const CAM_Y = BENCH + 0.095; // camera body centre
@@ -80,9 +81,7 @@ const beats = (tl: Timeline): B => {
 
 // ---------------- shots and the transitions into them ----------------
 type World = "open" | "watch" | "lens" | "who" | "bench" | "click" | "eject" | "bits" | "holo" | "tv" | "boss" | "payoff";
-type Tr = "none" | "cut" | "punch" | "whipL" | "whipR" | "whipU" | "whipD" | "push" | "glitch";
-const TR_HALF: Record<Tr, number> = { none: 0, cut: 0, punch: 0, whipL: 0.13, whipR: 0.13, whipU: 0.13, whipD: 0.13, push: 0.24, glitch: 0.12 };
-const segments = (b: B): { w: World; a: number; tr: Tr }[] => [
+const segments = (b: B): Seg<World>[] => [
   { w: "open", a: -1, tr: "none" },
   { w: "watch", a: b.w23 - 0.1, tr: "whipU" }, // tilt down onto the stopwatch as it lands on 23
   { w: "lens", a: b.hint - 0.1, tr: "whipL" },
@@ -894,32 +893,6 @@ const Lab: React.FC<{ t: number; b: B; showBoss: boolean }> = ({ t, b, showBoss 
 };
 
 // ---------------- cameras: one path per shot ----------------
-type K = { t: number; pos: THREE.Vector3; tgt: THREE.Vector3; fov?: number; ease?: (n: number) => number };
-/** keyframed camera: eases between keys (each key's `ease` shapes the move INTO it), plus a little handheld float */
-const path = (ks: K[], fl = 0.05) => (t: number): Pose => {
-  let pos: THREE.Vector3, tgt: THREE.Vector3, fov: number;
-  if (t <= ks[0].t) {
-    pos = ks[0].pos.clone();
-    tgt = ks[0].tgt.clone();
-    fov = ks[0].fov ?? 38;
-  } else if (t >= ks[ks.length - 1].t) {
-    const k = ks[ks.length - 1];
-    pos = k.pos.clone();
-    tgt = k.tgt.clone();
-    fov = k.fov ?? 38;
-  } else {
-    let i = 0;
-    while (t >= ks[i + 1].t) i++;
-    const a = ks[i], c = ks[i + 1];
-    const e = (c.ease ?? Easing.inOut(Easing.cubic))((t - a.t) / (c.t - a.t));
-    pos = a.pos.clone().lerp(c.pos, e);
-    tgt = a.tgt.clone().lerp(c.tgt, e);
-    fov = (a.fov ?? 38) + ((c.fov ?? 38) - (a.fov ?? 38)) * e;
-  }
-  const p = float({ pos, target: tgt }, t, fl);
-  return { pos: p.pos, target: p.target, fov };
-};
-const lin = (n: number) => n;
 const OPEN_K = { pos: V(0.47, CAM_Y + 0.05, 0.37), tgt: V(0.15, CAM_Y + 0.03, 0.0) };
 const poseFor = (w: World, b: B): ((t: number) => Pose) => {
   const seg = segments(b);
@@ -1177,87 +1150,10 @@ const Holo2D: React.FC<{ t: number; b: B }> = ({ t, b }) => {
 };
 
 
-// ---------------- transitions ----------------
-const BLUR_LEVELS = [8, 18, 34, 56, 84];
-/** directional (motion) blur filters for the whips: horizontal bx0..4, vertical by0..4 */
-const WhipFilters: React.FC = () => (
-  <svg width={0} height={0} style={{ position: "absolute" }}>
-    <defs>
-      {BLUR_LEVELS.map((v, i) => (
-        <React.Fragment key={i}>
-          <filter id={`bx${i}`} x="-20%" y="0%" width="140%" height="100%">
-            <feGaussianBlur stdDeviation={`${v} 0`} />
-          </filter>
-          <filter id={`by${i}`} x="0%" y="-20%" width="100%" height="140%">
-            <feGaussianBlur stdDeviation={`0 ${v}`} />
-          </filter>
-        </React.Fragment>
-      ))}
-    </defs>
-  </svg>
-);
-type LayerStyle = { opacity: number; dx: number; dy: number; scale: number; filter?: string; visible: boolean };
-const blurId = (axis: "x" | "y", amt: number) => {
-  if (amt < 0.08) return undefined;
-  const i = Math.min(BLUR_LEVELS.length - 1, Math.floor(amt * BLUR_LEVELS.length));
-  return `url(#b${axis}${i})`;
-};
-const eIn = Easing.in(Easing.cubic);
-const eOut = Easing.out(Easing.cubic);
-/** how a shot looks while the cut INTO it (side "in") or OUT of it (side "out") is happening */
-const trStyle = (tr: Tr, side: "in" | "out", t: number, a: number): LayerStyle | null => {
-  const d = TR_HALF[tr];
-  if (tr === "punch") {
-    if (side === "out") return t < a ? null : { opacity: 0, dx: 0, dy: 0, scale: 1, visible: false };
-    if (t < a) return { opacity: 0, dx: 0, dy: 0, scale: 1, visible: false };
-    const k = prog(t, a, a + 0.28, eOut);
-    return { opacity: 1, dx: 0, dy: 0, scale: 1.16 - 0.16 * k, visible: true };
-  }
-  if (d === 0) {
-    const vis = side === "in" ? t >= a : t < a;
-    return Math.abs(t - a) < 1 ? { opacity: vis ? 1 : 0, dx: 0, dy: 0, scale: 1, visible: vis } : null;
-  }
-  if (Math.abs(t - a) > d) return null;
-  const u = (t - (a - d)) / (2 * d); // 0..1 across the cut
-  if (tr.startsWith("whip")) {
-    // L: picture flies left (the camera whips right); U: picture flies up (the camera tilts down)
-    const dir = tr === "whipL" ? [-1, 0] : tr === "whipR" ? [1, 0] : tr === "whipU" ? [0, -1] : [0, 1];
-    const axis = dir[0] !== 0 ? "x" : "y";
-    const span = axis === "x" ? 1080 : 1920;
-    if (side === "out") {
-      if (u >= 0.5) return { opacity: 0, dx: 0, dy: 0, scale: 1, visible: false };
-      const k = eIn(u * 2);
-      return { opacity: 1, dx: dir[0] * k * span * 0.85, dy: dir[1] * k * span * 0.85, scale: 1, filter: blurId(axis, k), visible: true };
-    }
-    if (u < 0.5) return { opacity: 0, dx: 0, dy: 0, scale: 1, visible: false };
-    const k = 1 - eOut((u - 0.5) * 2);
-    return { opacity: 1, dx: -dir[0] * k * span * 0.85, dy: -dir[1] * k * span * 0.85, scale: 1, filter: blurId(axis, k), visible: true };
-  }
-  if (tr === "push") {
-    // fly through: the old shot rushes past us, the new one settles in from a little further back
-    if (side === "out") {
-      const k = prog(u, 0, 0.7, Easing.in(Easing.quad));
-      return { opacity: 1 - prog(u, 0.35, 0.75, lin), dx: 0, dy: 0, scale: 1 + 2.6 * k, filter: k > 0.05 ? `blur(${(18 * k).toFixed(1)}px)` : undefined, visible: true };
-    }
-    const k = eOut(prog(u, 0.4, 1, lin));
-    return { opacity: prog(u, 0.4, 0.75, lin), dx: 0, dy: 0, scale: 0.8 + 0.2 * k, filter: k < 0.9 ? `blur(${(8 * (1 - k)).toFixed(1)}px)` : undefined, visible: true };
-  }
-  // glitch: a hard swap at the middle with a sideways jitter and a colour kick on both sides
-  const jit = Math.sin(Math.floor(t * 60) * 12.9898) * 46 * Math.sin(Math.PI * u);
-  const f = `saturate(${1 + 0.6 * Math.sin(Math.PI * u)}) contrast(${1 + 0.3 * Math.sin(Math.PI * u)}) brightness(${1 + 0.25 * Math.sin(Math.PI * u)})`;
-  const vis = side === "in" ? u >= 0.5 : u < 0.5;
-  return { opacity: vis ? 1 : 0, dx: jit, dy: 0, scale: 1 + 0.04 * Math.sin(Math.PI * u), filter: f, visible: vis };
-};
-
-const Layer: React.FC<{ s: LayerStyle; children: React.ReactNode }> = ({ s, children }) => (
-  <AbsoluteFill style={{ opacity: s.opacity, translate: `${s.dx.toFixed(1)}px ${s.dy.toFixed(1)}px`, scale: String(s.scale), filter: s.filter }}>{children}</AbsoluteFill>
-);
-
 const Scene: React.FC<{ b: B; poses: Record<World, (t: number) => Pose> }> = ({ b, poses }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const segs = segments(b);
   const render = (w: World) =>
     w === "holo" ? (
       <Holo2D t={t} b={b} />
@@ -1266,37 +1162,9 @@ const Scene: React.FC<{ b: B; poses: Record<World, (t: number) => Pose> }> = ({ 
         <Lab t={t} b={b} showBoss={w === "boss"} />
       </SceneCanvas>
     );
-  // white flashes: the shutter (the parts snap together), and a soft one on the push-through
+  // the shutter flash on "Click"
   const shutter = 0.4 * Math.max(0, 1 - Math.abs(t - (b.click + 0.12)) / 0.07);
-  const pushFlash = segs.filter((s) => s.tr === "push").reduce((m, s) => Math.max(m, Math.max(0, 1 - Math.abs(t - s.a) / 0.12)), 0);
-  const glitch = segs.filter((s) => s.tr === "glitch").reduce((m, s) => Math.max(m, Math.abs(t - s.a) < TR_HALF.glitch ? Math.sin(Math.PI * ((t - s.a + TR_HALF.glitch) / (2 * TR_HALF.glitch))) : 0), 0);
-  return (
-    <AbsoluteFill style={{ backgroundColor: "#EFE3CC", overflow: "hidden" }}>
-      <WhipFilters />
-      {segs.map((s, i) => {
-        const next = segs[i + 1];
-        const startT = s.a - TR_HALF[s.tr];
-        const endT = next ? next.a + TR_HALF[next.tr] : Infinity;
-        if (t < startT || t >= endT) return null;
-        let st: LayerStyle = { opacity: 1, dx: 0, dy: 0, scale: 1, visible: true };
-        const inS = i > 0 ? trStyle(s.tr, "in", t, s.a) : null;
-        const outS = next ? trStyle(next.tr, "out", t, next.a) : null;
-        if (inS) st = inS;
-        if (outS && next && Math.abs(t - next.a) <= Math.max(TR_HALF[next.tr], 0.001)) st = outS;
-        if (next && next.tr === "punch" && t >= next.a) st = { ...st, visible: false };
-        if (!st.visible || st.opacity <= 0.001) return null;
-        return (
-          <Layer key={s.w} s={st}>
-            {render(s.w)}
-          </Layer>
-        );
-      })}
-      {glitch > 0 ? (
-        <AbsoluteFill style={{ pointerEvents: "none", opacity: glitch, background: `repeating-linear-gradient(0deg, rgba(127,216,255,0.0) 0px, rgba(127,216,255,0.0) ${10 + Math.floor(t * 90) % 7}px, rgba(127,216,255,0.35) ${12 + Math.floor(t * 90) % 7}px, rgba(127,216,255,0.0) ${16 + Math.floor(t * 90) % 7}px)` }} />
-      ) : null}
-      <AbsoluteFill style={{ backgroundColor: "#FFFBF2", opacity: Math.min(0.85, 0.85 * shutter + 0.35 * pushFlash), pointerEvents: "none" }} />
-    </AbsoluteFill>
-  );
+  return <CutScene t={t} segs={segments(b)} render={render} flash={shutter} />;
 };
 
 export const FirstCamera: React.FC<ExplainerProps> = (props) => {
