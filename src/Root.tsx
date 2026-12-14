@@ -18,6 +18,10 @@ import cabinTimeline from "./cabin/default-timeline.json";
 import { CabinLights2 } from "./cabin/CabinLights2";
 import { CabinLights3 } from "./cabin/CabinLights3";
 import { FirstCamera } from "./camera/FirstCamera";
+import { VolvoBelt } from "./volvo/VolvoBelt";
+import { OxygenMasks } from "./oxygen/OxygenMasks";
+import oxygenTimeline from "./oxygen/default-timeline.json";
+import volvoTimeline from "./volvo/default-timeline.json";
 import cameraTimeline from "./camera/default-timeline.json";
 import cabinTimeline3 from "./cabin/default-timeline-v3.json";
 import { WindscreenDots } from "./dots/WindscreenDots";
@@ -103,6 +107,26 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         calculateMetadata={metadataFromTimeline}
         defaultProps={{ timeline: dotsTimeline as Timeline, music: null, musicVolume: 0.35, sfx: null, voice: null } satisfies ExplainerProps}
+      />
+      <Composition
+        id="OxygenMasks"
+        component={OxygenMasks}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={metadataFromTimeline}
+        defaultProps={{ timeline: oxygenTimeline as Timeline, music: null, musicVolume: 0.35, sfx: null, voice: null, style: "v2" } satisfies ExplainerProps}
+      />
+      <Composition
+        id="VolvoBelt"
+        component={VolvoBelt}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={metadataFromTimeline}
+        defaultProps={{ timeline: volvoTimeline as Timeline, music: null, musicVolume: 0.35, sfx: null, voice: null, style: "v2" } satisfies ExplainerProps}
       />
       <Composition
         id="FirstCamera"

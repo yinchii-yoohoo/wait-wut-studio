@@ -1,0 +1,305 @@
+{
+ "id": "volvo-belt",
+ "composition": "VolvoBelt",
+ "style": "v2",
+ "voice": "af_heart+af_bella:0.35",
+ "speed": 1.05,
+ "delivery": "expressive",
+ "gap": 0.3,
+ "music": {
+  "seed": 216,
+  "drop": {
+   "beat": "sting"
+  },
+  "volume": 0.35,
+  "style": "soft"
+ },
+ "hookOptions": [
+  {
+   "kind": "contradiction",
+   "say": "Volvo invented this belt, then gave it away for free.",
+   "title": [
+    "Volvo invented this belt.",
+    "Then gave it away for [free]."
+   ],
+   "frame1": "macro: the belt tongue already sliding into the buckle, camera tracking; it clicks at 0.7 s",
+   "score": 12,
+   "note": "stop 2, clear 2, gap 2 (why, and what's so clever), personal 2 (every viewer wears one), true 2, short 2 (10 words)"
+  },
+  {
+   "kind": "you",
+   "say": "You click this belt every day. Volvo gave it away.",
+   "title": [
+    "You click this every day.",
+    "Volvo gave it away for [free]."
+   ],
+   "frame1": "same buckle click",
+   "score": 11,
+   "note": "two sentences, gap slightly weaker"
+  },
+  {
+   "kind": "cold open",
+   "say": "This belt was free for every carmaker.",
+   "title": [
+    "This belt was free",
+    "for [every] carmaker."
+   ],
+   "frame1": "a row of different cars, each with the belt glowing",
+   "score": 9,
+   "note": "frame 1 not the viewer's own object"
+  }
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Volvo invented this belt, then gave it away for free.",
+   "pos": "top",
+   "emph": [
+    "free."
+   ],
+   "captions": false
+  },
+  {
+   "id": "hint",
+   "say": "The trick is its shape.",
+   "pos": "top",
+   "emph": [
+    "shape."
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "",
+   "silent": true
+  },
+  {
+   "id": "who",
+   "say": "Nils Bohlin, who used to design jet ejection seats, made it in 1959.",
+   "pos": "top",
+   "emph": [
+    "1959."
+   ]
+  },
+  {
+   "id": "old",
+   "say": "Older belts buckled at your ribs, right over soft organs.",
+   "pos": "top",
+   "emph": [
+    "ribs,"
+   ]
+  },
+  {
+   "id": "vee",
+   "say": "His makes a V: one strap on your hips, one on your chest, both anchored low.",
+   "pos": "top",
+   "emph": [
+    "V:"
+   ]
+  },
+  {
+   "id": "explode",
+   "say": "And inside the pillar: a reel, a spring, and a tiny swinging weight.",
+   "pos": "top",
+   "emph": [
+    "weight."
+   ]
+  },
+  {
+   "id": "assemble",
+   "say": "Brake hard, the weight swings, and a tooth locks the reel.",
+   "pos": "top",
+   "emph": [
+    "locks"
+   ]
+  },
+  {
+   "id": "patent",
+   "say": "In 1958, Volvo filed the patent, then opened it to every carmaker.",
+   "pos": "top",
+   "emph": [
+    "every"
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "That's why almost every car belt today has three points.",
+   "pos": "top",
+   "emph": [
+    "three",
+    "points."
+   ],
+   "gap": 0
+  },
+  {
+   "id": "cta",
+   "say": "Now you know. Follow for one of these every day.",
+   "pos": "top"
+  }
+ ],
+ "sfx": {
+  "hits": [
+   {
+    "beat": "hook",
+    "offset": 0.45,
+    "kind": "click-firm"
+   },
+   {
+    "beat": "hook",
+    "word": "then",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "hint",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "sting",
+    "kind": "stamp"
+   },
+   {
+    "beat": "who",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "who",
+    "word": "ejection",
+    "offset": 0.1,
+    "kind": "pop"
+   },
+   {
+    "beat": "old",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "old",
+    "word": "ribs",
+    "kind": "impact-soft"
+   },
+   {
+    "beat": "vee",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "vee",
+    "word": "hips",
+    "kind": "pop"
+   },
+   {
+    "beat": "vee",
+    "word": "chest",
+    "kind": "pop"
+   },
+   {
+    "beat": "explode",
+    "kind": "explode"
+   },
+   {
+    "beat": "explode",
+    "offset": 0.3,
+    "kind": "part*0.5"
+   },
+   {
+    "beat": "explode",
+    "offset": 0.37,
+    "kind": "part*0.5"
+   },
+   {
+    "beat": "explode",
+    "offset": 0.44,
+    "kind": "part*0.5"
+   },
+   {
+    "beat": "explode",
+    "offset": 0.51,
+    "kind": "part*0.5"
+   },
+   {
+    "beat": "explode",
+    "offset": 0.58,
+    "kind": "part*0.5"
+   },
+   {
+    "beat": "assemble",
+    "offset": -0.08,
+    "kind": "assemble"
+   },
+   {
+    "beat": "assemble",
+    "word": "brake",
+    "kind": "impact-soft"
+   },
+   {
+    "beat": "assemble",
+    "word": "locks",
+    "kind": "click-firm"
+   },
+   {
+    "beat": "patent",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "patent",
+    "word": "1958",
+    "kind": "stamp"
+   },
+   {
+    "beat": "patent",
+    "word": "every",
+    "kind": "pop"
+   },
+   {
+    "beat": "payoff",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "payoff",
+    "word": "three",
+    "kind": "tick"
+   },
+   {
+    "beat": "payoff",
+    "word": "points",
+    "kind": "reveal"
+   },
+   {
+    "beat": "cta",
+    "kind": "whoosh"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "fact": "Nils Bohlin (1920-2002): Saab from 1942 designing catapult/ejection seats, joined Volvo 1958 as safety engineer; patented the V-type three-point belt in 1958; debut 1959 in the Volvo Amazon (120) and PV 544 on Nordic markets; the older belt's buckle sat at rib height and injured soft organs; lap belt over the pelvis + diagonal over the ribcage, anchored low beside the seat, forming a V",
+   "url": "https://www.volvocars.com/us/media/press-releases/6F9543144E1D82E3/"
+  },
+  {
+   "fact": "Bohlin, ex-Saab ejection seats and pilot rescue systems; one strap across the chest, one across the hips, joined just next to the hip; Volvo introduced it in 1959 and decided to make the design free for use by all car makers",
+   "url": "https://lemelson.mit.edu/resources/nils-bohlin"
+  },
+  {
+   "fact": "Bohlin perfected the three-point belt in 1959; gifted to the rest of the industry without payment or claims; patent made available to all who wished to use it",
+   "url": "https://www.volvogroup.com/en/about-us/heritage/three-point-safety-belt.html"
+  },
+  {
+   "fact": "Swedish patent application filed 29 Aug 1958 (DE1101987B); Bohlin, Saab ejection seats and pilot belts before Volvo",
+   "url": "https://www.dpma.de/en/explore/milestones/inventions-that-made-history/three-point-safety-belt"
+  },
+  {
+   "fact": "Retractor: a spring-wound reel; a vehicle sensor (pendulum or ball) swings in hard braking and a pawl engages the ratchet teeth to lock the reel",
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4173318"
+  },
+  {
+   "fact": "Retractor: on braking or crash deceleration the vehicle sensor activates and the pawl engages the toothed wheel, locking it",
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5622327"
+  },
+  {
+   "fact": "Lap and shoulder belts cut the risk of fatal injury to front-seat car occupants by 45% (NHTSA) - background only, not in the script",
+   "url": "https://www.iihs.org/research-topics/seat-belts"
+  },
+  {
+   "fact": "Front outboard seats must have lap/shoulder (three-point) belts (FMVSS 208, S4.1.5 / Type 2 belts)",
+   "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.208"
+  }
+ ],
+ "wording": "Say 'invented this belt' (the three-point belt), not 'invented the seatbelt'. Say 'filed the patent in 1958' (granted later). Volvo never said WHY it shared it: don't give a reason. No lives-saved number (Volvo's own pages disagree: 'at least a million' vs 'hundreds of thousands'). No Volvo logo or badge anywhere; the name is in the voice only. Calm: the 'old belt' shot shows a soft glow on the ribs, no injury."
+}

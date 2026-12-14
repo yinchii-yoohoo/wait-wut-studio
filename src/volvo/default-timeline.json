@@ -1,0 +1,695 @@
+{
+ "seconds": 46.14,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Volvo invented this belt, then gave it away for free.",
+   "start": 0.2,
+   "end": 4.154,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "free."
+   ],
+   "words": [
+    {
+     "text": "Volvo",
+     "start": 0.2,
+     "end": 0.612
+    },
+    {
+     "text": "invented",
+     "start": 0.612,
+     "end": 1.271
+    },
+    {
+     "text": "this",
+     "start": 1.271,
+     "end": 1.6
+    },
+    {
+     "text": "belt,",
+     "start": 1.6,
+     "end": 2.177
+    },
+    {
+     "text": "then",
+     "start": 2.177,
+     "end": 2.506
+    },
+    {
+     "text": "gave",
+     "start": 2.506,
+     "end": 2.836
+    },
+    {
+     "text": "it",
+     "start": 2.836,
+     "end": 3.001
+    },
+    {
+     "text": "away",
+     "start": 3.001,
+     "end": 3.33
+    },
+    {
+     "text": "for",
+     "start": 3.33,
+     "end": 3.577
+    },
+    {
+     "text": "free.",
+     "start": 3.577,
+     "end": 4.154
+    }
+   ]
+  },
+  {
+   "id": "hint",
+   "say": "The trick is its shape.",
+   "start": 4.454,
+   "end": 6.556,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "shape."
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 4.454,
+     "end": 4.754
+    },
+    {
+     "text": "trick",
+     "start": 4.754,
+     "end": 5.254
+    },
+    {
+     "text": "is",
+     "start": 5.254,
+     "end": 5.455
+    },
+    {
+     "text": "its",
+     "start": 5.455,
+     "end": 5.755
+    },
+    {
+     "text": "shape.",
+     "start": 5.755,
+     "end": 6.556
+    }
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "",
+   "start": 6.556,
+   "end": 7.056,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [],
+   "silent": true
+  },
+  {
+   "id": "who",
+   "say": "Nils Bohlin, who used to design jet ejection seats, made it in 1959.",
+   "start": 6.856,
+   "end": 11.92,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "1959."
+   ],
+   "words": [
+    {
+     "text": "Nils",
+     "start": 6.856,
+     "end": 7.182
+    },
+    {
+     "text": "Bohlin,",
+     "start": 7.182,
+     "end": 7.918
+    },
+    {
+     "text": "who",
+     "start": 7.918,
+     "end": 8.163
+    },
+    {
+     "text": "used",
+     "start": 8.163,
+     "end": 8.489
+    },
+    {
+     "text": "to",
+     "start": 8.489,
+     "end": 8.653
+    },
+    {
+     "text": "design",
+     "start": 8.653,
+     "end": 9.143
+    },
+    {
+     "text": "jet",
+     "start": 9.143,
+     "end": 9.388
+    },
+    {
+     "text": "ejection",
+     "start": 9.388,
+     "end": 10.041
+    },
+    {
+     "text": "seats,",
+     "start": 10.041,
+     "end": 10.695
+    },
+    {
+     "text": "made",
+     "start": 10.695,
+     "end": 11.022
+    },
+    {
+     "text": "it",
+     "start": 11.022,
+     "end": 11.185
+    },
+    {
+     "text": "in",
+     "start": 11.185,
+     "end": 11.349
+    },
+    {
+     "text": "1959.",
+     "start": 11.349,
+     "end": 11.92
+    }
+   ]
+  },
+  {
+   "id": "old",
+   "say": "Older belts buckled at your ribs, right over soft organs.",
+   "start": 12.22,
+   "end": 16.174,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "ribs,"
+   ],
+   "words": [
+    {
+     "text": "Older",
+     "start": 12.22,
+     "end": 12.601
+    },
+    {
+     "text": "belts",
+     "start": 12.601,
+     "end": 12.981
+    },
+    {
+     "text": "buckled",
+     "start": 12.981,
+     "end": 13.513
+    },
+    {
+     "text": "at",
+     "start": 13.513,
+     "end": 13.665
+    },
+    {
+     "text": "your",
+     "start": 13.665,
+     "end": 13.969
+    },
+    {
+     "text": "ribs,",
+     "start": 13.969,
+     "end": 14.501
+    },
+    {
+     "text": "right",
+     "start": 14.501,
+     "end": 14.882
+    },
+    {
+     "text": "over",
+     "start": 14.882,
+     "end": 15.186
+    },
+    {
+     "text": "soft",
+     "start": 15.186,
+     "end": 15.49
+    },
+    {
+     "text": "organs.",
+     "start": 15.49,
+     "end": 16.174
+    }
+   ]
+  },
+  {
+   "id": "vee",
+   "say": "His makes a V: one strap on your hips, one on your chest, both anchored low.",
+   "start": 16.474,
+   "end": 22.65,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "V:"
+   ],
+   "words": [
+    {
+     "text": "His",
+     "start": 16.474,
+     "end": 16.747
+    },
+    {
+     "text": "makes",
+     "start": 16.747,
+     "end": 17.201
+    },
+    {
+     "text": "a",
+     "start": 17.201,
+     "end": 17.382
+    },
+    {
+     "text": "V:",
+     "start": 17.382,
+     "end": 17.564
+    },
+    {
+     "text": "one",
+     "start": 17.564,
+     "end": 17.836
+    },
+    {
+     "text": "strap",
+     "start": 17.836,
+     "end": 18.291
+    },
+    {
+     "text": "on",
+     "start": 18.291,
+     "end": 18.472
+    },
+    {
+     "text": "your",
+     "start": 18.472,
+     "end": 18.835
+    },
+    {
+     "text": "hips,",
+     "start": 18.835,
+     "end": 19.471
+    },
+    {
+     "text": "one",
+     "start": 19.471,
+     "end": 19.744
+    },
+    {
+     "text": "on",
+     "start": 19.744,
+     "end": 19.925
+    },
+    {
+     "text": "your",
+     "start": 19.925,
+     "end": 20.289
+    },
+    {
+     "text": "chest,",
+     "start": 20.289,
+     "end": 21.015
+    },
+    {
+     "text": "both",
+     "start": 21.015,
+     "end": 21.378
+    },
+    {
+     "text": "anchored",
+     "start": 21.378,
+     "end": 22.105
+    },
+    {
+     "text": "low.",
+     "start": 22.105,
+     "end": 22.65
+    }
+   ]
+  },
+  {
+   "id": "explode",
+   "say": "And inside the pillar: a reel, a spring, and a tiny swinging weight.",
+   "start": 22.95,
+   "end": 28.015,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "weight."
+   ],
+   "words": [
+    {
+     "text": "And",
+     "start": 22.95,
+     "end": 23.187
+    },
+    {
+     "text": "inside",
+     "start": 23.187,
+     "end": 23.662
+    },
+    {
+     "text": "the",
+     "start": 23.662,
+     "end": 23.9
+    },
+    {
+     "text": "pillar:",
+     "start": 23.9,
+     "end": 24.374
+    },
+    {
+     "text": "a",
+     "start": 24.374,
+     "end": 24.533
+    },
+    {
+     "text": "reel,",
+     "start": 24.533,
+     "end": 25.087
+    },
+    {
+     "text": "a",
+     "start": 25.087,
+     "end": 25.245
+    },
+    {
+     "text": "spring,",
+     "start": 25.245,
+     "end": 25.957
+    },
+    {
+     "text": "and",
+     "start": 25.957,
+     "end": 26.195
+    },
+    {
+     "text": "a",
+     "start": 26.195,
+     "end": 26.353
+    },
+    {
+     "text": "tiny",
+     "start": 26.353,
+     "end": 26.669
+    },
+    {
+     "text": "swinging",
+     "start": 26.669,
+     "end": 27.303
+    },
+    {
+     "text": "weight.",
+     "start": 27.303,
+     "end": 28.015
+    }
+   ]
+  },
+  {
+   "id": "assemble",
+   "say": "Brake hard, the weight swings, and a tooth locks the reel.",
+   "start": 28.315,
+   "end": 32.639,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "locks"
+   ],
+   "words": [
+    {
+     "text": "Brake",
+     "start": 28.315,
+     "end": 28.708
+    },
+    {
+     "text": "hard,",
+     "start": 28.708,
+     "end": 29.258
+    },
+    {
+     "text": "the",
+     "start": 29.258,
+     "end": 29.494
+    },
+    {
+     "text": "weight",
+     "start": 29.494,
+     "end": 29.966
+    },
+    {
+     "text": "swings,",
+     "start": 29.966,
+     "end": 30.673
+    },
+    {
+     "text": "and",
+     "start": 30.673,
+     "end": 30.909
+    },
+    {
+     "text": "a",
+     "start": 30.909,
+     "end": 31.066
+    },
+    {
+     "text": "tooth",
+     "start": 31.066,
+     "end": 31.46
+    },
+    {
+     "text": "locks",
+     "start": 31.46,
+     "end": 31.853
+    },
+    {
+     "text": "the",
+     "start": 31.853,
+     "end": 32.089
+    },
+    {
+     "text": "reel.",
+     "start": 32.089,
+     "end": 32.639
+    }
+   ]
+  },
+  {
+   "id": "patent",
+   "say": "In 1958, Volvo filed the patent, then opened it to every carmaker.",
+   "start": 32.939,
+   "end": 37.633,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "every"
+   ],
+   "words": [
+    {
+     "text": "In",
+     "start": 32.939,
+     "end": 33.093
+    },
+    {
+     "text": "1958,",
+     "start": 33.093,
+     "end": 33.632
+    },
+    {
+     "text": "Volvo",
+     "start": 33.632,
+     "end": 34.016
+    },
+    {
+     "text": "filed",
+     "start": 34.016,
+     "end": 34.401
+    },
+    {
+     "text": "the",
+     "start": 34.401,
+     "end": 34.632
+    },
+    {
+     "text": "patent,",
+     "start": 34.632,
+     "end": 35.325
+    },
+    {
+     "text": "then",
+     "start": 35.325,
+     "end": 35.632
+    },
+    {
+     "text": "opened",
+     "start": 35.632,
+     "end": 36.094
+    },
+    {
+     "text": "it",
+     "start": 36.094,
+     "end": 36.248
+    },
+    {
+     "text": "to",
+     "start": 36.248,
+     "end": 36.402
+    },
+    {
+     "text": "every",
+     "start": 36.402,
+     "end": 36.787
+    },
+    {
+     "text": "carmaker.",
+     "start": 36.787,
+     "end": 37.633
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "That's why almost every car belt today has three points.",
+   "start": 37.933,
+   "end": 41.887,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "three",
+    "points."
+   ],
+   "words": [
+    {
+     "text": "That's",
+     "start": 37.933,
+     "end": 38.417
+    },
+    {
+     "text": "why",
+     "start": 38.417,
+     "end": 38.66
+    },
+    {
+     "text": "almost",
+     "start": 38.66,
+     "end": 39.144
+    },
+    {
+     "text": "every",
+     "start": 39.144,
+     "end": 39.547
+    },
+    {
+     "text": "car",
+     "start": 39.547,
+     "end": 39.789
+    },
+    {
+     "text": "belt",
+     "start": 39.789,
+     "end": 40.112
+    },
+    {
+     "text": "today",
+     "start": 40.112,
+     "end": 40.515
+    },
+    {
+     "text": "has",
+     "start": 40.515,
+     "end": 40.757
+    },
+    {
+     "text": "three",
+     "start": 40.757,
+     "end": 41.161
+    },
+    {
+     "text": "points.",
+     "start": 41.161,
+     "end": 41.887
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "say": "Now you know. Follow for one of these every day.",
+   "start": 41.887,
+   "end": 45.841,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Now",
+     "start": 41.887,
+     "end": 42.163
+    },
+    {
+     "text": "you",
+     "start": 42.163,
+     "end": 42.439
+    },
+    {
+     "text": "know.",
+     "start": 42.439,
+     "end": 43.082
+    },
+    {
+     "text": "Follow",
+     "start": 43.082,
+     "end": 43.634
+    },
+    {
+     "text": "for",
+     "start": 43.634,
+     "end": 43.91
+    },
+    {
+     "text": "one",
+     "start": 43.91,
+     "end": 44.186
+    },
+    {
+     "text": "of",
+     "start": 44.186,
+     "end": 44.37
+    },
+    {
+     "text": "these",
+     "start": 44.37,
+     "end": 44.829
+    },
+    {
+     "text": "every",
+     "start": 44.829,
+     "end": 45.289
+    },
+    {
+     "text": "day.",
+     "start": 45.289,
+     "end": 45.841
+    }
+   ]
+  }
+ ]
+}

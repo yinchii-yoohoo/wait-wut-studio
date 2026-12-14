@@ -1,0 +1,147 @@
+{
+ "title": "Volvo gave the seatbelt away · about 37 s · 12 moving shots",
+ "fps": 30,
+ "perPage": 5,
+ "shots": [
+  {
+   "n": 1,
+   "name": "Cold open: the click",
+   "from": 0,
+   "to": 1.6,
+   "tr": "frame 1, already moving",
+   "move": "macro tracking across the buckle as the tongue slides in and clicks at 0.65 s.",
+   "line": "Volvo invented this belt…"
+  },
+  {
+   "n": 2,
+   "name": "Our red car",
+   "from": 1.6,
+   "to": 3.4,
+   "tr": "whip (motion blur)",
+   "move": "low tracking shot beside the hatchback driving down a street (no badges).",
+   "line": "…then gave it away for free."
+  },
+  {
+   "n": 3,
+   "name": "First hint: the shape",
+   "from": 3.4,
+   "to": 5.3,
+   "tr": "whip",
+   "move": "inside, from the passenger side: crane down the belt as it lights up orange over the driver.",
+   "line": "The trick is its shape."
+  },
+  {
+   "n": 4,
+   "name": "Who: Nils Bohlin",
+   "from": 5.3,
+   "to": 10.25,
+   "tr": "hard cut under the stamp",
+   "move": "hologram: a jet flies across with speed lines, the canopy lifts and the seat pops out under a parachute; credit card.",
+   "line": "Nils Bohlin, who used to design jet ejection seats, made it in 1959."
+  },
+  {
+   "n": 5,
+   "name": "The old belt",
+   "from": 10.25,
+   "to": 13.55,
+   "tr": "whip",
+   "move": "side-view hologram, the car rumbling along; on 'ribs' it jolts and the old buckle glows on the ribs (soft glow, no injury).",
+   "line": "Older belts buckled at your ribs, right over soft organs."
+  },
+  {
+   "n": 6,
+   "name": "Second clue: the V",
+   "from": 13.55,
+   "to": 16.95,
+   "tr": "whip up",
+   "move": "front-view hologram: the hip strap draws on, then the chest strap; both meet low beside the hip; a jolt and the body is held.",
+   "line": "His makes a V: one strap on your hips, one on your chest,"
+  },
+  {
+   "n": 7,
+   "name": "Anchored low",
+   "from": 16.95,
+   "to": 18.47,
+   "tr": "whip",
+   "move": "back in the real car: sweep down from the chest to the two low anchors, each ringed in orange.",
+   "line": "…both anchored low."
+  },
+  {
+   "n": 8,
+   "name": "Teardown: the retractor",
+   "from": 18.47,
+   "to": 22.58,
+   "tr": "push-through",
+   "move": "the pillar trim pops off and the retractor comes apart (reel, spring, toothed wheel, swinging weight) while the camera orbits.",
+   "line": "And inside the pillar: a reel, a spring, and a tiny swinging weight."
+  },
+  {
+   "n": 9,
+   "name": "Brake hard",
+   "from": 22.58,
+   "to": 23.47,
+   "tr": "punch-in",
+   "move": "side-on as the car stops hard and its nose dips.",
+   "line": "Brake hard,"
+  },
+  {
+   "n": 10,
+   "name": "The lock",
+   "from": 23.47,
+   "to": 26.15,
+   "tr": "punch-in",
+   "move": "macro: the gold weight swings, the orange pawl tips up into the teeth and the wheel stops.",
+   "line": "…the weight swings, and a tooth locks the reel."
+  },
+  {
+   "n": 11,
+   "name": "Given away",
+   "from": 26.15,
+   "to": 30.49,
+   "tr": "glitch cut (3D → hologram)",
+   "move": "hologram: the patent card stamps FILED 1958, then nine different cars slide in and each lights up its own V.",
+   "line": "In 1958, Volvo filed the patent, then opened it to every carmaker."
+  },
+  {
+   "n": 12,
+   "name": "Payoff + loop",
+   "from": 30.49,
+   "to": 36.89,
+   "tr": "whip",
+   "move": "the three points pop 1-2-3 (shoulder, lap, buckle) as the camera arcs in; then down to the buckle as the tongue slides out, so frame 1 loops.",
+   "line": "That's why almost every car belt today has three points. / Now you know. Follow for one of these every day."
+  }
+ ],
+ "transitions": [
+  {
+   "name": "Whip (1→2, 2→3, 4→5, 5→6, 6→7, 11→12)",
+   "at": 1.6,
+   "step": 0.0667,
+   "note": "The picture flies out with directional motion blur and the next shot flies in from the other side."
+  },
+  {
+   "name": "Hard cut under the stamp (3→4)",
+   "at": 5.3,
+   "step": 0.1,
+   "note": "The Wait… Wut?! stamp hides the cut into the hologram."
+  },
+  {
+   "name": "Push-through (7→8)",
+   "at": 18.47,
+   "step": 0.0667,
+   "note": "The real car rushes past with a short flash and the teardown settles in."
+  },
+  {
+   "name": "Punch-in (8→9, 9→10)",
+   "at": 22.58,
+   "step": 0.0667,
+   "note": "Hard cuts that land 16% too close and settle back on the beat."
+  },
+  {
+   "name": "Glitch cut (10→11)",
+   "at": 26.15,
+   "step": 0.04,
+   "note": "3D lock to hologram patent: a sideways jitter, brightness kick and scan lines."
+  }
+ ]
+}
