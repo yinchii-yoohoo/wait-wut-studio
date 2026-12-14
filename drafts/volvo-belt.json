@@ -61,7 +61,7 @@
   },
   {
    "id": "hint",
-   "say": "The trick is its shape.",
+   "say": "The secret is its shape.",
    "pos": "top",
    "emph": [
     "shape."
@@ -90,19 +90,28 @@
   },
   {
    "id": "vee",
-   "say": "His makes a V: one strap on your hips, one on your chest, both anchored low.",
+   "say": "His belt makes a V: one strap on your hips, one on your chest.",
    "pos": "top",
    "emph": [
     "V:"
    ]
   },
   {
+   "id": "low",
+   "say": "Both are anchored low, beside your hip.",
+   "pos": "top",
+   "emph": [
+    "low,"
+   ]
+  },
+  {
    "id": "explode",
-   "say": "And inside the pillar: a reel, a spring, and a tiny swinging weight.",
+   "say": "Inside the pillar: a reel, a spring, and a tiny swinging weight.",
    "pos": "top",
    "emph": [
     "weight."
-   ]
+   ],
+   "gap": 0.8
   },
   {
    "id": "assemble",
@@ -225,11 +234,6 @@
    },
    {
     "beat": "assemble",
-    "word": "brake",
-    "kind": "impact-soft"
-   },
-   {
-    "beat": "assemble",
     "word": "locks",
     "kind": "click-firm"
    },
@@ -264,6 +268,20 @@
    {
     "beat": "cta",
     "kind": "whoosh"
+   },
+   {
+    "beat": "low",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "low",
+    "word": "low",
+    "kind": "pop"
+   },
+   {
+    "beat": "assemble",
+    "word": "brake",
+    "kind": "impact-soft"
    }
   ]
  },
@@ -299,7 +317,11 @@
   {
    "fact": "Front outboard seats must have lap/shoulder (three-point) belts (FMVSS 208, S4.1.5 / Type 2 belts)",
    "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.208"
+  },
+  {
+   "fact": "Retractor: webbing on a spool; a spiral spring turns the spool to wind it in; a weighted pendulum swings forward in a sudden stop and the pawl at its other end catches a ratchet gear attached to the spool",
+   "url": "https://auto.howstuffworks.com/car-driving-safety/safety-regulatory-devices/seatbelt3.htm"
   }
  ],
- "wording": "Say 'invented this belt' (the three-point belt), not 'invented the seatbelt'. Say 'filed the patent in 1958' (granted later). Volvo never said WHY it shared it: don't give a reason. No lives-saved number (Volvo's own pages disagree: 'at least a million' vs 'hundreds of thousands'). No Volvo logo or badge anywhere; the name is in the voice only. Calm: the 'old belt' shot shows a soft glow on the ribs, no injury."
+ "wording": "Say 'invented this belt' (the three-point belt), not 'invented the seatbelt'. Say 'filed the patent in 1958' (granted later). Volvo never said WHY it shared it: don't give a reason. No lives-saved number (Volvo's own pages disagree: 'at least a million' vs 'hundreds of thousands'). No Volvo logo or badge anywhere; the name is in the voice only. Calm: the 'old belt' shot shows a soft glow on the ribs, no injury. v2 (15 Dec, owner: too fast, belt went through the person, parts not real): code-built crash-test dummy on a test sled; belt traced on its surface; real retractor layout (spool + webbing, spiral spring cap, ratchet gear, pendulum pawl, after HowStuffWorks + the patents); explain shots 3-4 s; storyboard stills only."
 }

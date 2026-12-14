@@ -1,5 +1,5 @@
 {
- "seconds": 46.14,
+ "seconds": 48.17,
  "lines": [
   {
    "id": "hook",
@@ -7,7 +7,7 @@
    "start": 0.2,
    "end": 4.154,
    "pos": "top",
-   "captions": true,
+   "captions": false,
    "emph": [
     "free."
    ],
@@ -66,7 +66,7 @@
   },
   {
    "id": "hint",
-   "say": "The trick is its shape.",
+   "say": "The secret is its shape.",
    "start": 4.454,
    "end": 6.556,
    "pos": "top",
@@ -78,26 +78,26 @@
     {
      "text": "The",
      "start": 4.454,
-     "end": 4.754
+     "end": 4.74
     },
     {
-     "text": "trick",
-     "start": 4.754,
-     "end": 5.254
+     "text": "secret",
+     "start": 4.74,
+     "end": 5.314
     },
     {
      "text": "is",
-     "start": 5.254,
-     "end": 5.455
+     "start": 5.314,
+     "end": 5.505
     },
     {
      "text": "its",
-     "start": 5.455,
-     "end": 5.755
+     "start": 5.505,
+     "end": 5.791
     },
     {
      "text": "shape.",
-     "start": 5.755,
+     "start": 5.791,
      "end": 6.556
     }
    ]
@@ -256,9 +256,9 @@
   },
   {
    "id": "vee",
-   "say": "His makes a V: one strap on your hips, one on your chest, both anchored low.",
+   "say": "His belt makes a V: one strap on your hips, one on your chest.",
    "start": 16.474,
-   "end": 22.65,
+   "end": 21.909,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -268,90 +268,128 @@
     {
      "text": "His",
      "start": 16.474,
-     "end": 16.747
+     "end": 16.776
+    },
+    {
+     "text": "belt",
+     "start": 16.776,
+     "end": 17.179
     },
     {
      "text": "makes",
-     "start": 16.747,
-     "end": 17.201
+     "start": 17.179,
+     "end": 17.682
     },
     {
      "text": "a",
-     "start": 17.201,
-     "end": 17.382
+     "start": 17.682,
+     "end": 17.883
     },
     {
      "text": "V:",
-     "start": 17.382,
-     "end": 17.564
+     "start": 17.883,
+     "end": 18.084
     },
     {
      "text": "one",
-     "start": 17.564,
-     "end": 17.836
+     "start": 18.084,
+     "end": 18.386
     },
     {
      "text": "strap",
-     "start": 17.836,
-     "end": 18.291
+     "start": 18.386,
+     "end": 18.89
     },
     {
      "text": "on",
-     "start": 18.291,
-     "end": 18.472
+     "start": 18.89,
+     "end": 19.091
     },
     {
      "text": "your",
-     "start": 18.472,
-     "end": 18.835
+     "start": 19.091,
+     "end": 19.494
     },
     {
      "text": "hips,",
-     "start": 18.835,
-     "end": 19.471
+     "start": 19.494,
+     "end": 20.198
     },
     {
      "text": "one",
-     "start": 19.471,
-     "end": 19.744
+     "start": 20.198,
+     "end": 20.5
     },
     {
      "text": "on",
-     "start": 19.744,
-     "end": 19.925
+     "start": 20.5,
+     "end": 20.701
     },
     {
      "text": "your",
-     "start": 19.925,
-     "end": 20.289
+     "start": 20.701,
+     "end": 21.104
     },
     {
-     "text": "chest,",
-     "start": 20.289,
-     "end": 21.015
+     "text": "chest.",
+     "start": 21.104,
+     "end": 21.909
+    }
+   ]
+  },
+  {
+   "id": "low",
+   "say": "Both are anchored low, beside your hip.",
+   "start": 22.209,
+   "end": 25.052,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "low,"
+   ],
+   "words": [
+    {
+     "text": "Both",
+     "start": 22.209,
+     "end": 22.517
     },
     {
-     "text": "both",
-     "start": 21.015,
-     "end": 21.378
+     "text": "are",
+     "start": 22.517,
+     "end": 22.747
     },
     {
      "text": "anchored",
-     "start": 21.378,
-     "end": 22.105
+     "start": 22.747,
+     "end": 23.362
     },
     {
-     "text": "low.",
-     "start": 22.105,
-     "end": 22.65
+     "text": "low,",
+     "start": 23.362,
+     "end": 23.823
+    },
+    {
+     "text": "beside",
+     "start": 23.823,
+     "end": 24.284
+    },
+    {
+     "text": "your",
+     "start": 24.284,
+     "end": 24.591
+    },
+    {
+     "text": "hip.",
+     "start": 24.591,
+     "end": 25.052
     }
    ]
   },
   {
    "id": "explode",
-   "say": "And inside the pillar: a reel, a spring, and a tiny swinging weight.",
-   "start": 22.95,
-   "end": 28.015,
+   "say": "Inside the pillar: a reel, a spring, and a tiny swinging weight.",
+   "start": 25.352,
+   "end": 30.046,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -359,77 +397,72 @@
    ],
    "words": [
     {
-     "text": "And",
-     "start": 22.95,
-     "end": 23.187
-    },
-    {
-     "text": "inside",
-     "start": 23.187,
-     "end": 23.662
+     "text": "Inside",
+     "start": 25.352,
+     "end": 25.814
     },
     {
      "text": "the",
-     "start": 23.662,
-     "end": 23.9
+     "start": 25.814,
+     "end": 26.044
     },
     {
      "text": "pillar:",
-     "start": 23.9,
-     "end": 24.374
+     "start": 26.044,
+     "end": 26.506
     },
     {
      "text": "a",
-     "start": 24.374,
-     "end": 24.533
+     "start": 26.506,
+     "end": 26.66
     },
     {
      "text": "reel,",
-     "start": 24.533,
-     "end": 25.087
+     "start": 26.66,
+     "end": 27.199
     },
     {
      "text": "a",
-     "start": 25.087,
-     "end": 25.245
+     "start": 27.199,
+     "end": 27.353
     },
     {
      "text": "spring,",
-     "start": 25.245,
-     "end": 25.957
+     "start": 27.353,
+     "end": 28.045
     },
     {
      "text": "and",
-     "start": 25.957,
-     "end": 26.195
+     "start": 28.045,
+     "end": 28.276
     },
     {
      "text": "a",
-     "start": 26.195,
-     "end": 26.353
+     "start": 28.276,
+     "end": 28.43
     },
     {
      "text": "tiny",
-     "start": 26.353,
-     "end": 26.669
+     "start": 28.43,
+     "end": 28.738
     },
     {
      "text": "swinging",
-     "start": 26.669,
-     "end": 27.303
+     "start": 28.738,
+     "end": 29.354
     },
     {
      "text": "weight.",
-     "start": 27.303,
-     "end": 28.015
+     "start": 29.354,
+     "end": 30.046
     }
    ]
   },
   {
    "id": "assemble",
    "say": "Brake hard, the weight swings, and a tooth locks the reel.",
-   "start": 28.315,
-   "end": 32.639,
+   "start": 30.346,
+   "end": 34.67,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -438,66 +471,66 @@
    "words": [
     {
      "text": "Brake",
-     "start": 28.315,
-     "end": 28.708
+     "start": 30.346,
+     "end": 30.739
     },
     {
      "text": "hard,",
-     "start": 28.708,
-     "end": 29.258
+     "start": 30.739,
+     "end": 31.29
     },
     {
      "text": "the",
-     "start": 29.258,
-     "end": 29.494
+     "start": 31.29,
+     "end": 31.526
     },
     {
      "text": "weight",
-     "start": 29.494,
-     "end": 29.966
+     "start": 31.526,
+     "end": 31.997
     },
     {
      "text": "swings,",
-     "start": 29.966,
-     "end": 30.673
+     "start": 31.997,
+     "end": 32.705
     },
     {
      "text": "and",
-     "start": 30.673,
-     "end": 30.909
+     "start": 32.705,
+     "end": 32.941
     },
     {
      "text": "a",
-     "start": 30.909,
-     "end": 31.066
+     "start": 32.941,
+     "end": 33.098
     },
     {
      "text": "tooth",
-     "start": 31.066,
-     "end": 31.46
+     "start": 33.098,
+     "end": 33.491
     },
     {
      "text": "locks",
-     "start": 31.46,
-     "end": 31.853
+     "start": 33.491,
+     "end": 33.884
     },
     {
      "text": "the",
-     "start": 31.853,
-     "end": 32.089
+     "start": 33.884,
+     "end": 34.12
     },
     {
      "text": "reel.",
-     "start": 32.089,
-     "end": 32.639
+     "start": 34.12,
+     "end": 34.67
     }
    ]
   },
   {
    "id": "patent",
    "say": "In 1958, Volvo filed the patent, then opened it to every carmaker.",
-   "start": 32.939,
-   "end": 37.633,
+   "start": 34.97,
+   "end": 39.665,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -506,71 +539,71 @@
    "words": [
     {
      "text": "In",
-     "start": 32.939,
-     "end": 33.093
+     "start": 34.97,
+     "end": 35.124
     },
     {
      "text": "1958,",
-     "start": 33.093,
-     "end": 33.632
+     "start": 35.124,
+     "end": 35.663
     },
     {
      "text": "Volvo",
-     "start": 33.632,
-     "end": 34.016
+     "start": 35.663,
+     "end": 36.048
     },
     {
      "text": "filed",
-     "start": 34.016,
-     "end": 34.401
+     "start": 36.048,
+     "end": 36.433
     },
     {
      "text": "the",
-     "start": 34.401,
-     "end": 34.632
+     "start": 36.433,
+     "end": 36.663
     },
     {
      "text": "patent,",
-     "start": 34.632,
-     "end": 35.325
+     "start": 36.663,
+     "end": 37.356
     },
     {
      "text": "then",
-     "start": 35.325,
-     "end": 35.632
+     "start": 37.356,
+     "end": 37.664
     },
     {
      "text": "opened",
-     "start": 35.632,
-     "end": 36.094
+     "start": 37.664,
+     "end": 38.126
     },
     {
      "text": "it",
-     "start": 36.094,
-     "end": 36.248
+     "start": 38.126,
+     "end": 38.28
     },
     {
      "text": "to",
-     "start": 36.248,
-     "end": 36.402
+     "start": 38.28,
+     "end": 38.433
     },
     {
      "text": "every",
-     "start": 36.402,
-     "end": 36.787
+     "start": 38.433,
+     "end": 38.818
     },
     {
      "text": "carmaker.",
-     "start": 36.787,
-     "end": 37.633
+     "start": 38.818,
+     "end": 39.665
     }
    ]
   },
   {
    "id": "payoff",
    "say": "That's why almost every car belt today has three points.",
-   "start": 37.933,
-   "end": 41.887,
+   "start": 39.965,
+   "end": 43.919,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -580,114 +613,114 @@
    "words": [
     {
      "text": "That's",
-     "start": 37.933,
-     "end": 38.417
+     "start": 39.965,
+     "end": 40.449
     },
     {
      "text": "why",
-     "start": 38.417,
-     "end": 38.66
+     "start": 40.449,
+     "end": 40.691
     },
     {
      "text": "almost",
-     "start": 38.66,
-     "end": 39.144
+     "start": 40.691,
+     "end": 41.175
     },
     {
      "text": "every",
-     "start": 39.144,
-     "end": 39.547
+     "start": 41.175,
+     "end": 41.579
     },
     {
      "text": "car",
-     "start": 39.547,
-     "end": 39.789
+     "start": 41.579,
+     "end": 41.821
     },
     {
      "text": "belt",
-     "start": 39.789,
-     "end": 40.112
+     "start": 41.821,
+     "end": 42.143
     },
     {
      "text": "today",
-     "start": 40.112,
-     "end": 40.515
+     "start": 42.143,
+     "end": 42.547
     },
     {
      "text": "has",
-     "start": 40.515,
-     "end": 40.757
+     "start": 42.547,
+     "end": 42.789
     },
     {
      "text": "three",
-     "start": 40.757,
-     "end": 41.161
+     "start": 42.789,
+     "end": 43.192
     },
     {
      "text": "points.",
-     "start": 41.161,
-     "end": 41.887
+     "start": 43.192,
+     "end": 43.919
     }
    ]
   },
   {
    "id": "cta",
    "say": "Now you know. Follow for one of these every day.",
-   "start": 41.887,
-   "end": 45.841,
+   "start": 43.919,
+   "end": 47.872,
    "pos": "top",
    "captions": true,
    "emph": [],
    "words": [
     {
      "text": "Now",
-     "start": 41.887,
-     "end": 42.163
+     "start": 43.919,
+     "end": 44.194
     },
     {
      "text": "you",
-     "start": 42.163,
-     "end": 42.439
+     "start": 44.194,
+     "end": 44.47
     },
     {
      "text": "know.",
-     "start": 42.439,
-     "end": 43.082
+     "start": 44.47,
+     "end": 45.114
     },
     {
      "text": "Follow",
-     "start": 43.082,
-     "end": 43.634
+     "start": 45.114,
+     "end": 45.666
     },
     {
      "text": "for",
-     "start": 43.634,
-     "end": 43.91
+     "start": 45.666,
+     "end": 45.941
     },
     {
      "text": "one",
-     "start": 43.91,
-     "end": 44.186
+     "start": 45.941,
+     "end": 46.217
     },
     {
      "text": "of",
-     "start": 44.186,
-     "end": 44.37
+     "start": 46.217,
+     "end": 46.401
     },
     {
      "text": "these",
-     "start": 44.37,
-     "end": 44.829
+     "start": 46.401,
+     "end": 46.861
     },
     {
      "text": "every",
-     "start": 44.829,
-     "end": 45.289
+     "start": 46.861,
+     "end": 47.321
     },
     {
      "text": "day.",
-     "start": 45.289,
-     "end": 45.841
+     "start": 47.321,
+     "end": 47.872
     }
    ]
   }
