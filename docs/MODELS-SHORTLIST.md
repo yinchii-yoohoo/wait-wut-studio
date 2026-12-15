@@ -42,7 +42,35 @@ brand (our own livery: white with the brand orange/navy cheatline).
 Still missing (next search): ferry or cruise ship, Concorde, Boeing 747, turboprop (ATR), helicopter, metro train,
 e-scooter, pickup / SUV, truck, a detailed gearbox and an airbag.
 
-## Getting them into the repo
+
+## Downloaded from Fab (15 Dec 2026, owner's Epic account)
+Sketchfab is being shut down and its login no longer works for the owner, so models now come from **Fab** (fab.com,
+Epic Games login in the owner's Chrome). The Fab End User License Agreement was accepted on 15 Dec with the owner's OK
+(free models only, no purchases). Files land in the owner's `~/Downloads`; they go into `~/Downloads/WaitWut Models/`
+and then the Blender library. Fab "Standard License" allows use in videos; CC BY needs a credit line.
+
+| Kind | Model (Fab listing) | Author | Licence | File |
+|---|---|---|---|---|
+| Sedan | Generic Sedan Car (fab.com/listings/427e19dd-ca86-47cd-b1b2-0b0fd01d8853) | MMCWorks | CC BY | generic-sedan-car.zip (Blender, separate parts, rigged) |
+| SUV | 4x4 Overland SUV (fab.com/listings/0fa99b41-bcc8-4d1a-9aad-4dd302fd429b) | Jermesa Studio | Fab Standard | .blend, opening doors |
+| Motorbike | Motorcycle Photoscan LOWPOLY (fab.com/listings/64f26e0c-f69b-48eb-b0ac-02a611dc1585) | sixonetwo | CC BY | .glb (real scan) |
+| E-scooter | Electric Scooter (fab.com/listings/2786e801-87b3-46ad-816b-6696e21ce184) | Gesta2 | CC BY | .glb |
+| Jet engine | Jet Engine (fab.com/listings/c0771426-c6f3-4d4c-9e69-70d710d65304) | nekiv | Fab Standard | .glb, internals visible |
+| Bicycle | Vintage Roadster Bicycle (fab.com/listings/32693945-5bcf-4336-8248-97d75537560f) | EmberAssets | Fab Standard | bicycle.blend (fictional "Halbury" decals) |
+| Light aircraft | Cessna 172 Aircraft (fab.com/listings/4be0a9d8-9524-4d1a-a94f-ddf9e28d1b0c) | VivaRelei | CC BY | cessna.glb |
+| Metro train | Subway Car (TTC) (fab.com/listings/0a3cdd5d-775d-4de5-ad37-28637527ba49) | Grego | Fab Standard | sm_subwaycar.fbx + textures, full interior |
+| Steam train | Jupiter Steam Train (fab.com/listings/5886e5cc-4902-4b40-9924-ea7922440aa9) | cjhosken | CC BY | jupiter.glb |
+| City bus | CityBus (fab.com/listings/0fc6a55c-51b7-474c-896f-87fce87ce3e1) | 3D SHOP | CC BY | citybus.fbx (low poly) |
+
+Checked and skipped: Auvren Veil V10 sedan (AI-generated), riyas airliner (not realistic), attben "Commercial
+Long-Range Aircraft" (excellent wide-body, but Unreal Engine format only), Brisbane bus and Train Carriage (free only
+for personal use), Doggo car engine (messy scan), low-poly cargo ship (toy look).
+
+**Still missing on Fab (free):** realistic narrow-body and wide-body airliners in a Blender-readable format, a
+high-speed train, a container ship or ferry, a clean car engine for an exploded view, a modern truck. Options: keep
+our traced A320 for narrow-body; export attben's wide-body through Unreal Engine; search other free sites.
+
+## Getting them into the repo (older notes, before Fab)
 The cloud workspace can't reach Sketchfab, CGTrader or RenderHub (blocked by the network allowlist; Sketchfab
 downloads also need a login). Three ways in, best first:
 1. The Blender add-on's Sketchfab import on the owner's Mac (needs his free Sketchfab API token in the add-on
