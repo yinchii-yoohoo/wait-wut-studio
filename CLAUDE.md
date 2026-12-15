@@ -3,7 +3,8 @@
 Pipeline for the Wait Wut?! short-form channel (FB, IG, TikTok, YouTube Shorts).
 Owner: Yinchii. Content (from 15 Dec 2026): **transportation only** (cars, planes, trains, buses, bikes,
 scooters, ships…), told like a friend sharing a story with a friend (never an expert lecturing). One post every
-day. Scope, the five kinds of idea and the open decision on the visual look: **docs/CONTENT.md**.
+day. The "5 facts" series keeps its old subject rules. Scope, the five kinds of idea, the "real knowledge" rule
+and the realistic look (owner, 15 Dec): **docs/CONTENT.md**, which wins over older lines below.
 
 ## How the chats work together (owner, 15 Dec)
 The owner keeps separate chats: one makes videos, one analyses performance, one plans the posting calendar, plus a
@@ -74,9 +75,9 @@ Thin text and minimal labels (`src/common/look.ts`), exploded views (`src/common
 - Look: light and friendly (cream / sky-blue backgrounds), navy text.
   Brand orange #FF4F28 is only 2.9:1 on cream, so orange TEXT uses #D63A14
   (4.2:1); bright orange stays for shapes and fills. Check contrast.
-- Animation only (all ages): no photos, footage, scans or photoreal assets.
-  Stylised 3D built in code or CC0 packs (Kenney, Quaternius); licences in
-  public/models/LICENSES.md.
+- No photos or footage (all ages). From 15 Dec (owner): detailed, realistic 3D models made by modellers are
+  allowed for machines and teardowns (CC0, CC BY with credit, or paid royalty-free; never NC/ND/editorial),
+  see docs/CONTENT.md. Licences in public/models/LICENSES.md.
 - Exception (owner, 8 Dec): the "5 facts" series only may mix REAL photos with the animation for
   history facts (too many objects to model in 3D). Every other video stays animation only.
   Real photos: free licences only (public domain, CC0, CC BY, CC BY-SA from Wikimedia Commons etc.),
@@ -149,7 +150,7 @@ Thin text and minimal labels (`src/common/look.ts`), exploded views (`src/common
   app and Blender are open.
 - Use it for big reusable models (airliner, car, mouse); small one-off props stay in code.
 - Owner, 15 Dec: our own builds of complex mechanisms (jet engine, car engine, gearbox) don't look real enough to
-  show facts. Don't start one until the visual decision in docs/CONTENT.md is made.
+  show facts. Use a detailed licensed model instead (docs/CONTENT.md, "Visual look").
 - Workflow: model in Blender -> save `.blend` + export `.glb` to `~/WaitWut-3D/models/` on his
   Mac (folder granted to Claude) -> stage it into the repo `public/models/` -> load with
   `useGLTF` in Remotion. GitHub renders never need the Mac.
@@ -163,8 +164,8 @@ Thin text and minimal labels (`src/common/look.ts`), exploded views (`src/common
   grilles or lamp graphics of a real maker); our own colours.
 - Car reference (proportions only): `docs/style/refs/hatchback-car-side.png` (a current compact
   premium hatchback; published size 4361 x 1800 x 1459 mm, wheelbase 2670 mm, 19 in wheels).
-- Keep it stylised (animation-only rule): no Poly Haven/Sketchfab downloads, no AI 3D/image/video
-  generators (all switched off in the add-on).
+- No AI 3D/image/video generators. Sketchfab / Poly Haven models only as allowed in docs/CONTENT.md, and
+  the add-on's import stays off until the owner switches it on.
 
 ## The Airplane model (A320-class, use this for anything aviation)
 - `src/common/airplane3d.tsx` -> `<BlenderAirplane layers={...} controls={...} glow fanSpin />`, file

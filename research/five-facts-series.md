@@ -3,8 +3,8 @@
 One subject, five verified facts, 45–60 s, "Wait… what?!" beat on the most surprising fact.
 Look (owner, 8 Dec): real free-licence photos mixed with our animation for the history facts; no photo twice,
 no photo held long (about 2-2.5 s, always moving). Other series stay animation only.
-Never repeat a subject listed here. From 15 Dec (owner): **transport subjects only** (car and motorbike brands,
-aircraft, trains, bikes, ships). Game Boy (#3) and LEGO (#6) were dropped from the calendar on 15 Dec.
+Never repeat a subject listed here. Owner, 15 Dec: the series keeps its old rules (any subject in the channel's
+world: brands, aircraft, trains, gadgets, toys, companies), even though single-fact clips are now transport only.
 
 | # | Subject | Kind | First pitched | Status |
 |---|---|---|---|---|

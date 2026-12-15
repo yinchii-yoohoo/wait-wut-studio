@@ -7,6 +7,8 @@ Same concept as before: "Wait Wut?!", a friend sharing a surprising true story w
 Everything people actually use to get around: cars, planes, trains, buses, bicycles, scooters (kick and
 e-scooters), motorbikes, ships and ferries, plus the roads, airports, stations and safety gear around them.
 - **Out:** gadgets, toys, computers, AI and general tech, unless the story is about a vehicle.
+- **"5 facts" series keeps its old rules (owner, 15 Dec):** any subject from the channel's original world (brands,
+  aircraft, gadgets, toys, companies), photos allowed as before. Game Boy (18 Dec) and LEGO (1 Jan) stay.
 - **One exception kept by the owner:** "The first text message said Merry Christmas" (Tue 22 Dec, seasonal).
   Seasonal or date-tied stories like it may be slipped in now and then; the owner decides each one.
 - Why: his clips about vehicles beat the tech ones on Facebook and Instagram (power symbol and computer bug were the
@@ -26,22 +28,38 @@ e-scooters), motorbikes, ships and ferries, plus the roads, airports, stations a
 Every idea must pass one test before it is pitched: **would someone send this to a friend?** It also needs one
 "wow" shot, the picture people would screenshot.
 
+## Real knowledge in every story (owner, 15 Dec: "too shallow")
+A fun fact alone isn't enough. Every single-fact clip must leave the viewer able to explain it to a friend:
+- Explain the **how or why**, not just the what: the mechanism, the force, the rule or the money behind it.
+- At least **two concrete, sourced details** a viewer couldn't guess (a number, a named part, a date, a test).
+- Show the cause and effect on screen (the teardown or exploded view is where the knowledge lands).
+- One clear takeaway sentence before the call to action. Still a friend talking: no jargon without a picture.
+- The scan and the script check both ask: "what does the viewer actually learn here?" If the answer is one line of
+  trivia, dig deeper or drop it.
+
 ## Posting
 - **One post every day** (owner, 15 Dec: he wants to keep testing things), 19:30–21:00 Bangkok.
-- One "5 facts" a week on Fridays, transport subjects only.
+- One "5 facts" a week on Fridays (old subject rules, see above).
 - Never two of the same kind of transport back to back.
 - Calendar: `research/calendar-december.md` (the project doc `claude/content-calendar.md` mirrors it).
 
-## Visual look: decision open (15 Dec)
-The owner wants a cinematic look like his reference (a glowing jet-engine cutaway on a dark background), but not
-at a huge effort per video. He also found that our own Blender builds of complex machines don't look like the real
-thing and can't be trusted to show facts. Until he decides:
-- Keep the current pipeline and rules (CLAUDE.md, GUIDEBOOK).
-- Don't build complex mechanisms (jet engines, car engines, gearboxes) from scratch in Blender. Clips that need
-  one wait for the decision (marked in the calendar).
-- Option on the table: allow detailed, licensed 3D models made by modellers from real drawings (CC0 / CC BY,
-  credited), lit in a dark "inside the machine" world with glow and bloom in Remotion, while everyday scenes stay
-  bright. This would change the "no realistic models" rule, so it needs his yes.
+## Visual look: realistic (owner decision, 15 Dec)
+The channel moves to a more **realistic** look for machines and mechanisms, like his reference (a glowing jet-engine
+cutaway). Our own scratch builds of complex machines are not trusted for facts any more.
+- **Detailed 3D models made by modellers** may be used for teardowns and exploded views: engines, gearboxes, brakes,
+  bikes, ships. Allowed licences: CC0, CC BY (credit line in the post description, like the 5-facts photos), or a
+  paid royalty-free / extended licence that allows commercial video. Never CC BY-NC, ND or "editorial only".
+  Record every model in `public/models/LICENSES.md` (author, link, licence, credit line).
+- Prefer models with separate parts (so they can explode) and real-world scale. Even good models are "typical", not
+  certified drawings: check the parts and the order against a real cutaway diagram before showing them as fact.
+- Look: everyday scenes stay bright; "inside the machine" moments can go to a darker, lit-from-within look with glow
+  and bloom (`r3f-postprocessing` skill), so the mechanism is the hero.
+- Shortlist to try first (15 Dec, sent to the owner): Sketchfab "Jet Engine" by playerhack (CC BY), "V6 car engine"
+  by Blendoriano (CC BY, 1.3M triangles), "Four cylinder engine block" laser scan (CC BY), "Santa Cruz V10" bike
+  (CC BY); paid with separate animated parts: Zarrar Abbas's turbofan cutaway, DOHC V8 cutaway, disc brake and
+  5-speed gearbox (RenderHub, extended licence). The owner picks before anything is downloaded or bought.
+- Getting them: Sketchfab downloads need a (free) Sketchfab login, so either the owner downloads, or the Sketchfab
+  import in the Blender add-on on his Mac is switched on with his OK. The cloud workspace can't reach these sites.
 
 ## Checking videos: the `eyes` skill
 `.claude/skills/eyes/` (Claude Eyes, MIT, github.com/moritzkremb/claude-eyes) lets Claude watch a video: contact

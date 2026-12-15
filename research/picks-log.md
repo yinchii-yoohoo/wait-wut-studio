@@ -88,4 +88,4 @@ not because he wants an aviation-only channel. Use this log to judge the *kind* 
 the kinds of transport. Trains joined the channel topics on 10 Dec.
 
 **Owner rule (15 Dec): transportation only** (cars, planes, trains, buses, bikes, scooters, ships…); gadgets,
-toys, tech and AI are out. Scope and the five kinds of idea: `docs/CONTENT.md`.
+toys, tech and AI are out for single facts; the "5 facts" series keeps its old subject rules. Scope and the five kinds of idea: `docs/CONTENT.md`.
