@@ -20,3 +20,6 @@ threejs-* skills: MIT, github.com/CloudAI-X/threejs-skills
 - From the coldframe library: https://github.com/Razee4315/coldframe (MIT code; every sound CC0,
   Kenney and freesound via remotion.media). Credits per file: public/sfx/CREDITS.md.
 - We took the sounds only (not the coldframe skill, which is built for its own framework).
+
+## eyes (added 15 Dec 2026)
+- Source: github.com/moritzkremb/claude-eyes, commit a540961, MIT (copy in `eyes/LICENSE`). Lets Claude watch a video (contact sheets, on-screen text, cuts, editing DNA). The CLI installs on first use; see `eyes/SOURCE.md` for the review notes.

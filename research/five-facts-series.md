@@ -3,7 +3,8 @@
 One subject, five verified facts, 45–60 s, "Wait… what?!" beat on the most surprising fact.
 Look (owner, 8 Dec): real free-licence photos mixed with our animation for the history facts; no photo twice,
 no photo held long (about 2-2.5 s, always moving). Other series stay animation only.
-Never repeat a subject listed here. Rotate brands, aircraft, gadgets and companies.
+Never repeat a subject listed here. From 15 Dec (owner): **transport subjects only** (car and motorbike brands,
+aircraft, trains, bikes, ships). Game Boy (#3) and LEGO (#6) were dropped from the calendar on 15 Dec.
 
 | # | Subject | Kind | First pitched | Status |
 |---|---|---|---|---|
@@ -22,5 +23,5 @@ Never repeat a subject listed here. Rotate brands, aircraft, gadgets and compani
 
 Note: the 7 Dec extra run asked for BMW again; it was already #1, so it wasn't repeated (still open to pick).
 
-Ideas for next scans (not yet used): trains (added 10 Dec): Flying Scotsman, Eurostar / Channel Tunnel, London Underground, Orient Express; others: Logitech, Rubik's Cube, Tesla,
-Boeing 737, Honda, Nokia.
+Ideas for next scans (not yet used): Flying Scotsman, Eurostar / Channel Tunnel, London Underground, Orient Express,
+Tesla, Boeing 737, Honda, Vespa, Brompton, Ducati, Titanic-era liners, Airbus A380.

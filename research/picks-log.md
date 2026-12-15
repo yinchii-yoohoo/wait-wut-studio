@@ -85,4 +85,7 @@ the hidden-key and toilet-lock ones. No reasons given.
 **Owner rule (10 Dec): don't over-lean on picks.** He picks aviation most because those ideas make the most sense,
 not because he wants an aviation-only channel. Use this log to judge the *kind* of fact inside each category
 (hidden detail, surprising first), never to shift the category mix. Every scan keeps a fixed spread across
-aviation, cars, trains, tech, gadgets and AI. Trains joined the channel topics on 10 Dec.
+the kinds of transport. Trains joined the channel topics on 10 Dec.
+
+**Owner rule (15 Dec): transportation only** (cars, planes, trains, buses, bikes, scooters, ships…); gadgets,
+toys, tech and AI are out. Scope and the five kinds of idea: `docs/CONTENT.md`.

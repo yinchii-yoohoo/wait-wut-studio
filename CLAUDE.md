@@ -1,8 +1,26 @@
 # Wait Wut?! studio
 
 Pipeline for the Wait Wut?! short-form channel (FB, IG, TikTok, YouTube Shorts).
-Owner: Yinchii. Content: evergreen + news about aviation, trains, tech, gadgets, cars, AI,
-told like a friend sharing a story with a friend (never an expert lecturing).
+Owner: Yinchii. Content (from 15 Dec 2026): **transportation only** (cars, planes, trains, buses, bikes,
+scooters, ships…), told like a friend sharing a story with a friend (never an expert lecturing). One post every
+day. Scope, the five kinds of idea and the open decision on the visual look: **docs/CONTENT.md**.
+
+## How the chats work together (owner, 15 Dec)
+The owner keeps separate chats: one makes videos, one analyses performance, one plans the posting calendar, plus a
+weekly idea scan (scheduled task, Saturdays 08:00 Bangkok). They share no memory of each other, so **this repo is
+the one place the rules live**. Every chat pulls `main` first and writes its changes back here.
+
+| What | Source of truth (repo) | Phone copy (project "Wait Wut?!") | Who updates it |
+|---|---|---|---|
+| Video rules | `CLAUDE.md`, `docs/GUIDEBOOK.md`, `docs/STYLE.md` | `claude/video-guidebook.md`, `claude/video-pipeline.md` | video chat |
+| What we make | `docs/CONTENT.md` | `claude/video-pipeline.md` (summary) | any chat, when the owner decides |
+| Posting calendar | `research/calendar-december.md` | `claude/content-calendar.md` | calendar chat; video chat updates status |
+| Results and lessons | `docs/performance-log.md` | — | analysis chat |
+| Ideas and picks | `research/YYYY-MM-DD-scan.md`, `research/picks-log.md`, `research/five-facts-series.md` | — | weekly scan |
+| Post captions | `packages/<id>.md` | — | video chat |
+
+When a rule changes, change the repo file first, then its phone copy, in the same turn. If two files disagree,
+the newest dated owner decision wins; fix the other file.
 
 ## How a video gets made
 1. A job file in `jobs/` describes the video: composition, length, voice lines
@@ -130,6 +148,8 @@ Thin text and minimal labels (`src/common/look.ts`), exploded views (`src/common
   localhost:9876, telemetry off). Tools appear as `blender__*` only while his Mac, the Claude
   app and Blender are open.
 - Use it for big reusable models (airliner, car, mouse); small one-off props stay in code.
+- Owner, 15 Dec: our own builds of complex mechanisms (jet engine, car engine, gearbox) don't look real enough to
+  show facts. Don't start one until the visual decision in docs/CONTENT.md is made.
 - Workflow: model in Blender -> save `.blend` + export `.glb` to `~/WaitWut-3D/models/` on his
   Mac (folder granted to Claude) -> stage it into the repo `public/models/` -> load with
   `useGLTF` in Remotion. GitHub renders never need the Mac.

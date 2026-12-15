@@ -1,0 +1,1 @@
+Vendored 15 Dec 2026 from github.com/moritzkremb/claude-eyes (commit a540961, MIT). Reviewed: network use is only the optional whisper model download (huggingface) and the opt-in ElevenLabs transcriber; everything else runs locally with ffmpeg, yt-dlp and OCR.

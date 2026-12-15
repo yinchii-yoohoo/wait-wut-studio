@@ -1,58 +1,65 @@
-# Wait Wut?! posting calendar · 7–22 Dec 2026
+# Wait Wut?! posting calendar · 7 Dec 2026 – 1 Jan 2027 (revised 15 Dec)
 
-Owner picked 14 ideas from the 7 Dec scans (1, 3, 4, 6, 9, 10, 13, 15, 16, 17, 25, 28, 29, 30).
-Two finished videos were waiting (first-bug, plane-ashtray). One post a day at 19:30–21:00 Bangkok.
+Source of truth for every chat. The project doc `claude/content-calendar.md` is a copy for reading on the phone:
+change this file first, then the copy, in the same turn.
 
-How the order was set:
-- **Dates first:** traffic lights on **Wed 9 Dec** (first one switched on 9 Dec 1868); first text
-  "Merry Christmas" in **Christmas week**.
-- **Rotate topics:** never two of the same kind back to back (aviation / cars / tech / toys & gadgets).
-- **"5 facts" series: one a week (owner, 11 Dec)**, on Fridays, so each one's performance can be read before the next. BMW first (11 Dec), then the Game Boy (18 Dec).
-- **Spread the calm aviation safety ones** (cabin lights, lightning, oxygen masks) so it doesn't feel scary.
-- **LEGO company 12 days after the 1958 brick video;** Concorde late, so its new model has time.
+Rules (owner, 15 Dec; full direction in `docs/CONTENT.md`):
+- **One post every day**, 19:30–21:00 Bangkok.
+- **Transportation only** (cars, planes, trains, buses, bikes, scooters, ships…). Exception kept: the first text
+  message ("Merry Christmas") on Tue 22 Dec.
+- **Never two of the same kind of transport back to back.** Spread the calm aviation safety ones.
+- **"5 facts" one a week, on Fridays**, transport subjects only (Game Boy and LEGO dropped from the series on 15 Dec).
+- **Quality bar (owner, 15 Dec):** storyboard stills before every render; explain shots about 3–4 s; labels on
+  screen 1.5 s or more and readable on a phone; nothing passes through a person (measured); mechanisms built from real
+  references.
+- Kinds of idea: 1 hidden detail, 2 inside the machine, 3 scale, 4 what if, 5 myth vs fact (`docs/CONTENT.md`).
 
-| # | Post date | Video | Kind | Status |
+## Posted
+
+| Date | Video | Kind |
+|---|---|---|
+| Mon 7 Dec | First computer bug was a moth | Tech |
+| Tue 8 Dec | Why planes still have ashtrays | Aviation |
+| Wed 9 Dec | Traffic lights are older than cars | Cars |
+| Thu 10 Dec | The power symbol is binary | Tech |
+| Fri 11 Dec | 5 facts about BMW | Cars · 5 facts |
+| Sat 12 Dec | Why cabin lights dim for landing | Aviation |
+| Sun 13 Dec | The black dots on your windscreen | Cars |
+| Mon 14 Dec | Planes get hit by lightning | Aviation |
+| Tue 15 Dec | The first digital camera took 23 s per photo | Tech (`packages/first-digital-camera.md`) |
+
+## Coming up
+
+| Date | Video | Transport | Idea kind | Status |
 |---|---|---|---|---|
-| 1 | Mon 7 Dec | First computer bug was a moth (`first-bug`) | Tech | ready |
-| 2 | Tue 8 Dec | Why planes still have ashtrays (`plane-ashtray`) | Aviation | ready |
-| 3 | Wed 9 Dec | Traffic lights are older than cars (#25) | Cars | v3 rendered 8 Dec (new ending); post Wed 9 Dec |
-| 4 | Thu 10 Dec | The power symbol is binary (#6) | Tech | v3 rendered 9 Dec (36 s); post Thu 10 Dec |
-| 5 | Fri 11 Dec | 5 facts about BMW (#13) | Cars · 5 facts | v3.1 rendered 11 Dec in the new format (47 s, loops; packages/bmw-5-facts-v3.md) |
-| 6 | Sat 12 Dec | Why cabin lights dim for landing (#1) | Aviation | v2 rendered 11 Dec in the new format (23 s, loops); post Sat 12 Dec (packages/cabin-lights-v2.md) |
-| 7 | Sun 13 Dec | The black dots on your windscreen (#9) | Cars | pulled up from 14 Dec (owner, 11 Dec); storyboard next |
-| 8 | Mon 14 Dec | Planes get hit by lightning (#16) | Aviation | pulled up from 15 Dec |
-| 9 | Tue 15 Dec | The first digital camera took 23 s per photo (9 Dec scan #5) | Tech | pulled in from the pipeline; owner to confirm |
-| 10 | Wed 16 Dec | Volvo gave the seatbelt away (#10) | Cars | pulled up from 20 Dec |
-| 11 | Thu 17 Dec | Oxygen masks last minutes (#3) | Aviation | to make |
-| 12 | Fri 18 Dec | 5 facts about the Game Boy (#15) | Gadgets · 5 facts | moved from 13 Dec (one 5-facts a week) |
-| 13 | Sat 19 Dec | The hairs on new tyres (9 Dec scan #8) | Cars | pulled in from the pipeline; owner to confirm |
-| 14 | Sun 20 Dec | Why pilots eat different meals (#17) | Aviation | to make |
-| 15 | Mon 21 Dec | Airbags beat your blink (9 Dec scan #10) | Cars | pulled in from the pipeline; owner to confirm |
-| 16 | Tue 22 Dec | The first text said "Merry Christmas" (#4) | Tech | to make, Christmas week |
+| Wed 16 Dec | Volvo gave the seatbelt away | Cars | hidden detail / story | rendered (v2.1, 42 s), `packages/volvo-belt.md` |
+| Thu 17 Dec | Both engines stop: the plane glides | Aviation | 4 what if | new; A320 model ready; facts to check |
+| Fri 18 Dec | 5 facts about the Shinkansen | Trains · 5 facts | series | replaces Game Boy; 12 Dec scan #13; owner to confirm |
+| Sat 19 Dec | Oxygen masks: the oxygen comes from a hot chemical canister | Aviation | 2 inside the machine | v2 storyboard next (v1 rejected 15 Dec) |
+| Sun 20 Dec | Yank your seatbelt and it locks, pull slowly and it doesn't | Cars | 2 inside the machine | owner's idea 15 Dec; reuses the Volvo dummy and reel |
+| Mon 21 Dec | Can you open a plane door in flight? | Aviation | 4 what if | new; A320 doors already move; facts to check |
+| Tue 22 Dec | The first text message said "Merry Christmas" | Tech (seasonal) | story | kept by the owner |
+| Wed 23 Dec | Airbags open faster than you blink | Cars | 2 inside the machine | 9 Dec pipeline; no crash shown |
+| Thu 24 Dec | Why a moving bike doesn't fall over | Bikes | 5 myth vs fact | new; facts to check (it isn't mainly the spinning wheels) |
+| Fri 25 Dec | 5 facts about Porsche | Cars · 5 facts | series | picked 7 Dec |
+| Sat 26 Dec | Jet engine parts run hotter than their own melting point | Aviation | 2 inside the machine | waits for the visual decision (`docs/CONTENT.md`) |
+| Sun 27 Dec | Train wheels are cones | Trains | hidden detail | 12 Dec scan #5; owner to confirm |
+| Mon 28 Dec | Your tyres have a birthday | Cars | 1 hidden detail | 12 Dec scan #3; owner to confirm |
+| Tue 29 Dec | Plane wings bend 7.6 m (25 ft) | Aviation | 3 scale | 9 Dec pipeline |
+| Wed 30 Dec | A car engine makes about 100 explosions a second | Cars | 2 inside the machine | waits for the visual decision |
+| Thu 31 Dec | Why plane windows have round corners | Aviation | story | 9 Dec pipeline; say "sharp-cornered openings" |
+| Fri 1 Jan | 5 facts about the VW Beetle | Cars · 5 facts | series | replaces LEGO; 12 Dec scan #14; owner to confirm |
 
-Later 5-facts, one per Friday: Porsche (#29) 25 Dec, LEGO (#30) 1 Jan, Concorde (#28, needs a Concorde model) after that.
+Fallbacks if a clip isn't ready in time: swap with the next clip that is, keeping the "never back to back" rule.
+Every fact is checked against a primary source or two independent ones before the storyboard, as always.
 
-Retention rules (from 12 Dec 2026): every clip still to make follows `docs/GUIDEBOOK.md` sections 1, 8
-and 14–17 (no fixed length, hook on frame 1, silent sting stamp, spoken call to action and loop, no end card). Drafted
-openings for cabin lights (12 Dec), windscreen dots (14 Dec) and lightning (15 Dec) are in guidebook
-section 17. The "5 facts" clips keep their five-fact structure and are not turned into one question
-(guidebook section 16: the owner is comparing the two formats).
+## Still in the pipeline (no date)
+| Video | Transport | Notes |
+|---|---|---|
+| The hairs on new tyres | Cars | 9 Dec pipeline |
+| 5 facts about the Boeing 747 | Aviation · 5 facts | needs a 747 model |
+| 5 facts about Toyota | Cars · 5 facts | no Toyota badges on our car; free-licence photos |
+| 5 facts about Concorde | Aviation · 5 facts | needs a Concorde model |
+| Why pilots eat different meals | Aviation | 7 Dec pick; weak visual |
 
-Production: storyboards go out in posting order, 2–3 days ahead of each date. Models: the airliner and
-hatchback cover most of it; props (1868 street, power switch, 1910s biplane, bubble car, handheld,
-tractor, 1992 brick phone) are built in code. Concorde is the one new hero model, in Blender (owner's
-Mac) or in code, built the week of 14 Dec.
-
-
-## Pipeline: picked 9 Dec, not started (owner, 10 Dec: "put it in the pipeline, but we won't create yet")
-No post dates yet; slot them after #16 using the rotation rules above. Facts and safe wording: `research/2026-12-09-scan.md`.
-
-| Scan # | Video | Kind | Notes |
-|---|---|---|---|
-| 1 | Why plane windows have round corners | Aviation | say "sharp-cornered openings", not "square windows" |
-| 3 | Plane wings bend 25 feet | Aviation | ground test (787, 2010) |
-| 5 | The first digital camera took 23 s per photo | Tech | credit card: Steve Sasson |
-| 8 | The hairs on new tyres | Cars | hatchback + tyre mould hologram |
-| 10 | Airbags beat your blink | Cars | no crash shown; under 1/20 s |
-| 13 | 5 facts about the Boeing 747 | Aviation · 5 facts | needs a 747 hero model |
-| 14 | 5 facts about Toyota | Cars · 5 facts | no Toyota badges on our car; free-licence photos |
+Dropped 15 Dec (out of scope): 5 facts about the Game Boy, 5 facts about LEGO.
