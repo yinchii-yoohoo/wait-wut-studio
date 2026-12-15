@@ -948,7 +948,7 @@ const Scene: React.FC<{ b: B; poses: Partial<Record<World, (t: number) => Pose>>
     if (w === "payoff") {
       base.travel = travelFor(t, b.end - 1.0, 1e9); // the sled starts rolling again, so the loop lands on a moving frame 1
       const at = [b.payoff + 0.45, b.payoff + 1.15, b.three - 0.05];
-      base.nums = at.map((x) => prog(t, x, x + 0.25, Easing.out(Easing.back(2.2))) * (1 - prog(t, b.cta + 0.5, b.cta + 0.9)));
+      base.nums = at.map((x) => prog(t, x, x + 0.25, Easing.out(Easing.back(2.2))) * (1 - prog(t, b.cta - 0.05, b.cta + 0.3))); // gone before the follow button pops up
     }
     return base;
   };

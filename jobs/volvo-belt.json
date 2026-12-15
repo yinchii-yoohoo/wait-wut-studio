@@ -158,8 +158,8 @@
   "hits": [
    {
     "beat": "hook",
-    "offset": 0.45,
-    "kind": "click-firm"
+    "offset": 0.2,
+    "kind": "impact-soft"
    },
    {
     "beat": "hook",
@@ -336,5 +336,6 @@
    "url": "https://auto.howstuffworks.com/car-driving-safety/safety-regulatory-devices/seatbelt3.htm"
   }
  ],
- "wording": "Say 'invented this belt' (the three-point belt), not 'invented the seatbelt'. Say 'filed the patent in 1958' (granted later). Volvo never said WHY it shared it: don't give a reason. No lives-saved number (Volvo's own pages disagree: 'at least a million' vs 'hundreds of thousands'). No Volvo logo or badge anywhere; the name is in the voice only. Calm: the 'old belt' shot shows a soft glow on the ribs, no injury. v2 (15 Dec, owner: too fast, belt went through the person, parts not real): code-built crash-test dummy on a test sled; belt traced on its surface; real retractor layout (spool + webbing, spiral spring cap, ratchet gear, pendulum pawl, after HowStuffWorks + the patents); explain shots 3-4 s; storyboard stills only."
+ "wording": "Say 'invented this belt' (the three-point belt), not 'invented the seatbelt'. Say 'filed the patent in 1958' (granted later). Volvo never said WHY it shared it: don't give a reason. No lives-saved number (Volvo's own pages disagree: 'at least a million' vs 'hundreds of thousands'). No Volvo logo or badge anywhere; the name is in the voice only. Calm: the 'old belt' shot shows a soft glow on the ribs, no injury. v2 (15 Dec, owner: too fast, belt went through the person, parts not real): code-built crash-test dummy on a test sled; belt traced on its surface; real retractor layout (spool + webbing, spiral spring cap, ratchet gear, pendulum pawl, after HowStuffWorks + the patents); explain shots 3-4 s; storyboard stills only.",
+ "frame1": "Hook A (owner 15 Dec): the crash sled already moving, brakes at 0.4 s, the dummy is thrown forward and the belt catches him."
 }
