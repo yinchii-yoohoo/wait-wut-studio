@@ -984,7 +984,7 @@ export const VolvoBelt: React.FC<ExplainerProps> = (props) => {
   };
   const labels: PinnedLabel[] = explodeLabels(retractorParts(0, 0, 1), ex, toWorld).map((l) => {
     const id = Object.keys(named).find((k) => l.text === retractorParts(0, 0, 1).find((p) => p.id === k)?.label);
-    return id ? { ...l, from: named[id][0], to: named[id][1], size: id === "gear" ? 50 : 60, dark: id !== "gear", side: id === "spring" ? "left" : undefined } : l;
+    return id ? { ...l, from: named[id][0], to: named[id][1], size: 60, dark: true, side: id === "spring" ? "left" : undefined } : l;
   });
   return (
     <Explainer
