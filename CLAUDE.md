@@ -76,8 +76,8 @@ Thin text and minimal labels (`src/common/look.ts`), exploded views (`src/common
   Brand orange #FF4F28 is only 2.9:1 on cream, so orange TEXT uses #D63A14
   (4.2:1); bright orange stays for shapes and fills. Check contrast.
 - No photos or footage (all ages). From 15 Dec (owner): detailed, realistic 3D models made by modellers are
-  allowed for machines and teardowns (CC0, CC BY with credit, or paid royalty-free; never NC/ND/editorial),
-  see docs/CONTENT.md. Licences in public/models/LICENSES.md.
+  allowed for vehicles, machines and teardowns (free models only; CC0/CC BY/BY-SA, and for now also BY-NC and free
+  editorial, tagged; never ND), see docs/CONTENT.md and docs/MODELS-SHORTLIST.md. Licences in public/models/LICENSES.md.
 - Exception (owner, 8 Dec): the "5 facts" series only may mix REAL photos with the animation for
   history facts (too many objects to model in 3D). Every other video stays animation only.
   Real photos: free licences only (public domain, CC0, CC BY, CC BY-SA from Wikimedia Commons etc.),

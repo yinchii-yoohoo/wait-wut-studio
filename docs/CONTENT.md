@@ -46,20 +46,17 @@ A fun fact alone isn't enough. Every single-fact clip must leave the viewer able
 ## Visual look: realistic (owner decision, 15 Dec)
 The channel moves to a more **realistic** look for machines and mechanisms, like his reference (a glowing jet-engine
 cutaway). Our own scratch builds of complex machines are not trusted for facts any more.
-- **Detailed 3D models made by modellers** may be used for teardowns and exploded views: engines, gearboxes, brakes,
-  bikes, ships. Allowed licences: CC0, CC BY (credit line in the post description, like the 5-facts photos), or a
-  paid royalty-free / extended licence that allows commercial video. Never CC BY-NC, ND or "editorial only".
-  Record every model in `public/models/LICENSES.md` (author, link, licence, credit line).
+- **Detailed 3D models made by modellers** may be used for teardowns, exploded views and the vehicles themselves
+  (airliners, cars, trains, buses, scooters, bikes, ships). **Free models only** (owner, 15 Dec: no paid models).
+  Allowed for now: CC0, CC BY, CC BY-SA, free royalty-free, and (owner, 15 Dec, because the channel earns nothing
+  and is made to teach) CC BY-NC and free "editorial" licences. Not ND (an exploded view changes the model).
+  Credit every CC model in the post description. Record every model in `public/models/LICENSES.md` (author, link,
+  licence, credit line) and tag NC / editorial ones, so they can be swapped out before the channel monetises.
+- Shortlist and how to get models into the repo: `docs/MODELS-SHORTLIST.md`.
 - Prefer models with separate parts (so they can explode) and real-world scale. Even good models are "typical", not
   certified drawings: check the parts and the order against a real cutaway diagram before showing them as fact.
 - Look: everyday scenes stay bright; "inside the machine" moments can go to a darker, lit-from-within look with glow
   and bloom (`r3f-postprocessing` skill), so the mechanism is the hero.
-- Shortlist to try first (15 Dec, sent to the owner): Sketchfab "Jet Engine" by playerhack (CC BY), "V6 car engine"
-  by Blendoriano (CC BY, 1.3M triangles), "Four cylinder engine block" laser scan (CC BY), "Santa Cruz V10" bike
-  (CC BY); paid with separate animated parts: Zarrar Abbas's turbofan cutaway, DOHC V8 cutaway, disc brake and
-  5-speed gearbox (RenderHub, extended licence). The owner picks before anything is downloaded or bought.
-- Getting them: Sketchfab downloads need a (free) Sketchfab login, so either the owner downloads, or the Sketchfab
-  import in the Blender add-on on his Mac is switched on with his OK. The cloud workspace can't reach these sites.
 
 ## Checking videos: the `eyes` skill
 `.claude/skills/eyes/` (Claude Eyes, MIT, github.com/moritzkremb/claude-eyes) lets Claude watch a video: contact
