@@ -820,7 +820,9 @@ const Patent2D: React.FC<{ t: number; b: B; a: number; z: number }> = ({ t, b, a
 };
 
 // ---------------- cameras ----------------
-const OPEN_K = { pos: BUCKLE.clone().add(V(0.4, 0.17, -0.52)), tgt: BUCKLE.clone().add(V(0.0, 0.08, 0.04)) };
+// frame 1 (hook A, owner 15 Dec): low front-left, the sled already moving and braking, the belt catching him
+const OPEN_K = { pos: V(1.08, 1.18, -2.12), tgt: V(-0.1, 1.04, -0.1) };
+const OPEN_STOP = 0.4; // the sled stops 0.4 s in
 const LOCK_PIVOT_W = V(RETRACTOR.x - PIVOT.x, RETRACTOR.y + PIVOT.y, RETRACTOR.z - PIVOT.z);
 // between the lock and the reel, so the reel is seen stopping too
 const LOCK_MID = LOCK_PIVOT_W.clone().lerp(RETRACTOR, 0.5).add(V(0, 0.005, 0));
@@ -831,11 +833,11 @@ const poseFor = (w: World, b: B): ((t: number) => Pose) => {
   const R = RETRACTOR;
   switch (w) {
     case "open":
-      // the click, close; then a slow pull back to show the belt across the lap
+      // the hard stop, then a slow push in while he settles back into the seat
       return path([
-        { t: 0, ...OPEN_K, fov: 38 },
-        { t: b.hook + 0.9, pos: BUCKLE.clone().add(V(0.38, 0.16, -0.49)), tgt: BUCKLE.clone().add(V(0.0, 0.08, 0.04)), fov: 38, ease: lin },
-        { t: z + 0.15, pos: V(0.75, 0.85, -0.85), tgt: V(-0.05, 0.66, -0.06), fov: 40, ease: Easing.inOut(Easing.cubic) },
+        { t: 0, ...OPEN_K, fov: 42 },
+        { t: OPEN_STOP + 0.5, pos: V(1.02, 1.16, -1.98), tgt: V(-0.1, 1.03, -0.1), fov: 42, ease: Easing.out(Easing.cubic) },
+        { t: z + 0.15, pos: V(0.97, 1.15, -1.86), tgt: V(-0.1, 1.02, -0.1), fov: 42, ease: lin },
       ], 0.01);
     case "hint":
       return path([
@@ -891,7 +893,7 @@ const poseFor = (w: World, b: B): ((t: number) => Pose) => {
       return path([
         { t: a - 0.15, pos: V(1.65, 1.15, 0.2), tgt: V(-0.12, 0.84, 0.0), fov: 48 },
         { t: b.cta + 0.2, pos: V(1.55, 1.1, -0.05), tgt: V(-0.12, 0.84, -0.02), fov: 48, ease: lin },
-        { t: b.end, ...OPEN_K, fov: 38, ease: Easing.inOut(Easing.cubic) },
+        { t: b.end, ...OPEN_K, fov: 42, ease: Easing.inOut(Easing.cubic) },
       ], 0.01);
   }
 };
@@ -912,10 +914,14 @@ const Scene: React.FC<{ b: B; poses: Partial<Record<World, (t: number) => Pose>>
     const i = segs.findIndex((s) => s.w === w);
     return [segs[i].a, segs[i + 1]?.a ?? b.end] as const;
   };
-  const tongue = prog(t, -0.3, b.hook + 0.45, Easing.in(Easing.quad)) * (1 - prog(t, b.end - 0.9, b.end - 0.05, Easing.inOut(Easing.cubic)));
+  const tongue = 1; // buckled the whole video (the opening is now the hard stop, not the click)
   const stopOld = b.ribs - 0.2, stopV = b.brake + 0.15;
   const state = (w: World): RigState => {
     const base: RigState = { pitch: 0, travel: 0, tongue, belt: "three", draw: [1, 1], glow: 0, tint: 0, rings: 0, nums: [0, 0, 0], spin: t * 0.4, swing: 0, cover: 1, t, b };
+    if (w === "open") {
+      base.travel = travelFor(t, -3, OPEN_STOP);
+      base.pitch = 0.24 * prog(t, OPEN_STOP, OPEN_STOP + 0.3, Easing.out(Easing.quad)) - 0.2 * prog(t, OPEN_STOP + 0.45, OPEN_STOP + 1.4, Easing.inOut(Easing.sin));
+    }
     if (w === "open" || w === "hint") base.glow = 0.75 * prog(t, b.hint + 0.15, b.hint + 0.7) * (1 - prog(t, b.sting, b.sting + 0.3));
     if (w === "old") {
       base.belt = "old";
@@ -940,6 +946,7 @@ const Scene: React.FC<{ b: B; poses: Partial<Record<World, (t: number) => Pose>>
       base.cover = 0.22; // a ghost of the case, so the parts are seen inside it
     }
     if (w === "payoff") {
+      base.travel = travelFor(t, b.end - 1.0, 1e9); // the sled starts rolling again, so the loop lands on a moving frame 1
       const at = [b.payoff + 0.45, b.payoff + 1.15, b.three - 0.05];
       base.nums = at.map((x) => prog(t, x, x + 0.25, Easing.out(Easing.back(2.2))) * (1 - prog(t, b.cta + 0.5, b.cta + 0.9)));
     }

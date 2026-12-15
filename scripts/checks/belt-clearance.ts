@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { dummyPrims, drape, minClearance, torsoToWorld, sdf, maxBendDeg } from "../../src/volvo/dummy";
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const DRING = V(-0.38, 1.22, 0.36), BUCKLE = V(-0.03, 0.56, -0.285), ANCHOR = V(-0.12, 0.43, 0.28);
-for (const pitch of [0, 0.08, 0.16]) {
+for (const pitch of [0, 0.08, 0.16, 0.24]) {
   const prims = dummyPrims(pitch);
   const sh = drape([DRING, torsoToWorld(V(-0.035, 0.545, 0.12), pitch), BUCKLE], prims);
   const lap = drape([BUCKLE, V(-0.005, 0.665, -0.12), V(-0.005, 0.665, 0.13), ANCHOR], prims, 0.009, 22, V(1, 0.4, 0), false);
