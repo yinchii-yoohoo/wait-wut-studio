@@ -106,12 +106,21 @@
   },
   {
    "id": "explode",
-   "say": "Inside the pillar: a reel, a spring, and a tiny swinging weight.",
+   "say": "Inside the pillar: a reel of belt, wound in by a spring.",
    "pos": "top",
    "emph": [
-    "weight."
+    "spring."
    ],
-   "gap": 0.8
+   "gap": 0.5
+  },
+  {
+   "id": "sensor",
+   "say": "Below it hangs a tiny weight that can swing.",
+   "pos": "lower",
+   "emph": [
+    "weight"
+   ],
+   "gap": 0.5
   },
   {
    "id": "assemble",
@@ -282,6 +291,10 @@
     "beat": "assemble",
     "word": "brake",
     "kind": "impact-soft"
+   },
+   {
+    "beat": "sensor",
+    "kind": "whoosh"
    }
   ]
  },

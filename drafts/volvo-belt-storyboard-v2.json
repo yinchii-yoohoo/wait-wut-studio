@@ -1,48 +1,164 @@
-{"title": "Volvo belt v2 storyboard (39 s)",
+{
+ "title": "Volvo belt v2.1 storyboard (42 s)",
  "shots": [
-  {"name": "Open: the click", "a": 0.0, "b": 3.4, "frames": [9, 54, 93], "tr": "frame 1 (loops from the end)",
+  {
+   "name": "Open: the click",
+   "a": 0.0,
+   "b": 3.4,
+   "frames": [
+    9,
+    54,
+    93
+   ],
+   "tr": "frame 1 (loops from the end)",
    "say": "Volvo invented this belt, then gave it away for free.",
    "moves": "Already moving: the tongue slides in and clicks into the buckle; the camera eases back to show the belt across the lap. Hook title on screen.",
-   "note": "Buckle on a stalk, red release button, tongue with steel plate, as on real cars."},
-  {"name": "Hint: the shape", "a": 3.4, "b": 5.3, "frames": [111, 132, 150], "tr": "whip right",
+   "note": "Buckle on a stalk, red release button, tongue with steel plate, as on real cars."
+  },
+  {
+   "name": "Hint: the shape",
+   "a": 3.4,
+   "b": 5.3,
+   "frames": [
+    111,
+    132,
+    150
+   ],
+   "tr": "whip right",
    "say": "The secret is its shape.",
    "moves": "Whole dummy from the front. The belt lights orange from the pillar over the shoulder to the hip.",
-   "note": "Short on purpose: it is still the hook."},
-  {"name": "Stamp + who made it", "a": 5.3, "b": 10.25, "frames": [162, 234, 294], "tr": "cut",
+   "note": "Short on purpose: it is still the hook."
+  },
+  {
+   "name": "Stamp + who made it",
+   "a": 5.3,
+   "b": 10.25,
+   "frames": [
+    162,
+    234,
+    294
+   ],
+   "tr": "cut",
    "say": "Nils Bohlin, who used to design jet ejection seats, made it in 1959.",
    "moves": "Silent Wait… Wut?! stamp (0.5 s), then a blueprint jet flies through; the seat ejects on \"ejection seats\"; name card stays up 4 s.",
-   "note": "Credit card, no photo of him."},
-  {"name": "Old belts", "a": 10.25, "b": 13.55, "frames": [318, 360, 399], "tr": "whip left",
+   "note": "Credit card, no photo of him."
+  },
+  {
+   "name": "Old belts",
+   "a": 10.25,
+   "b": 13.55,
+   "frames": [
+    318,
+    360,
+    399
+   ],
+   "tr": "whip left",
    "say": "Older belts buckled at your ribs, right over soft organs.",
    "moves": "Side view. The old 2-point belt buckles at rib height; the sled stops, he folds over it and the spot under the buckle glows red.",
-   "note": "Calm: no crash, no blood, just the glow."},
-  {"name": "The V", "a": 13.55, "b": 17.93, "frames": [420, 474, 528], "tr": "whip right",
+   "note": "Calm: no crash, no blood, just the glow."
+  },
+  {
+   "name": "The V",
+   "a": 13.55,
+   "b": 17.93,
+   "frames": [
+    420,
+    474,
+    528
+   ],
+   "tr": "whip right",
    "say": "His belt makes a V: one strap on your hips, one on your chest.",
    "moves": "Slow move round to the front. The lap strap draws on with \"hips\", the shoulder strap with \"chest\", both glowing.",
-   "note": ""},
-  {"name": "Anchored low", "a": 17.93, "b": 20.42, "frames": [549, 576, 603], "tr": "whip up",
+   "note": ""
+  },
+  {
+   "name": "Anchored low",
+   "a": 17.93,
+   "b": 20.42,
+   "frames": [
+    549,
+    576,
+    603
+   ],
+   "tr": "whip up",
    "say": "Both are anchored low, beside your hip.",
    "moves": "Straight down from above: two rings ping on the two low anchor points, one each side of the hips.",
-   "note": "One simple idea, so 2.5 s is enough."},
-  {"name": "Teardown: inside the pillar", "a": 20.42, "b": 24.71, "frames": [630, 678, 720], "tr": "push in",
-   "say": "Inside the pillar: a reel, a spring, and a tiny swinging weight.",
-   "moves": "Only the belt reel unit. Its parts slide apart along the reel's axle, slow orbit. Labels pop on the word and stay to the end of the shot (reel 3.1 s, spring 2.6 s, weight 1.6 s), then 0.8 s hold.",
-   "note": "Layout from the retractor patents and the HowStuffWorks cutaway (sources in the job)."},
-  {"name": "The lock", "a": 24.71, "b": 28.33, "frames": [756, 792, 837], "tr": "punch",
+   "note": "One simple idea, so 2.5 s is enough."
+  },
+  {
+   "name": "Teardown 1: reel + spring",
+   "a": 20.42,
+   "b": 24.46,
+   "frames": [
+    639,
+    699,
+    726
+   ],
+   "tr": "push in",
+   "say": "Inside the pillar: a reel of belt, wound in by a spring.",
+   "moves": "The case and frame fade off; the reel, spring and lock parts slide apart along the axle. Camera settles close on the reel and spring so each is about a third of the screen wide. Big dark labels (60 px): reel of belt 2.7 s, spring 1.5 s.",
+   "note": "Only the working parts stay on screen. Labels on a light background in navy, so they read on a phone."
+  },
+  {
+   "name": "Teardown 2: the weight",
+   "a": 24.46,
+   "b": 27.64,
+   "frames": [
+    750,
+    789,
+    816
+   ],
+   "tr": "whip down",
+   "say": "Below it hangs a tiny weight that can swing.",
+   "moves": "Whip down to the parts under the reel: the toothed wheel above, the orange lever, the weight in its cup. On \"swing\" the weight rocks forward twice and the lever lifts each time. Captions move low so they don't cover the parts.",
+   "note": "New line. Fix: the weight now swings forward and back (it swung sideways before), and its head lifts a lever, as in a real belt sensor."
+  },
+  {
+   "name": "The lock",
+   "a": 27.64,
+   "b": 31.26,
+   "frames": [
+    846,
+    885,
+    930
+   ],
+   "tr": "punch",
    "say": "Brake hard, the weight swings, and a tooth locks the reel.",
-   "moves": "Front-quarter: the sled brakes, he leans into the belt and is held. Push in to the lock: the weight swings, the lever tip drops into a tooth, the reel stops. Label: toothed wheel (1.6 s).",
-   "note": "Reel, toothed wheel and weight in one frame so the cause and effect read."},
-  {"name": "Given away", "a": 28.33, "b": 32.67, "frames": [864, 915, 969], "tr": "glitch",
+   "moves": "Front-quarter: the sled brakes, he leans into the belt and is held. Push in to the lock, case shown as a ghost: the weight swings forward, the lever tip goes up between the teeth, the reel stops. Label: toothed wheel.",
+   "note": "Reel, toothed wheel and weight in one frame so the cause and effect read."
+  },
+  {
+   "name": "Given away",
+   "a": 31.26,
+   "b": 35.6,
+   "frames": [
+    951,
+    1002,
+    1056
+   ],
+   "tr": "glitch",
    "say": "In 1958, Volvo filed the patent, then opened it to every carmaker.",
    "moves": "Blueprint: patent card stamped FILED 1958 lands; generic car outlines pop in one by one, each gets the belt; \"free for every carmaker\".",
-   "note": "No Volvo logo, generic car shapes."},
-  {"name": "Payoff + follow", "a": 32.67, "b": 39.07, "frames": [996, 1050, 1140], "tr": "whip right",
+   "note": "No Volvo logo, generic car shapes."
+  },
+  {
+   "name": "Payoff + follow",
+   "a": 35.6,
+   "b": 42.0,
+   "frames": [
+    1083,
+    1140,
+    1242
+   ],
+   "tr": "whip right",
    "say": "That's why almost every car belt today has three points.  /  Now you know. Follow for one of these every day.",
    "moves": "Front view: numbers 1, 2, 3 pop on the three anchor points. Follow button on \"Follow\". The camera returns to the frame-1 close-up so the loop is seamless.",
-   "note": ""}],
+   "note": ""
+  }
+ ],
  "footer": [
-  "What changed from v1: 10 shots of 2.5–6.4 s (v1 cut every 1.5–2 s); every label on screen 1.5 s or longer; the person is now a crash-test dummy built in code, so nothing can pass through it.",
-  "Checked by measurement, not by eye: the belt never comes closer than 7 mm to the body, at rest and through the forward lean; arms, legs and hands never touch each other at 4 lean angles; buckle and anchors sit outside the seat. Each close-up checked from a second angle.",
-  "Belt geometry follows Volvo's description: shoulder strap from high on the pillar across the chest, lap strap over the pelvis, both anchored low beside the hip. 48 mm webbing. Mechanism follows the two US retractor patents and HowStuffWorks: spring-wound reel, toothed wheel on its end, pendulum weight that tips a lever into the teeth.",
-  "Pacing check: no FAIL. The 0.8 s pause after the teardown line is on purpose (time to read the last label)."]
+  "Changes in v2.1: the teardown is now two close-ups (reel + spring, then the weight) with bigger, darker labels; the voice gives each part its own line, so the clip is 3 s longer (42 s).",
+  "Realism fix found while doing this: the swinging weight hung so it swung sideways, which braking can't do. It now swings forward, its head lifts a lever, and the lever goes into the toothed wheel. Layout from the two US retractor patents and HowStuffWorks.",
+  "Still checked by measurement: belt at least 7 mm off the body through the lurch, no limb touches another, buckle and anchors outside the seat."
+ ]
 }

@@ -16,7 +16,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Easing, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FONT } from "../brand/brand";
-import { ExplodePart, ExplodedView, explodeLabels, orbitBlend } from "../common/exploded";
+import { ExplodePart, ExplodedView, explodeLabels } from "../common/exploded";
 import { Explainer, ExplainerProps, PinnedLabel } from "../common/Explainer";
 import { HOLO } from "../common/env";
 import { Pose, SceneCanvas, V, roundedBoxGeometry } from "../common/three";
@@ -43,9 +43,9 @@ const OLD_WAY = V(0.13, 0.22, 0); // torso frame: across the belly at the lower 
 
 // ---------------- beats ----------------
 type B = {
-  hook: number; hint: number; sting: number; who: number; old: number; vee: number; low: number; explode: number; assemble: number;
+  hook: number; hint: number; sting: number; who: number; old: number; vee: number; low: number; explode: number; sensor: number; assemble: number;
   patent: number; payoff: number; cta: number; end: number;
-  ejection: number; ribs: number; hips: number; chest: number; lowW: number; reel: number; spring: number; weightE: number;
+  ejection: number; ribs: number; hips: number; chest: number; lowW: number; reel: number; spring: number; tiny: number; swingW: number;
   brake: number; weight: number; tooth: number; locks: number; y1958: number; every: number; three: number;
 };
 const word = (tl: Timeline, id: string, w: string, fallback: number) => {
@@ -56,7 +56,7 @@ const word = (tl: Timeline, id: string, w: string, fallback: number) => {
 const beats = (tl: Timeline): B => {
   const o = {
     hook: beatOf(tl, "hook"), hint: beatOf(tl, "hint"), sting: beatOf(tl, "sting"), who: beatOf(tl, "who"), old: beatOf(tl, "old"),
-    vee: beatOf(tl, "vee"), low: beatOf(tl, "low"), explode: beatOf(tl, "explode"), assemble: beatOf(tl, "assemble"),
+    vee: beatOf(tl, "vee"), low: beatOf(tl, "low"), explode: beatOf(tl, "explode"), sensor: beatOf(tl, "sensor"), assemble: beatOf(tl, "assemble"),
     patent: beatOf(tl, "patent"), payoff: beatOf(tl, "payoff"), cta: beatOf(tl, "cta"), end: tl.seconds,
   };
   return {
@@ -67,8 +67,9 @@ const beats = (tl: Timeline): B => {
     chest: word(tl, "vee", "chest", o.vee + 3.4),
     lowW: word(tl, "low", "low", o.low + 0.9),
     reel: word(tl, "explode", "reel", o.explode + 1.2),
-    spring: word(tl, "explode", "spring", o.explode + 1.8),
-    weightE: word(tl, "explode", "weight", o.explode + 3.0),
+    spring: word(tl, "explode", "wound", o.explode + 1.8), // "wound in by a spring": the label lands on "wound"
+    tiny: word(tl, "sensor", "tiny", o.sensor + 1.2),
+    swingW: word(tl, "sensor", "swing", o.sensor + 2.3),
     brake: word(tl, "assemble", "brake", o.assemble),
     weight: word(tl, "assemble", "weight", o.assemble + 1.0),
     tooth: word(tl, "assemble", "tooth", o.assemble + 2.0),
@@ -80,7 +81,7 @@ const beats = (tl: Timeline): B => {
 };
 
 // ---------------- shots ----------------
-type World = "open" | "hint" | "jet" | "old" | "vee" | "low" | "explode" | "lock" | "patent" | "payoff";
+type World = "open" | "hint" | "jet" | "old" | "vee" | "low" | "explode" | "sensor" | "lock" | "patent" | "payoff";
 const segments = (b: B): Seg<World>[] => [
   { w: "open", a: -1, tr: "none" },
   { w: "hint", a: b.hint - 0.1, tr: "whipR" },
@@ -89,6 +90,7 @@ const segments = (b: B): Seg<World>[] => [
   { w: "vee", a: b.vee - 0.1, tr: "whipR" },
   { w: "low", a: b.low - 0.1, tr: "whipU" },
   { w: "explode", a: b.explode - 0.1, tr: "push" },
+  { w: "sensor", a: b.sensor - 0.1, tr: "whipD" },
   { w: "lock", a: b.assemble - 0.15, tr: "punch" },
   { w: "patent", a: b.patent - 0.1, tr: "glitch" },
   { w: "payoff", a: b.payoff - 0.1, tr: "whipR" },
@@ -285,137 +287,167 @@ const once = <T,>(f: () => T) => {
 };
 const GEO = { gear: once(() => ratchetGeo(0.026, 16, 0.006, 0.005)), spiral: once(spiralGeo) };
 const STEEL = "#B9C1CA";
-/** the pendulum lever: pivot at the origin (axis x); arm up to the pawl tip under the gear teeth; the weight hangs below */
-const PIVOT = V(-0.046, -0.044, 0.016);
-const retractorParts = (spin: number, swing: number, coverOpacity: number): ExplodePart[] => [
-  {
-    id: "frame",
-    offset: V(0, 0, 0.07),
-    node: (
-      <group>
-        <mesh position={[0, 0, 0.03]} geometry={box(0.084, 0.1, 0.005, 0.004)}>
-          <meshStandardMaterial color={STEEL} metalness={0.5} roughness={0.35} />
-        </mesh>
-        {[-1, 1].map((s) => (
-          <mesh key={s} position={[s * 0.039, 0, 0.002]} geometry={box(0.005, 0.09, 0.058, 0.004)}>
-            <meshStandardMaterial color={STEEL} metalness={0.5} roughness={0.35} />
+/**
+ * The lock, after the HowStuffWorks cutaway and US 4173318 / 5622327, simplified: a toothed wheel on the shaft end
+ * (outside the frame plate), a sensing lever under it, and a pendulum ("standing man") whose head the lever rests on.
+ * Braking: the weight keeps going forward (local -x is the car's front once mounted), the head tips, its edge lifts the
+ * lever, and the lever tip goes up between the teeth. The lever turns about the shaft direction (local x), the pendulum
+ * about the car's sideways axis (local z), so it swings fore and aft like the real one.
+ */
+const GEAR_X = -0.06;
+const LEVER_PIV = V(GEAR_X, -0.046, 0.016); // lever pin; tip 24 mm away, 3 mm under the teeth at rest
+const HANG = V(-0.052, -0.047, 0); // where the pendulum hangs in its cup
+const PIVOT = LEVER_PIV; // kept for the camera targets
+const LEVER_A = Math.atan2(0.006, 0.024);
+const retractorParts = (spin: number, swing: number, coverOpacity: number, housing = 1): ExplodePart[] => {
+  const s01 = Math.max(0, swing / 0.55);
+  const tilt = -0.42 * s01; // weight forward
+  const lift = 0.3 * s01; // lever up into the teeth
+  const hous = (color: string, rough = 0.6, metal = 0) => (
+    <meshStandardMaterial color={color} roughness={rough} metalness={metal} transparent={housing < 0.99} opacity={housing} depthWrite={housing > 0.95} />
+  );
+  return [
+    {
+      id: "frame",
+      offset: V(0, 0, 0.2),
+      node: (
+        <group visible={housing > 0.01}>
+          <mesh position={[0, 0, 0.03]} geometry={box(0.084, 0.1, 0.005, 0.004)}>{hous(STEEL, 0.35, 0.5)}</mesh>
+          {[-1, 1].map((k) => (
+            <mesh key={k} position={[k * 0.039, 0, 0.002]} geometry={box(0.005, 0.09, 0.058, 0.004)}>{hous(STEEL, 0.35, 0.5)}</mesh>
+          ))}
+          {[-0.03, 0.03].map((y) => (
+            <mesh key={y} position={[0, y, 0.034]} rotation={[Math.PI / 2, 0, 0]}>
+              <cylinderGeometry args={[0.006, 0.006, 0.006, 6]} />
+              {hous("#5B636E", 0.4, 0.6)}
+            </mesh>
+          ))}
+        </group>
+      ),
+    },
+    {
+      id: "spool",
+      label: "reel of belt",
+      offset: V(0, 0, 0),
+      anchor: V(0, 0.026, 0),
+      node: (
+        <group rotation={[spin, 0, 0]}>
+          <mesh rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.027, 0.027, 0.05, 40]} />
+            <meshStandardMaterial color={BELT} roughness={0.8} />
           </mesh>
-        ))}
-        {/* two bolts into the pillar */}
-        {[-0.03, 0.03].map((y) => (
-          <mesh key={y} position={[0, y, 0.034]} rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.006, 0.006, 0.006, 6]} />
-            <meshStandardMaterial color="#5B636E" metalness={0.6} roughness={0.4} />
-          </mesh>
-        ))}
-      </group>
-    ),
-  },
-  {
-    id: "spool",
-    label: "reel",
-    offset: V(0, 0, 0),
-    anchor: V(0, 0.03, -0.01),
-    node: (
-      <group rotation={[spin, 0, 0]}>
-        {/* the wound belt (layers show as faint rings) and the steel shaft */}
-        <mesh rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.027, 0.027, 0.05, 40]} />
-          <meshStandardMaterial color={BELT} roughness={0.8} />
-        </mesh>
-        {[0.012, 0.018, 0.024].map((r) => (
-          <mesh key={r} position={[0.0252, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
-            <ringGeometry args={[r, r + 0.0008, 40]} />
-            <meshBasicMaterial color="#4A505A" side={THREE.DoubleSide} />
-          </mesh>
-        ))}
-        <mesh rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.006, 0.006, 0.09, 16]} />
-          <meshStandardMaterial color={STEEL} metalness={0.7} roughness={0.3} />
-        </mesh>
-      </group>
-    ),
-  },
-  {
-    id: "spring",
-    label: "spring",
-    offset: V(0.055, 0.04, 0),
-    anchor: V(0.046, 0.022, -0.004),
-    node: (
-      <group position={[0.046, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
-        <mesh geometry={GEO.spiral()}>
-          <meshStandardMaterial color="#E3E7EC" metalness={0.8} roughness={0.25} />
-        </mesh>
-      </group>
-    ),
-  },
-  {
-    id: "springcap",
-    offset: V(0.095, 0.075, 0),
-    node: (
-      <mesh position={[0.052, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.032, 0.032, 0.012, 32]} />
-        <meshStandardMaterial color="#D5D8DC" roughness={0.6} />
-      </mesh>
-    ),
-  },
-  {
-    id: "gear",
-    label: "toothed wheel",
-    offset: V(-0.045, -0.035, 0),
-    anchor: V(-0.046, 0.034, 0),
-    node: (
-      <group position={[-0.046, 0, 0]} rotation={[spin, 0, 0]}>
-        <mesh rotation={[0, Math.PI / 2, 0]} geometry={GEO.gear()}>
-          <meshStandardMaterial color="#6C7682" metalness={0.45} roughness={0.35} />
-        </mesh>
-      </group>
-    ),
-  },
-  {
-    id: "pendulum",
-    label: "swinging weight",
-    accent: true,
-    offset: V(-0.085, -0.08, 0),
-    anchor: PIVOT.clone().add(V(-0.004, -0.032, 0)),
-    node: (
-      <group position={[PIVOT.x, PIVOT.y, PIVOT.z]}>
-        {/* bracket holding the pivot */}
-        <mesh position={[0.003, -0.002, 0.008]} geometry={box(0.008, 0.02, 0.016, 0.002)}>
-          <meshStandardMaterial color="#8B939D" roughness={0.6} />
-        </mesh>
-        <group rotation={[swing, 0, 0]}>
-          {/* the pawl arm, ending just under the teeth */}
-          <mesh position={[0, 0.006, -0.012]} rotation={[0.55, 0, 0]}>
-            <boxGeometry args={[0.004, 0.004, 0.03]} />
-            <meshStandardMaterial color={C.orange} roughness={0.4} />
-          </mesh>
-          <mesh position={[0, 0.013, -0.024]}>
-            <boxGeometry args={[0.004, 0.008, 0.004]} />
-            <meshStandardMaterial color={C.orange} roughness={0.4} />
-          </mesh>
-          <mesh position={[0, -0.014, 0]}>
-            <cylinderGeometry args={[0.0016, 0.0016, 0.026, 8]} />
+          {[0.012, 0.018, 0.024].map((r) => (
+            <mesh key={r} position={[0.0252, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
+              <ringGeometry args={[r, r + 0.0008, 40]} />
+              <meshBasicMaterial color="#4A505A" side={THREE.DoubleSide} />
+            </mesh>
+          ))}
+          {/* the steel shaft, long enough for the spring on one end and the toothed wheel on the other */}
+          <mesh position={[-0.005, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.006, 0.006, 0.12, 16]} />
             <meshStandardMaterial color={STEEL} metalness={0.7} roughness={0.3} />
           </mesh>
-          <mesh position={[0, -0.03, 0]}>
-            <sphereGeometry args={[0.0075, 20, 16]} />
-            <meshStandardMaterial color="#D9A73A" metalness={0.6} roughness={0.3} />
+        </group>
+      ),
+    },
+    {
+      id: "spring",
+      label: "spring",
+      offset: V(0.05, 0, 0),
+      anchor: V(0.046, 0.026, 0),
+      node: (
+        <group position={[0.046, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
+          <mesh geometry={GEO.spiral()}>
+            <meshStandardMaterial color="#C9D0D8" metalness={0.8} roughness={0.25} />
           </mesh>
         </group>
-      </group>
-    ),
-  },
-  {
-    id: "lockcover",
-    offset: V(-0.14, -0.02, -0.02),
-    node: (
-      <mesh position={[-0.058, -0.012, 0.0]} geometry={box(0.014, 0.1, 0.066, 0.006)}>
-        <meshStandardMaterial color="#D5D8DC" roughness={0.6} transparent opacity={coverOpacity} depthWrite={coverOpacity > 0.95} />
-      </mesh>
-    ),
-  },
-];
+      ),
+    },
+    {
+      id: "springcap",
+      offset: V(0.11, 0, 0),
+      node: (
+        <mesh visible={housing > 0.01} position={[0.052, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.032, 0.032, 0.012, 32]} />
+          {hous("#D5D8DC")}
+        </mesh>
+      ),
+    },
+    {
+      id: "gear",
+      label: "toothed wheel",
+      offset: V(-0.03, 0, 0),
+      anchor: V(GEAR_X, 0.03, 0),
+      node: (
+        <group position={[GEAR_X, 0, 0]} rotation={[spin, 0, 0]}>
+          <mesh rotation={[0, Math.PI / 2, 0]} geometry={GEO.gear()}>
+            <meshStandardMaterial color="#6C7682" metalness={0.45} roughness={0.35} />
+          </mesh>
+        </group>
+      ),
+    },
+    {
+      id: "lever",
+      offset: V(-0.03, -0.012, 0),
+      node: (
+        <group position={[LEVER_PIV.x, LEVER_PIV.y, LEVER_PIV.z]} rotation={[lift, 0, 0]}>
+          <mesh rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.0022, 0.0022, 0.01, 10]} />
+            <meshStandardMaterial color={STEEL} metalness={0.6} roughness={0.35} />
+          </mesh>
+          <mesh position={[0, 0.003, -0.012]} rotation={[LEVER_A, 0, 0]}>
+            <boxGeometry args={[0.004, 0.004, 0.0247]} />
+            <meshStandardMaterial color={C.orange} roughness={0.4} />
+          </mesh>
+          {/* the tip that goes up between the teeth */}
+          <mesh position={[0, 0.0075, -0.024]}>
+            <boxGeometry args={[0.004, 0.007, 0.004]} />
+            <meshStandardMaterial color={C.orange} roughness={0.4} />
+          </mesh>
+        </group>
+      ),
+    },
+    {
+      id: "pendulum",
+      label: "swinging weight",
+      accent: true,
+      offset: V(-0.03, -0.025, 0),
+      anchor: HANG.clone().add(V(0, -0.026, 0)),
+      node: (
+        <group position={[HANG.x, HANG.y, HANG.z]}>
+          {/* the cup it hangs in */}
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.0065, 0.0018, 8, 24]} />
+            <meshStandardMaterial color="#8B939D" roughness={0.5} />
+          </mesh>
+          <group rotation={[0, 0, tilt]}>
+            <mesh position={[0, 0.0015, 0]}>
+              <cylinderGeometry args={[0.01, 0.01, 0.002, 28]} />
+              <meshStandardMaterial color={STEEL} metalness={0.6} roughness={0.3} />
+            </mesh>
+            <mesh position={[0, -0.012, 0]}>
+              <cylinderGeometry args={[0.0016, 0.0016, 0.025, 8]} />
+              <meshStandardMaterial color={STEEL} metalness={0.7} roughness={0.3} />
+            </mesh>
+            <mesh position={[0, -0.026, 0]}>
+              <sphereGeometry args={[0.0078, 20, 16]} />
+              <meshStandardMaterial color="#D9A73A" metalness={0.6} roughness={0.3} />
+            </mesh>
+          </group>
+        </group>
+      ),
+    },
+    {
+      id: "lockcover",
+      offset: V(-0.13, 0, 0),
+      node: (
+        <mesh visible={Math.min(coverOpacity, housing) > 0.01} position={[-0.05725, -0.025, 0.0]} geometry={box(0.0295, 0.13, 0.07, 0.006)}>
+          <meshStandardMaterial color="#D5D8DC" roughness={0.6} transparent opacity={Math.min(coverOpacity, housing)} depthWrite={Math.min(coverOpacity, housing) > 0.95} />
+        </mesh>
+      ),
+    },
+  ];
+};
 
 // ---------------- the lab and the sled ----------------
 const labTex = () => {
@@ -587,7 +619,8 @@ const Rig: React.FC<{ s: RigState; isolate?: boolean }> = ({ s, isolate = false 
   if (isolate)
     return (
       <group position={[RETRACTOR.x, RETRACTOR.y, RETRACTOR.z]} rotation={[0, Math.PI, 0]}>
-        <ExplodedView t={s.t} timing={exT(s.b)} parts={retractorParts(s.spin, s.swing, s.cover)} />
+        {/* the case and frame fade off as it opens, leaving only the working parts big on a phone screen */}
+        <ExplodedView t={s.t} timing={ex} parts={retractorParts(s.spin, s.swing, s.cover, 1 - prog(s.t, ex.at - 0.05, ex.at + 0.4))} />
       </group>
     );
   return (
@@ -826,12 +859,24 @@ const poseFor = (w: World, b: B): ((t: number) => Pose) => {
         { t: z + 0.15, pos: V(0.4, 1.6, 0.0), tgt: V(0.0, 0.52, 0.0), fov: 54, ease: lin },
       ], 0.01);
     case "explode": {
-      const main = path([
-        { t: a - 0.2, pos: R.clone().add(V(0.32, 0.12, 0.62)), tgt: R.clone() },
-        { t: b.explode + 0.2, pos: R.clone().add(V(0.28, 0.1, 0.55)), tgt: R.clone(), ease: Easing.out(Easing.cubic) },
+      // the unit in, then settle on the reel and the spring end-on enough to see the spring's spiral
+      const C = R.clone().add(V(-0.04, 0, 0));
+      const off = V(-0.367, 0.171, 0.171).multiplyScalar(0.8);
+      return path([
+        { t: a - 0.2, pos: C.clone().add(off.clone().multiplyScalar(1.7)), tgt: C, fov: 44 },
+        { t: b.explode + 0.75, pos: C.clone().add(off), tgt: C, fov: 44, ease: Easing.inOut(Easing.cubic) },
+        { t: z + 0.15, pos: C.clone().add(off.clone().multiplyScalar(0.93)).add(V(0, 0, 0.03)), tgt: C, fov: 44, ease: lin },
       ]);
-      const ex = exT(b);
-      return (t: number): Pose => orbitBlend({ ...main(t), fov: 44 }, t, ex, R.clone().add(V(-0.005, 0.0, -0.003)), { radius: 0.6, startAngle: -1.08, sweep: 0.16, height: 0.04, lift: 0.0 });
+    }
+    case "sensor": {
+      // under the wheel: the lever and the weight it rests on, big
+      const C = V(-0.355, 0.231, 0.47); // the weight in the middle, the wheel above it, captions below (line pos lower)
+      const off = V(0.307, 0.05, 0.143).multiplyScalar(0.72);
+      return path([
+        { t: a - 0.1, pos: C.clone().add(off).add(V(0, 0.05, 0)), tgt: C.clone().add(V(0, 0.03, 0)), fov: 44 },
+        { t: a + 0.45, pos: C.clone().add(off), tgt: C, fov: 44, ease: Easing.out(Easing.cubic) },
+        { t: z + 0.15, pos: C.clone().add(off.clone().multiplyScalar(0.92)), tgt: C, fov: 44, ease: lin },
+      ]);
     }
     case "lock":
       // wide on the sled as it brakes and he is held; then in to the lock on the pillar foot
@@ -882,13 +927,17 @@ const Scene: React.FC<{ b: B; poses: Partial<Record<World, (t: number) => Pose>>
       base.draw = [prog(t, b.hips - 0.35, b.hips + 0.45, Easing.inOut(Easing.cubic)), prog(t, b.chest - 0.35, b.chest + 0.55, Easing.inOut(Easing.cubic))];
       base.glow = 0.7;
     }
+    if (w === "sensor") {
+      const k = t - (b.swingW - 0.15);
+      base.swing = k > 0 ? 0.55 * 0.85 * Math.max(0, Math.sin(k * 5.2)) * Math.exp(-k * 0.5) : 0;
+    }
     if (w === "low") base.rings = prog(t, b.lowW - 0.25, b.lowW + 0.15, Easing.out(Easing.back(2)));
     if (w === "lock") {
       base.travel = travelFor(t, span("lock")[0] - 0.3, stopV);
       base.pitch = 0.15 * prog(t, stopV, stopV + 0.3, Easing.out(Easing.quad)) - 0.12 * prog(t, stopV + 0.45, stopV + 1.3, Easing.inOut(Easing.sin));
       base.swing = 0.55 * prog(t, b.weight - 0.05, b.weight + 0.35, Easing.out(Easing.back(1.8)));
       base.spin = t < b.locks ? (t - span("lock")[0]) * -5 : (b.locks - span("lock")[0]) * -5;
-      base.cover = 0;
+      base.cover = 0.22; // a ghost of the case, so the parts are seen inside it
     }
     if (w === "payoff") {
       const at = [b.payoff + 0.45, b.payoff + 1.15, b.three - 0.05];
@@ -901,7 +950,7 @@ const Scene: React.FC<{ b: B; poses: Partial<Record<World, (t: number) => Pose>>
     if (w === "patent") return <Patent2D t={t} b={b} a={span(w)[0]} z={span(w)[1]} />;
     return (
       <SceneCanvas pose={poses[w]!} env={0.4}>
-        <World3D s={state(w)} isolate={w === "explode"} />
+        <World3D s={state(w)} isolate={w === "explode" || w === "sensor"} />
       </SceneCanvas>
     );
   };
@@ -928,14 +977,14 @@ export const VolvoBelt: React.FC<ExplainerProps> = (props) => {
   // the toothed wheel is named in the lock close-up, on "tooth"
   const back = ex.back;
   const named: Record<string, [number, number]> = {
-    spool: [b.reel - 0.1, back],
-    spring: [b.spring - 0.1, back],
-    pendulum: [b.weightE - 0.6, back],
+    spool: [b.reel - 0.1, b.sensor - 0.15],
+    spring: [b.spring - 0.1, b.sensor - 0.15],
+    pendulum: [b.tiny - 0.1, back],
     gear: [b.tooth - 0.3, b.patent - 0.2],
   };
   const labels: PinnedLabel[] = explodeLabels(retractorParts(0, 0, 1), ex, toWorld).map((l) => {
     const id = Object.keys(named).find((k) => l.text === retractorParts(0, 0, 1).find((p) => p.id === k)?.label);
-    return id ? { ...l, from: named[id][0], to: named[id][1] } : l;
+    return id ? { ...l, from: named[id][0], to: named[id][1], size: id === "gear" ? 50 : 60, dark: id !== "gear", side: id === "spring" ? "left" : undefined } : l;
   });
   return (
     <Explainer

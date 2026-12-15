@@ -148,6 +148,9 @@ export type PinnedLabel = {
   text: string;
   at: (t: number) => THREE.Vector3; // world position of the thing being labelled
   accent?: boolean;
+  size?: number; // text size in px (v2 default 42); go bigger for close-ups meant to read on a phone
+  dark?: boolean; // navy text and leader with a white edge, for light backgrounds
+  side?: "left" | "right"; // force the side (when the auto side would cross another part)
 };
 
 const LabelView: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = (props) => {
@@ -163,17 +166,21 @@ const LineLabel: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = ({ t, pos
   if (draw <= 0 || out <= 0) return null;
   const pt = projectToScreen(pose, l.at(t));
   if (pt.behind || pt.x < 30 || pt.x > 1050 || pt.y < 380 || pt.y > 1700) return null;
-  const size = 42;
+  const size = l.size ?? 42;
   const w = l.text.length * size * 0.5 + 10;
-  const run = 70; // horizontal leg of the leader
-  const rise = 46; // diagonal rise before the horizontal leg
-  const right = pt.x + rise + run + w < SAFE.right;
+  const run0 = Math.round((70 * size) / 42); // horizontal leg of the leader
+  const rise = Math.round((46 * size) / 42); // diagonal rise before the horizontal leg
+  // the side with room; if neither side has room for the full leader, shorten it so the text stays on screen
+  const roomR = SAFE.right - pt.x, roomL = pt.x - 40;
+  const right = l.side ? l.side === "right" : pt.x + rise + run0 + w < SAFE.right || (pt.x - rise - run0 - w < 40 && roomR >= roomL);
   const sx = right ? 1 : -1;
+  const run = Math.max(16, Math.min(run0, (right ? roomR : roomL) - rise - w - 12));
   // lead up and out; lead down instead when going up would run into the captions at the top
   const sy = pt.y - rise - size < SAFE.top + 150 ? -1 : 1;
   const ex = pt.x + sx * (rise + run * draw);
   const ey = pt.y - sy * rise;
-  const col = l.accent ? C.orange : C.offWhite;
+  const col = l.accent ? (l.dark ? "#D63A14" : C.orange) : l.dark ? C.midnight : C.offWhite;
+  const edge = l.dark ? "rgba(255,255,255,0.95)" : "rgba(14,21,48,0.9)";
   return (
     <div style={{ position: "absolute", inset: 0, opacity: out }}>
       <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
@@ -184,9 +191,9 @@ const LineLabel: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = ({ t, pos
           strokeWidth={2.5}
           strokeLinecap="round"
           strokeLinejoin="round"
-          style={{ filter: "drop-shadow(0 0 2px rgba(14,21,48,0.9))" }}
+          style={{ filter: `drop-shadow(0 0 2px ${edge})` }}
         />
-        <circle cx={pt.x} cy={pt.y} r={7} fill={col} stroke={C.midnight} strokeWidth={2.5} />
+        <circle cx={pt.x} cy={pt.y} r={7} fill={col} stroke={l.dark ? "#FFFFFF" : C.midnight} strokeWidth={2.5} />
       </svg>
       <div
         style={{
@@ -200,7 +207,7 @@ const LineLabel: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = ({ t, pos
           fontWeight: 600,
           fontSize: size,
           color: col,
-          textShadow: outline(3),
+          textShadow: l.dark ? "0 0 4px #fff, 0 0 4px #fff, 0 0 2px #fff" : outline(3),
           whiteSpace: "nowrap",
           letterSpacing: 0.3,
         }}
