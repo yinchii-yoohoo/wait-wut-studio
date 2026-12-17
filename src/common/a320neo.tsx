@@ -1,0 +1,148 @@
+// Realistic A320neo (FlightGear A320-family, GPL-2.0; credit in public/models/LICENSES.md), exported 17 Dec 2026 from
+// ~/WaitWut-3D/models/Airliner A320neo.blend as public/models/airliner-a320neo.glb. Metres; three axes after export:
+// nose +x, up +y, LEFT wing -z (right wing +z); wheels on y 0 (gear hidden in flight). Measured from the file:
+// belly about y 1.75-2.2, RAT hinge (2.72, 2.21, -1.73), RAT turbine centre (2.74, 1.61, -1.78), left fan centre (6.38, 2.06, -5.63).
+// Moving parts are wrapped at load time in pivot groups (fans about the engine axis, RAT about its hinge).
+import React, { useMemo } from "react";
+import * as THREE from "three";
+import { useLoader } from "@react-three/fiber";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { staticFile } from "remotion";
+
+const URL = staticFile("models/airliner-a320neo.glb");
+const clean = (s: string) => s.replace(/[\s[\].:/]/g, "");
+const has = (o: THREE.Object3D, ...keys: string[]) => keys.some((k) => clean(o.name).includes(clean(k)));
+
+const GEAR = ["MLGWheels", "MLGSlidingTube", "MLGTorqueLink", "MLGSlaveLink", "MLGFitting", "MLGCables", "SideStay", "NLGWheels",
+  "NLGSlidingTube", "NLGTorqueLink", "NLGDragStrut", "NLGFitting", "GearLDoorActuator", "MLGWingDoor", "NLGAftDoor", "Static-Elements"]; // belly gear doors stay: on the A320 they close again once the gear is down, so the file has them shut
+
+type Rig = {
+  root: THREE.Group;
+  fans: THREE.Group[]; // blades, spin about x
+  blur: THREE.Mesh[]; // spinning-fan discs
+  rat: THREE.Group | null; // RAT leg + turbine, swings about z at its hinge
+  ratSpin: THREE.Group | null; // turbine blades, spin about the turbine axis
+  ratDoors: THREE.Mesh[];
+  gear: THREE.Object3D[];
+  boxes: Record<string, THREE.Box3>;
+};
+
+/** wrap `objs` in a group placed at `at` (root space), keeping their world transforms */
+const pivot = (root: THREE.Object3D, objs: THREE.Object3D[], at: THREE.Vector3) => {
+  const g = new THREE.Group();
+  g.position.copy(at);
+  root.add(g);
+  g.updateMatrixWorld(true);
+  for (const o of objs) g.attach(o);
+  return g;
+};
+
+const build = (scene: THREE.Object3D): Rig => {
+  const root = new THREE.Group();
+  const s = scene.clone(true);
+  root.add(s);
+  root.updateMatrixWorld(true);
+  const meshes: THREE.Mesh[] = [];
+  s.traverse((o) => {
+    if ((o as THREE.Mesh).isMesh) {
+      const m = o as THREE.Mesh;
+      m.castShadow = true;
+      m.receiveShadow = true;
+      // own copies of materials so per-instance opacity changes don't leak
+      m.material = Array.isArray(m.material) ? m.material.map((x) => x.clone()) : m.material.clone();
+      // the file is gear-down with open bays; tint their primer-coloured walls to shadowed grey so in flight
+      // they read as recessed panels rather than holes (shots are framed to keep the bays small)
+      for (const x of Array.isArray(m.material) ? m.material : [m.material]) {
+        if (/LandingGears/i.test(x.name)) (x as THREE.MeshStandardMaterial).color?.set("#5E656E");
+      }
+      meshes.push(m);
+    }
+  });
+  const box = (objs: THREE.Object3D[]) => {
+    const b = new THREE.Box3();
+    for (const o of objs) b.expandByObject(o);
+    return b;
+  };
+  const boxes: Record<string, THREE.Box3> = {};
+  const find = (k: string) => meshes.filter((m) => has(m, k));
+  const fans: THREE.Group[] = [];
+  for (const side of ["L", "R"]) {
+    const blades = find(`FanLEAP${side}`).filter((m) => !has(m, "Spinning"));
+    if (!blades.length) continue;
+    const b = box(blades);
+    boxes[`fan${side}`] = b;
+    fans.push(pivot(root, blades, b.getCenter(new THREE.Vector3())));
+  }
+  const blur = find("FanSpinningLEAP");
+  for (const m of blur) {
+    const mats = Array.isArray(m.material) ? m.material : [m.material];
+    for (const x of mats) x.transparent = true;
+  }
+  // RAT: the leg ("Rat") and its turbine ("RatSpinner"); the hinge is the top of the leg
+  const leg = find("A320-216Rat").filter((m) => !has(m, "RatSpinner", "RatDoor"));
+  const spinner = find("RatSpinner");
+  let rat: THREE.Group | null = null;
+  let ratSpin: THREE.Group | null = null;
+  if (leg.length) {
+    const bl = box(leg);
+    boxes.ratLeg = bl;
+    const bs = box(spinner);
+    boxes.ratSpinner = bs;
+    const hinge = new THREE.Vector3((bl.min.x + bl.max.x) / 2, bl.max.y, (bl.min.z + bl.max.z) / 2);
+    boxes.ratHinge = new THREE.Box3(hinge, hinge);
+    rat = pivot(root, [...leg], hinge);
+    if (spinner.length) {
+      ratSpin = new THREE.Group();
+      const c = bs.getCenter(new THREE.Vector3());
+      ratSpin.position.copy(rat.worldToLocal(c.clone()));
+      rat.add(ratSpin);
+      ratSpin.updateMatrixWorld(true);
+      for (const m of spinner) ratSpin.attach(m);
+    }
+  }
+  const ratDoors = find("RatDoor");
+  const gear = meshes.filter((m) => GEAR.some((k) => has(m, k)));
+  boxes.all = box([s]);
+  console.log('A320BOXES ' + JSON.stringify(Object.fromEntries(Object.entries(boxes).map(([k, v]) => [k, [v.min.toArray().map((x) => +x.toFixed(2)), v.max.toArray().map((x) => +x.toFixed(2))]]))));
+  return { root, fans, blur, rat, ratSpin, ratDoors, gear, boxes };
+};
+
+export type A320Controls = {
+  fanSpin?: number; // radians of fan rotation (blades)
+  fanBlur?: number; // 0..1 opacity of the spinning-fan disc (engines running)
+  rat?: number; // 0 = stowed (folded up into the belly), 1 = fully out
+  ratSpin?: number; // radians of turbine rotation
+  gear?: boolean; // show the landing gear (default false: in flight)
+  ratAngle?: number; // stow angle in radians (how far the leg folds up)
+};
+
+export const A320neo: React.FC<A320Controls & { onRig?: (r: Rig) => void }> = ({ fanSpin = 0, fanBlur = 0, rat = 1, ratSpin = 0, gear = false, ratAngle = 1.45 }) => {
+  const { scene } = useLoader(GLTFLoader, URL);
+  const rig = useMemo(() => build(scene), [scene]);
+  for (const f of rig.fans) f.rotation.x = fanSpin;
+  for (const m of rig.blur) {
+    const mats = Array.isArray(m.material) ? m.material : [m.material];
+    for (const x of mats) x.opacity = fanBlur;
+    m.visible = fanBlur > 0.01;
+  }
+  for (const f of rig.fans) f.visible = fanBlur < 0.97;
+  if (rig.rat) {
+    rig.rat.rotation.z = -ratAngle * (1 - rat); // folded: turbine swung aft (-x) and up into the belly
+    rig.rat.visible = rat > 0.02;
+  }
+  if (rig.ratSpin) rig.ratSpin.rotation.x = ratSpin;
+  for (const d of rig.ratDoors) d.visible = rat > 0.02;
+  for (const g of rig.gear) g.visible = gear;
+  return (
+    <group>
+      <primitive object={rig.root} />
+    </group>
+  );
+};
+
+/** model-space boxes for camera targets (computed once) */
+export const useA320Boxes = () => {
+  const { scene } = useLoader(GLTFLoader, URL);
+  return useMemo(() => build(scene).boxes, [scene]);
+};
+

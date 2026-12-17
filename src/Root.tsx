@@ -20,6 +20,9 @@ import { CabinLights3 } from "./cabin/CabinLights3";
 import { FirstCamera } from "./camera/FirstCamera";
 import { VolvoBelt } from "./volvo/VolvoBelt";
 import { OxygenMasks } from "./oxygen/OxygenMasks";
+import { GlideTest } from "./glide/GlideTest";
+import { EnginesOutGlide } from "./glide/EnginesOutGlide";
+import glideTimeline from "./glide/default-timeline.json";
 import oxygenTimeline from "./oxygen/default-timeline.json";
 import volvoTimeline from "./volvo/default-timeline.json";
 import cameraTimeline from "./camera/default-timeline.json";
@@ -108,6 +111,17 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={metadataFromTimeline}
         defaultProps={{ timeline: dotsTimeline as Timeline, music: null, musicVolume: 0.35, sfx: null, voice: null } satisfies ExplainerProps}
       />
+      <Composition
+        id="EnginesOutGlide"
+        component={EnginesOutGlide}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+        calculateMetadata={metadataFromTimeline}
+        defaultProps={{ timeline: glideTimeline as Timeline, music: null, musicVolume: 0.35, sfx: null, voice: null, style: "v2" } satisfies ExplainerProps}
+      />
+      <Composition id="GlideTest" component={GlideTest} durationInFrames={4} fps={30} width={1080} height={1920} />
       <Composition
         id="OxygenMasks"
         component={OxygenMasks}
