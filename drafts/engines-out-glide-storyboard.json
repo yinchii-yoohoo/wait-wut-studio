@@ -1,150 +1,193 @@
 {
- "title": "Today: both engines stop, the plane glides (43 s)",
+ "title": "Glide v3 storyboard: rebuilt for realism (about 50 s)",
  "shots": [
   {
    "name": "Open: engine winds down",
-   "a": 0.0,
+   "a": 0,
    "b": 3.4,
    "frames": [
-    0,
-    45,
-    95
+    10,
+    51,
+    91
    ],
    "tr": "frame 1 (loop)",
    "say": "This plane just lost both engines, and it's still flying.",
-   "moves": "Already moving: the left engine's fan is a blur, then slows until you see the blades turning lazily in the wind. Camera pulls back to the whole plane above the clouds. Hook title.",
-   "note": "New realistic A320neo model (LEAP engines, real fan blades). Daylight, calm: no smoke, no alarms."
+   "moves": "The left engine's fan is a blur, then slows to blades turning lazily in the wind. Air streaks rush past. Camera pulls back to the plane above a field of clouds, the ocean 11 km below.",
+   "note": "Realistic A320neo over a full world: ocean with sun glitter, cumulus with their shadows on the sea, haze to the horizon."
   },
   {
-   "name": "Hint: the wing",
+   "name": "Wing: lift",
    "a": 3.4,
    "b": 6.2,
    "frames": [
-    110,
-    150,
-    175
+    112,
+    143,
+    174
    ],
    "tr": "whip right",
    "say": "Its wings don't need engines to make lift.",
-   "moves": "Above and behind the left wing: air streaks slide over it, orange arrows lift off the wing on \"lift\".",
-   "note": "Still the real plane (new rule: real object to about 8 s)."
+   "moves": "Looking out over the wing to the cloud field far below. Three blue lift arrows rise off the wing on \"lift\".",
+   "note": "Explained on the real wing, no diagram."
   },
   {
-   "name": "Stakes: no push",
+   "name": "Side: it slows (stakes)",
    "a": 6.2,
    "b": 10.0,
    "frames": [
-    192,
-    240,
-    290
+    195,
+    242,
+    289
    ],
    "tr": "whip left",
    "say": "But with nothing pushing, it slows down until the wings stop lifting.",
-   "moves": "Side view of the plane. The speed arrow ahead of the nose shrinks on \"slows\"; the air streaks slow down.",
-   "note": ""
+   "moves": "The plane now flies left to right. The orange speed arrow ahead of the nose shrinks on \"slows\", the blue lift arrow over the wing shrinks with it, and the air streaks slow down.",
+   "note": "The stakes: no push means less speed, and less speed means less lift."
   },
   {
-   "name": "So: down the hill",
+   "name": "The gentle hill",
    "a": 10.0,
-   "b": 14.1,
+   "b": 13.8,
    "frames": [
-    306,
-    360,
-    410
+    310,
+    357,
+    404
    ],
    "tr": "push",
-   "say": "So the pilots lower the nose, like rolling down a very gentle hill.",
-   "moves": "The nose tips down 3 degrees, an orange dashed slope draws out ahead, the clouds start rising past: it's descending.",
-   "note": "Everyday comparison (a hill) before the number."
+   "say": "So the pilots lower the nose, like rolling down a gentle hill.",
+   "moves": "The nose dips a little and a dashed orange path runs out ahead, gently downhill towards the cloud deck.",
+   "note": "The comparison comes before the number."
   },
   {
-   "name": "1 down, 15 forward",
-   "a": 14.1,
-   "b": 18.2,
+   "name": "1 m down, 15 m forward",
+   "a": 13.8,
+   "b": 17.4,
    "frames": [
-    430,
-    490,
-    535
+    425,
+    468,
+    511
    ],
    "tr": "whip down",
-   "say": "For every metre it drops, it slides about 15 metres forward.",
-   "moves": "The glide path ahead of the plane drawn as a triangle, true to scale (that's why it looks so flat): 1 m down, 15 m forward.",
-   "note": "15:1 = Airbus A320 checklist figure (about 2.5 nautical miles per 1,000 ft)."
+   "say": "For every foot it drops, it slides about fifteen feet forward.",
+   "moves": "Close on the nose, true to scale: a white line 15 ft forward, an orange line 1 ft lower. Labels: 15 ft forward, 1 ft down.",
+   "note": "Drawn true to scale: the slope really is that gentle."
   },
   {
-   "name": "How high, how far",
-   "a": 18.2,
-   "b": 26.3,
+   "name": "Higher than Everest",
+   "a": 17.4,
+   "b": 21.2,
    "frames": [
-    560,
-    650,
-    740
+    532,
+    579,
+    626
    ],
    "tr": "push",
-   "say": "It cruises about 11 km up, higher than Mount Everest. / So from up there, it glides over 150 km, an hour's drive.",
-   "moves": "Side diagram: a white line drops from the plane to the sea on \"11\" (label 11 km up); Everest pops up beside it to the same scale (8.8 km). Then the camera pulls back and up as the dashed 15:1 glide line runs down to the sea: 150+ km, about 1 h by car.",
-   "note": "New line (your note): 11 km = the usual 35,000-37,000 ft cruise; 15 x 11 km = 165 km, so 'over 150 km' adds up. Everest 8,849 m."
+   "say": "And it starts about thirty-five thousand feet up, higher than Mount Everest.",
+   "moves": "Behind the plane at cruise: a snowy peak pokes through the cloud sea far below and ahead. Labels: \"you: 35,000 ft\" on the plane, \"Everest 29,032 ft\" on the summit.",
+   "note": "Replaces the cone. A code-made massif with snow on its summit and rock on the steep faces, rising out of a cloud sea."
   },
   {
-   "name": "But: no power",
-   "a": 26.3,
-   "b": 29.9,
+   "name": "150 km: an hour's drive",
+   "a": 21.2,
+   "b": 25.6,
    "frames": [
-    800,
-    845,
-    885
+    647,
+    703,
+    758
    ],
    "tr": "whip right",
-   "say": "But the engines also made the power that moves the controls.",
-   "moves": "High behind the plane: orange power lines run from the engines to the wing and tail controls, then fade out.",
-   "note": ""
+   "say": "So it can glide over a hundred and fifty kilometres. That's an hour's drive.",
+   "moves": "High behind: the orange glide line runs out to the horizon. The numbers move: height counts down from 35,000 ft and distance counts up to 150 km while the plane sinks towards the clouds.",
+   "note": "A readout that moves with the picture, like the speed needle in the guardrail video."
   },
   {
-   "name": "So: the little windmill",
-   "a": 29.9,
-   "b": 33.7,
+   "name": "What the engines also power",
+   "a": 25.6,
+   "b": 29.7,
    "frames": [
-    905,
-    960,
-    1010
+    779,
+    830,
+    881
    ],
    "tr": "punch",
-   "say": "So a little windmill drops out of the belly and powers them.",
-   "moves": "Under the left belly: the RAT swings down from its bay and spins up; blue power lines light up again. Label: ram air turbine.",
-   "note": "The model's own RAT, in the real place (left belly, by the main gear). Deploys by itself when both engines' power is lost."
+   "say": "But the engines also turn the pumps and generators that move the controls.",
+   "moves": "X-ray view of the real plane: the skin fades to glass. Blue (hydraulic pressure) and orange (electricity) lines run from each engine to the ailerons, elevators, rudder and cockpit, and the surfaces twitch. On \"controls\" the fans stop and the lines go dark.",
+   "note": "The point you asked for: the engines also drive the pumps and generators."
   },
   {
-   "name": "Proof: 2001",
-   "a": 33.7,
-   "b": 39.8,
+   "name": "The windmill drops out",
+   "a": 29.7,
+   "b": 34.1,
    "frames": [
-    1025,
-    1110,
-    1185
+    902,
+    957,
+    1013
+   ],
+   "tr": "whip down",
+   "say": "So a little windmill drops out of the belly and spins in the wind.",
+   "moves": "Close under the belly: the ram air turbine swings down on \"drops\" and starts spinning on \"spins\". Clouds below.",
+   "note": "Label: ram air turbine."
+  },
+  {
+   "name": "It powers the controls again",
+   "a": 34.1,
+   "b": 38.5,
+   "frames": [
+    1034,
+    1089,
+    1144
+   ],
+   "tr": "push",
+   "say": "It pumps fluid to the controls and makes electricity, so the pilots can steer.",
+   "moves": "Pull back from the RAT to the whole plane in x-ray. New blue lines run from the RAT to every control and an orange line to the cockpit. The controls turn blue, the ailerons move and the plane banks gently on \"steer\".",
+   "note": "On the A320 the RAT pressurises the Blue hydraulic system, which also spins the emergency generator."
+  },
+  {
+   "name": "2001: Air Transat 236",
+   "a": 38.5,
+   "b": 43.9,
+   "frames": [
+    1165,
+    1235,
+    1305
    ],
    "tr": "glitch",
-   "say": "In 2001, an A330 glided 120 km like this. All 306 people survived.",
-   "moves": "Short hologram map (our own drawing): a plane glides along a dashed line to an island runway, counters run to 120 km and 19 min, then 306. Credit card: Air Transat 236, A330, 24 Aug 2001.",
-   "note": "Names and the year only here, in the last third (new rule)."
+   "say": "In 2001, an Airbus A330 glided a hundred and twenty kilometres to the Azores.",
+   "moves": "Faded \"then\" colours, high over the Atlantic. A white dot marks the plane and an orange dashed line runs to an island runway. Credit card: Air Transat 236 · Airbus A330 · 24 Aug 2001.",
+   "note": "The plane is kept tiny on purpose: the 2001 jet was an A330, not our A320 model."
   },
   {
-   "name": "Payoff + follow",
-   "a": 39.8,
-   "b": 43.2,
+   "name": "All 306 survived",
+   "a": 43.9,
+   "b": 46.6,
    "frames": [
-    1205,
-    1245,
-    1290
+    1326,
+    1357,
+    1387
+   ],
+   "tr": "push",
+   "say": "All 306 people on board survived.",
+   "moves": "Still in the \"then\" colours: low over the island's fields, the jet on short final. A big counter runs up to 306, \"on board · all survived\".",
+   "note": "Calm: no damage or evacuation shown."
+  },
+  {
+   "name": "Payoff: it glides",
+   "a": 46.6,
+   "b": 50.0,
+   "frames": [
+    1408,
+    1449,
+    1489
    ],
    "tr": "whip right",
    "say": "So with no engines, a plane doesn't fall. It glides.",
-   "moves": "Back to the real plane gliding past, RAT out, fans windmilling. Follow button during the line. Ends on the frame-1 engine angle so the loop is seamless.",
-   "note": "No spoken 'follow' line, no stamp (new rule)."
+   "moves": "Back to today's colours: the A320neo glides past the island coast with its RAT out, and the camera swings round to the frame-1 engine angle so the clip loops. The follow button pops up and is tapped.",
+   "note": "17 Dec test format: no stamp and no spoken call to action."
   }
  ],
  "footer": [
-  "New rules applied (Analysis chat, guidebook sections 19 and 20): opens on an event happening now; the real plane stays on screen for the first 10 s; stakes at 6 s; but/so chain (5 turns); every number gets a feel; names and date only in the last third; no Wait... Wut?! stamp; no spoken call to action, the follow button shows over the payoff.",
-  "Model: realistic A320neo (FlightGear A320 family, GPL-2.0; author credit goes in the post description). Gear up and its doors shut for flight. Length about 43 s with the real voice.",
-  "Facts checked: A320 glide ratio about 15:1 (pilots quoting the A320 checklist, two sources); RAT deploys automatically when both main generators are lost (A320 manual, Airbus Safety First); Air Transat 236 (Portuguese investigation report, Air Transat's own summary)."
+  "What changed since the clip you rejected: every shot is now set in a full world (ocean, cumulus fields and their shadows, haze, a snowy peak, a volcanic island with a runway), all made in code. The explaining happens on the real plane, and the hologram map is gone.",
+  "Sky: photographed Poly Haven skies (CC0), stored in the repo so renders never depend on the network. They light the plane and give the real cumulus in the low shots. At cruise height the sky is our own deep-blue gradient.",
+  "Script: heights in feet, as pilots give them (your call); distances on the ground in kilometres, said in full (the voice read \"km\" as K-M). New lines explain the power chain: engines → pumps and generators → controls; RAT → hydraulics and electricity → steering.",
+  "Timing is estimated; the real voice usually runs about 3% longer. Credit line for the post: A320neo model GPL-2.0, FlightGear authors."
  ]
 }

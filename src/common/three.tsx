@@ -48,7 +48,7 @@ export const CameraRig: React.FC<{ pose: (t: number) => Pose }> = ({ pose }) => 
 
 /** World point -> pixel position on the 1080x1920 frame. */
 export const projectToScreen = (pose: Pose, world: THREE.Vector3) => {
-  const cam = new THREE.PerspectiveCamera(pose.fov ?? 40, 1080 / 1920, 0.1, 200);
+  const cam = new THREE.PerspectiveCamera(pose.fov ?? 40, 1080 / 1920, 0.1, 1e7);
   cam.position.copy(pose.pos);
   cam.lookAt(pose.target);
   cam.updateMatrixWorld();
@@ -135,7 +135,7 @@ const EnvLight: React.FC<{ intensity?: number }> = ({ intensity = 0.4 }) => {
   return null;
 };
 
-export const SceneCanvas: React.FC<{ pose: (t: number) => Pose; children: React.ReactNode; size?: [number, number]; shadows?: boolean; env?: number }> = ({ pose, children, size, shadows, env }) => {
+export const SceneCanvas: React.FC<{ pose: (t: number) => Pose; children: React.ReactNode; size?: [number, number]; shadows?: boolean; env?: number; far?: number; logDepth?: boolean }> = ({ pose, children, size, shadows, env, far = 200, logDepth }) => {
   const cfg = useVideoConfig();
   const [width, height] = size ?? [cfg.width, cfg.height];
   return (
@@ -145,7 +145,8 @@ export const SceneCanvas: React.FC<{ pose: (t: number) => Pose; children: React.
       flat
       shadows={shadows ? "soft" : undefined}
       style={{ backgroundColor: C.midnight }}
-      camera={{ fov: 40, position: [0, 0, 10], near: 0.05, far: 200 }}
+      gl={logDepth ? { logarithmicDepthBuffer: true } : undefined}
+      camera={{ fov: 40, position: [0, 0, 10], near: 0.05, far }}
     >
       <CameraRig pose={pose} />
       <EnvLight intensity={env} />

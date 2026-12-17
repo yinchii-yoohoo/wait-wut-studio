@@ -44,6 +44,11 @@ mode -> back to the real world for the payoff -> spoken call to action -> loop b
 No fixed length: the content sets it (retention rules from 12 Dec 2026, guidebook sections 1, 8 and 14–17). Never the dark `Studio` backdrop, `chainCamera`, or the first-batch files
 (`src/fuel/`, `src/mouse/`, `src/lego/`, `src/plane/`), which the owner rejected.
 
+## VISUALS from 17 Dec 2026: GUIDEBOOK section 21 (a full world in every frame)
+Owner rejected the empty-sky glide v1. Every frame needs an environment (ground/sea + sky with clouds or haze), depth,
+constant motion and explanation on the real model. Outdoor kit: `src/common/world.tsx` (photo skies from `public/env/`,
+ocean, cumulus with shadows, terrain, runway, haze). Voice says units in full; aviation heights in feet.
+
 ## TEST from 17 Dec 2026 (owner yes), next 4 clips: GUIDEBOOK section 20 wins over the stamp/cta lines below
 Real object on screen until about 8 s (explain on it; holograms only as short cutaways later), **no** "Wait… Wut?!"
 stamp (no `sting` line), **no** spoken cta: job `"ending": "payoff"`, end on the `payoff` line, and `Explainer` shows the

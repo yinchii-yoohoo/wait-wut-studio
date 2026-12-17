@@ -1,0 +1,278 @@
+{
+ "id": "engines-out-glide",
+ "composition": "EnginesOutGlide",
+ "style": "v2",
+ "voice": "af_heart+af_bella:0.35",
+ "speed": 1.05,
+ "delivery": "expressive",
+ "gap": 0.3,
+ "ending": "payoff",
+ "music": {
+  "seed": 417,
+  "drop": {
+   "beat": "stakes"
+  },
+  "volume": 0.35,
+  "style": "soft"
+ },
+ "testNote": "17 Dec owner test (GUIDEBOOK section 20) applied from today (owner, 17 Dec): no stamp, no spoken cta, real plane on screen to ~10 s, follow button over the payoff.",
+ "wording": "Calm aviation tone: daylight, above clouds, no alarms, smoke, fire or crash. The 15:1 figure is the A320 QRH rule (about 2.5 NM per 1,000 ft); 'about 11 km up' = 35,000-37,000 ft cruise; '150 km' = 15 x about 10.7 km (35,000 ft) = 160 km. Everest 8.85 km. The 2001 glide was an A330, not the A320 shown: say A330. 'All 306 people survived' (there were minor injuries in the evacuation: don't say 'unhurt'). v2 (owner 17 Dec): units spelled out (the voice reads 'km' as K-M); power chain said plainly: engine-driven pumps (Green/Yellow hydraulics) and generators; the RAT pressurises the Blue hydraulics, which also drive the emergency generator. Units (owner, 17 Dec): height in feet as pilots say it (35,000 ft cruise; Everest 8,848.86 m = 29,032 ft), distances on the ground in kilometres; the 1:15 slope said in feet and drawn true to scale in feet.",
+ "hookOptions": [
+  {
+   "kind": "event",
+   "say": "This plane just lost both engines, and it's still flying.",
+   "title": [
+    "Both engines just stopped.",
+    "It's still [flying]."
+   ],
+   "frame1": "Close on the left LEAP engine in cruise above clouds, fan a blur, then slowing to visible blades as the camera pulls back to the whole plane",
+   "score": 11
+  },
+  {
+   "kind": "event",
+   "say": "Both engines on this plane just went quiet. Nobody is falling.",
+   "title": [
+    "Both engines went quiet.",
+    "Nobody is [falling]."
+   ],
+   "frame1": "Same shot",
+   "score": 9
+  },
+  {
+   "kind": "you",
+   "say": "If both engines on your plane stopped, here's what happens.",
+   "title": [
+    "Both engines stop.",
+    "Then [what]?"
+   ],
+   "frame1": "Same shot",
+   "score": 8
+  }
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "say": "This plane just lost both engines, and it's still flying.",
+   "pos": "top",
+   "captions": false,
+   "emph": [
+    "flying."
+   ]
+  },
+  {
+   "id": "hint",
+   "say": "Its wings don't need engines to make lift.",
+   "pos": "top",
+   "emph": [
+    "lift."
+   ]
+  },
+  {
+   "id": "stakes",
+   "say": "But with nothing pushing, it slows down until the wings stop lifting.",
+   "pos": "top",
+   "emph": [
+    "slows"
+   ]
+  },
+  {
+   "id": "hill",
+   "say": "So the pilots lower the nose, like rolling down a gentle hill.",
+   "pos": "top",
+   "emph": [
+    "hill."
+   ]
+  },
+  {
+   "id": "ratio",
+   "say": "For every foot it drops, it slides about fifteen feet forward.",
+   "pos": "top",
+   "emph": [
+    "fifteen"
+   ]
+  },
+  {
+   "id": "height",
+   "say": "And it starts about thirty-five thousand feet up, higher than Mount Everest.",
+   "pos": "top",
+   "emph": [
+    "thirty-five"
+   ]
+  },
+  {
+   "id": "range",
+   "say": "So it can glide over a hundred and fifty kilometres. That's an hour's drive.",
+   "pos": "top",
+   "emph": [
+    "fifty"
+   ]
+  },
+  {
+   "id": "power",
+   "say": "But the engines also turn the pumps and generators that move the controls.",
+   "pos": "top",
+   "emph": [
+    "controls."
+   ]
+  },
+  {
+   "id": "rat",
+   "say": "So a little windmill drops out of the belly and spins in the wind.",
+   "pos": "top",
+   "emph": [
+    "windmill"
+   ]
+  },
+  {
+   "id": "ratpower",
+   "pos": "top",
+   "say": "It pumps fluid to the controls and makes electricity, so the pilots can steer.",
+   "emph": [
+    "steer."
+   ]
+  },
+  {
+   "id": "proof",
+   "say": "In 2001, an Airbus A330 glided a hundred and twenty kilometres to the Azores.",
+   "pos": "top",
+   "emph": [
+    "twenty"
+   ]
+  },
+  {
+   "id": "survived",
+   "pos": "top",
+   "say": "All 306 people on board survived.",
+   "emph": [
+    "306"
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "So with no engines, a plane doesn't fall. It glides.",
+   "pos": "top",
+   "emph": [
+    "glides."
+   ]
+  }
+ ],
+ "sfx": {
+  "hits": [
+   {
+    "beat": "hook",
+    "offset": 0.4,
+    "kind": "drop*0.6"
+   },
+   {
+    "beat": "hint",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "stakes",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "hill",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "height",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "range",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "power",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "rat",
+    "word": "drops",
+    "kind": "open"
+   },
+   {
+    "beat": "proof",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "payoff",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "ratio",
+    "word": "fifteen",
+    "kind": "pop"
+   },
+   {
+    "beat": "range",
+    "word": "fifty",
+    "kind": "pop"
+   },
+   {
+    "beat": "ratpower",
+    "kind": "click-firm"
+   },
+   {
+    "beat": "survived",
+    "word": "306",
+    "kind": "pop"
+   },
+   {
+    "beat": "height",
+    "word": "thirty-five",
+    "kind": "pop"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "fact": "A320 dual engine failure: QRH says about 2.5 NM per 1,000 ft at green dot (about 15:1); pilots quote 15-17:1",
+   "url": "https://www.pprune.org/tech-log/537633-glide-ratio.html"
+  },
+  {
+   "fact": "Narrow-body jets glide about 17:1; from 35,000 ft about 180 km",
+   "url": "https://migflug.com/jetflights/both-engines-fail-35000-feet-what-happens/"
+  },
+  {
+   "fact": "A320 dual-engine-failure checklist: glide at green dot speed (maximises distance per altitude lost)",
+   "url": "https://commons.erau.edu/jaaer/vol24/iss3/2"
+  },
+  {
+   "fact": "A320-family jets usually cruise around 35,000-37,000 ft (10.7-11.3 km); certified ceiling 39,100 ft (39,800 ft neo)",
+   "url": "https://www.airhelp.com/en-int/blog/how-high-do-planes-fly/"
+  },
+  {
+   "fact": "Typical airliner cruise about 31,000-38,000 ft, around 35,000 ft (FAA Airplane Flying Handbook cited)",
+   "url": "https://migflug.com/afterburner/why-airliners-cruise-at-35000-feet-optimum-altitude-step-climb-explained/"
+  },
+  {
+   "fact": "Mount Everest 8,848.86 m (Nepal-China joint survey, 2020)",
+   "url": "https://www.britannica.com/place/Mount-Everest"
+  },
+  {
+   "fact": "A320 FCOM: if both AC buses are lost above 100 kt, the RAT extends automatically, pressurises the Blue hydraulic system, which drives the emergency generator",
+   "url": "https://www.pprune.org/tech-log/printthread-273989-elec-emer-config.html"
+  },
+  {
+   "fact": "Airbus Safety First: on loss of both engine generators the RAT deployed and powered the emergency electrical network",
+   "url": "https://safetyfirst.airbus.com/app/themes/mh_newsdesk/iframe.php?p=73540"
+  },
+  {
+   "fact": "A320 RAT sits in the belly fairing next to the left main gear bay (AMM access via the left main gear door); RAT doors are belly fairing panels (EASA AD 2021-0269)",
+   "url": "https://ad.easa.europa.eu/blob/EASA_AD_2021_0269.pdf/AD_2021-0269_1"
+  },
+  {
+   "fact": "Air Transat 236 (A330, 24 Aug 2001): left engine flamed out about 65 NM from Lajes at about FL345; glided 19 minutes over 65 NM; all 306 survived",
+   "url": "https://www.transat.com/getmedia/583479f2-7f91-425a-b0c0-601c0fc11409/Emergency-landing-of-Air-Transat-Flight-TS-236-on-August-24,-2001.pdf.aspx"
+  },
+  {
+   "fact": "GPIAA final report 22/ACCID/2001 (FAA copy): all engines-out landing at Lajes",
+   "url": "https://www.faa.gov/sites/faa.gov/files/2022-11/AirTransat236_AccidentReport.pdf"
+  },
+  "FlyByWire A32NX hydraulics panel: Green and Yellow pressurised by engine-driven pumps, Blue by an electric pump, https://docs.flybywiresim.com/pilots-corner/a32nx/a32nx-briefing/flight-deck/ovhd/hyd/",
+  "A320 systems notes: power from two engine-driven generators, APU generator, emergency generator, batteries, https://www.academia.edu/39739097/A_320_Systems_Study_Notes",
+  "The Flying Engineer, Airbus hydraulics: RAT is the ultimate backup for the Blue system; Blue powers the emergency generator, https://theflyingengineer.com/projects/airbus-tech/hydraulic-systems"
+ ]
+}

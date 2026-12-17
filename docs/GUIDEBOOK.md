@@ -405,3 +405,20 @@ For the next 4 clips (from Sat 19 Dec, oxygen masks first) these replace section
 `check_pacing.py` checks 2 and 3 when the job has `"ending": "payoff"`. Measure after 4 clips: retention at 25 % and
 at the end, average viewed and engaged/views against the 12-16 Dec clips. Revert = drop `"ending"` and put the
 `sting` and `cta` lines back; no code needs to change.
+
+## 21. A full world in every frame (17 Dec 2026, after the owner rejected glide v1)
+Owner: "Too few elements. Not even a single cloud… we already changed the style to semi-realistic." The visual study of
+four breakout Shorts (`research/2026-12-17-visual-study.md`, notes per video in `research/visual-refs/`) gives the rules:
+- **Environment in every frame:** ground or sea AND sky with clouds or haze. No empty single-colour area bigger than about
+  a third of the frame. Outdoor scenes use `src/common/world.tsx`: `PhotoSky` (Poly Haven CC0 HDRIs in `public/env/`; they
+  also light the model), `Ocean`, `CloudField` (cumulus + their shadows on the sea), `Terrain` (massif, island), `Runway`,
+  `Ground`, all under one height-based haze. Canvas: `<SceneCanvas far={4e5} logDepth>`. Reference build: `src/glide/`.
+- **Scale and depth:** a clean hero object inside a big landscape; foreground, subject and a moving background with haze between.
+- **Explain on the real thing:** x-ray the real model (`ghost`), glowing lines and moving parts in the real scene. No
+  separate hologram world unless it makes the transition smooth (owner).
+- **Numbers move with the picture:** counters and readouts tied to what is happening (height unwinding while it glides).
+- **Something new every 1.5-2 s, nothing ever still:** air streaks, spinning parts, drifting clouds, labels, counters.
+- **"Then" looks different:** past events get the warm, faded grade (`grade: 1` in the world's atmosphere), never a title card.
+- **Units:** the voice says units in full ("kilometres", never "km": Kokoro reads letters). Aviation heights in feet, as
+  pilots say them (owner, 17 Dec); distances on the ground in kilometres.
+Grade every storyboard still against the checklist in the study before it goes to the owner.

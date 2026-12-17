@@ -24,6 +24,8 @@ type Rig = {
   ratSpin: THREE.Group | null; // turbine blades, spin about the turbine axis
   ratDoors: THREE.Mesh[];
   gear: THREE.Object3D[];
+  surfaces: Record<string, { g: THREE.Group; axis: THREE.Vector3 }>; // aileronL/R, elevatorL/R, rudder: hinge pivots
+  skin: THREE.Mesh[]; // everything that fades in the x-ray view (all but the control surfaces)
   boxes: Record<string, THREE.Box3>;
 };
 
@@ -100,11 +102,37 @@ const build = (scene: THREE.Object3D): Rig => {
       for (const m of spinner) ratSpin.attach(m);
     }
   }
+  // control surfaces: pivot on the hinge line (the leading edge), found from the mesh's own vertices
+  const surfaces: Rig["surfaces"] = {};
+  const hinge = (key: string, name: string, span: (v: THREE.Vector3) => number) => {
+    const ms = find(name).filter((m) => !has(m, "Actuator"));
+    if (!ms.length) return;
+    const pts: THREE.Vector3[] = [];
+    for (const m of ms) {
+      const pa = m.geometry.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < pa.count; i += 3) pts.push(new THREE.Vector3().fromBufferAttribute(pa, i).applyMatrix4(m.matrixWorld));
+    }
+    pts.sort((a, b) => span(a) - span(b));
+    const n = Math.max(1, Math.floor(pts.length * 0.08));
+    const front = (arr: THREE.Vector3[]) => arr.reduce((a, b) => (b.x > a.x ? b : a));
+    const pIn = front(pts.slice(0, n)), pOut = front(pts.slice(-n));
+    const axis = pOut.clone().sub(pIn).normalize();
+    surfaces[key] = { g: pivot(root, ms, pIn), axis };
+    boxes[key] = box(ms);
+  };
+  hinge("aileronL", "AileronL", (v) => -v.z);
+  hinge("aileronR", "AileronR", (v) => v.z);
+  hinge("elevatorL", "ElevatorL", (v) => -v.z);
+  hinge("elevatorR", "ElevatorR", (v) => v.z);
+  hinge("rudder", "A320-216Rudder", (v) => v.y);
+  const surf = new Set<THREE.Object3D>();
+  for (const k of Object.keys(surfaces)) surfaces[k].g.traverse((o) => surf.add(o));
+  const skin = meshes.filter((m) => !surf.has(m));
   const ratDoors = find("RatDoor");
   const gear = meshes.filter((m) => GEAR.some((k) => has(m, k)));
   boxes.all = box([s]);
   console.log('A320BOXES ' + JSON.stringify(Object.fromEntries(Object.entries(boxes).map(([k, v]) => [k, [v.min.toArray().map((x) => +x.toFixed(2)), v.max.toArray().map((x) => +x.toFixed(2))]]))));
-  return { root, fans, blur, rat, ratSpin, ratDoors, gear, boxes };
+  return { root, fans, blur, rat, ratSpin, ratDoors, gear, surfaces, skin, boxes };
 };
 
 export type A320Controls = {
@@ -114,11 +142,46 @@ export type A320Controls = {
   ratSpin?: number; // radians of turbine rotation
   gear?: boolean; // show the landing gear (default false: in flight)
   ratAngle?: number; // stow angle in radians (how far the leg folds up)
+  aileron?: number; // radians; + = left aileron trailing edge up, right down (roll left)
+  elevator?: number; // radians; + = trailing edges up (nose up)
+  rudder?: number; // radians; + = trailing edge to the left
+  ghost?: number; // 0..1: x-ray view, the skin fades to a faint shell (control surfaces stay solid)
+  surfaceTint?: string; // colour the control surfaces (e.g. when they're powered)
 };
 
-export const A320neo: React.FC<A320Controls & { onRig?: (r: Rig) => void }> = ({ fanSpin = 0, fanBlur = 0, rat = 1, ratSpin = 0, gear = false, ratAngle = 1.45 }) => {
+export const A320neo: React.FC<A320Controls & { onRig?: (r: Rig) => void }> = ({ fanSpin = 0, fanBlur = 0, rat = 1, ratSpin = 0, gear = false, ratAngle = 1.45, aileron = 0, elevator = 0, rudder = 0, ghost = 0, surfaceTint }) => {
   const { scene } = useLoader(GLTFLoader, URL);
   const rig = useMemo(() => build(scene), [scene]);
+  const set = (k: string, a: number) => {
+    const s = rig.surfaces[k];
+    if (s) s.g.quaternion.setFromAxisAngle(s.axis, a);
+  };
+  set("aileronL", aileron);
+  set("aileronR", aileron);
+  set("elevatorL", elevator);
+  set("elevatorR", -elevator);
+  set("rudder", rudder);
+  for (const m of rig.skin) {
+    if (rig.blur.includes(m)) continue;
+    for (const x of Array.isArray(m.material) ? m.material : [m.material]) {
+      const mm = x as THREE.MeshStandardMaterial & { userData: { o?: number; t?: boolean } };
+      if (mm.userData.o === undefined) { mm.userData.o = mm.opacity; mm.userData.t = mm.transparent; }
+      mm.transparent = ghost > 0.001 || !!mm.userData.t;
+      mm.opacity = (mm.userData.o ?? 1) * (1 - 0.72 * ghost);
+      mm.depthWrite = ghost < 0.3;
+    }
+  }
+  for (const k of Object.keys(rig.surfaces))
+    rig.surfaces[k].g.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      for (const x of Array.isArray(m.material) ? m.material : [m.material]) {
+        const mm = x as THREE.MeshStandardMaterial;
+        if (!mm.userData.c) mm.userData.c = mm.color.clone();
+        mm.color.copy(surfaceTint ? new THREE.Color(surfaceTint) : (mm.userData.c as THREE.Color));
+        mm.emissive?.set(surfaceTint ? new THREE.Color(surfaceTint).multiplyScalar(0.35) : new THREE.Color(0));
+      }
+    });
   for (const f of rig.fans) f.rotation.x = fanSpin;
   for (const m of rig.blur) {
     const mats = Array.isArray(m.material) ? m.material : [m.material];
