@@ -1,0 +1,118 @@
++ npx remotion render EnginesOutGlide out/engines-out-glide-part-07.mp4 --props=out/engines-out-glide-props.json --frames=1540-1556 --muted --gl=swangle --crf=20 --concurrency=1 --license-key=free-license
+Bundling 8%
+Bundling 21%
+Bundling 52%
+Bundling 64%
+Bundling 69%
+Bundling 75%
+Bundling 81%
+Bundling 87%
+Bundling 93%
+Bundling 100%
+Getting composition
+⚡️ Cached bundle. Subsequent renders will be faster.
+[90mComposition          EnginesOutGlide[39m
+[90mCodec                h264[39m
+[90mOutput               out/engines-out-glide-part-07.mp4[39m
+[90mConcurrency          1x[39m
+Rendered 0/17
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.[39m
+
+💡 Get help for this issue at https://remotion.dev/docs/timeout
+
+[31mAn error occurred while rendering frame 1540:[39m
+[31m[41m[37m Error [39m[31m[49m[39m [31mA delayRender() "Waiting for R3F to render frame 1540" was called but not cleared after 28000ms. See https://remotion.dev/docs/timeout for help. [39m
+
+at [4mnode_modules/remotion/dist/esm/index.mjs:1243[24m
+[90m1241[39m │ [90m    scope.remotion_cancelledErrorObject = error;[39m
+[90m1242[39m │ [90m    scope.remotion_cancelledError = getErrorStackWithMessage(error);[39m
+1243 │   } else {
+[90m1244[39m │ [90m    cancelRenderInternal(scope, Error(message), null);[39m
+[90m1245[39m │ [90m  }[39m
+[90m1246[39m │ [90m};[39m
+
+
+[31m🕧 The delayRender() call is located at:[39m
+
+at [4mnode_modules/remotion/dist/esm/index.mjs:1197[24m
+[90m1195[39m │ [90mconst handle = Math.random();[39m
+[90m1196[39m │ [90mscope.remotion_delayRenderHandles.push(handle);[39m
+1197 │ const called = Error().stack?.replace(/^Error/g, "") ?? "";
+[90m1198[39m │ [90mif (environment.isRendering) {[39m
+[90m1199[39m │ [90m  const timeoutToUse = Math.max(0, (options?.timeoutInMilliseconds ?? scope.remotion_puppeteerTimeout ?? defaultTimeout) - 2000);[39m
+[90m1200[39m │ [90m  const retriesLeft = (options?.retries ?? 0) - (scope.remotion_attempt - 1);[39m
+
+at [4mnode_modules/remotion/dist/esm/index.mjs:1368[24m
+[90m1366[39m │ [90m  return Math.random();[39m
+[90m1367[39m │ [90m}[39m
+1368 │ return delayRenderInternal({
+[90m1369[39m │ [90m  scope,[39m
+[90m1370[39m │ [90m  environment,[39m
+[90m1371[39m │ [90m  label: label ?? null,[39m
+
+at [4mnode_modules/@remotion/three/dist/esm/index.mjs:127[24m
+[90m125[39m │ [90m  return;[39m
+[90m126[39m │ [90m}[39m
+127 │ frameDelayHandle.current = delayRender(`Waiting for R3F to render frame ${frame}`);
+[90m128[39m │ [90mreturn () => {[39m
+[90m129[39m │ [90m  if (frameDelayHandle.current !== null) {[39m
+[90m130[39m │ [90m    continueRender(frameDelayHandle.current);[39m
+[90mat commitHookEffectListMount [94m(node_modules/react-dom/cjs/react-dom-client.production.js:9023)[39m[90m[39m
+[90mat commitLayoutEffectOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:9969)[39m[90m[39m
+[90mat recursivelyTraverseLayoutEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11120)[39m[90m[39m
+[90mat commitLayoutEffectOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:10086)[39m[90m[39m
+[90mat recursivelyTraverseLayoutEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11120)[39m[90m[39m
+[90mat commitLayoutEffectOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:10086)[39m[90m[39m
+[90mat recursivelyTraverseLayoutEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11120)[39m[90m[39m
+
+at [4mnode_modules/remotion/dist/esm/index.mjs:1197[24m
+[90m1195[39m │ [90mconst handle = Math.random();[39m
+[90m1196[39m │ [90mscope.remotion_delayRenderHandles.push(handle);[39m
+1197 │ const called = Error().stack?.replace(/^Error/g, "") ?? "";
+[90m1198[39m │ [90mif (environment.isRendering) {[39m
+[90m1199[39m │ [90m  const timeoutToUse = Math.max(0, (options?.timeoutInMilliseconds ?? scope.remotion_puppeteerTimeout ?? defaultTimeout) - 2000);[39m
+[90m1200[39m │ [90m  const retriesLeft = (options?.retries ?? 0) - (scope.remotion_attempt - 1);[39m
+
+at [4mnode_modules/remotion/dist/esm/index.mjs:1368[24m
+[90m1366[39m │ [90m  return Math.random();[39m
+[90m1367[39m │ [90m}[39m
+1368 │ return delayRenderInternal({
+[90m1369[39m │ [90m  scope,[39m
+[90m1370[39m │ [90m  environment,[39m
+[90m1371[39m │ [90m  label: label ?? null,[39m
+
+at [4mnode_modules/@remotion/three/dist/esm/index.mjs:127[24m
+[90m125[39m │ [90m  return;[39m
+[90m126[39m │ [90m}[39m
+127 │ frameDelayHandle.current = delayRender(`Waiting for R3F to render frame ${frame}`);
+[90m128[39m │ [90mreturn () => {[39m
+[90m129[39m │ [90m  if (frameDelayHandle.current !== null) {[39m
+[90m130[39m │ [90m    continueRender(frameDelayHandle.current);[39m
+[90mat commitHookEffectListMount [94m(node_modules/react-dom/cjs/react-dom-client.production.js:9023)[39m[90m[39m
+[90mat commitLayoutEffectOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:9969)[39m[90m[39m
+[90mat recursivelyTraverseLayoutEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11120)[39m[90m[39m
+[90mat commitLayoutEffectOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:10086)[39m[90m[39m
+[90mat recursivelyTraverseLayoutEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11120)[39m[90m[39m
+[90mat commitLayoutEffectOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:10086)[39m[90m[39m
+[90mat recursivelyTraverseLayoutEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11120)[39m[90m[39m
+
+at [4mnode_modules/remotion/dist/esm/index.mjs:1244[24m
+[90m1242[39m │ [90m    scope.remotion_cancelledError = getErrorStackWithMessage(error);[39m
+[90m1243[39m │ [90m  } else {[39m
+1244 │     cancelRenderInternal(scope, Error(message), null);
+[90m1245[39m │ [90m  }[39m
+[90m1246[39m │ [90m};[39m
+[90m1247[39m │ [90mscope.remotion_delayRenderTimeouts[handle] = {[39m
+Traceback (most recent call last):
+  File "/home/runner/work/wait-wut-studio/wait-wut-studio/scripts/run_job.py", line 165, in <module>
+    run(["npx", "remotion", "render", job["composition"], f"out/{jid}-part-{part:02d}.mp4", f"--props={props_path}",
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         f"--frames={arg('--frames')}", "--muted", "--gl=swangle", "--crf=20", "--concurrency=1", *flags])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/wait-wut-studio/wait-wut-studio/scripts/run_job.py", line 42, in run
+    subprocess.run(cmd, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['npx', 'remotion', 'render', 'EnginesOutGlide', 'out/engines-out-glide-part-07.mp4', '--props=out/engines-out-glide-props.json', '--frames=1540-1556', '--muted', '--gl=swangle', '--crf=20', '--concurrency=1', '--license-key=free-license']' returned non-zero exit status 1.
