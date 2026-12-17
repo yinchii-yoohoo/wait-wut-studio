@@ -167,6 +167,26 @@ Thin text and minimal labels (`src/common/look.ts`), exploded views (`src/common
 - No AI 3D/image/video generators. Sketchfab / Poly Haven models only as allowed in docs/CONTENT.md, and
   the add-on's import stays off until the owner switches it on.
 
+## Realistic model library (17 Dec 2026, free models from Fab)
+On the owner's Mac in `~/WaitWut-3D/models/`, one .blend per vehicle, scaled to real size (metres), centred, wheels on
+the ground, textures packed, the scene's custom property `credit` holds the credit line. Originals and licences:
+`~/Downloads/WaitWut Models/` (README) and `docs/MODELS-SHORTLIST.md`. Export a .glb into `public/models/` only when a
+video uses it (files are 3-94 MB). Credit CC BY models in the post description.
+| File | Size L x W x H (m) | Notes |
+|---|---|---|
+| `Sedan Car.blend` | 4.95 x 2.16 x 1.50, wheelbase 2.90 | generic full-size sedan, rigged (Rigacar), separate parts; CC BY MMCWorks |
+| `SUV.blend` | 5.05 x 1.95 x 1.95, wheelbase 3.02 | boxy overland SUV, opening doors (keyframed); its wheels needed their transforms restored on import |
+| `Motorbike.blend` | 2.10 long | photoscan, one mesh; CC BY sixonetwo |
+| `Electric Scooter.blend` | 1.12 long | one mesh; CC BY Gesta2 |
+| `Bicycle.blend` | 1.85 long | separate frame, wheels, crank, pedals, chain, steering |
+| `City Bus.blend` | 12.2 long | low detail; CC BY 3D SHOP |
+| `Subway Car.blend` | 23.0 long | full interior; materials rebuilt from its texture set |
+| `Steam Locomotive.blend` | 11.96 long (native, not checked) | 160 named parts (good for exploded views); materials import as chrome, need fixing; CC BY cjhosken |
+| `Light Aircraft.blend` | 8.21 x 11.0 span x 2.72 | Cessna 172 numbers; 2 meshes only; CC BY VivaRelei |
+| `Jet Engine.blend` | 4.97 x 1.99 | 10 named parts (blades, combustion chambers, nozzle, cone...) |
+| `Airplane.blend` (ours) | A320, see below | stays the narrow-body airliner |
+No wide-body airliner yet (the only good free one on Fab is Unreal-only).
+
 ## The Airplane model (A320-class, use this for anything aviation)
 - `src/common/airplane3d.tsx` -> `<BlenderAirplane layers={...} controls={...} glow fanSpin />`, file
   `public/models/airplane.glb` (parts list: `airplane-parts.json`, windows/doors: `airplane-meta.json`).
