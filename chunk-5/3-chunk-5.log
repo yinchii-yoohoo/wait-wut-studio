@@ -1,0 +1,55 @@
++ npx remotion render EnginesOutGlide out/engines-out-glide-part-05.mp4 --props=out/engines-out-glide-props.json --frames=1100-1319 --muted --gl=swangle --crf=20 --concurrency=1 --license-key=free-license
+Bundling 8%
+Bundling 21%
+Bundling 55%
+Bundling 62%
+Bundling 69%
+Bundling 75%
+Bundling 81%
+Bundling 87%
+Bundling 93%
+Bundling 100%
+Getting composition
+⚡️ Cached bundle. Subsequent renders will be faster.
+[90mComposition          EnginesOutGlide[39m
+[90mCodec                h264[39m
+[90mOutput               out/engines-out-glide-part-05.mp4[39m
+[90mConcurrency          1x[39m
+Rendered 0/220
+[40m Tab 0, node_modules/three/build/three.core.js:2014 [49m [33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.[39m
+[33mTried to get delayRender() handles for timeout, but could not do so because of[39m [33mError: Timed out evaluating page function "() => {[39m
+[33m                        return Object.keys(window.remotion_delayRenderTimeouts)[39m
+[33m                            .map((id, i) => {[39m
+[33m                            const { label } = window.remotion_delayRenderTimeouts[id];[39m
+[33m                            if (label === null) {[39m
+[33m                                return `${i + 1}. (no label)`;[39m
+[33m                            }[39m
+[33m                            return `"${i + 1}. ${label}"`;[39m
+[33m                        })[39m
+[33m                            .join(', ');[39m
+[33m                    }"[39m
+
+[31mTimeoutError: waiting for the page to render the React component failed: timeout 33000ms exceeded[39m
+[31m    at new WaitTask (/home/runner/work/wait-wut-studio/wait-wut-studio/node_modules/@remotion/renderer/dist/browser/DOMWorld.js:146:34)[39m
+[31m    at DOMWorld.waitForFunction (/home/runner/work/wait-wut-studio/wait-wut-studio/node_modules/@remotion/renderer/dist/browser/DOMWorld.js:95:16)[39m
+[31m    at /home/runner/work/wait-wut-studio/wait-wut-studio/node_modules/@remotion/renderer/dist/seek-to-frame.js:42:54[39m
+[31m    at new Promise (<anonymous>)[39m
+[31m    at waitForReady (/home/runner/work/wait-wut-studio/wait-wut-studio/node_modules/@remotion/renderer/dist/seek-to-frame.js:41:30)[39m
+[31m    at seekToFrame (/home/runner/work/wait-wut-studio/wait-wut-studio/node_modules/@remotion/renderer/dist/seek-to-frame.js:129:36)[39m
+[31m    at renderFrameWithOptionToReject (/home/runner/work/wait-wut-studio/wait-wut-studio/node_modules/@remotion/renderer/dist/render-frame-with-option-to-reject.js:51:47)[39m
+[31m    at /home/runner/work/wait-wut-studio/wait-wut-studio/node_modules/@remotion/renderer/dist/render-frame.js:7:80[39m
+[31m    at new Promise (<anonymous>)[39m
+[31m    at renderFrame (/home/runner/work/wait-wut-studio/wait-wut-studio/node_modules/@remotion/renderer/dist/render-frame.js:6:12)[39m
+Traceback (most recent call last):
+  File "/home/runner/work/wait-wut-studio/wait-wut-studio/scripts/run_job.py", line 165, in <module>
+    run(["npx", "remotion", "render", job["composition"], f"out/{jid}-part-{part:02d}.mp4", f"--props={props_path}",
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         f"--frames={arg('--frames')}", "--muted", "--gl=swangle", "--crf=20", "--concurrency=1", *flags])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/wait-wut-studio/wait-wut-studio/scripts/run_job.py", line 42, in run
+    subprocess.run(cmd, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['npx', 'remotion', 'render', 'EnginesOutGlide', 'out/engines-out-glide-part-05.mp4', '--props=out/engines-out-glide-props.json', '--frames=1100-1319', '--muted', '--gl=swangle', '--crf=20', '--concurrency=1', '--license-key=free-license']' returned non-zero exit status 1.
