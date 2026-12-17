@@ -251,7 +251,8 @@ const Scene: React.FC<{ b: B; poses: Record<World, (t: number) => Pose> }> = ({ 
   // glide from "nose": pitch 3 degrees down, the world rises past the plane
   const glideK = prog(t, b.nose - 0.2, b.nose + 1.2, Easing.inOut(Easing.cubic));
   const pitch = -0.05 * glideK;
-  const descent = t > b.nose - 0.2 ? (t - (b.nose - 0.2)) * 0.35 * Math.min(1, (t - b.nose + 0.2) / 1.4) : 0;
+  // the clouds rise past as it descends, capped so they never come up into the low belly/payoff cameras
+  const descent = t > b.nose - 0.2 ? Math.min(2.6, (t - (b.nose - 0.2)) * 0.35 * Math.min(1, (t - b.nose + 0.2) / 1.4)) : 0;
   const ratOut = prog(t, b.drops - 0.05, b.drops + 0.75, Easing.out(Easing.back(1.3)));
   const ratSpinA = t > b.drops + 0.2 ? Math.pow(t - b.drops - 0.2, 1.6) * 16 : 0;
   const base = (w: World): St => ({

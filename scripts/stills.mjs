@@ -14,3 +14,8 @@ for (const f of list.split(",").map(Number)) {
   await renderStill({ serveUrl, composition, frame: f, output, inputProps, browserExecutable: chrome, chromiumOptions: { gl: "swangle" } });
   console.log(output);
 }
+// each run makes a ~230 MB webpack bundle in /tmp; delete it so repeated checks don't fill the disk
+try {
+  const { rmSync } = await import("node:fs");
+  rmSync(serveUrl.replace(/^file:\/\//, ""), { recursive: true, force: true });
+} catch {}
