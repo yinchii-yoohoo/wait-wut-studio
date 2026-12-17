@@ -584,7 +584,7 @@ export const EnginesOutGlide: React.FC<ExplainerProps> = (props) => {
     L("you: 35,000 ft", BODY.clone().add(V(0, 0.8, 0)), b.thirtyfive - 0.1, shot("height")[1] - 0.1, { accent: true }),
     L("Everest 29,032 ft", everest, b.everest - 0.05, shot("height")[1] - 0.1, { dark: true, side: "left" }),
     L("pump + generator", M(4.6, 2.25, -5.63), b.pumps - 0.05, shot("power")[1] - 0.1, { accent: true, side: "right" }),
-    L("controls", AILERON, b.controls - 0.1, shot("power")[1] - 0.1, { side: "left" }),
+    L("controls", AILERON, b.controls - 0.1, shot("power")[1] - 0.1, { side: "right" }),
     L("ram air turbine", RAT_T.clone().add(V(0, -0.25, 0)), b.spins - 0.2, shot("rat")[1] - 0.1, { accent: true }),
   ];
   return (
