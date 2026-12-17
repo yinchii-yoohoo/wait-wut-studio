@@ -268,7 +268,7 @@ const Scene: React.FC<{ b: B; poses: Record<World, (t: number) => Pose> }> = ({ 
     const [a, z] = span(w);
     return (
       <SceneCanvas pose={poses[w]} env={0.55}>
-        <Sky s={s} clouds={w !== "range"} />
+        <Sky s={s} clouds={w !== "range" && w !== "rat"} /> {/* no clouds under the belly: a puff drifted through the low RAT camera */}
         <hemisphereLight args={["#FFFFFF", "#9FB6CC", 0.5]} />
         <directionalLight position={[10, 14, -12]} intensity={1.6} />
         <Plane s={s} />
