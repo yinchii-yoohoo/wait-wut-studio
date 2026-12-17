@@ -31,13 +31,17 @@ const RUDDER = M(-16.5, 9.0, 0);
 const NOSE = M(18.8, 3.8, 0);
 const SEA_Y = -8;
 const RANGE_END = V(NOSE.x + 0.5 + 15 * (NOSE.y - 0.2 - SEA_Y), SEA_Y + 0.05, 0); // true 15:1 slope down to the sea
+const DROP_TOP = NOSE.clone().add(V(-2.5, -0.9, 0)); // under the plane
+const CRUISE_KM = 11; // about 35,000-37,000 ft
+const EVEREST_H = ((DROP_TOP.y - SEA_Y) * 8.85) / CRUISE_KM; // same scale as the drop line
+const EVEREST_X = DROP_TOP.x + 9;
 const BODY = M(0, 3.8, 0);
 
 // ---------------- beats ----------------
 type B = {
-  hook: number; hint: number; stakes: number; hill: number; ratio: number; range: number; power: number; rat: number;
+  hook: number; hint: number; stakes: number; hill: number; ratio: number; height: number; range: number; power: number; rat: number;
   proof: number; payoff: number; end: number;
-  lift: number; slows: number; nose: number; fifteen: number; km150: number; drops: number; powers: number; n306: number;
+  lift: number; slows: number; nose: number; fifteen: number; km11: number; everest: number; km150: number; drops: number; powers: number; n306: number;
 };
 const word = (tl: Timeline, id: string, w: string, fallback: number) => {
   const l = tl.lines.find((x) => x.id === id);
@@ -47,7 +51,7 @@ const word = (tl: Timeline, id: string, w: string, fallback: number) => {
 const beats = (tl: Timeline): B => {
   const o = {
     hook: beatOf(tl, "hook"), hint: beatOf(tl, "hint"), stakes: beatOf(tl, "stakes"), hill: beatOf(tl, "hill"), ratio: beatOf(tl, "ratio"),
-    range: beatOf(tl, "range"), power: beatOf(tl, "power"), rat: beatOf(tl, "rat"), proof: beatOf(tl, "proof"), payoff: beatOf(tl, "payoff"),
+    height: beatOf(tl, "height"), range: beatOf(tl, "range"), power: beatOf(tl, "power"), rat: beatOf(tl, "rat"), proof: beatOf(tl, "proof"), payoff: beatOf(tl, "payoff"),
     end: tl.seconds,
   };
   return {
@@ -56,6 +60,8 @@ const beats = (tl: Timeline): B => {
     slows: word(tl, "stakes", "slows", o.stakes + 1.3),
     nose: word(tl, "hill", "nose", o.hill + 1.2),
     fifteen: word(tl, "ratio", "15", o.ratio + 1.8),
+    km11: word(tl, "height", "11", o.height + 0.8),
+    everest: word(tl, "height", "everest", o.height + 2.6),
     km150: word(tl, "range", "150", o.range + 1.4),
     drops: word(tl, "rat", "drops", o.rat + 1.0),
     powers: word(tl, "rat", "powers", o.rat + 2.6),
@@ -71,7 +77,7 @@ const segments = (b: B): Seg<World>[] => [
   { w: "side", a: b.stakes - 0.1, tr: "whipL" },
   { w: "hill", a: b.hill - 0.1, tr: "push" },
   { w: "ratio", a: b.ratio - 0.1, tr: "whipD" },
-  { w: "range", a: b.range - 0.1, tr: "push" },
+  { w: "range", a: b.height - 0.1, tr: "push" },
   { w: "power", a: b.power - 0.1, tr: "whipR" },
   { w: "rat", a: b.rat - 0.1, tr: "punch" },
   { w: "proof", a: b.proof - 0.1, tr: "glitch" },
@@ -116,7 +122,9 @@ const poseFor = (w: World, b: B): ((t: number) => Pose) => {
     case "range":
       // far out: the whole glide line to the sea
       return path([
-        { t: a - 0.2, pos: V(-14, 4, -16), tgt: V(20, -2, 0), fov: 50 },
+        { t: a - 0.2, pos: V(8.6, -1.6, -42), tgt: V(8.6, -3.4, 0), fov: 50 },
+        { t: b.range - 0.3, pos: V(9.2, -1.9, -39), tgt: V(9.0, -3.5, 0), fov: 50, ease: lin },
+        { t: b.range + 0.9, pos: V(-16, 6, -26), tgt: V(16, -3, 0), fov: 50, ease: Easing.inOut(Easing.cubic) },
         { t: z + 0.15, pos: V(-42, 16, -46), tgt: V(70, -6, 0), fov: 50, ease: Easing.inOut(Easing.cubic) },
       ]);
     case "power":
@@ -171,7 +179,7 @@ const Tube: React.FC<{ pts: THREE.Vector3[]; r?: number; color: string; opacity?
 const Dashes: React.FC<{ a: THREE.Vector3; b: THREE.Vector3; n: number; r: number; color: string; draw: number; opacity?: number }> = ({ a, b, n, r, color, draw, opacity = 1 }) => (
   <>
     {new Array(n).fill(0).map((_, i) => {
-      if (i / n > draw) return null;
+      if (draw <= 0.001 || i / n > draw) return null;
       const p0 = a.clone().lerp(b, i / n), p1 = a.clone().lerp(b, (i + 0.55) / n);
       return <Tube key={i} pts={[p0, p1]} r={r} color={color} glow opacity={opacity} />;
     })}
@@ -291,7 +299,17 @@ const Scene: React.FC<{ b: B; poses: Record<World, (t: number) => Pose> }> = ({ 
               <planeGeometry args={[600, 600]} />
               <meshStandardMaterial color="#5C9BC8" roughness={0.6} />
             </mesh>
-            <Dashes a={NOSE.clone().add(V(0.5, -0.2, 0))} b={RANGE_END} n={44} r={0.16} color={C.orange} draw={prog(t, a + 0.2, b.km150 + 0.3, Easing.inOut(Easing.cubic))} />
+            <Dashes a={NOSE.clone().add(V(0.5, -0.2, 0))} b={RANGE_END} n={44} r={0.16} color={C.orange} draw={prog(t, b.range + 0.1, b.km150 + 0.3, Easing.inOut(Easing.cubic))} />
+            {/* how high: a line straight down to the sea on "11", Everest beside it to scale */}
+            <Tube pts={[DROP_TOP, V(DROP_TOP.x, SEA_Y, 0)]} r={0.07} color="#FFFFFF" glow draw={prog(t, b.km11 - 0.2, b.km11 + 0.5, Easing.inOut(Easing.cubic))} opacity={1 - prog(t, b.range, b.range + 0.4)} />
+            <mesh position={[EVEREST_X, SEA_Y + EVEREST_H / 2, 3]} scale={prog(t, b.everest - 0.25, b.everest + 0.4, Easing.out(Easing.back(1.4))) * (1 - prog(t, b.range - 0.1, b.range + 0.25)) || 0.0001}>
+              <coneGeometry args={[EVEREST_H * 0.75, EVEREST_H, 5]} />
+              <meshStandardMaterial color="#8D96A3" roughness={0.9} flatShading />
+            </mesh>
+            <mesh position={[EVEREST_X, SEA_Y + EVEREST_H * 0.86, 3]} scale={prog(t, b.everest - 0.25, b.everest + 0.4, Easing.out(Easing.back(1.4))) * (1 - prog(t, b.range - 0.1, b.range + 0.25)) || 0.0001}>
+              <coneGeometry args={[EVEREST_H * 0.75 * 0.29, EVEREST_H * 0.29, 5]} />
+              <meshStandardMaterial color="#F4F7FA" roughness={0.7} flatShading />
+            </mesh>
           </>
         ) : null}
         {w === "power" ? <Power t={t} b={b} lit={1 - prog(t, b.power + 1.1, b.power + 2.0)} from="engines" /> : null}
@@ -410,6 +428,8 @@ export const EnginesOutGlide: React.FC<ExplainerProps> = (props) => {
     L("speed", NOSE.clone().add(V(2.4, 0.1, 0)), b.stakes + 0.2, shot("side")[1] - 0.1),
     L("1 m down", RATIO_POINTS.down, b.ratio + 1.0, shot("ratio")[1] - 0.1, { accent: true, side: "left" }),
     L("15 m forward", RATIO_POINTS.fwd, b.fifteen - 0.1, shot("ratio")[1] - 0.1, { side: "left" }),
+    L("11 km up", V(DROP_TOP.x, (DROP_TOP.y + SEA_Y) / 2, 0), b.km11, b.range + 0.2, { accent: true, side: "left" }),
+    L("Everest 8.8 km", V(EVEREST_X, SEA_Y + EVEREST_H, 3), b.everest + 0.1, b.range + 0.2, { side: "right" }),
     L("150+ km", RANGE_END, b.km150 - 0.1, shot("range")[1] - 0.1, { accent: true }),
     L("about 1 h by car", RANGE_END.clone().lerp(NOSE, 0.5).add(V(0, 0.2, 0)), b.km150 + 0.5, shot("range")[1] - 0.1),
     L("controls", AILERON, b.power + 0.5, shot("power")[1] - 0.1),
