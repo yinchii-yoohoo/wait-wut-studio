@@ -88,10 +88,10 @@ const segments = (b: B): Seg<Shot>[] => [
   { w: "hill", a: b.hill - 0.1, tr: "push" },
   { w: "ratio", a: b.ratio - 0.1, tr: "whipD" },
   { w: "height", a: b.height - 0.1, tr: "push" },
-  { w: "range", a: b.range - 0.1, tr: "whipR" },
+  { w: "range", a: b.range + 0.5, tr: "whipR" }, // held into the next line so the Everest label stays up 2 s+
   { w: "power", a: b.power - 0.1, tr: "punch" },
-  { w: "rat", a: b.rat - 0.1, tr: "whipD" },
-  { w: "ratpower", a: b.ratpower - 0.1, tr: "push" },
+  { w: "rat", a: b.rat + 0.3, tr: "whipD" }, // the dark power lines stay up a moment longer
+  { w: "ratpower", a: b.ratpower + 0.4, tr: "push" },
   { w: "proof", a: b.proof - 0.1, tr: "glitch" },
   { w: "survived", a: b.survived - 0.1, tr: "push" },
   { w: "payoff", a: b.payoff - 0.1, tr: "whipR" },
@@ -158,8 +158,8 @@ const poseFor = (w: Shot, b: B): ((t: number) => Pose) => {
       ]);
     case "side":
       return path([
-        { t: a - 0.2, pos: V(5.5, 1.2, 24), tgt: BODY.clone().add(V(5.0, -1.4, 0)), fov: 46 },
-        { t: z + 0.15, pos: V(4.6, 1.0, 22), tgt: BODY.clone().add(V(4.8, -1.4, 0)), fov: 46, ease: lin },
+        { t: a - 0.2, pos: V(7.5, 1.2, 25), tgt: BODY.clone().add(V(7.6, -1.4, 0)), fov: 46 },
+        { t: z + 0.15, pos: V(6.8, 1.0, 23.5), tgt: BODY.clone().add(V(7.2, -1.4, 0)), fov: 46, ease: lin },
       ]);
     case "hill":
       // behind and above the left wing: the ramp runs out ahead and down
@@ -483,7 +483,7 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose> }> = ({ b
         {w === "wing" && (
           <>
             {[-6.5, -9.5, -12.5].map((zm, i) => (
-              <Arrow key={i} from={M(-0.6 - i * 1.2, 5.0, zm)} dir={V(0, 1, 0)} len={1.1 * prog(t, b.lift - 0.2 + i * 0.08, b.lift + 0.35 + i * 0.08, Easing.out(Easing.back(1.6)))} color={BLUE} r={0.045} />
+              <Arrow key={i} from={M(-0.6 - i * 1.2, 5.0, zm)} dir={V(0, 1, 0)} len={1.1 * prog(t, b.hint + 0.35 + i * 0.1, b.hint + 0.9 + i * 0.1, Easing.out(Easing.back(1.6)))} color={BLUE} r={0.045} />
             ))}
           </>
         )}
@@ -525,10 +525,10 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose> }> = ({ b
 
 /** 2D numbers that move with the picture: height and distance while it glides */
 const Telemetry: React.FC<{ t: number; b: B }> = ({ t, b }) => {
-  const show = prog(t, b.range + 0.05, b.range + 0.35) * (1 - prog(t, b.power - 0.3, b.power - 0.05));
+  const show = prog(t, b.range + 0.55, b.range + 0.8) * (1 - prog(t, b.power - 0.3, b.power - 0.05)); // with the range shot (it starts 0.5 s into its line)
   if (show <= 0.01) return null;
-  const k = prog(t, b.range + 0.2, b.drive + 0.6, Easing.inOut(Easing.cubic));
-  const ft = Math.round((35000 - 28000 * k) / 500) * 500; // feet, as pilots give height
+  const k = prog(t, b.range + 0.7, b.drive + 0.6, Easing.inOut(Easing.cubic));
+  const ft = Math.round((35000 - 33000 * k) / 500) * 500; // feet, as pilots give height; 150 km at 1:15 uses about 33,000 ft
   const km = Math.round(150 * k);
   const box = (big: string, small: string) => (
     <div style={{ minWidth: 300 }}>
@@ -579,15 +579,15 @@ export const EnginesOutGlide: React.FC<ExplainerProps> = (props) => {
   const { A, Bp, Cp } = ratioPts();
   const everest = (t: number) => V(MASSIF_POS[0], m2u(8849) - m2u(flight(t, b, "height").alt), MASSIF_POS[2]).add(V(-m2u(236 * t), 0, 0));
   const labels: PinnedLabel[] = [
-    L("lift", M(-2.4, 8.2, -9.5), b.lift - 0.05, shot("wing")[1] - 0.1, { accent: true }),
+    L("lift", M(-2.4, 8.2, -9.5), b.hint + 0.6, shot("wing")[1] - 0.1, { accent: true }),
     L("speed", NOSE.clone().add(V(2.6, -0.4, 0)), b.stakes + 0.2, shot("side")[1] - 0.1),
-    L("1 ft down", Cp.clone().lerp(Bp, 0.5), b.ratio + 1.0, shot("ratio")[1] - 0.1, { accent: true, side: "left", size: 46 }),
-    L("15 ft forward", A.clone().lerp(Cp, 0.3), b.fifteen - 0.1, shot("ratio")[1] - 0.1, { side: "left", size: 46 }),
+    L("1 ft down", Cp.clone().lerp(Bp, 0.5), b.ratio + 1.2, shot("ratio")[1] - 0.1, { accent: true, side: "left", size: 46 }),
+    L("15 ft forward", A.clone().lerp(Cp, 0.3), b.ratio + 0.7, shot("ratio")[1] - 0.1, { side: "left", size: 46 }),
     L("you: 35,000 ft", BODY.clone().add(V(0, 0.8, 0)), b.thirtyfive - 0.1, shot("height")[1] - 0.1, { accent: true }),
-    L("Everest 29,032 ft", everest, b.everest - 0.05, shot("height")[1] - 0.1, { dark: true, side: "left" }),
-    L("pump + generator", M(4.6, 2.25, -5.63), b.pumps - 0.05, shot("power")[1] - 0.1, { accent: true, side: "right" }),
-    L("controls", AILERON, b.controls - 0.1, shot("power")[1] - 0.1, { side: "right" }),
-    L("ram air turbine", RAT_T.clone().add(V(0, -0.25, 0)), b.spins - 0.2, shot("rat")[1] - 0.1, { accent: true }),
+    L("Everest 29,032 ft", everest, b.thirtyfive + 0.9, shot("height")[1] - 0.1, { dark: true, side: "left" }),
+    L("pump + generator", M(4.6, 2.25, -5.63), b.pumps - 0.3, shot("power")[1] - 0.1, { accent: true, side: "right" }),
+    L("controls", AILERON, b.pumps + 0.6, shot("power")[1] - 0.1, { side: "right" }),
+    L("ram air turbine", RAT_T.clone().add(V(0, -0.25, 0)), b.drops + 0.5, shot("rat")[1] - 0.1),
   ];
   return (
     <Explainer

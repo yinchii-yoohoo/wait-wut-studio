@@ -421,4 +421,9 @@ four breakout Shorts (`research/2026-12-17-visual-study.md`, notes per video in 
 - **"Then" looks different:** past events get the warm, faded grade (`grade: 1` in the world's atmosphere), never a title card.
 - **Units:** the voice says units in full ("kilometres", never "km": Kokoro reads letters). Aviation heights in feet, as
   pilots say them (owner, 17 Dec); distances on the ground in kilometres.
+- **Text stays long enough to read (owner, 17 Dec: "the text pops up and is gone too fast"):** every label, counter and card
+  stays on screen at least 2 s. Bring a label in when its thing appears, not on the last word of the line; if the line
+  ends on it, hold the shot about 0.5 s into the next line (a J-cut) rather than cutting the label short.
+- **One lighting per canvas:** a prefiltered sky map belongs to the canvas that made it (`PhotoSky` caches per WebGL
+  context). Sharing one across shots made the plane go grey for part of a shot in the first v3 render.
 Grade every storyboard still against the checklist in the study before it goes to the owner.

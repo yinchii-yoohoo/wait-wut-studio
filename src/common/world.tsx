@@ -208,14 +208,18 @@ export const PhotoSky: React.FC<{ atmo: Atmo; name: SkyName; yaw: number; exposu
   const { camera, gl, scene } = useThree();
   const info = useHdri(name);
   const pm = useMemo(() => {
+    // one prefiltered map per WebGL context: every shot has its own canvas, and a map made in another canvas's
+    // context renders black there (the plane went grey for part of a shot in the first v3 render)
+    let perGl = PMREM_CACHE.get(gl);
+    if (!perGl) PMREM_CACHE.set(gl, (perGl = new Map()));
     const key = name;
-    const hit = PMREM_CACHE.get(key);
+    const hit = perGl.get(key);
     if (hit) return hit;
     info.tex.mapping = THREE.EquirectangularReflectionMapping;
     const g = new THREE.PMREMGenerator(gl);
     const rt = g.fromEquirectangular(info.tex).texture;
     g.dispose();
-    PMREM_CACHE.set(key, rt);
+    perGl.set(key, rt);
     return rt;
   }, [gl, info, name]);
   scene.environment = pm;
@@ -260,7 +264,7 @@ void main(){
     </mesh>
   );
 };
-const PMREM_CACHE = new Map<string, THREE.Texture>();
+const PMREM_CACHE = new WeakMap<THREE.WebGLRenderer, Map<string, THREE.Texture>>();
 
 // ---------------- ocean ----------------
 export type Shoal = { x: number; z: number; rx: number; rz: number }; // island footprint (units) for shallow water + surf
