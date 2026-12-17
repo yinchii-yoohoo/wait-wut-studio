@@ -30,7 +30,11 @@ for pi, group in enumerate(pages):
     extra = 60 * len(spec.get("footer", [])) + 40 if pi == len(pages) - 1 else 0
     img = Image.new("RGB", (W, 90 + ROW * len(group) + extra), CREAM)
     d = ImageDraw.Draw(img)
-    d.text((24, 24), f'{spec["title"]}  ·  page {pi + 1}/{len(pages)}', font=f_t, fill=NAVY)
+    # the title shrinks until it fits the page width
+    head, ft = f'{spec["title"]}  ·  page {pi + 1}/{len(pages)}', f_t
+    while d.textlength(head, font=ft) > W - 48 and ft.size > 18:
+        ft = ImageFont.truetype(FB, ft.size - 2)
+    d.text((24, 24), head, font=ft, fill=NAVY)
     for ri, s in enumerate(group):
         y0 = 90 + ri * ROW
         for k, f in enumerate(s["frames"]):
@@ -40,9 +44,10 @@ for pi, group in enumerate(pages):
             d.text((x + 6, y0 + TH - 24), f"{f / 30:.1f}s", font=f_s, fill=(255, 255, 255), stroke_width=2, stroke_fill=NAVY)
         tx = 20 + 3 * (TW + 8) + 14
         n = shots.index(s) + 1
-        d.text((tx, y0), f'{n}. {s["name"]}', font=f_h, fill=NAVY)
-        d.text((tx, y0 + 32), f'{s["a"]:.1f}–{s["b"]:.1f} s  ({s["b"] - s["a"]:.1f} s)  ·  in: {s["tr"]}', font=f_s, fill=ORANGE)
-        y = wrap(d, (tx, y0 + 60), f'“{s["say"]}”', f_b, NAVY, 40)
+        # shot names wrap instead of running off the page
+        yh = wrap(d, (tx, y0), f'{n}. {s["name"]}', f_h, NAVY, 28, 2)
+        d.text((tx, yh + 2), f'{s["a"]:.1f}–{s["b"]:.1f} s  ({s["b"] - s["a"]:.1f} s)  ·  in: {s["tr"]}', font=f_s, fill=ORANGE)
+        y = wrap(d, (tx, yh + 30), f'“{s["say"]}”', f_b, NAVY, 40)
         y = wrap(d, (tx, y + 6), s["moves"], f_s, GREY, 50, 3)
         if s.get("note"):
             wrap(d, (tx, y + 6), "✓ " + s["note"], f_s, (30, 110, 60), 50, 3)

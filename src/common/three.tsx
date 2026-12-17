@@ -135,7 +135,7 @@ const EnvLight: React.FC<{ intensity?: number }> = ({ intensity = 0.4 }) => {
   return null;
 };
 
-export const SceneCanvas: React.FC<{ pose: (t: number) => Pose; children: React.ReactNode; size?: [number, number]; shadows?: boolean; env?: number; far?: number; logDepth?: boolean }> = ({ pose, children, size, shadows, env, far = 200, logDepth }) => {
+export const SceneCanvas: React.FC<{ pose: (t: number) => Pose; children: React.ReactNode; size?: [number, number]; shadows?: boolean; env?: number; far?: number; near?: number; logDepth?: boolean }> = ({ pose, children, size, shadows, env, far = 200, near = 0.05, logDepth }) => {
   const cfg = useVideoConfig();
   const [width, height] = size ?? [cfg.width, cfg.height];
   return (
@@ -146,7 +146,7 @@ export const SceneCanvas: React.FC<{ pose: (t: number) => Pose; children: React.
       shadows={shadows ? "soft" : undefined}
       style={{ backgroundColor: C.midnight }}
       gl={logDepth ? { logarithmicDepthBuffer: true } : undefined}
-      camera={{ fov: 40, position: [0, 0, 10], near: 0.05, far }}
+      camera={{ fov: 40, position: [0, 0, 10], near, far }}
     >
       <CameraRig pose={pose} />
       <EnvLight intensity={env} />

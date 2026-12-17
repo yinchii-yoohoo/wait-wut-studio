@@ -169,6 +169,8 @@ export const Sky: React.FC<{ atmo: Atmo }> = ({ atmo }) => {
 export const SKIES = {
   clear: "env/kloofendal_43d_clear_puresky_2k.hdr",
   cumulus: "env/kloofendal_48d_partly_cloudy_puresky_4k.hdr",
+  dusk: "env/qwantani_dusk_2_puresky_4k.hdr",
+  sunset: "env/belfast_sunset_puresky_4k.hdr",
 } as const;
 export type SkyName = keyof typeof SKIES;
 
@@ -237,7 +239,8 @@ void main(){
   vec3 d = normalize(vDir);
   float phi = atan(d.z, d.x) - uYaw;
   vec2 uv = vec2(phi / 6.2831853 + 0.5, asin(clamp(d.y, -1.0, 1.0)) / 3.1415927 + 0.5);
-  vec3 c = texture2D(uMap, uv).rgb * uExp;
+  // explicit level 0: no mip jump at the u seam or the pole (they showed as a wedge and rings looking up)
+  vec3 c = textureLod(uMap, uv, 0.0).rgb * uExp;
   if (uProc > 0.5) { gl_FragColor = vec4(graded(skyCol(d)), 1.0);
 ` + TAIL_F + `return; }
   // higher up the sky is darker and bluer
@@ -590,7 +593,7 @@ const SortedPuffs: React.FC<{
 };
 
 // ---------------- terrain ----------------
-export type TerrainKind = "massif" | "island";
+export type TerrainKind = "massif" | "island" | "dunes";
 type TerrainSpec = { kind: TerrainKind; size: [number, number]; res: [number, number]; seed?: number };
 
 const C3 = (h: string) => new THREE.Color(h);
@@ -613,6 +616,14 @@ const PAL = {
 
 /** heights in metres for a point (x, z in metres, relative to the terrain centre) */
 const heightAt = (kind: TerrainKind, x: number, z: number, seed: number) => {
+  if (kind === "dunes") {
+    // long barchan-like ridges across the wind, flat where the camp stands (within ~80 m of the centre)
+    const warp = fbm(x / 900, z / 900, 3, seed) * 900;
+    const ridge = Math.pow(0.5 + 0.5 * Math.sin((x + warp) / 140 + fbm(x / 400, z / 400, 3, seed + 2) * 2.5), 3);
+    const big = fbm(x / 1600, z / 1600, 4, seed + 4);
+    const flat = sstep(80, 260, Math.hypot(x, z));
+    return 49.5 + flat * (ridge * 22 * (0.5 + big) + big * 18);
+  }
   if (kind === "massif") {
     const r = Math.hypot(x, z * 1.25);
     const main = Math.pow(Math.max(0, 1 - r / 26000), 1.7);
@@ -675,7 +686,9 @@ const buildTerrain = ({ kind, size, res, seed = 1 }: TerrainSpec) => {
     const ny = nrm.getY(i);
     const steep = 1 - ny;
     const n = fbm(xm / 700, zm / 700, 4, seed + 9);
-    if (kind === "massif") {
+    if (kind === "dunes") {
+      c.set("#C9A578").lerp(new THREE.Color("#E2C597"), sstep(0.0, 0.25, nrm.getX(i) * 0.6 + 0.3) * 0.7).lerp(new THREE.Color("#A9845A"), n * 0.35);
+    } else if (kind === "massif") {
       if (h > 4600) c.copy(PAL.scree).lerp(PAL.rock, sstep(0.1, 0.4, steep) * 0.8 + n * 0.2);
       else c.copy(PAL.grassHi).lerp(PAL.scree, n);
       if (steep > 0.4) c.lerp(PAL.rockDark, sstep(0.4, 0.7, steep) * 0.85);

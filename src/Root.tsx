@@ -22,6 +22,10 @@ import { VolvoBelt } from "./volvo/VolvoBelt";
 import { OxygenMasks } from "./oxygen/OxygenMasks";
 import { GlideTest } from "./glide/GlideTest";
 import { WorldTest } from "./glide/WorldTest";
+import { GameBoyTest } from "./gameboy/GameBoyTest";
+import { GameBoyFacts } from "./gameboy/GameBoyFacts";
+import { OrbitTest } from "./gameboy/OrbitTest";
+import gameboyTimeline from "./gameboy/default-timeline.json";
 import { EnginesOutGlide } from "./glide/EnginesOutGlide";
 import glideTimeline from "./glide/default-timeline.json";
 import oxygenTimeline from "./oxygen/default-timeline.json";
@@ -124,6 +128,9 @@ export const RemotionRoot: React.FC = () => {
       />
       <Composition id="GlideTest" component={GlideTest} durationInFrames={4} fps={30} width={1080} height={1920} />
       <Composition id="WorldTest" component={WorldTest} durationInFrames={5} fps={30} width={1080} height={1920} />
+      <Composition id="GameBoyFacts" component={GameBoyFacts} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: gameboyTimeline as Timeline, music: null, sfx: null, voice: null, style: "v2" }} />
+      <Composition id="OrbitTest" component={OrbitTest} durationInFrames={3} fps={30} width={1080} height={1920} />
+      <Composition id="GameBoyTest" component={GameBoyTest} durationInFrames={4} fps={30} width={1080} height={1920} />
       <Composition
         id="OxygenMasks"
         component={OxygenMasks}

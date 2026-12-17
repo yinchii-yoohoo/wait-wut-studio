@@ -20,3 +20,5 @@ Mixamo people are an owner-approved exception (13 Dec) to "stylised only": semi-
 - `kloofendal_43d_clear_puresky_2k.hdr`: "Kloofendal 43d Clear (Pure Sky)" by Greg Zaal, Poly Haven, CC0. https://polyhaven.com/a/kloofendal_43d_clear_puresky
 - `kloofendal_48d_partly_cloudy_puresky_4k.hdr`: "Kloofendal 48d Partly Cloudy (Pure Sky)" by Greg Zaal (sky edits: Jarod Guest), Poly Haven, CC0. https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
 CC0 needs no credit; kept in the repo (not fetched at render time) so renders never depend on the network.
+- `qwantani_dusk_2_puresky_4k.hdr`: "Qwantani Dusk 2 (Pure Sky)" by Greg Zaal and Jarod Guest, Poly Haven, CC0. https://polyhaven.com/a/qwantani_dusk_2_puresky
+- `belfast_sunset_puresky_4k.hdr`: "Belfast Sunset (Pure Sky)" by Greg Zaal, Dimitrios Savva and Jarod Guest, Poly Haven, CC0. https://polyhaven.com/a/belfast_sunset_puresky
