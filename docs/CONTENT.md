@@ -50,6 +50,8 @@ cutaway). Our own scratch builds of complex machines are not trusted for facts a
   (airliners, cars, trains, buses, scooters, bikes, ships). **Free models only** (owner, 15 Dec: no paid models).
   Allowed for now: CC0, CC BY, CC BY-SA, free royalty-free, and (owner, 15 Dec, because the channel earns nothing
   and is made to teach) CC BY-NC and free "editorial" licences. Not ND (an exploded view changes the model).
+  GPL-2.0 models (FlightGear aircraft, added 17 Dec for the airliners) count like CC BY-SA: free to use and
+  change, credit the authors.
   Credit every CC model in the post description. Record every model in `public/models/LICENSES.md` (author, link,
   licence, credit line) and tag NC / editorial ones, so they can be swapped out before the channel monetises.
 - Shortlist and how to get models into the repo: `docs/MODELS-SHORTLIST.md`.

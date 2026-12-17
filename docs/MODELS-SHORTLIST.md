@@ -66,9 +66,26 @@ Checked and skipped: Auvren Veil V10 sedan (AI-generated), riyas airliner (not r
 Long-Range Aircraft" (excellent wide-body, but Unreal Engine format only), Brisbane bus and Train Carriage (free only
 for personal use), Doggo car engine (messy scan), low-poly cargo ship (toy look).
 
-**Still missing on Fab (free):** realistic narrow-body and wide-body airliners in a Blender-readable format, a
-high-speed train, a container ship or ferry, a clean car engine for an exploded view, a modern truck. Options: keep
-our traced A320 for narrow-body; export attben's wide-body through Unreal Engine; search other free sites.
+**Still missing on Fab (free):** a
+high-speed train, a container ship or ferry, a clean car engine for an exploded view, a modern truck. Airliners: see the FlightGear section below.
+
+## Airliners from FlightGear (17 Dec 2026)
+Fab has no free airliner in a Blender-readable format, so the airliners come from the FlightGear flight simulator's
+aircraft (GPL-2.0, public GitHub). Converted from AC3D (.ac) to OBJ in the cloud workspace (lights, light cones and
+engine-surge effects dropped), then built into `~/WaitWut-3D/models/` at real size. Liveries replaced: A320neo
+primer recoloured white (tail stripes and the N680AW registration removed, CFM LEAP badge swapped for the plain white
+engine texture), 777 and 787 from their own blank paint kits, 747-8i already plain white.
+
+| File | Source | Authors | Licence | Detail |
+|---|---|---|---|---|
+| Airliner A320neo.blend | github.com/legoboyvdlp/A320-family | Josh Davidson, Jonathan Redpath, merspieler, Matthew Maring, Thorsten Herrmann, Semir Gebran | GPL-2.0 | good: 59k faces, close-ups OK |
+| Airliner 787-8.blend | github.com/FGMEMBERS/787-8 | Joshua W, Omega95 and team | GPL-2.0 | medium: 23k faces |
+| Airliner 777-300ER.blend | github.com/FGMEMBERS/777 | Syd Adams, Karla and team | GPL-2.0 (FGAddon) | low: 12k faces, mid/wide shots |
+| Airliner 747-8i.blend | github.com/FGMEMBERS/747-8i | John Williams, Grupo FGBr, Gijs de Rooy | GPL-2.0 | low: 20k faces, wide shots |
+
+Better wide-body still possible: attben "Commercial Long-Range Aircraft" on Fab (free, Fab Standard License, not marked
+UE-only, rigged with moving parts, no interior) exports only through Unreal Engine 5.4 (Epic Games Launcher + about
+40 GB on the Mac). Waiting for the owner's OK.
 
 ## Getting them into the repo (older notes, before Fab)
 The cloud workspace can't reach Sketchfab, CGTrader or RenderHub (blocked by the network allowlist; Sketchfab

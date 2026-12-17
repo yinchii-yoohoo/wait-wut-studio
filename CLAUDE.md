@@ -187,10 +187,17 @@ video uses it (files are 3-94 MB). Credit CC BY models in the post description.
 | `Steam Locomotive.blend` | 11.96 long (native, not checked) | 160 named parts (good for exploded views); materials import as chrome, need fixing; CC BY cjhosken |
 | `Light Aircraft.blend` | 8.21 x 11.0 span x 2.72 | Cessna 172 numbers; 2 meshes only; CC BY VivaRelei |
 | `Jet Engine.blend` | 4.97 x 1.99 | 10 named parts (blades, combustion chambers, nozzle, cone...) |
-| `Airplane.blend` (ours) | A320, see below | stays the narrow-body airliner |
-No wide-body airliner yet (the only good free one on Fab is Unreal-only).
+| `Airliner A320neo.blend` | 37.6 x 35.8 span x 12.2 | **main narrow-body** (17 Dec): 59k faces, LEAP-1A engines with fan blades, doors, placards, gear, sharklets; our white paint; GPL-2.0 FlightGear A320-family |
+| `Airliner 787-8.blend` | 56.7 x 59.6 x 16.3 | wide-body twin, flaps/slats/spoilers as separate parts; white paint from its paint kit; GPL-2.0 FlightGear |
+| `Airliner 777-300ER.blend` | 74.4 x 64.8 x 18.1 | wide-body twin, low detail (12k faces): wide or mid shots only; white paint from its blank kit; GPL-2.0 FlightGear |
+| `Airliner 747-8i.blend` | 76.6 x 68.4 x 20.0 | four-engine jumbo, low detail: wide/size-comparison shots; plain white; GPL-2.0 FlightGear |
+| `Airplane.blend` (ours) | A320, see below | backup narrow-body; keep for cutaways (its Structure/Cabin/Systems layers) |
+Airliners (17 Dec): nose +X, up +Z, centred, wheels on z 0. Sources and authors: `~/Downloads/WaitWut Models/11-FlightGear-Airliners/`
+(converted from the FlightGear .ac files) and docs/MODELS-SHORTLIST.md. GPL-2.0 = free to use and change; credit the authors in the
+post description (the scene's `credit` property). No airline liveries or tail numbers. A higher-detail wide-body (attben's "Commercial
+Long-Range Aircraft", Fab, Unreal format only) needs Unreal Engine on the Mac to export; not done yet.
 
-## The Airplane model (A320-class, use this for anything aviation)
+## The Airplane model (our traced A320, backup since 17 Dec: hero shots use `Airliner A320neo.blend`; keep this one for cutaways)
 - `src/common/airplane3d.tsx` -> `<BlenderAirplane layers={...} controls={...} glow fanSpin />`, file
   `public/models/airplane.glb` (parts list: `airplane-parts.json`, windows/doors: `airplane-meta.json`).
 - Built to Airbus AC A320 numbers (length 37.57, span 35.80, height 11.76, wheelbase 12.64, track 7.59,
