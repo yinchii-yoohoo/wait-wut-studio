@@ -1,7 +1,7 @@
 # Our own YouTube retention, 17 Dec 2026 (vidIQ, channel @waitwut67)
 
 Source: vidIQ connected to the Wait Wut?! channel (waitwut67.official@gmail.com). YouTube Analytics, 1 Oct – 16 Dec 2026.
-Credits used: 35 (per-video table 5, video list 5, 4 retention curves 20). Hook rate per Short ("stayed to watch")
+Credits used: 30 (per-video table 5, video list 5, 4 retention curves 20). Hook rate per Short ("stayed to watch")
 needs the vidIQ browser extension, which is not connected, so `engagedViews / views` is used as a stand-in.
 
 ## Per video (YouTube only)
