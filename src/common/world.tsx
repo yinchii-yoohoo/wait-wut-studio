@@ -600,7 +600,7 @@ const PAL = {
   field1: C3("#4E8A3A"),
   field2: C3("#6E9E45"),
   field3: C3("#3D6E30"),
-  forest: C3("#2C4A26"),
+  forest: C3("#3B5E2E"),
   lava: C3("#2E2B2A"),
   sand: C3("#B9A98A"),
   town: C3("#D9D2C6"),
@@ -632,7 +632,9 @@ const heightAt = (kind: TerrainKind, x: number, z: number, seed: number) => {
   const gully = ridged(x / 2600, z / 2600, 5, seed + 6);
   let h = land * (40 + 200 * fbm(x / 4000, z / 4000, 5, seed + 1) + (cone1 + cone2 + cone3) * (0.8 + 0.35 * gully)) - (1 - land) * 60;
   // runway platform (east end of the island, runway along x)
-  const rw = Math.max(Math.abs(x - RUNWAY.x) / (RUNWAY.len / 2 + 600), Math.abs(z - RUNWAY.z) / 900);
+  // the flat strip runs from 4.5 km before the west threshold (the approach) to 600 m past the east end
+  const x0 = RUNWAY.x - RUNWAY.len / 2 - 4500, x1 = RUNWAY.x + RUNWAY.len / 2 + 600;
+  const rw = Math.max(Math.abs(x - (x0 + x1) / 2) / ((x1 - x0) / 2), Math.abs(z - RUNWAY.z) / 1100);
   const flat = 1 - sstep(0.85, 1.25, rw);
   h = h * (1 - flat) + 55 * flat;
   return h;
@@ -681,7 +683,9 @@ const buildTerrain = ({ kind, size, res, seed = 1 }: TerrainSpec) => {
         c.copy(PAL.field1);
         let f = 1;
         const fl = 420 + (n - 0.5) * 300;
-        if (h > fl) { c.lerp(PAL.forest, sstep(fl, fl + 200, h)); f *= 1 - sstep(fl, fl + 150, h); }
+        // woods on the high ground come in patches with pasture between, never one solid dark cap
+        const woods = sstep(fl, fl + 200, h) * sstep(0.38, 0.62, fbm(xm / 900, zm / 900, 4, seed + 11));
+        if (woods > 0) { c.lerp(PAL.forest, woods * 0.85); f *= 1 - woods; }
         if (steep > 0.25) { c.lerp(PAL.rockDark, sstep(0.25, 0.6, steep) * 0.7); f *= 1 - sstep(0.25, 0.5, steep); }
         field[i] = f;
         // small towns near the coast

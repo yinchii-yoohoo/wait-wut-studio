@@ -167,7 +167,9 @@ export const A320neo: React.FC<A320Controls & { onRig?: (r: Rig) => void }> = ({
       const mm = x as THREE.MeshStandardMaterial & { userData: { o?: number; t?: boolean } };
       if (mm.userData.o === undefined) { mm.userData.o = mm.opacity; mm.userData.t = mm.transparent; }
       mm.transparent = ghost > 0.001 || !!mm.userData.t;
-      mm.opacity = (mm.userData.o ?? 1) * (1 - 0.72 * ghost);
+      // in the x-ray view the dark engine insides would stack into grey smudges: fade them out completely
+      const inner = /Inner/i.test(m.name);
+      mm.opacity = (mm.userData.o ?? 1) * (1 - (inner ? 1 : 0.72) * ghost);
       mm.depthWrite = ghost < 0.3;
     }
   }
@@ -188,7 +190,7 @@ export const A320neo: React.FC<A320Controls & { onRig?: (r: Rig) => void }> = ({
     for (const x of mats) x.opacity = fanBlur;
     m.visible = fanBlur > 0.01;
   }
-  for (const f of rig.fans) f.visible = fanBlur < 0.97;
+  for (const f of rig.fans) f.visible = fanBlur < 0.97 && ghost < 0.6; // blades hidden in the x-ray view (no dark smudge)
   if (rig.rat) {
     rig.rat.rotation.z = -ratAngle * (1 - rat); // folded: turbine swung aft (-x) and up into the belly
     rig.rat.visible = rat > 0.02;

@@ -212,8 +212,10 @@ const poseFor = (w: Shot, b: B): ((t: number) => Pose) => {
     case "survived":
       // low near the runway threshold, the plane coming in over the sea
       return path([
-        { t: a - 0.2, pos: V(60, -1.5, -40), tgt: V(0, 0, 0), fov: 44 },
-        { t: z + 0.15, pos: V(52, -1.2, -34), tgt: V(2, 0.4, 0), fov: 44, ease: lin },
+        // behind and above the left wing: the plane on short final, the runway ahead of it
+        // far enough back that the jet stays small (the real one was an A330, not our A320)
+        { t: a - 0.2, pos: V(-78, 14, -13), tgt: V(m2u(1800), m2u(-150), 2), fov: 46 },
+        { t: z + 0.15, pos: V(-72, 13, -12), tgt: V(m2u(1800), m2u(-150), 2), fov: 46, ease: lin },
       ]);
     case "payoff":
       return path([
