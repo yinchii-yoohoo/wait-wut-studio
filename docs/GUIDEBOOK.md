@@ -385,3 +385,23 @@ The full method is the `hook-writer` skill; `scripts/check_pacing.py --real` che
 6. **End when the loop closes**, ideally calling back to the opening picture.
 7. Real voice C runs about 3.2-3.6 words a second, already in the breakout range (2.9-3.3), so the fix is structure,
    not speed. The `--estimate` timing runs about 35 % long; trust `--real`.
+
+## 20. Test from 17 Dec 2026: real object first, no stamp, no spoken cta (next 4 clips)
+
+Owner, 17 Dec: "let's test all three changes." Why: our own retention curves (`research/2026-12-17-own-retention.md`)
+hold everyone to about 4.4 s, then lose 25-60 % between 4.5 and 10 s, exactly where the hook title ends, the stamp
+pops and the picture leaves the real object for the hologram world; the spoken cta then loses another 20-30 points.
+For the next 4 clips (from Sat 19 Dec, oxygen masks first) these replace sections 1, 7 and 8 where they disagree:
+
+1. **Real object until about 8 s.** The hint and the stakes line play on the real thing. Explain on the object itself
+   (close-ups, the exploded view, labels on it); a hologram or 2D insert only as a short cutaway inside the but/so chain,
+   never as the cut that follows the hint.
+2. **No "Wait… Wut?!" stamp:** no `sting` line. Move the music drop to the first explain line (`"drop": {"beat": "<id>"}`).
+3. **No spoken cta.** Set `"ending": "payoff"` in the job and end on the `payoff` line (no `"gap": 0` needed). `Explainer`
+   shows the follow button during the payoff (pops 0.4 s in, tapped 1.8 s in), so keep the payoff at least about 2.2 s.
+   The payoff calls back to frame 1 and the last shot matches the opening, so the loop is seamless.
+4. The hint leads straight into the next line: no "First, …" list opener after it.
+
+`check_pacing.py` checks 2 and 3 when the job has `"ending": "payoff"`. Measure after 4 clips: retention at 25 % and
+at the end, average viewed and engaged/views against the 12-16 Dec clips. Revert = drop `"ending"` and put the
+`sting` and `cta` lines back; no code needs to change.

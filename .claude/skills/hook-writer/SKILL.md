@@ -81,3 +81,9 @@ After: event ("This mask just dropped, and there's no oxygen tank behind it.") �
 (a tank for every row is heavy and must stay full for years) → so a solid block → but a block needs heat → so the
 pull fires a spring starter → it smoulders like a candle → numbers with a feel (12-20 minutes; as hot as an oven) →
 payoff callback ("…made right above your seat, the second you pull"). See `drafts/oxygen-masks.json`.
+
+## Test from 17 Dec (GUIDEBOOK section 20, next 4 clips)
+No `sting` line and no `cta` line: set `"ending": "payoff"` and end on the payoff (at least ~2.2 s; the follow button
+shows during it). Keep the hint and stakes on the real object to about 8 s, and never open the line after the hint
+with "First, …".
+

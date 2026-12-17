@@ -310,6 +310,8 @@ const ExplainerBody: React.FC<
   const second = timeline.lines.find((l, i) => i > 0 && !l.silent)?.start ?? Infinity;
   const stingLine = timeline.lines.find((l) => l.id === "sting");
   const ctaLine = timeline.lines.find((l) => l.id === "cta"); // new format: small follow button over the call to action
+  // Ending test (owner, 17 Dec, GUIDEBOOK section 20): no spoken cta; the follow button shows during the `payoff` line.
+  const payLine = ctaLine ? undefined : timeline.lines.find((l) => l.id === "payoff");
   const p = pose(t);
   return (
     <AbsoluteFill>
@@ -333,6 +335,8 @@ const ExplainerBody: React.FC<
           tapAt={ctaLine.words?.find((w) => w.text.toLowerCase().startsWith("follow"))?.start ?? ctaLine.start + 1.2}
           end={timeline.seconds}
         />
+      ) : payLine ? (
+        <FollowOverlay t={t} from={payLine.start + 0.4} tapAt={payLine.start + 1.8} end={timeline.seconds} />
       ) : null}
       <Outro t={t} start={beatOf(timeline, "outro")} end={timeline.lines.find((l) => l.id === "outro")?.end ?? timeline.seconds} question={question} />
       {music ? <Audio src={staticFile(music)} volume={(f) => musicVolume * duckAt(timeline, f / fps)} /> : null}

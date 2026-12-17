@@ -44,6 +44,12 @@ mode -> back to the real world for the payoff -> spoken call to action -> loop b
 No fixed length: the content sets it (retention rules from 12 Dec 2026, guidebook sections 1, 8 and 14–17). Never the dark `Studio` backdrop, `chainCamera`, or the first-batch files
 (`src/fuel/`, `src/mouse/`, `src/lego/`, `src/plane/`), which the owner rejected.
 
+## TEST from 17 Dec 2026 (owner yes), next 4 clips: GUIDEBOOK section 20 wins over the stamp/cta lines below
+Real object on screen until about 8 s (explain on it; holograms only as short cutaways later), **no** "Wait… Wut?!"
+stamp (no `sting` line), **no** spoken cta: job `"ending": "payoff"`, end on the `payoff` line, and `Explainer` shows the
+follow button during it. Why and the numbers: `research/2026-12-17-own-retention.md`. Revert: remove `"ending"`, add
+back the `sting` and `cta` lines.
+
 ## Style v2 (13 Dec 2026, opt-in per job with `"style": "v2"`): guidebook section 18
 Thin text and minimal labels (`src/common/look.ts`), exploded views (`src/common/exploded.tsx`, demo
 `ExplodeDemo`), CC0 sound library (`public/sfx/`, job hit `kind` = a role in `public/sfx/library.json`),

@@ -35,9 +35,9 @@ const word = (tl: Timeline, id: string, w: string, fallback: number) => {
 };
 const beats = (tl: Timeline): B => {
   const o = {
-    hook: beatOf(tl, "hook"), hint: beatOf(tl, "hint"), sting: beatOf(tl, "sting"), pull: beatOf(tl, "pull"), explode: beatOf(tl, "explode"),
+    hook: beatOf(tl, "hook"), hint: beatOf(tl, "hint"), sting: Math.min(beatOf(tl, "sting"), beatOf(tl, "pull") - 0.15), pull: beatOf(tl, "pull"), explode: beatOf(tl, "explode"),
     assemble: beatOf(tl, "assemble"), normal: beatOf(tl, "normal"), minutes: beatOf(tl, "minutes"), payoff: beatOf(tl, "payoff"),
-    cta: beatOf(tl, "cta"), end: tl.seconds,
+    cta: Math.min(beatOf(tl, "cta"), tl.seconds), end: tl.seconds, // 17 Dec test: no sting/cta lines (GUIDEBOOK section 20)
   };
   return {
     ...o,

@@ -69,7 +69,10 @@ if len(voiced) > 1:
     hint = voiced[1]
     note("PASS" if hint["start"] <= 4.0 else "WARN", f"first hint `{hint['id']}` starts at {hint['start']:.1f} s (aim: by about 3-4 s)")
 sting = by_id.get("sting")
-if not sting:
+TEST20 = job.get("ending") == "payoff"  # owner's 17 Dec test: no stamp, no spoken cta (GUIDEBOOK section 20)
+if TEST20:
+    note("FAIL" if sting else "PASS", "17 Dec test: no Wait… Wut?! stamp" + (" (remove the `sting` line)" if sting else ""))
+elif not sting:
     note("WARN", "no `sting` line (the silent Wait… Wut?! stamp)")
 elif not sting.get("silent"):
     note("FAIL", "`sting` is voiced; new jobs use the silent stamp {\"id\": \"sting\", \"say\": \"\", \"silent\": true}")
@@ -94,7 +97,15 @@ note("PASS" if wps >= 2.8 else "WARN", f"{wps:.1f} words per second while talkin
 # ---- ending
 if "outro" in by_id:
     note("FAIL", "`outro` line found: that turns on the retired end card + 4 s hold. End on `cta`.")
-if lines and lines[-1]["id"] != "cta":
+if TEST20:
+    if lines and lines[-1]["id"] != "payoff" or "cta" in by_id:
+        note("FAIL", "17 Dec test: end on the `payoff` line, no `cta` (the follow button shows during the payoff)")
+    else:
+        frac = lines[-1]["start"] / tl["seconds"]
+        note("PASS" if frac >= 0.6 else "WARN", f"ends on the payoff, which starts at {frac:.0%} of the clip")
+        last = lines[-1]["end"] - lines[-1]["start"]
+        note("PASS" if last >= 2.2 else "WARN", f"payoff runs {last:.1f} s (the follow button needs about 2.2 s to pop and tap)")
+elif lines and lines[-1]["id"] != "cta":
     note("FAIL", f"last line is `{lines[-1]['id']}`; new jobs end on `cta` (\"Now you know. Follow for one of these every day.\")")
 elif lines:
     pay = voiced[-2] if len(voiced) > 1 else None
