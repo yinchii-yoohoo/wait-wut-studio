@@ -1,69 +1,74 @@
 {
- "seconds": 43.74,
+ "seconds": 45.15,
  "lines": [
   {
    "id": "hook",
-   "say": "This mask gives you oxygen, but there's no tank.",
+   "say": "This mask just dropped. There's no oxygen tank behind it.",
    "start": 0.2,
-   "end": 3.783,
+   "end": 4.154,
    "pos": "top",
    "captions": false,
    "emph": [
-    "tank."
+    "tank"
    ],
    "words": [
     {
      "text": "This",
      "start": 0.2,
-     "end": 0.526
+     "end": 0.504
     },
     {
      "text": "mask",
-     "start": 0.526,
-     "end": 0.852
+     "start": 0.504,
+     "end": 0.808
     },
     {
-     "text": "gives",
-     "start": 0.852,
-     "end": 1.259
+     "text": "just",
+     "start": 0.808,
+     "end": 1.112
     },
     {
-     "text": "you",
-     "start": 1.259,
-     "end": 1.503
+     "text": "dropped.",
+     "start": 1.112,
+     "end": 1.873
     },
     {
-     "text": "oxygen,",
-     "start": 1.503,
-     "end": 2.236
-    },
-    {
-     "text": "but",
-     "start": 2.236,
-     "end": 2.48
-    },
-    {
-     "text": "there's",
-     "start": 2.48,
-     "end": 3.05
+     "text": "There's",
+     "start": 1.873,
+     "end": 2.405
     },
     {
      "text": "no",
-     "start": 3.05,
-     "end": 3.213
+     "start": 2.405,
+     "end": 2.557
     },
     {
-     "text": "tank.",
-     "start": 3.213,
-     "end": 3.783
+     "text": "oxygen",
+     "start": 2.557,
+     "end": 3.013
+    },
+    {
+     "text": "tank",
+     "start": 3.013,
+     "end": 3.317
+    },
+    {
+     "text": "behind",
+     "start": 3.317,
+     "end": 3.774
+    },
+    {
+     "text": "it.",
+     "start": 3.774,
+     "end": 4.154
     }
    ]
   },
   {
    "id": "hint",
-   "say": "It comes from this little can.",
-   "start": 4.083,
-   "end": 6.556,
+   "say": "A tank per row would weigh too much. It's this can.",
+   "start": 4.454,
+   "end": 8.778,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -71,53 +76,67 @@
    ],
    "words": [
     {
-     "text": "It",
-     "start": 4.083,
-     "end": 4.266
+     "text": "A",
+     "start": 4.454,
+     "end": 4.642
     },
     {
-     "text": "comes",
-     "start": 4.266,
-     "end": 4.724
+     "text": "tank",
+     "start": 4.642,
+     "end": 5.018
     },
     {
-     "text": "from",
-     "start": 4.724,
-     "end": 5.091
+     "text": "per",
+     "start": 5.018,
+     "end": 5.3
+    },
+    {
+     "text": "row",
+     "start": 5.3,
+     "end": 5.582
+    },
+    {
+     "text": "would",
+     "start": 5.582,
+     "end": 6.052
+    },
+    {
+     "text": "weigh",
+     "start": 6.052,
+     "end": 6.522
+    },
+    {
+     "text": "too",
+     "start": 6.522,
+     "end": 6.804
+    },
+    {
+     "text": "much.",
+     "start": 6.804,
+     "end": 7.462
+    },
+    {
+     "text": "It's",
+     "start": 7.462,
+     "end": 7.838
     },
     {
      "text": "this",
-     "start": 5.091,
-     "end": 5.457
-    },
-    {
-     "text": "little",
-     "start": 5.457,
-     "end": 6.006
+     "start": 7.838,
+     "end": 8.214
     },
     {
      "text": "can.",
-     "start": 6.006,
-     "end": 6.556
+     "start": 8.214,
+     "end": 8.778
     }
    ]
   },
   {
-   "id": "sting",
-   "say": "",
-   "start": 6.556,
-   "end": 7.056,
-   "pos": "top",
-   "captions": false,
-   "emph": [],
-   "words": [],
-   "silent": true
-  },
-  {
    "id": "pull",
-   "say": "Pull the mask down, and a pin pops out of the can.",
-   "start": 6.856,
-   "end": 11.55,
+   "say": "Pull the mask, and a cord yanks a pin.",
+   "start": 9.078,
+   "end": 12.661,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -126,154 +145,202 @@
    "words": [
     {
      "text": "Pull",
-     "start": 6.856,
-     "end": 7.282
+     "start": 9.078,
+     "end": 9.476
     },
     {
      "text": "the",
-     "start": 7.282,
-     "end": 7.602
+     "start": 9.476,
+     "end": 9.775
     },
     {
-     "text": "mask",
-     "start": 7.602,
-     "end": 8.029
-    },
-    {
-     "text": "down,",
-     "start": 8.029,
-     "end": 8.776
+     "text": "mask,",
+     "start": 9.775,
+     "end": 10.471
     },
     {
      "text": "and",
-     "start": 8.776,
-     "end": 9.096
+     "start": 10.471,
+     "end": 10.77
     },
     {
      "text": "a",
-     "start": 9.096,
-     "end": 9.309
+     "start": 10.77,
+     "end": 10.969
     },
     {
-     "text": "pin",
-     "start": 9.309,
-     "end": 9.63
+     "text": "cord",
+     "start": 10.969,
+     "end": 11.367
     },
     {
-     "text": "pops",
-     "start": 9.63,
-     "end": 10.056
+     "text": "yanks",
+     "start": 11.367,
+     "end": 11.865
     },
     {
-     "text": "out",
-     "start": 10.056,
-     "end": 10.376
+     "text": "a",
+     "start": 11.865,
+     "end": 12.064
     },
     {
-     "text": "of",
-     "start": 10.376,
-     "end": 10.59
-    },
-    {
-     "text": "the",
-     "start": 10.59,
-     "end": 10.91
-    },
-    {
-     "text": "can.",
-     "start": 10.91,
-     "end": 11.55
+     "text": "pin.",
+     "start": 12.064,
+     "end": 12.661
     }
    ]
   },
   {
    "id": "explode",
-   "say": "Inside: a spring, a tiny starter, and a block of chlorate mixed with iron.",
-   "start": 11.85,
-   "end": 17.285,
+   "say": "There's no gas inside. Just a solid block.",
+   "start": 12.961,
+   "end": 16.174,
    "pos": "top",
    "captions": true,
    "emph": [
-    "chlorate"
+    "block."
    ],
    "words": [
     {
-     "text": "Inside:",
-     "start": 11.85,
-     "end": 12.323
+     "text": "There's",
+     "start": 12.961,
+     "end": 13.523
+    },
+    {
+     "text": "no",
+     "start": 13.523,
+     "end": 13.684
+    },
+    {
+     "text": "gas",
+     "start": 13.684,
+     "end": 13.925
+    },
+    {
+     "text": "inside.",
+     "start": 13.925,
+     "end": 14.648
+    },
+    {
+     "text": "Just",
+     "start": 14.648,
+     "end": 14.969
     },
     {
      "text": "a",
-     "start": 12.323,
-     "end": 12.48
+     "start": 14.969,
+     "end": 15.13
     },
     {
-     "text": "spring,",
-     "start": 12.48,
-     "end": 13.189
+     "text": "solid",
+     "start": 15.13,
+     "end": 15.531
     },
     {
-     "text": "a",
-     "start": 13.189,
-     "end": 13.347
-    },
-    {
-     "text": "tiny",
-     "start": 13.347,
-     "end": 13.662
-    },
-    {
-     "text": "starter,",
-     "start": 13.662,
-     "end": 14.449
-    },
-    {
-     "text": "and",
-     "start": 14.449,
-     "end": 14.686
-    },
-    {
-     "text": "a",
-     "start": 14.686,
-     "end": 14.843
-    },
-    {
-     "text": "block",
-     "start": 14.843,
-     "end": 15.237
-    },
-    {
-     "text": "of",
-     "start": 15.237,
-     "end": 15.395
-    },
-    {
-     "text": "chlorate",
-     "start": 15.395,
-     "end": 16.025
-    },
-    {
-     "text": "mixed",
-     "start": 16.025,
-     "end": 16.419
-    },
-    {
-     "text": "with",
-     "start": 16.419,
-     "end": 16.734
-    },
-    {
-     "text": "iron.",
-     "start": 16.734,
-     "end": 17.285
+     "text": "block.",
+     "start": 15.531,
+     "end": 16.174
     }
    ]
   },
   {
    "id": "assemble",
-   "say": "The spring fires, the block slowly smoulders, and gives off almost pure oxygen.",
-   "start": 17.585,
+   "say": "But a block won't start itself. So the pin frees a spring that fires a starter.",
+   "start": 16.474,
    "end": 22.65,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "starter."
+   ],
+   "words": [
+    {
+     "text": "But",
+     "start": 16.474,
+     "end": 16.735
+    },
+    {
+     "text": "a",
+     "start": 16.735,
+     "end": 16.909
+    },
+    {
+     "text": "block",
+     "start": 16.909,
+     "end": 17.344
+    },
+    {
+     "text": "won't",
+     "start": 17.344,
+     "end": 17.779
+    },
+    {
+     "text": "start",
+     "start": 17.779,
+     "end": 18.214
+    },
+    {
+     "text": "itself.",
+     "start": 18.214,
+     "end": 18.997
+    },
+    {
+     "text": "So",
+     "start": 18.997,
+     "end": 19.171
+    },
+    {
+     "text": "the",
+     "start": 19.171,
+     "end": 19.432
+    },
+    {
+     "text": "pin",
+     "start": 19.432,
+     "end": 19.693
+    },
+    {
+     "text": "frees",
+     "start": 19.693,
+     "end": 20.127
+    },
+    {
+     "text": "a",
+     "start": 20.127,
+     "end": 20.301
+    },
+    {
+     "text": "spring",
+     "start": 20.301,
+     "end": 20.823
+    },
+    {
+     "text": "that",
+     "start": 20.823,
+     "end": 21.171
+    },
+    {
+     "text": "fires",
+     "start": 21.171,
+     "end": 21.606
+    },
+    {
+     "text": "a",
+     "start": 21.606,
+     "end": 21.78
+    },
+    {
+     "text": "starter.",
+     "start": 21.78,
+     "end": 22.65
+    }
+   ]
+  },
+  {
+   "id": "smoulder",
+   "say": "The block smoulders like a candle, giving off almost pure oxygen.",
+   "start": 22.95,
+   "end": 27.274,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -282,76 +349,66 @@
    "words": [
     {
      "text": "The",
-     "start": 17.585,
-     "end": 17.793
-    },
-    {
-     "text": "spring",
-     "start": 17.793,
-     "end": 18.21
-    },
-    {
-     "text": "fires,",
-     "start": 18.21,
-     "end": 18.765
-    },
-    {
-     "text": "the",
-     "start": 18.765,
-     "end": 18.973
+     "start": 22.95,
+     "end": 23.166
     },
     {
      "text": "block",
-     "start": 18.973,
-     "end": 19.32
+     "start": 23.166,
+     "end": 23.527
     },
     {
-     "text": "slowly",
-     "start": 19.32,
-     "end": 19.736
+     "text": "smoulders",
+     "start": 23.527,
+     "end": 24.175
     },
     {
-     "text": "smoulders,",
-     "start": 19.736,
-     "end": 20.569
+     "text": "like",
+     "start": 24.175,
+     "end": 24.463
     },
     {
-     "text": "and",
-     "start": 20.569,
-     "end": 20.777
+     "text": "a",
+     "start": 24.463,
+     "end": 24.608
     },
     {
-     "text": "gives",
-     "start": 20.777,
-     "end": 21.124
+     "text": "candle,",
+     "start": 24.608,
+     "end": 25.256
+    },
+    {
+     "text": "giving",
+     "start": 25.256,
+     "end": 25.689
     },
     {
      "text": "off",
-     "start": 21.124,
-     "end": 21.332
+     "start": 25.689,
+     "end": 25.905
     },
     {
      "text": "almost",
-     "start": 21.332,
-     "end": 21.748
+     "start": 25.905,
+     "end": 26.337
     },
     {
      "text": "pure",
-     "start": 21.748,
-     "end": 22.026
+     "start": 26.337,
+     "end": 26.625
     },
     {
      "text": "oxygen.",
-     "start": 22.026,
-     "end": 22.65
+     "start": 26.625,
+     "end": 27.274
     }
    ]
   },
   {
    "id": "normal",
-   "say": "It gets hot, may smell burnt, and the bag may not inflate. All normal.",
-   "start": 22.95,
-   "end": 28.385,
+   "say": "So it gets oven-hot and may smell burnt. The bag may not inflate. All normal.",
+   "start": 27.574,
+   "end": 33.38,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -359,296 +416,245 @@
    ],
    "words": [
     {
-     "text": "It",
-     "start": 22.95,
-     "end": 23.117
+     "text": "So",
+     "start": 27.574,
+     "end": 27.745
+    },
+    {
+     "text": "it",
+     "start": 27.745,
+     "end": 27.916
     },
     {
      "text": "gets",
-     "start": 23.117,
-     "end": 23.452
+     "start": 27.916,
+     "end": 28.257
     },
     {
-     "text": "hot,",
-     "start": 23.452,
-     "end": 23.953
-    },
-    {
-     "text": "may",
-     "start": 23.953,
-     "end": 24.204
-    },
-    {
-     "text": "smell",
-     "start": 24.204,
-     "end": 24.622
-    },
-    {
-     "text": "burnt,",
-     "start": 24.622,
-     "end": 25.291
+     "text": "oven-hot",
+     "start": 28.257,
+     "end": 28.855
     },
     {
      "text": "and",
-     "start": 25.291,
-     "end": 25.542
-    },
-    {
-     "text": "the",
-     "start": 25.542,
-     "end": 25.793
-    },
-    {
-     "text": "bag",
-     "start": 25.793,
-     "end": 26.044
+     "start": 28.855,
+     "end": 29.111
     },
     {
      "text": "may",
-     "start": 26.044,
-     "end": 26.295
+     "start": 29.111,
+     "end": 29.367
+    },
+    {
+     "text": "smell",
+     "start": 29.367,
+     "end": 29.794
+    },
+    {
+     "text": "burnt.",
+     "start": 29.794,
+     "end": 30.477
+    },
+    {
+     "text": "The",
+     "start": 30.477,
+     "end": 30.733
+    },
+    {
+     "text": "bag",
+     "start": 30.733,
+     "end": 30.989
+    },
+    {
+     "text": "may",
+     "start": 30.989,
+     "end": 31.245
     },
     {
      "text": "not",
-     "start": 26.295,
-     "end": 26.546
+     "start": 31.245,
+     "end": 31.501
     },
     {
      "text": "inflate.",
-     "start": 26.546,
-     "end": 27.382
+     "start": 31.501,
+     "end": 32.355
     },
     {
      "text": "All",
-     "start": 27.382,
-     "end": 27.633
+     "start": 32.355,
+     "end": 32.611
     },
     {
      "text": "normal.",
-     "start": 27.633,
-     "end": 28.385
+     "start": 32.611,
+     "end": 33.38
     }
    ]
   },
   {
    "id": "minutes",
-   "say": "One can lasts 12 to 20 minutes, while the pilots descend to air you can breathe.",
-   "start": 28.685,
-   "end": 34.861,
+   "say": "It lasts 12 to 20 minutes, while pilots fly down to breathable air.",
+   "start": 33.68,
+   "end": 38.744,
    "pos": "top",
    "captions": true,
    "emph": [
-    "minutes,"
+    "minutes."
    ],
    "words": [
     {
-     "text": "One",
-     "start": 28.685,
-     "end": 28.954
-    },
-    {
-     "text": "can",
-     "start": 28.954,
-     "end": 29.222
+     "text": "It",
+     "start": 33.68,
+     "end": 33.851
     },
     {
      "text": "lasts",
-     "start": 29.222,
-     "end": 29.67
+     "start": 33.851,
+     "end": 34.281
     },
     {
      "text": "12",
-     "start": 29.67,
-     "end": 29.849
+     "start": 34.281,
+     "end": 34.452
     },
     {
      "text": "to",
-     "start": 29.849,
-     "end": 30.028
+     "start": 34.452,
+     "end": 34.624
     },
     {
      "text": "20",
-     "start": 30.028,
-     "end": 30.207
+     "start": 34.624,
+     "end": 34.796
     },
     {
      "text": "minutes,",
-     "start": 30.207,
-     "end": 31.102
+     "start": 34.796,
+     "end": 35.654
     },
     {
      "text": "while",
-     "start": 31.102,
-     "end": 31.549
-    },
-    {
-     "text": "the",
-     "start": 31.549,
-     "end": 31.818
+     "start": 35.654,
+     "end": 36.083
     },
     {
      "text": "pilots",
-     "start": 31.818,
-     "end": 32.355
+     "start": 36.083,
+     "end": 36.598
     },
     {
-     "text": "descend",
-     "start": 32.355,
-     "end": 32.981
+     "text": "fly",
+     "start": 36.598,
+     "end": 36.856
+    },
+    {
+     "text": "down",
+     "start": 36.856,
+     "end": 37.199
     },
     {
      "text": "to",
-     "start": 32.981,
-     "end": 33.16
+     "start": 37.199,
+     "end": 37.371
     },
     {
-     "text": "air",
-     "start": 33.16,
-     "end": 33.429
+     "text": "breathable",
+     "start": 37.371,
+     "end": 38.229
     },
     {
-     "text": "you",
-     "start": 33.429,
-     "end": 33.698
-    },
-    {
-     "text": "can",
-     "start": 33.698,
-     "end": 33.966
-    },
-    {
-     "text": "breathe.",
-     "start": 33.966,
-     "end": 34.861
+     "text": "air.",
+     "start": 38.229,
+     "end": 38.744
     }
    ]
   },
   {
    "id": "payoff",
-   "say": "So the oxygen isn't stored. It's made, right above your seat.",
-   "start": 35.161,
-   "end": 39.485,
+   "say": "So the oxygen was never stored. It's made above your seat, the second you pull.",
+   "start": 39.044,
+   "end": 44.85,
    "pos": "top",
    "captions": true,
    "emph": [
-    "made,"
+    "made"
    ],
    "words": [
     {
      "text": "So",
-     "start": 35.161,
-     "end": 35.313
+     "start": 39.044,
+     "end": 39.208
     },
     {
      "text": "the",
-     "start": 35.313,
-     "end": 35.54
+     "start": 39.208,
+     "end": 39.453
     },
     {
      "text": "oxygen",
-     "start": 35.54,
-     "end": 35.996
+     "start": 39.453,
+     "end": 39.944
     },
     {
-     "text": "isn't",
-     "start": 35.996,
-     "end": 36.375
+     "text": "was",
+     "start": 39.944,
+     "end": 40.189
+    },
+    {
+     "text": "never",
+     "start": 40.189,
+     "end": 40.598
     },
     {
      "text": "stored.",
-     "start": 36.375,
-     "end": 37.058
+     "start": 40.598,
+     "end": 41.334
     },
     {
      "text": "It's",
-     "start": 37.058,
-     "end": 37.361
+     "start": 41.334,
+     "end": 41.661
     },
     {
-     "text": "made,",
-     "start": 37.361,
-     "end": 37.892
-    },
-    {
-     "text": "right",
-     "start": 37.892,
-     "end": 38.271
+     "text": "made",
+     "start": 41.661,
+     "end": 41.988
     },
     {
      "text": "above",
-     "start": 38.271,
-     "end": 38.651
+     "start": 41.988,
+     "end": 42.397
     },
     {
      "text": "your",
-     "start": 38.651,
-     "end": 38.954
+     "start": 42.397,
+     "end": 42.724
     },
     {
-     "text": "seat.",
-     "start": 38.954,
-     "end": 39.485
-    }
-   ]
-  },
-  {
-   "id": "cta",
-   "say": "Now you know. Follow for one of these every day.",
-   "start": 39.485,
-   "end": 43.439,
-   "pos": "top",
-   "captions": true,
-   "emph": [],
-   "words": [
+     "text": "seat,",
+     "start": 42.724,
+     "end": 43.296
+    },
     {
-     "text": "Now",
-     "start": 39.485,
-     "end": 39.761
+     "text": "the",
+     "start": 43.296,
+     "end": 43.542
+    },
+    {
+     "text": "second",
+     "start": 43.542,
+     "end": 44.032
     },
     {
      "text": "you",
-     "start": 39.761,
-     "end": 40.037
+     "start": 44.032,
+     "end": 44.278
     },
     {
-     "text": "know.",
-     "start": 40.037,
-     "end": 40.68
-    },
-    {
-     "text": "Follow",
-     "start": 40.68,
-     "end": 41.232
-    },
-    {
-     "text": "for",
-     "start": 41.232,
-     "end": 41.508
-    },
-    {
-     "text": "one",
-     "start": 41.508,
-     "end": 41.784
-    },
-    {
-     "text": "of",
-     "start": 41.784,
-     "end": 41.968
-    },
-    {
-     "text": "these",
-     "start": 41.968,
-     "end": 42.427
-    },
-    {
-     "text": "every",
-     "start": 42.427,
-     "end": 42.887
-    },
-    {
-     "text": "day.",
-     "start": 42.887,
-     "end": 43.439
+     "text": "pull.",
+     "start": 44.278,
+     "end": 44.85
     }
    ]
   }
