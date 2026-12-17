@@ -163,7 +163,9 @@ if stage == "prep":
 if stage == "chunk":
     part = int(arg("--part"))
     run(["npx", "remotion", "render", job["composition"], f"out/{jid}-part-{part:02d}.mp4", f"--props={props_path}",
-         f"--frames={arg('--frames')}", "--muted", "--gl=swangle", "--crf=20", "--concurrency=1", *flags])
+         f"--frames={arg('--frames')}", "--muted", "--gl=swangle", "--crf=20", "--concurrency=1",
+         "--timeout=300000",  # the first frame of a chunk loads the big models, photo skies and terrain (over 30 s on CI)
+         *flags])
     sys.exit(0)
 
 if stage == "finish":
