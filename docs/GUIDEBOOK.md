@@ -368,3 +368,20 @@ does worse over 4-5 clips, drop `"style": "v2"` from new jobs; nothing else need
 **Audio pick (owner, 13 Dec 2026):** voice sample C for every new job: `"voice": "af_heart+af_bella:0.35"`,
 `"speed": 1.05`, `"delivery": "expressive"`. Music stays `"style": "soft"` (the `bright` style exists but the owner
 preferred soft).
+
+## 19. Script rules from the breakout study (17 Dec 2026)
+
+Owner, 17 Dec: views, hook rate and hold rate were dropping; scripts should be "more scientific, not so general, but
+easy to understand". Study of 8 breakout transport Shorts (vidIQ transcripts; `research/2026-12-17-script-study.md`).
+The full method is the `hook-writer` skill; `scripts/check_pacing.py --real` checks it with the real voice.
+
+1. **Open on an event happening now:** "This [thing] just [did something odd]…", 8-14 words, no year, name or brand.
+2. **Stakes by about 5-7 s:** what would go wrong without the trick, in one calm, concrete line.
+3. **Explain as a chain of problems and fixes joined by "but" and "so"**, one turn every 4-6 s, each part brought in
+   when it solves a problem. No part lists ("Inside: a, b and c").
+4. **Every number gets a feel** (speed, size, a body, a kitchen oven); at least 2. **One everyday comparison** for the
+   hardest step, before the technical word.
+5. **Names and dates in the second half only**, one line, as proof.
+6. **End when the loop closes**, ideally calling back to the opening picture.
+7. Real voice C runs about 3.2-3.6 words a second, already in the breakout range (2.9-3.3), so the fix is structure,
+   not speed. The `--estimate` timing runs about 35 % long; trust `--real`.

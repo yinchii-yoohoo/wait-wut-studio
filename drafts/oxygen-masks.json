@@ -6,61 +6,317 @@
  "speed": 1.05,
  "delivery": "expressive",
  "gap": 0.3,
- "music": {"seed": 233, "drop": {"beat": "sting"}, "volume": 0.35, "style": "soft"},
+ "music": {
+  "seed": 233,
+  "drop": {
+   "beat": "sting"
+  },
+  "volume": 0.35,
+  "style": "soft"
+ },
  "hookOptions": [
-  {"kind": "contradiction", "say": "This mask gives you oxygen, but there's no tank.",
-   "title": ["This mask gives you oxygen.", "But there's no [tank]."],
-   "frame1": "a bright, calm cabin: the panel above a row already popping open, three yellow masks dropping and bouncing on their tubes",
-   "score": 12, "note": "stop 2, clear 2, gap 2 (so where does it come from?), personal 2 (every flyer has seen the demo), true 2, short 2 (9 words)"},
-  {"kind": "you", "say": "You've seen this demo a hundred times. Where's the oxygen from?",
-   "title": ["You've seen this demo", "a hundred [times]."], "frame1": "same mask drop", "score": 10, "note": "two sentences, 11 words, the question comes late"},
-  {"kind": "cold open", "say": "This little can makes oxygen out of salt.",
-   "title": ["This can makes oxygen", "out of [salt]."], "frame1": "the canister close-up", "score": 9, "note": "'salt' over-simplifies sodium chlorate; frame 1 is not the familiar object"}
+  {
+   "kind": "event now",
+   "say": "This mask just dropped. There's no oxygen tank behind it.",
+   "title": [
+    "This mask just dropped.",
+    "There's no oxygen [tank]."
+   ],
+   "frame1": "bright calm cabin, the panel above a row popping open, three yellow masks dropping and bouncing",
+   "score": 11,
+   "note": "event 2, clear 2, gap 2, personal 2, true 2, short 1 (11 words)"
+  },
+  {
+   "kind": "you",
+   "say": "Your oxygen mask has no oxygen in it.",
+   "title": [
+    "Your oxygen mask",
+    "has no [oxygen] in it."
+   ],
+   "frame1": "same mask drop",
+   "score": 10,
+   "note": "event 1 (a statement, not an event), strong gap; true only of the mask itself"
+  },
+  {
+   "kind": "contradiction (15 Dec)",
+   "say": "This mask gives you oxygen, but there's no tank.",
+   "title": [
+    "This mask gives you oxygen.",
+    "But there's no [tank]."
+   ],
+   "frame1": "same mask drop",
+   "score": 10,
+   "note": "description, not an event"
+  }
  ],
  "lines": [
-  {"id": "hook", "say": "This mask gives you oxygen, but there's no tank.", "pos": "top", "captions": false, "emph": ["tank."]},
-  {"id": "hint", "say": "It comes from this little can.", "pos": "top", "emph": ["can."]},
-  {"id": "sting", "say": "", "silent": true},
-  {"id": "pull", "say": "Pull the mask down, and a pin pops out of the can.", "pos": "top", "emph": ["pin"]},
-  {"id": "explode", "say": "Inside: a spring, a tiny starter, and a block of chlorate mixed with iron.", "pos": "top", "emph": ["chlorate"]},
-  {"id": "assemble", "say": "The spring fires, the block slowly smoulders, and gives off almost pure oxygen.", "pos": "top", "emph": ["oxygen."]},
-  {"id": "normal", "say": "It gets hot, may smell burnt, and the bag may not inflate. All normal.", "pos": "top", "emph": ["normal."]},
-  {"id": "minutes", "say": "One can lasts 12 to 20 minutes, while the pilots descend to air you can breathe.", "pos": "top", "emph": ["minutes,"]},
-  {"id": "payoff", "say": "So the oxygen isn't stored. It's made, right above your seat.", "pos": "top", "emph": ["made,"], "gap": 0},
-  {"id": "cta", "say": "Now you know. Follow for one of these every day.", "pos": "top"}
+  {
+   "id": "hook",
+   "say": "This mask just dropped. There's no oxygen tank behind it.",
+   "pos": "top",
+   "captions": false,
+   "emph": [
+    "tank"
+   ]
+  },
+  {
+   "id": "hint",
+   "say": "A tank per row would weigh too much. It's this can.",
+   "pos": "top",
+   "emph": [
+    "can."
+   ]
+  },
+  {
+   "id": "sting",
+   "say": "",
+   "silent": true
+  },
+  {
+   "id": "pull",
+   "say": "Pull the mask, and a cord yanks a pin.",
+   "pos": "top",
+   "emph": [
+    "pin"
+   ]
+  },
+  {
+   "id": "explode",
+   "say": "There's no gas inside. Just a solid block.",
+   "pos": "top",
+   "emph": [
+    "block."
+   ]
+  },
+  {
+   "id": "assemble",
+   "say": "But a block won't start itself. So the pin frees a spring that fires a starter.",
+   "pos": "top",
+   "emph": [
+    "starter."
+   ]
+  },
+  {
+   "id": "smoulder",
+   "say": "The block smoulders like a candle, giving off almost pure oxygen.",
+   "pos": "top",
+   "emph": [
+    "oxygen."
+   ]
+  },
+  {
+   "id": "normal",
+   "say": "So it gets oven-hot and may smell burnt. The bag may not inflate. All normal.",
+   "pos": "top",
+   "emph": [
+    "normal."
+   ]
+  },
+  {
+   "id": "minutes",
+   "say": "It lasts 12 to 20 minutes, while pilots fly down to breathable air.",
+   "pos": "top",
+   "emph": [
+    "minutes."
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "So the oxygen was never stored. It's made above your seat, the second you pull.",
+   "pos": "top",
+   "emph": [
+    "made"
+   ],
+   "gap": 0
+  },
+  {
+   "id": "cta",
+   "say": "Now you know. Follow for one of these every day.",
+   "pos": "top"
+  }
  ],
- "sfx": {"hits": [
-  {"beat": "hook", "offset": -0.1, "kind": "click-firm"},
-  {"beat": "hook", "offset": 0.25, "kind": "pop"},
-  {"beat": "hint", "kind": "whoosh"},
-  {"beat": "sting", "kind": "stamp"},
-  {"beat": "pull", "kind": "whoosh"},
-  {"beat": "pull", "word": "pin", "kind": "click-firm"},
-  {"beat": "explode", "kind": "explode"},
-  {"beat": "explode", "offset": 0.3, "kind": "part*0.5"},
-  {"beat": "explode", "offset": 0.37, "kind": "part*0.5"},
-  {"beat": "explode", "offset": 0.44, "kind": "part*0.5"},
-  {"beat": "explode", "offset": 0.51, "kind": "part*0.5"},
-  {"beat": "explode", "offset": 0.58, "kind": "part*0.5"},
-  {"beat": "assemble", "offset": -0.08, "kind": "assemble"},
-  {"beat": "assemble", "word": "fires", "kind": "impact-soft"},
-  {"beat": "normal", "kind": "whoosh"},
-  {"beat": "normal", "word": "normal", "kind": "toggle-on"},
-  {"beat": "minutes", "kind": "whoosh"},
-  {"beat": "minutes", "word": "minutes", "kind": "tick"},
-  {"beat": "minutes", "word": "while", "kind": "whoosh"},
-  {"beat": "payoff", "kind": "whoosh"},
-  {"beat": "payoff", "word": "made", "kind": "reveal"},
-  {"beat": "cta", "kind": "whoosh"}
- ]},
+ "sfx": {
+  "hits": [
+   {
+    "beat": "hook",
+    "offset": -0.1,
+    "kind": "click-firm"
+   },
+   {
+    "beat": "hook",
+    "offset": 0.25,
+    "kind": "pop"
+   },
+   {
+    "beat": "hint",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "sting",
+    "kind": "stamp"
+   },
+   {
+    "beat": "pull",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "pull",
+    "word": "pin",
+    "kind": "click-firm"
+   },
+   {
+    "beat": "explode",
+    "kind": "explode"
+   },
+   {
+    "beat": "explode",
+    "offset": 0.3,
+    "kind": "part*0.5"
+   },
+   {
+    "beat": "explode",
+    "offset": 0.37,
+    "kind": "part*0.5"
+   },
+   {
+    "beat": "explode",
+    "offset": 0.44,
+    "kind": "part*0.5"
+   },
+   {
+    "beat": "explode",
+    "offset": 0.51,
+    "kind": "part*0.5"
+   },
+   {
+    "beat": "explode",
+    "offset": 0.58,
+    "kind": "part*0.5"
+   },
+   {
+    "beat": "assemble",
+    "offset": -0.08,
+    "kind": "assemble"
+   },
+   {
+    "beat": "assemble",
+    "word": "fires",
+    "kind": "impact-soft"
+   },
+   {
+    "beat": "normal",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "normal",
+    "word": "normal",
+    "kind": "toggle-on"
+   },
+   {
+    "beat": "minutes",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "minutes",
+    "word": "minutes",
+    "kind": "tick"
+   },
+   {
+    "beat": "minutes",
+    "word": "while",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "payoff",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "payoff",
+    "word": "made",
+    "kind": "reveal"
+   },
+   {
+    "beat": "cta",
+    "kind": "whoosh"
+   }
+  ]
+ },
  "sources": [
-  {"fact": "Pulling on the mask tensions the lanyard and the pull releases a mechanism that starts the oxygen flow; pull the mask, not the tubing; chemical generators make nearly 100% oxygen for about 12-20 minutes; 10-15 s before the bag fills; oxygen flows even if the bag does not appear to inflate; crews typically descend to 10,000 ft", "url": "https://rosap.ntl.bts.gov/view/dot/57230/dot_57230_DS1.pdf"},
-  {"fact": "Passenger generators are mainly sodium chlorate and iron powder; a lanyard links the masks to the spring-loaded firing mechanism, whose primer gives the heat that starts the reaction", "url": "https://rosap.ntl.bts.gov/view/dot/16408/dot_16408_DS1.pdf"},
-  {"fact": "Pulling the mask down releases the firing pin and activates the generator; a spring-loaded initiation mechanism held by the lanyard; most transport aircraft use chemical generators for the cabin because tanks bring weight, complexity and maintenance", "url": "https://skybrary.aero/articles/chemical-oxygen-generators"},
-  {"fact": "Pulling the activation pin releases a spring-powered striker that ignites a small charge; the can's surface can reach 450-500 F", "url": "https://www.csb.gov/assets/1/20/EQ_Safety_Advisory_Final.pdf?13887"},
-  {"fact": "Generator: sodium chlorate, iron powder (plus small amounts of barium peroxide, potassium perchlorate); a burning smell is normal; don't worry if the bag doesn't inflate; no heavy pressurised tank", "url": "https://www.pbs.org/video/how-oxygen-masks-brought-down-a-plane-dwz42r"},
-  {"fact": "Oxygen candles; typical generator lasts twelve to twenty minutes; no tank", "url": "https://gizmodo.com/planes-dont-carry-tanks-of-oxygen-so-whats-in-your-em-1697413912"},
-  {"fact": "Oxygen rules above 10,000 ft cabin altitude (background for the descent)", "url": "https://www.law.cornell.edu/cfr/text/14/121.333"}
+  {
+   "fact": "Pulling on the mask tensions the lanyard and the pull releases a mechanism that starts the oxygen flow; pull the mask, not the tubing; chemical generators make nearly 100% oxygen for about 12-20 minutes; 10-15 s before the bag fills; oxygen flows even if the bag does not appear to inflate; crews typically descend to 10,000 ft",
+   "url": "https://rosap.ntl.bts.gov/view/dot/57230/dot_57230_DS1.pdf"
+  },
+  {
+   "fact": "Passenger generators are mainly sodium chlorate and iron powder; a lanyard links the masks to the spring-loaded firing mechanism, whose primer gives the heat that starts the reaction",
+   "url": "https://rosap.ntl.bts.gov/view/dot/16408/dot_16408_DS1.pdf"
+  },
+  {
+   "fact": "Pulling the mask down releases the firing pin and activates the generator; a spring-loaded initiation mechanism held by the lanyard; most transport aircraft use chemical generators for the cabin because tanks bring weight, complexity and maintenance",
+   "url": "https://skybrary.aero/articles/chemical-oxygen-generators"
+  },
+  {
+   "fact": "Pulling the activation pin releases a spring-powered striker that ignites a small charge; the can's surface can reach 450-500 F",
+   "url": "https://www.csb.gov/assets/1/20/EQ_Safety_Advisory_Final.pdf?13887"
+  },
+  {
+   "fact": "Generator: sodium chlorate, iron powder (plus small amounts of barium peroxide, potassium perchlorate); a burning smell is normal; don't worry if the bag doesn't inflate; no heavy pressurised tank",
+   "url": "https://www.pbs.org/video/how-oxygen-masks-brought-down-a-plane-dwz42r"
+  },
+  {
+   "fact": "Oxygen candles; typical generator lasts twelve to twenty minutes; no tank",
+   "url": "https://gizmodo.com/planes-dont-carry-tanks-of-oxygen-so-whats-in-your-em-1697413912"
+  },
+  {
+   "fact": "Oxygen rules above 10,000 ft cabin altitude (background for the descent)",
+   "url": "https://www.law.cornell.edu/cfr/text/14/121.333"
+  },
+  {
+   "fact": "Kitchen ovens top out around 250-260 C; the can's 450-500 F surface (CSB) is 232-260 C, so 'as hot as a kitchen oven' holds",
+   "url": "https://www.csb.gov/assets/1/20/EQ_Safety_Advisory_Final.pdf?13887"
+  }
  ],
- "wording": "Calm aviation tone (owner): bright daytime cabin, seated calm passengers, no alarms, smoke, crash or emergency imagery. Say 'smoulders' (true) rather than 'explodes'. 'Almost pure oxygen' = FAA 'nearly 100%'. 'No tank' is about the cabin masks (the cockpit crew do use oxygen bottles): the hook shows a cabin mask. Don't claim one pull starts every mask in the row."
+ "wording": "Calm aviation tone (owner): bright daytime cabin, seated calm passengers, no alarms, smoke, crash or emergency imagery. Say 'smoulders' (true) rather than 'explodes'. 'Almost pure oxygen' = FAA 'nearly 100%'. 'No tank' is about the cabin masks (the cockpit crew do use oxygen bottles): the hook shows a cabin mask. Don't claim one pull starts every mask in the row.",
+ "previousLines_15Dec": [
+  {
+   "id": "hook",
+   "say": "This mask gives you oxygen, but there's no tank."
+  },
+  {
+   "id": "hint",
+   "say": "It comes from this little can."
+  },
+  {
+   "id": "sting",
+   "say": ""
+  },
+  {
+   "id": "pull",
+   "say": "Pull the mask down, and a pin pops out of the can."
+  },
+  {
+   "id": "explode",
+   "say": "Inside: a spring, a tiny starter, and a block of chlorate mixed with iron."
+  },
+  {
+   "id": "assemble",
+   "say": "The spring fires, the block slowly smoulders, and gives off almost pure oxygen."
+  },
+  {
+   "id": "normal",
+   "say": "It gets hot, may smell burnt, and the bag may not inflate. All normal."
+  },
+  {
+   "id": "minutes",
+   "say": "One can lasts 12 to 20 minutes, while the pilots descend to air you can breathe."
+  },
+  {
+   "id": "payoff",
+   "say": "So the oxygen isn't stored. It's made, right above your seat."
+  },
+  {
+   "id": "cta",
+   "say": "Now you know. Follow for one of these every day."
+  }
+ ],
+ "scriptNote": "Rewritten 17 Dec with the new hook-writer rules (research/2026-12-17-script-study.md): event-now hook, stakes in the hint, but/so chain, numbers with a feel, payoff calls back to the pull. Line ids and the words 'pin', 'bag', 'minutes', 'while' kept, so OxygenMasks.tsx beats still line up; new line 'smoulder' extends the react shot. Storyboard stills must be redone before a render."
 }

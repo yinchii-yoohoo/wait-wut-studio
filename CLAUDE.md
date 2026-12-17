@@ -48,6 +48,9 @@ No fixed length: the content sets it (retention rules from 12 Dec 2026, guideboo
 Thin text and minimal labels (`src/common/look.ts`), exploded views (`src/common/exploded.tsx`, demo
 `ExplodeDemo`), CC0 sound library (`public/sfx/`, job hit `kind` = a role in `public/sfx/library.json`),
 `hook-writer` skill for scripts, `scripts/check_pacing.py` before every storyboard. Revert point: branch `pre-v2`.
+- Scripts (17 Dec, GUIDEBOOK section 19, `research/2026-12-17-script-study.md`): event-now opening, stakes by ~6 s,
+  a but/so chain of problems and fixes, numbers with a feel, names and dates in the second half, end on the callback.
+  Check with `python scripts/check_pacing.py drafts/<id>.json --real` (real voice; the estimate runs ~35% long).
 - People: `src/common/people.tsx` -> `<Person who="remy|pete|megan|kate|louise" t={t} acts={[{clip: "Walking", from: 0}]} />`,
   14 shared Mixamo clips (Idle, Walking, SittingIdle, SittingTalking, Typing, Talking, TalkingOnPhone, Pointing (seated),
   Surprised, PickingUpObject, LookingAround, Tripping, Driving, Thinking), cross-faded, scaled to `height` (1.75 m).
