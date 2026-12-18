@@ -180,7 +180,8 @@ if stage == "finish":
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"out/{jid}-parts.txt", "-c", "copy", video])
     # the mix (voice, ducked music, sfx) comes from Remotion itself, audio only
     audio = f"out/{jid}-audio.wav"
-    run(["npx", "remotion", "render", job["composition"], audio, f"--props={props_path}", "--codec=wav", *flags])
+    # the audio-only pass still mounts the scenes (models, photo skies), so it gets the long timeout too
+    run(["npx", "remotion", "render", job["composition"], audio, f"--props={props_path}", "--codec=wav", "--timeout=300000", *flags])
     raw = f"out/{jid}-raw.mp4"
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-i", audio, "-map", "0:v", "-map", "1:a",
          "-c:v", "copy", "-c:a", "pcm_s16le", "-shortest", raw.replace(".mp4", ".mov")])
