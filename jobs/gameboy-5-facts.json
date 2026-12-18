@@ -264,8 +264,7 @@
    },
    {
     "beat": "f4b",
-    "word": "nine",
-    "offset": -0.05,
+    "offset": 1.05,
     "kind": "pop"
    },
    {
@@ -275,7 +274,7 @@
    },
    {
     "beat": "f5b",
-    "offset": 0.9,
+    "offset": 0.7,
     "kind": "impact-soft"
    },
    {
@@ -285,7 +284,7 @@
    },
    {
     "beat": "f5b",
-    "offset": 1.45,
+    "offset": 1.15,
     "kind": "pop"
    },
    {

@@ -255,7 +255,7 @@ const BenchScene: React.FC<{ t: number; w: Shot; b: B }> = ({ t, w, b }) => {
   const info = useHdri("dusk");
   const yaw = 0.0 - (info.sunU - 0.5) * Math.PI * 2; // the low sun straight down the bench (+x)
   const atmo: Atmo = { ...ATMO_DEFAULT, seaY: -m2u(30), sun: hdriSunDir(info, yaw), horizon: "#F2C9A0", haze: "#E8B98E" };
-  const second = w === "f5b" ? prog(t, b.f5b + 0.1, b.f5b + 0.9, Easing.out(Easing.cubic)) : 0;
+  const second = w === "f5b" ? prog(t, b.f5b + 0.1, b.f5b + 0.7, Easing.out(Easing.cubic)) : 0;
   // the two handhelds lie across the seat, link ports facing each other; we look down the bench into the low sun
   const a = useMemo(() => new THREE.Vector3(0.1 + 0.048, 0.47 + GB.d / 2 + 0.002, 0.085 - 0.047), []);
   const c = useMemo(() => new THREE.Vector3(0.1 - 0.048, 0.47 + GB.d / 2 + 0.002, -0.085 + 0.047), []);
@@ -487,14 +487,14 @@ export const GameBoyFacts: React.FC<ExplainerProps> = (props) => {
   // label points: the handheld on the towel lies face up, so its screen is just above it
   const towelScreen = PM(0.0, 0.035, -0.035);
   const labels: PinnedLabel[] = [
-    L("no backlight", towelScreen, b.f2a + 0.5, end("f2a") - 0.1, { accent: true }),
-    L("4 × AA", PM(0, 0.02, 0.03), b.f2b + 0.4, end("f2b") - 0.1, { accent: true }),
-    L("6 × AA · 4 h", PM(RIVAL_X + 0.075, 0.03, RIVAL_Z + 0.05), b.f2c + 0.6, end("f2c") - 0.1, { size: 60 }),
-    L("link cable", PM(0.05, 0.474, 0.0), b.f5b + 1.3, end("f5b") - 0.1, { accent: true, size: 60 }),
+    L("no backlight", towelScreen, b.f2a + 0.5, end("f2a") - 0.1, { accent: true, size: 60 }),
+    L("4 × AA", PM(0, 0.02, 0.03), b.f2b + 0.4, end("f2b") - 0.1, { accent: true, size: 60 }),
+    L("6 × AA · 4 h", PM(RIVAL_X + 0.05, 0.042, RIVAL_Z - 0.055), b.f2c + 0.6, end("f2c") - 0.1, { side: "left", size: 60 }),
+    L("link cable", PM(0.05, 0.474, 0.0), b.f5b + 1.0, end("f5b") - 0.1, { size: 60 }),
   ];
   const kmLabels: PinnedLabel[] = [
     L("station · 400 km", V(0, 0, 0), b.f4b + 0.4, end("f4b") - 0.1, { side: "right", size: 46 }),
-    L("stack · 3,800 km", V(0, 3800 - ORBIT_ALT, 0), b.nine - 0.2, end("f4b") - 0.1, { accent: true, side: "right", size: 46 }),
+    L("stack · 3,800 km", V(0, 3800 - ORBIT_ALT, 0), b.f4b + 0.9, end("f4b") - 0.1, { accent: true, side: "right", size: 46 }),
   ];
   return (
     <Explainer
