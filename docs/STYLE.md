@@ -29,7 +29,8 @@ first batch (3 Dec 2026) and his two reference images in `docs/style/refs/`
 - Models: build in code, or stylised CC0 packs (Kenney, Quaternius) for
   people, kids, props. Record every model and its licence in
   `public/models/LICENSES.md`.
-- Real people (inventors): documentary credit card with name, role, year.
+- Real people (inventors): no pop-up name card (owner, 18 Dec); show the name in the world or in voice and caption
+  (GUIDEBOOK section 22).
   No photos of real people pulled from the web.
 
 ## Look

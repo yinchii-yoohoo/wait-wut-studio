@@ -49,6 +49,9 @@ Owner rejected the empty-sky glide v1. Every frame needs an environment (ground/
 constant motion and explanation on the real model. Outdoor kit: `src/common/world.tsx` (photo skies from `public/env/`,
 ocean, cumulus with shadows, terrain, runway, haze). Voice says units in full; aviation heights in feet.
 
+## OWNER FEEDBACK 18 Dec 2026 (Game Boy rejected, not posted): GUIDEBOOK section 22
+Story and pacing missed and it dragged; the pop-up name card is retired; 5-facts series stays (only Game Boy was wrong).
+
 ## TEST from 17 Dec 2026 (owner yes), next 4 clips: GUIDEBOOK section 20 wins over the stamp/cta lines below
 Real object on screen until about 8 s (explain on it; holograms only as short cutaways later), **no** "Wait… Wut?!"
 stamp (no `sting` line), **no** spoken cta: job `"ending": "payoff"`, end on the `payoff` line, and `Explainer` shows the
@@ -83,9 +86,9 @@ Thin text and minimal labels (`src/common/look.ts`), exploded views (`src/common
   straight after with no dead time (guidebook section 15).
 - Before rendering, send the owner a storyboard: 5-6 preview stills with the
   line under each. Render only after he approves (renders take 15-20 min).
-- People who are credited (inventors etc.): documentary-style credit card with
-  name, role, year. Do not pull photos of real people from the web; leave a
-  photo slot only if the owner supplies a photo he has rights to.
+- People who are credited (inventors etc.): NO pop-up name card (owner, 18 Dec: "it looks so AI"); show the name
+  in the world itself or in voice and caption, a fresh idea each time (GUIDEBOOK section 22). Do not pull photos of
+  real people from the web; leave a photo slot only if the owner supplies a photo he has rights to.
 - Look: light and friendly (cream / sky-blue backgrounds), navy text.
   Brand orange #FF4F28 is only 2.9:1 on cream, so orange TEXT uses #D63A14
   (4.2:1); bright orange stays for shapes and fills. Check contrast.

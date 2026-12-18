@@ -48,8 +48,8 @@ Beat order. Only the first 4–5 s have fixed times; everything after runs as lo
 
 The hook line is `captions: false` (the hook title shows it).
 Name the last line `cta`, never `outro`: the `outro` id switches on the old orange end card
-(`src/common/Outro.tsx`) and the 4.0 s `END_HOLD` in `voice/tts.py`. Real people still get a
-documentary credit card and single numbers a FactCard (section 5), inside the explain or payoff beats.
+(`src/common/Outro.tsx`) and the 4.0 s `END_HOLD` in `voice/tts.py`. Single numbers get a FactCard
+(section 5), inside the explain or payoff beats. Real people: no pop-up name card any more (section 22).
 
 ## 2. The worlds (look)
 
@@ -135,8 +135,8 @@ component stays in the repo for re-renders of older jobs.
 - **Pinned labels:** pills on 3D points (`labels`), orange (`accent`) for the answer. In 2D
   inserts, draw the same pills yourself.
 - **FactCard** for one number (big number plus a short line).
-- **Credit card** for real people: lower-left at y about 1180, an orange bar, the name (big), the role,
-  and a navy chip with the year. Never a photo, unless the owner supplies one he has rights to.
+- **Credit card: retired (owner, 18 Dec: "it looks so AI").** Name real people the way section 22 says. Never a
+  photo, unless the owner supplies one he has rights to. (`Credit` stays in the code for old re-renders only.)
 - Orange **text** uses `#D63A14` when it sits on cream (contrast); bright `#FF4F28` is for shapes,
   and for orange words with the navy outline.
 
@@ -262,7 +262,7 @@ mostly unused). No long captions, numbered fact lists, accuracy notes or source 
 - [ ] Sting cut is a dolly-through cross-fade; explain mode is hologram or 2D in code
 - [ ] Every camera built with `movesToKeys` / `keysPose` / `float` / `logZoom`
 - [ ] All text inside `SAFE`; captions at `top` unless the subject is up there
-- [ ] Credit card for people; FactCard for one number; facts double-sourced
+- [ ] No pop-up name card (section 22); FactCard for one number; facts double-sourced
 - [ ] Ends on the `cta` line "Now you know. Follow for one of these every day."; no `outro` line, no end card; last shot matches frame 1
 - [ ] No cover key in the job
 - [ ] Script written with the `hook-writer` skill; `python scripts/check_pacing.py drafts/<id>.json` shows no FAIL
@@ -427,3 +427,18 @@ four breakout Shorts (`research/2026-12-17-visual-study.md`, notes per video in 
 - **One lighting per canvas:** a prefiltered sky map belongs to the canvas that made it (`PhotoSky` caches per WebGL
   context). Sharing one across shots made the plane go grey for part of a shot in the first v3 render.
 Grade every storyboard still against the checklist in the study before it goes to the owner.
+
+## 22. Owner feedback on the Game Boy video (18 Dec 2026; not posted)
+The owner rejected the rendered Game Boy 5 facts (47.7 s, 13 shots). He said the look was not the problem; these were:
+- **Story or script.** Five facts in a row with only the hook as a thread. Working fix (our call, not his words): every
+  fact must be a turn in one story that the hook asks about, so each one makes the viewer need the next.
+- **Too slow, it dragged.** Most shots were a slow push or drift for 3-4 s, with a counter or a card doing the work.
+  Working fix (our call): something must happen on screen at least every 1.5-2 s (the object moves, opens, falls,
+  lights up, the camera does something with intent), and cut every word that is not a fact or a turn.
+- **The pop-up name card is retired** ("honestly I hate it for a while. It looks so AI. I need something more natural
+  and creative"). No lower-third cards with a name, a role and a year chip. Show a name the way the world would show it,
+  and pick a fresh idea each time instead of a template: written on something real in the shot (a name tape on a suit,
+  a page in a logbook, a sign, a label on a box), or said in the voice with the caption only. Counters and number cards
+  that slide in are on notice too: use them only when the number can't be shown in the world.
+- **Topic:** only the Game Boy was wrong. The 5-facts series stays on Fridays (Porsche 25 Dec, LEGO 1 Jan).
+
