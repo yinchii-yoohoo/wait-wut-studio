@@ -442,3 +442,38 @@ The owner rejected the rendered Game Boy 5 facts (47.7 s, 13 shots). He said the
   that slide in are on notice too: use them only when the number can't be shown in the world.
 - **Topic:** only the Game Boy was wrong. The 5-facts series stays on Fridays (Porsche 25 Dec, LEGO 1 Jan).
 
+
+## 23. THE STORY STRUCTURE (owner, 19 Dec 2026): required for every new single-topic clip
+
+Owner, 19 Dec: "make it a structure… we will start fresh." Built from a shot-by-shot watch of two breakout transport
+Shorts against our engines-out glide (`research/2026-12-18-viral-structure.md`): guardrail end (9.4M views, 34 s,
+13 shots) and gauge-changing train (1.1M, 56 s, 18 shots). **This section wins over sections 1, 15, 17, 19 and 20
+wherever they disagree** (the no-stamp, no-spoken-cta ending of section 20 stays). The 5 facts series keeps its own form.
+Only the topics rule (transportation, docs/CONTENT.md) is fixed; everything else here may change when the data says so.
+
+**Before writing: the topic test.** Can frame 1 SHOW something going wrong, or looking impossible, happening to the
+real object? If not, find that angle or pick another topic.
+
+| Beat (line id) | Time | What's on screen | What's said |
+|---|---|---|---|
+| 1 `hook` | 0-3 s | The strange or dangerous event HAPPENING to the real object, already in motion | "This [thing] just [did X]…", describing exactly what we see. 6-14 words. |
+| 2 `disaster` | 3-7 s | The disaster that should have happened, shown as an event (a crash, a drop, a fall, a burst) | "If it hadn't, …" / "Normally, this would…" Never the answer, never a calming line. |
+| 3 `constraint` | 7-12 s | Why the obvious fix doesn't work, shown | One line. |
+| 4 the chain: `fix1`, `problem1`, `fix2`, `problem2`, (`fix3`, `problem3`) | 12 s to the last ~6 s | Each fix shown working; each new problem shown as a VISIBLE consequence (something fails, flips, comes loose; a person reacts) | Fix lines start "So…", problem lines start "But…". 2-4 problems. |
+| 5 `payoff` | last ~5 s | The final fix = the real answer, shown as the calm version of frame 1, same framing | Optional before/after contrast ("For 100 years, everyone…"). The last line runs grammatically into line 1 so the clip loops (end open or on "…"). The follow button shows here (`"ending": "payoff"`). |
+
+Rules for every beat:
+- **One sentence = one shot of 2-3 s** (4 s max). A new angle or a new action on every line.
+- **Problems are events, not diagrams.** No arrow, bracket, counter or label as the main picture; at most one short
+  label on top of the action. Holograms only as a 1-2 s cutaway inside the chain.
+- **People react** where the topic allows (Mixamo characters: surprised, gripping a seat, then calm at the end).
+- **One mechanism per clip.** A second system is a second clip. 25-48 s.
+- **Numbers are optional, 0-2,** and only when the picture shows them. No history card; a name or a year only as the
+  before/after contrast in beat 5.
+- Job keys: `"structure": "event-chain"`, `"ending": "payoff"`, `"style": "v2"`, voice C, soft music. No `sting`, no `cta`.
+  `python scripts/check_pacing.py drafts/<id>.json --real` checks the beat order, the But/So openings, shot length,
+  length and the open ending. No FAIL allowed.
+- The storyboard sheet shows one still per line, so the owner can check that every problem is something you SEE.
+
+All scripts not yet posted were removed on 19 Dec (oxygen masks, Game Boy); every new clip starts from this section,
+first the tyre birthday clip.

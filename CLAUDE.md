@@ -44,6 +44,13 @@ mode -> back to the real world for the payoff -> spoken call to action -> loop b
 No fixed length: the content sets it (retention rules from 12 Dec 2026, guidebook sections 1, 8 and 14–17). Never the dark `Studio` backdrop, `chainCamera`, or the first-batch files
 (`src/fuel/`, `src/mouse/`, `src/lego/`, `src/plane/`), which the owner rejected.
 
+## STORY STRUCTURE from 19 Dec 2026 (owner): GUIDEBOOK section 23 wins over every older story rule
+Every new single-topic clip: 1 `hook` (the strange/dangerous event happening on screen) -> 2 `disaster` (show what
+should have happened; never the answer) -> 3 `constraint` -> 4 chain of `fixN` ("So…") and `problemN` ("But…", each a
+VISIBLE consequence) -> 5 `payoff` (the real answer = calm version of frame 1, last line runs into line 1). One sentence
+= one 2-3 s shot, events not diagrams, one mechanism, 25-48 s, numbers optional. Job `"structure": "event-chain"`.
+Unposted scripts were deleted 19 Dec; start fresh. Evidence: `research/2026-12-18-viral-structure.md`.
+
 ## VISUALS from 17 Dec 2026: GUIDEBOOK section 21 (a full world in every frame)
 Owner rejected the empty-sky glide v1. Every frame needs an environment (ground/sea + sky with clouds or haze), depth,
 constant motion and explanation on the real model. Outdoor kit: `src/common/world.tsx` (photo skies from `public/env/`,

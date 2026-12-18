@@ -1,89 +1,59 @@
 ---
 name: hook-writer
-description: Write and check the script for a Wait Wut?! Short - an event-now opening, a but/so chain of problems and fixes, stakes, numbers you can feel, one everyday comparison, and an ending that closes the loop. Use before every storyboard, whenever a draft job's lines are written or rewritten, or when the owner says a hook or script feels weak, slow, shallow or hard to follow.
+description: Write and check the script for a Wait Wut?! Short in the required event-chain structure (owner, 19 Dec) - the event on screen, the disaster that should have happened, the constraint, a chain of So-fixes and But-problems shown as visible events, and a payoff that loops into line 1. Use before every storyboard, whenever a draft job's lines are written or rewritten, or when the owner says a script feels weak, slow, shallow or hard to follow.
 ---
 
-# Script writer (Wait Wut?!, rewritten 17 Dec 2026)
+# Script writer (Wait Wut?!, rewritten 19 Dec 2026)
 
-Built from the word-for-word scripts of 8 breakout transport Shorts (guardrail ends 9.4M, gauge-changing train 1.1M
-from a 938-sub channel, square windows 1.5M from a 1.7K-sub channel, windshield wiper, sand on rails…). Evidence
-and sources: `research/2026-12-17-script-study.md`. GUIDEBOOK sections 1, 14, 15 and 19 still win on visuals.
+The required structure is GUIDEBOOK section 23. Evidence: a shot-by-shot watch of the guardrail-end Short (9.4M
+views) and the gauge-changing train Short (1.1M) against our engines-out glide (`research/2026-12-18-viral-structure.md`),
+plus the transcript study `research/2026-12-17-script-study.md`. Only the topic rule (transport, docs/CONTENT.md) is fixed.
 
-The owner's brief: **scientific, not general, but in simple words.** Scientific here means the viewer can rebuild
-the cause and effect in their own head. Simple means short sentences, everyday words, one comparison for the hard
-part. It never means fewer facts.
+**Why it works:** viewers stay while something is going wrong and they can't yet see how it ends. Every line must
+either show danger or show a fix that creates the next danger. The answer is the LAST fix, never the second line.
 
-## Inputs
-- The topic and its sourced facts (two sources per fact, guidebook section 10). No facts, no script.
-- What the object visibly does at its strangest moment (that is frame 1).
+## Step 0: the topic test (before writing anything)
+Write one sentence: "On frame 1 we SEE ___ happening to the real ___." If the blank isn't strange, dangerous or
+seemingly impossible, find the angle where it is (a failure, the moment before disaster, the thing doing something
+it shouldn't) or tell the owner the topic doesn't pass.
 
-## 1. The opening (0-3 s): an event happening now
-Write the first line as the strangest moment, in present tense, with the object named:
-**"This [thing] just [did something odd], [with a detail that makes it worse]."**
-- "This car just hit the end of a guardrail, and the rail peeled away like a ribbon."
-- "This train just did the splits, with people on board."
-- Variant for things everyone does: "Your windshield gets so wet you can't see a thing."
-Rules: 8-14 words; the strange part in plain words (a picture, not a term); no year, no name, no brand first; don't
-ask the question out loud when the picture already asks it. The on-screen title is the same idea in 2 lines with one
-[orange] word. Write 3 options and pick with the score in step 6.
+## Step 1: list the mechanism as a problem chain (research first, facts double-sourced)
+Write the real engineering story as: naive design → what goes wrong → fix → what that fix breaks → fix → ... → the
+design we have today. Keep ONE mechanism. Each "what goes wrong" must be something a 3D shot can show as an event
+(a car flips, a wheel comes loose, a tyre bursts, a person flinches), not a number on a diagram.
 
-## 2. Stakes (by about 5 s): what goes wrong without the trick
-One line that names the bad outcome the mechanism prevents: "If it hadn't, it would've dropped between the rails."
-"A plain end spears into the car." Calm and true (no crash shown, guidebook tone), but concrete.
+## Step 2: write the lines (ids are fixed; the checker reads them)
+| id | time | rule |
+|---|---|---|
+| `hook` | 0-3 s | "This [thing] just [did X]…", describing what's on screen. 6-14 words. No year, name, brand, "why", "did you know". |
+| `disaster` | 3-7 s | What should have happened, shown: "If it hadn't, …" / "Normally this would …". Builds danger. Never the answer, never "but it's fine". |
+| `constraint` | 7-12 s | Why the obvious fix doesn't work. One line. |
+| `fix1` | | starts "So …": the first fix, shown working |
+| `problem1` | | starts "But …": what that fix breaks, shown happening |
+| `fix2`, `problem2`, (`fix3`, `problem3`) | | 2-4 problems in total; a chain may start with a problem (`problem1` then `fix1`) |
+| `payoff` | last ~5 s | The final fix = the real answer, shown as the calm version of frame 1 (same framing). Optional before/after contrast. Ends open so it runs into line 1 ("…even though", "…and let the train"). |
 
-## 3. The middle: a chain of problems and fixes ("but… so…")
-Explain the mechanism as a sequence of design decisions, each one caused by the one before:
-problem → **so** a fix → **but** a new problem → **so** a better fix → … → the real design.
-- Aim for one turn ("but" or "so") every 4-6 seconds; at least 3 in the clip.
-- Each line = one cause and one effect, and one picture on screen (the exploded view or teardown shows the fix).
-- No inventories ("Inside: a spring, a starter and a block"). Bring each part in at the moment it solves a problem.
-- Second-person design voice works well: "So you add a timer…" ("you" are the engineer).
+Sentence rules: one sentence = one shot of 2-3 s (split anything over 4 s); under 14 words; plain words a 12-year-old
+knows, with the technical word only after the plain description ("a little windmill… it's called a ram air turbine"
+is optional, never required). Numbers 0-2, only when the picture shows them. No history card, no lists of parts.
+At least one shot of a person reacting where the topic has people.
 
-## 4. Make it feel real
-- **Every number gets a feel:** a body, speed or everyday size ("17 inches wider", "240 km/h, 60 metres every second",
-  "as hot as an oven on full"). At least 2 numbers per clip.
-- **One everyday comparison** for the hardest step, said *before* the technical word (peanut bag tears at the notch →
-  square corner; kitty litter on ice → sand on wet rails; a balloon → pressurised cabin).
-- **Names and dates last.** People, companies and years go in the last third, one line, as the "and it's real" proof
-  ("In real life, the first jet airliner broke apart because of this."). Never before 50 % of the clip.
+## Step 3: write the shot list next to the lines
+For every line add `"shot"`: what we SEE in that 2-3 s (subject, action, camera move). If a problem line's shot is an
+arrow, a label or a counter, rewrite it as an event. The storyboard sheet shows one still per line.
 
-## 5. The ending: close the loop and stop
-- The payoff is one sentence that answers the opening event in its own words, ideally a callback to the opening picture.
-- Stop right after it, or end on a line that leads back into frame 1 so the loop restarts.
-- The spoken call to action is an owner rule (GUIDEBOOK section 8). If the job keeps it, keep it to the shortest form
-  and never add a pause before it.
+## Step 4: job keys and the check
+`"structure": "event-chain"`, `"ending": "payoff"`, `"style": "v2"`, `"voice": "af_heart+af_bella:0.35"`, `"speed": 1.05`,
+`"delivery": "expressive"`, music `soft` with `"drop": {"beat": "constraint"}`. No `sting`, no `cta` line.
+Run `python scripts/check_pacing.py drafts/<id>.json --real` (real voice) and fix every FAIL; explain any WARN you keep.
 
-## 6. Score the three openings (0-2 each, max 12), pick the highest
-1. **Event, not topic:** something is happening on frame 1.
-2. **Clear by 2 s** without sound.
-3. **Gap:** the viewer now needs one specific answer.
-4. **Personal or physical:** something they use, see, or can feel (speed, weight, heat).
-5. **True:** every word backed by the sources.
-6. **Short:** 10 words or fewer = 2; 11-14 = 1; more = 0.
-Save all three in the draft as `"hookOptions": [{"kind", "say", "title", "frame1", "score"}]`.
-
-## 7. Voice
-Friend to friend: short words, present tense, active verbs, about 3 words a second while talking (cut words, never
-speed the voice). No "basically", "actually", "in fact", "interestingly", "its job is to". Sentences under 14 words.
-
-## 8. Sound plan in the same pass
-A hit on every line change (`whoosh` on camera moves, `click-firm` / `tick` on small reveals, `pop` on labels,
-`impact-soft` on landings). Exploded view: `explode`, a `part*0.5` per part, `assemble` at `assemble` + 0.42.
-Roles: `public/sfx/library.json`.
-
-## 9. Check
-`python scripts/check_pacing.py drafts/<id>.json` must show no FAIL; it now also checks the but/so chain, stakes,
-early names and dates, sentence length and words per second. Fix WARNs or say in the storyboard why one stays.
-
-## Worked example (oxygen masks, 17 Dec rewrite)
-Before: "This mask gives you oxygen, but there's no tank." → list of parts → "So the oxygen isn't stored."
-After: event ("This mask just dropped, and there's no oxygen tank behind it.") → hint (the can) → stakes/problem
-(a tank for every row is heavy and must stay full for years) → so a solid block → but a block needs heat → so the
-pull fires a spring starter → it smoulders like a candle → numbers with a feel (12-20 minutes; as hot as an oven) →
-payoff callback ("…made right above your seat, the second you pull"). See `drafts/oxygen-masks.json`.
-
-## Test from 17 Dec (GUIDEBOOK section 20, next 4 clips)
-No `sting` line and no `cta` line: set `"ending": "payoff"` and end on the payoff (at least ~2.2 s; the follow button
-shows during it). Keep the hint and stakes on the real object to about 8 s, and never open the line after the hint
-with "First, …".
-
+## Worked example (engines-out glide, rewritten in the structure)
+- `hook`: Both fans spin down, the cabin goes quiet. "Both engines on this plane just died."
+- `disaster`: The plane drops like a stone into the sea (the imagined outcome). "Most people think it would fall straight out of the sky."
+- `constraint`: "But wings don't need engines. They need speed." (shown: air flowing over the wing)
+- `problem1`: Stall shudder, a passenger grips the armrest. "But with nothing pushing, the speed drains away, and the wings start to quit."
+- `fix1`: Nose tips down, speed comes back. "So the pilots point the nose down and trade height for speed, like coasting a bike downhill."
+- `problem2`: The pilot pulls the stick, the flaps don't move. "But the engines also powered the controls."
+- `fix2`: A little windmill drops out of the belly and spins; the flaps move again. "So this pops out and spins in the wind to bring them back."
+- `payoff`: Touchdown, passengers stand up, same framing as frame 1. "And 306 people walked off a plane where…" → loops into "Both engines on this plane just died."
+(Ids here follow the beat meaning; in a job, keep the order hook, disaster, constraint, then fixN/problemN, then payoff.)

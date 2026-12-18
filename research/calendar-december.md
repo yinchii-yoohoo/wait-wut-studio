@@ -37,9 +37,9 @@ Shuffle (owner, 18 Dec): no aviation two days in a row; car clip on Sat 19 (tyre
 
 | Date | Video | Transport | Idea kind | Status |
 |---|---|---|---|---|
-| Fri 18 Dec | 5 facts about the Game Boy | Gadgets · 5 facts | series | rendered 18 Dec, not posted: owner said it is not what he wants (18 Dec) |
-| Sat 19 Dec | Your tyres have a birthday | Cars | 1 hidden detail | owner picked for today, 18 Dec (moved from 28 Dec): facts and storyboard tonight |
-| Sun 20 Dec | Oxygen masks: the oxygen comes from a hot chemical canister | Aviation | 2 inside the machine | v2: full rebuild in the glide style; owner to OK the script first (moved from 19 Dec, 18 Dec) |
+| Fri 18 Dec | 5 facts about the Game Boy | Gadgets · 5 facts | series | rendered 18 Dec, not posted: owner said it is not what he wants (18 Dec); script deleted 19 Dec |
+| Sat 19 Dec | Your tyres have a birthday | Cars | 1 hidden detail | owner picked for today (18 Dec). **First clip in the new story structure (GUIDEBOOK section 23, owner 19 Dec)**; start fresh |
+| Sun 20 Dec | Oxygen masks: the oxygen comes from a hot chemical canister | Aviation | 2 inside the machine | script deleted 19 Dec (owner: start fresh in the GUIDEBOOK section 23 structure); visuals in `src/oxygen/` can be reused |
 | Mon 21 Dec | Yank your seatbelt and it locks, pull slowly and it doesn't | Cars | 2 inside the machine | owner's idea 15 Dec; reuses the Volvo dummy and reel (moved from 20 Dec, 18 Dec) |
 | Tue 22 Dec | The first text message said "Merry Christmas" | Tech (seasonal) | story | kept by the owner |
 | Wed 23 Dec | Can you open a plane door in flight? | Aviation | 4 what if | new; A320 doors already move; facts to check (moved from 21 Dec, 18 Dec) |

@@ -166,15 +166,42 @@ early_names = [l["id"] for l in story[1:] if l["start"] < half and (
     len(re.findall(r"(?<![.?!]\s)(?<!^)\b[A-Z][a-z]+\s[A-Z][a-z]+", l["say"])) > 0)]
 note("PASS" if not early_names else "WARN",
      "names and years stay in the second half" + (f"; early: {', '.join(early_names)}" if early_names else ""))
-nums = sum(len(re.findall(r"\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|thousand|half)\b",
+nums = sum(len(re.findall(r"\d+|\b(one|two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|thousand|half)\b",
                           l["say"].lower())) for l in story)
-note("PASS" if nums >= 2 else "WARN", f"{nums} numbers in the story (aim 2+, each with a feel: a speed, a size, a body)")
+note("PASS" if nums <= 3 else "WARN", f"{nums} numbers in the story (19 Dec: 0-2 is fine; the 9.4M guardrail clip has none)")
 long = [l["id"] for l in story for sent in re.split(r"[.?!]", l["say"]) if len(sent.split()) > 14]
 note("PASS" if not long else "WARN",
      "sentences 14 words or fewer" + (f"; long in: {', '.join(sorted(set(long)))}" if long else ""))
 lists = [l["id"] for l in story if re.search(r"inside:|\b\w+, \w+(,)? and \w+", l["say"].lower())]
 note("PASS" if not lists else "WARN",
      "no part lists" + (f"; list-like: {', '.join(lists)} (bring each part in when it solves a problem)" if lists else ""))
+
+# ---- story structure (owner, 19 Dec: GUIDEBOOK section 23, research/2026-12-18-viral-structure.md)
+if job.get("structure") == "event-chain":
+    ids = [l["id"] for l in voiced]
+    want = ["hook", "disaster", "constraint"]
+    for i, w in enumerate(want):
+        ok = len(ids) > i and ids[i] == w
+        note("PASS" if ok else "FAIL", f"beat {i + 1} is `{w}`" + ("" if ok else f" (found `{ids[i] if len(ids) > i else '-'}`)"))
+    d = by_id.get("disaster")
+    if d:
+        note("PASS" if d["start"] <= 7.5 else "WARN", f"the disaster shows by {d['start']:.1f} s (aim: 3-7 s)")
+        calm = r"\b(don't need|doesn't need|is fine|are fine|safe|no problem|don't worry|actually)\b"
+        note("WARN" if re.search(calm, d["say"].lower()) else "PASS",
+             "beat 2 builds the danger (no calming or answering words such as \"safe\", \"don't need\", \"actually\")")
+    chain = [l for l in voiced if l["id"].startswith(("fix", "problem"))]
+    probs = [l for l in chain if l["id"].startswith("problem")]
+    note("PASS" if 2 <= len(probs) <= 4 else "WARN", f"{len(probs)} new problems in the chain (aim 2-4, each one a visible event)")
+    bad = [l["id"] for l in chain if l["id"].startswith("problem") and not re.match(r"\s*(but|now|then|except)\b", l["say"].lower())]
+    note("PASS" if not bad else "WARN", "every problem line opens with \"But…\"" + (f"; check: {', '.join(bad)}" if bad else ""))
+    badf = [l["id"] for l in chain if l["id"].startswith("fix") and not re.match(r"\s*(so|that's why|which is why)\b", l["say"].lower())]
+    note("PASS" if not badf else "WARN", "every fix line opens with \"So…\"" + (f"; check: {', '.join(badf)}" if badf else ""))
+    longshots = [l["id"] for l in voiced if l["end"] - l["start"] > 4.0]
+    note("PASS" if not longshots else "WARN", "every line fits one shot of 4 s or less" + (f"; split: {', '.join(longshots)}" if longshots else ""))
+    note("PASS" if 25 <= tl["seconds"] <= 48 else "WARN", f"length {tl['seconds']:.1f} s (aim 25-48 s, one mechanism)")
+    last = voiced[-1]["say"].strip() if voiced else ""
+    note("PASS" if not last.endswith((".", "!")) or last.endswith("...") or last.endswith("…") else "WARN",
+         "the last line runs into the first (ends open, e.g. '…even though', or on '…'), so the clip loops")
 
 # ---- report
 order = {"FAIL": 0, "WARN": 1, "PASS": 2}
