@@ -1,0 +1,195 @@
+{
+ "id": "tyre-birthday",
+ "composition": "TyreBirthday",
+ "style": "v2",
+ "ending": "payoff",
+ "voice": "af_heart+af_bella:0.35",
+ "speed": 1.05,
+ "delivery": "expressive",
+ "gap": 0.3,
+ "music": {
+  "seed": 4820,
+  "drop": {
+   "beat": "constraint"
+  },
+  "volume": 0.35,
+  "style": "soft"
+ },
+ "hookOptions": [
+  {
+   "kind": "event now",
+   "say": "This tyre just peeled apart at highway speed, with almost new tread.",
+   "title": [
+    "This tyre just",
+    "[peeled] apart."
+   ],
+   "frame1": "low tracking shot beside a blue hatchback on a motorway; the rear tyre's tread strip tears loose and flails",
+   "score": 12,
+   "note": "event 2, clear 2, gap 2, physical 2, true 2, short 2 (11 words)"
+  },
+  {
+   "kind": "event now",
+   "say": "This tyre just blew apart, and it had barely been driven.",
+   "title": [
+    "This tyre",
+    "just [blew] apart."
+   ],
+   "frame1": "same",
+   "score": 10,
+   "note": "'blew' suggests a burst; ageing failures are mostly tread separation, so 'peeled' is truer"
+  },
+  {
+   "kind": "you",
+   "say": "Your tyre can look new and still be dangerously old.",
+   "title": [
+    "Your tyre looks new.",
+    "It's [old]."
+   ],
+   "frame1": "same",
+   "score": 8,
+   "note": "a statement, no event"
+  }
+ ],
+ "wording": "Friend to friend. The failure shown is a tread separation (the typical ageing failure), not a burst; the car is shaken but stays on the road in frame 1; the disaster line shows the imagined slide off a bend, onto grass, nobody hurt on screen. No brand names. The date oval reads 4820 (week 48 of 2020).",
+ "lines": [
+  {
+   "id": "hook",
+   "say": "This tyre just peeled apart at highway speed, with almost new tread.",
+   "pos": "top",
+   "emph": [
+    "peeled"
+   ],
+   "shot": "Low tracking shot beside the hatchback on a sunny motorway; the rear tyre's tread strip tears loose and flails, rubber chunks bounce on the road; inside, the driver's hands grip the wheel.",
+   "captions": false
+  },
+  {
+   "id": "disaster",
+   "say": "In a bend, that would have thrown the car straight off the road.",
+   "pos": "top",
+   "emph": [
+    "straight",
+    "off"
+   ],
+   "shot": "What could have happened: the same car on a curve, the rear steps out and it slides off onto the grass verge in a cloud of dust."
+  },
+  {
+   "id": "constraint",
+   "say": "And no tread check would have caught it. It looked perfect.",
+   "pos": "top",
+   "emph": [
+    "perfect."
+   ],
+   "shot": "Rewind feel: the same tyre at a workshop before the trip, a depth gauge drops into deep, perfect grooves."
+  },
+  {
+   "id": "problem1",
+   "say": "But inside, the rubber had dried out, like an old rubber band.",
+   "pos": "top",
+   "emph": [
+    "dried",
+    "out,"
+   ],
+   "shot": "See-through the tread: steel belts and the rubber between them, cracks spreading along the edge; a 1 s cutaway of a rubber band on a hot dashboard snapping."
+  },
+  {
+   "id": "fix1",
+   "say": "So every tyre has its birthday stamped right here.",
+   "pos": "top",
+   "emph": [
+    "birthday"
+   ],
+   "shot": "Camera swoops low along the sidewall onto the small oval; the four digits 4820 catch the light (tiny label: week 48 · 2020)."
+  },
+  {
+   "id": "problem2",
+   "say": "But it's just four tiny numbers, easy to miss.",
+   "pos": "top",
+   "emph": [
+    "easy",
+    "to",
+    "miss."
+   ],
+   "shot": "Pull back fast: the oval shrinks to a speck on a dirty sidewall; a driver walks past the car without a glance."
+  },
+  {
+   "id": "fix2",
+   "say": "So tyre makers say: ten years old, it comes off, whatever the tread.",
+   "pos": "top",
+   "emph": [
+    "ten",
+    "years"
+   ],
+   "shot": "Workshop: the fitter levers the old tyre off the wheel and rolls it onto a scrap pile."
+  },
+  {
+   "id": "problem3",
+   "say": "But a brand-new tyre can already be years old, sitting in storage.",
+   "pos": "top",
+   "emph": [
+    "years",
+    "old,"
+   ],
+   "shot": "Tyre shop: a customer pulls a shiny 'new' tyre from a tall rack; dust slides off; she turns it and her eyebrows go up."
+  },
+  {
+   "id": "payoff",
+   "say": "So read the birthday before you buy, because one day…",
+   "pos": "top",
+   "emph": [
+    "birthday"
+   ],
+   "shot": "The calm version of frame 1: same motorway, same low tracking angle, a fresh tyre rolling smoothly; the driver relaxed. Loops into line 1."
+  }
+ ],
+ "sources": [
+  {
+   "fact": "The date code is the final four digits of the tyre identification number: the first two are the week, the last two the year of manufacture",
+   "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-574/section-574.5"
+  },
+  {
+   "fact": "Date code was 3 digits before 2000, then 4 (week + two-digit year)",
+   "url": "https://govinfo.gov/content/pkg/FR-2014-07-24/pdf/2014-17413.pdf"
+  },
+  {
+   "fact": "Same decoding, example 0424 = 4th week of 2024",
+   "url": "https://www.edmunds.com/car-maintenance/tire-date-code.html"
+  },
+  {
+   "fact": "Tyres age whether driven or not; rubber breaks down over time, heat speeds it; the effect may not be visible even with lots of tread",
+   "url": "https://www.ksde.gov/Portals/0/School Bus/Bus-Inspection/NHTSA Tire Doc.pdf"
+  },
+  {
+   "fact": "Chemical ageing = heat and oxygen acting on the rubber; ageing happens whether a tyre is driven or not",
+   "url": "https://www.tirereview.com/decoding-nhtsas-tire-aging-report/"
+  },
+  {
+   "fact": "Inspect at least once a year after 5 years of use; replace 10 years after the date of manufacture as a precaution, even with tread left, spares included",
+   "url": "https://www.michelin.co.uk/auto/advice/change-tyres/how-long-do-tyres-last"
+  },
+  {
+   "fact": "The 10-year maximum is in line with most major tyre makers (Continental, Hankook, Bridgestone...) and the Japan Automotive Tyre Manufacturers Association",
+   "url": "https://www.carsales.com.au/editorial/details/advice-do-tyres-age-48081"
+  },
+  {
+   "fact": "Very old 'new' tyres can be bought at retailers",
+   "url": "https://www.tirereview.com/?p=101252"
+  },
+  {
+   "fact": "Tyres can age before they are ever used (oxidation in storage)",
+   "url": "https://auto.howstuffworks.com/under-the-hood/car-part-longevity/tire-sell-by-date2.htm"
+  },
+  {
+   "fact": "As tyres age they are more prone to failure; ageing failures (tread separation) occur at highway speeds in heat",
+   "url": "https://www.ntsb.gov/news/events/Documents/2014_Tire_Safety_SYM_Panel_4a_Soodoo.pdf"
+  },
+  {
+   "fact": "As tyres age they are more prone to failure; tyre ageing was a factor in fatal crashes; tread separation is the typical ageing failure",
+   "url": "https://www.ntsb.gov/news/events/Documents/2014_Tire_Safety_SYM_Panel_4a_Soodoo.pdf"
+  }
+ ],
+ "sfx": {
+  "hits": []
+ },
+ "structure": "event-chain",
+ "topicTest": "On frame 1 we SEE the tread of a nearly new-looking tyre peel off at highway speed."
+}

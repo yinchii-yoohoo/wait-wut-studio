@@ -593,7 +593,7 @@ const SortedPuffs: React.FC<{
 };
 
 // ---------------- terrain ----------------
-export type TerrainKind = "massif" | "island" | "dunes";
+export type TerrainKind = "massif" | "island" | "dunes" | "hills";
 type TerrainSpec = { kind: TerrainKind; size: [number, number]; res: [number, number]; seed?: number };
 
 const C3 = (h: string) => new THREE.Color(h);
@@ -623,6 +623,12 @@ const heightAt = (kind: TerrainKind, x: number, z: number, seed: number) => {
     const big = fbm(x / 1600, z / 1600, 4, seed + 4);
     const flat = sstep(80, 260, Math.hypot(x, z));
     return 49.5 + flat * (ridge * 22 * (0.5 + big) + big * 18);
+  }
+  if (kind === "hills") {
+    // rolling farmland either side of a road along x (flat within ~40 m of z = 0); coloured like the island's fields
+    const flat = sstep(45, 220, Math.abs(z));
+    const roll = fbm(x / 1800, z / 1800, 5, seed) * 160 + ridged(x / 4200, z / 4200, 4, seed + 3) * 120;
+    return 49.6 + flat * roll;
   }
   if (kind === "massif") {
     const r = Math.hypot(x, z * 1.25);
