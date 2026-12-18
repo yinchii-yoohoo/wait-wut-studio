@@ -2,6 +2,7 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { GameBoy3D, GB, roundRect } from "../common/gameboy3d";
+import { roundedBoxGeometry } from "../common/three";
 
 const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, repeat?: [number, number], srgb = true) => {
   const c = document.createElement("canvas");
@@ -197,8 +198,9 @@ export const Bench: React.FC = () => {
       map: canvasTex(512, 64, (g) => {
         g.fillStyle = "#8A5A35";
         g.fillRect(0, 0, 512, 64);
-        for (let i = 0; i < 70; i++) {
-          g.strokeStyle = `rgba(${50 + rnd() * 30},${28 + rnd() * 20},14,0.35)`;
+        for (let i = 0; i < 260; i++) {
+          g.strokeStyle = `rgba(${50 + rnd() * 30},${28 + rnd() * 20},14,${0.15 + rnd() * 0.3})`;
+          g.lineWidth = 0.5 + rnd() * 1.2;
           g.beginPath();
           const y = rnd() * 64;
           g.moveTo(0, y);
@@ -208,20 +210,21 @@ export const Bench: React.FC = () => {
       }),
       roughness: 0.75,
     });
+    // weathered: lighter, greyer wood on top where the sun hits
+    (wood.map as THREE.Texture).wrapS = THREE.RepeatWrapping;
+    (wood.map as THREE.Texture).repeat.set(2, 1);
     const iron = new THREE.MeshStandardMaterial({ color: "#1F2421", metalness: 0.6, roughness: 0.5 });
     return { wood, iron };
   }, []);
+  const slat = useMemo(() => roundedBoxGeometry(1.8, 0.035, 0.09, 0.008), []);
+  const back = useMemo(() => roundedBoxGeometry(1.8, 0.09, 0.03, 0.008), []);
   return (
     <group>
       {[0, 1, 2, 3].map((i) => (
-        <mesh key={`s${i}`} position={[0, 0.45, -0.18 + i * 0.12]} material={wood} castShadow receiveShadow>
-          <boxGeometry args={[1.8, 0.035, 0.09]} />
-        </mesh>
+        <mesh key={`s${i}`} position={[0, 0.45, -0.18 + i * 0.12]} material={wood} geometry={slat} castShadow receiveShadow />
       ))}
       {[0, 1, 2].map((i) => (
-        <mesh key={`b${i}`} position={[0, 0.6 + i * 0.13, -0.26 - i * 0.03]} rotation={[-0.2, 0, 0]} material={wood} castShadow>
-          <boxGeometry args={[1.8, 0.09, 0.03]} />
-        </mesh>
+        <mesh key={`b${i}`} position={[0, 0.6 + i * 0.13, -0.26 - i * 0.03]} rotation={[-0.2, 0, 0]} material={wood} geometry={back} castShadow />
       ))}
       {[-0.78, 0.78].map((x) => (
         <group key={x} position={[x, 0, 0]}>
@@ -536,6 +539,197 @@ export const Rival3D: React.FC<{ glow: number }> = ({ glow }) => {
           <cylinderGeometry args={[7 * RMM, 7 * RMM, 4 * RMM, 24]} />
         </mesh>
       ))}
+    </group>
+  );
+};
+
+// ---------- a park at dusk: trees, a path, a lamp post (f5) ----------
+const leafTex = () =>
+  canvasTex(256, 256, (g) => {
+    speckle(g, 256, 256, "#3E5B28", 9000, ["#2F4A1E", "#4F7032", "#5E8239", "#27401A", "#6D8F42"], [2, 5]);
+  });
+/** one broadleaf tree: a tapered trunk and a crown of overlapping lumpy blobs */
+export const Tree: React.FC<{ h?: number; seedOff?: number }> = ({ h = 7, seedOff = 0 }) => {
+  const g = useMemo(() => {
+    for (let i = 0; i < seedOff; i++) rnd();
+    const blobs = new Array(9).fill(0).map(() => {
+      const a = rnd() * Math.PI * 2, r = rnd() * 0.32;
+      return { p: [Math.cos(a) * r * h, h * (0.62 + rnd() * 0.25), Math.sin(a) * r * h] as [number, number, number], s: h * (0.2 + rnd() * 0.14) };
+    });
+    const geo = new THREE.IcosahedronGeometry(1, 3);
+    const pos = geo.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      const v = new THREE.Vector3().fromBufferAttribute(pos, i);
+      v.multiplyScalar(0.85 + 0.3 * Math.abs(Math.sin(v.x * 7.1 + v.y * 5.3) * Math.cos(v.z * 6.7)));
+      pos.setXYZ(i, v.x, v.y, v.z);
+    }
+    geo.computeVertexNormals();
+    return { blobs, geo };
+  }, [h, seedOff]);
+  const mats = useMemo(() => ({
+    leaf: new THREE.MeshStandardMaterial({ map: leafTex(), roughness: 0.95 }),
+    bark: new THREE.MeshStandardMaterial({ color: "#4A3A2C", roughness: 1 }),
+  }), []);
+  return (
+    <group>
+      <mesh position={[0, h * 0.3, 0]} material={mats.bark} castShadow>
+        <cylinderGeometry args={[h * 0.025, h * 0.04, h * 0.6, 10]} />
+      </mesh>
+      {g.blobs.map((b, i) => (
+        <mesh key={i} position={b.p} scale={b.s} geometry={g.geo} material={mats.leaf} castShadow receiveShadow />
+      ))}
+    </group>
+  );
+};
+export const ParkTrees: React.FC = () => {
+  const spots = useMemo(() => {
+    const out: { p: [number, number, number]; h: number }[] = [];
+    for (let i = 0; i < 26; i++) {
+      const x = 4 + rnd() * 60, z = (rnd() - 0.5) * 70;
+      if (Math.abs(z) < 4 && x < 25) continue; // keep the view down the path open
+      out.push({ p: [x, 0, z], h: 6 + rnd() * 6 });
+    }
+    // a few behind and beside the bench
+    out.push({ p: [-3, 0, -6], h: 8 }, { p: [2, 0, -9], h: 9 }, { p: [-8, 0, 5], h: 7 });
+    return out;
+  }, []);
+  return (
+    <group>
+      {spots.map((s, i) => (
+        <group key={i} position={s.p}>
+          <Tree h={s.h} seedOff={i} />
+        </group>
+      ))}
+    </group>
+  );
+};
+/** a gravel path running past the bench, away into the sun */
+export const Path: React.FC = () => {
+  const mat = useMemo(() => {
+    const map = canvasTex(256, 256, (g) => speckle(g, 256, 256, "#8E806E", 14000, ["#7E705F", "#9C8E7B", "#6F6253", "#A89A86"], [1, 2]), [3, 60]);
+    return new THREE.MeshStandardMaterial({ map, roughness: 1 });
+  }, []);
+  return (
+    <mesh position={[40, 0.004, 0.9]} rotation={[-Math.PI / 2, 0, 0]} material={mat} receiveShadow>
+      <planeGeometry args={[100, 1.4]} />
+    </mesh>
+  );
+};
+/** a cast-iron park lamp, already lit */
+export const LampPost: React.FC = () => (
+  <group>
+    <mesh position={[0, 1.6, 0]} castShadow>
+      <cylinderGeometry args={[0.035, 0.06, 3.2, 12]} />
+      <meshStandardMaterial color="#1E2320" metalness={0.6} roughness={0.5} />
+    </mesh>
+    <mesh position={[0, 3.32, 0]}>
+      <cylinderGeometry args={[0.13, 0.09, 0.3, 6]} />
+      <meshStandardMaterial color="#FFE2A8" emissive="#FFC46B" emissiveIntensity={2.2} toneMapped={false} />
+    </mesh>
+    <mesh position={[0, 3.52, 0]}>
+      <coneGeometry args={[0.2, 0.14, 6]} />
+      <meshStandardMaterial color="#1E2320" metalness={0.6} roughness={0.5} />
+    </mesh>
+    <pointLight position={[0, 3.3, 0]} intensity={2.5} distance={7} decay={2} color="#FFC46B" />
+  </group>
+);
+
+// ---------- the store exhibit (f1b): a lit plinth, a real glass case, shelves of boxed products behind ----------
+export const Exhibit: React.FC<{ placard: string[] }> = ({ placard }) => {
+  const m = useMemo(() => {
+    const tex = canvasTex(640, 300, (g) => {
+      g.fillStyle = "#16181D"; g.fillRect(0, 0, 640, 300);
+      g.fillStyle = "#D63A14"; g.fillRect(0, 0, 12, 300);
+      g.fillStyle = "#F4F1EA";
+      g.font = "600 46px Fredoka, sans-serif";
+      placard.forEach((l, i) => g.fillText(l, 40, 120 + i * 70));
+    });
+    return {
+      card: new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5 }),
+      plinth: new THREE.MeshStandardMaterial({ color: "#26282E", roughness: 0.7 }),
+      top: new THREE.MeshStandardMaterial({ color: "#5E3F28", roughness: 0.5 }),
+      metal: new THREE.MeshStandardMaterial({ color: "#C9CCD2", metalness: 0.9, roughness: 0.25 }),
+      glass: new THREE.MeshPhysicalMaterial({ color: "#EAF4FF", transparent: true, opacity: 0.12, roughness: 0.02, clearcoat: 1, specularIntensity: 1, depthWrite: false }),
+      plinthGeo: roundedBoxGeometry(0.44, 1.0, 0.44, 0.01),
+      topGeo: roundedBoxGeometry(0.46, 0.04, 0.46, 0.01),
+    };
+  }, [placard]);
+  const W = 0.36, H = 0.36;
+  const edges: [number, number][] = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+  return (
+    <group>
+      <mesh position={[0, -0.54, 0]} material={m.plinth} geometry={m.plinthGeo} castShadow receiveShadow />
+      <mesh position={[0, -0.02, 0]} material={m.top} geometry={m.topGeo} receiveShadow />
+      {/* the glass case: panes plus thin metal edges you can see */}
+      <mesh position={[0, H / 2, 0]} material={m.glass}>
+        <boxGeometry args={[W, H, W]} />
+      </mesh>
+      {edges.map(([sx, sz], i) => (
+        <mesh key={i} position={[(sx * W) / 2, H / 2, (sz * W) / 2]} material={m.metal}>
+          <boxGeometry args={[0.006, H, 0.006]} />
+        </mesh>
+      ))}
+      {[-1, 1].map((sz) => (
+        <mesh key={`t${sz}`} position={[0, H, (sz * W) / 2]} material={m.metal}>
+          <boxGeometry args={[W, 0.006, 0.006]} />
+        </mesh>
+      ))}
+      {[-1, 1].map((sx) => (
+        <mesh key={`u${sx}`} position={[(sx * W) / 2, H, 0]} material={m.metal}>
+          <boxGeometry args={[0.006, 0.006, W]} />
+        </mesh>
+      ))}
+      {/* a long soft highlight on the front pane */}
+      <mesh position={[0.07, H * 0.55, W / 2 + 0.001]} rotation={[0, 0, 0.5]}>
+        <planeGeometry args={[0.025, 0.5]} />
+        <meshBasicMaterial color="#FFFFFF" transparent opacity={0.12} depthWrite={false} />
+      </mesh>
+      {/* the placard on a little stand in front */}
+      <mesh position={[0.03, -0.0, W / 2 + 0.05]} rotation={[-0.55, 0, 0]} material={m.card}>
+        <planeGeometry args={[0.2, 0.094]} />
+      </mesh>
+    </group>
+  );
+};
+/** back wall: lit shelves of plain boxed products (no brands), soft in the distance */
+export const StoreWall: React.FC = () => {
+  const boxes = useMemo(() => {
+    const cols = ["#D63A14", "#2B3E8C", "#F2C230", "#3E8E5A", "#E9E4DA", "#8E1F4E", "#2C8BC9"];
+    const out: { p: [number, number, number]; s: [number, number, number]; c: string }[] = [];
+    for (let row = 0; row < 5; row++)
+      for (let x = -3.6; x < 3.6; ) {
+        const w = 0.16 + rnd() * 0.14, h = 0.2 + rnd() * 0.12;
+        out.push({ p: [x + w / 2, 0.2 + row * 0.5 + h / 2, -3.2], s: [w, h, 0.12], c: cols[Math.floor(rnd() * cols.length)] });
+        x += w + 0.02;
+      }
+    return out;
+  }, []);
+  return (
+    <group>
+      <mesh position={[0, 1.4, -3.4]}>
+        <planeGeometry args={[12, 5]} />
+        <meshStandardMaterial color="#2A2E3A" roughness={0.9} />
+      </mesh>
+      {[0, 1, 2, 3, 4].map((row) => (
+        <group key={row}>
+          <mesh position={[0, 0.19 + row * 0.5, -3.2]}>
+            <boxGeometry args={[7.6, 0.02, 0.3]} />
+            <meshStandardMaterial color="#D9D4CA" roughness={0.6} />
+          </mesh>
+          {/* a strip light under each shelf */}
+          <mesh position={[0, 0.17 + row * 0.5 + 0.5, -3.08]}>
+            <boxGeometry args={[7.6, 0.012, 0.01]} />
+            <meshBasicMaterial color="#FFE9C4" toneMapped={false} />
+          </mesh>
+        </group>
+      ))}
+      {boxes.map((b, i) => (
+        <mesh key={i} position={b.p}>
+          <boxGeometry args={b.s} />
+          <meshStandardMaterial color={b.c} roughness={0.5} emissive={b.c} emissiveIntensity={0.12} />
+        </mesh>
+      ))}
+      <pointLight position={[0, 2.2, -2.2]} intensity={3} distance={6} color="#FFE2B8" />
     </group>
   );
 };

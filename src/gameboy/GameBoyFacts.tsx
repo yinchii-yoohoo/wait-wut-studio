@@ -15,7 +15,7 @@ import { Credit } from "../common/credit";
 import { ATMO_DEFAULT, Atmo, CloudField, CloudSpec, Ground, Ocean, PhotoSky, Terrain, U, hdriSunDir, m2u, useHdri } from "../common/world";
 import { EARTH_R, Earth, Stars } from "../common/orbit";
 import { GameBoy3D, GB } from "../common/gameboy3d";
-import { Bench, Bokeh, CamoNet, Cot, Crate, DisplayCase, Grass, Lantern, LinkCable, RIVAL, Rival3D, Sand, SandbagWall, Stack, Tent, Towel } from "./props";
+import { Bench, Bokeh, CamoNet, Exhibit, LampPost, ParkTrees, Path, StoreWall, Cot, Crate, Grass, Lantern, LinkCable, RIVAL, Rival3D, Sand, SandbagWall, Stack, Tent, Towel } from "./props";
 
 const S = 1 / U;
 const PM = (x: number, y: number, z: number) => V(x * S, y * S, z * S); // metres -> scene units
@@ -125,12 +125,14 @@ const Store: React.FC<{ t: number }> = ({ t }) => (
     <ambientLight intensity={0.25} />
     <spotLight position={[0.3 * S, 1.6 * S, 0.8 * S]} angle={0.35} penumbra={0.6} intensity={6} color="#FFF3E0" />
     <directionalLight position={[-1, 1, 2]} intensity={0.5} />
+    <fog attach="fog" args={["#1B1F2B", 1.2 * S, 5.5 * S]} />
     <group scale={S}>
-      <DisplayCase placard={["Damaged in the Gulf War,", "1990-91. It still works."]} />
+      <Exhibit placard={["Damaged in the Gulf War,", "1990-91. It still works."]} />
+      <StoreWall />
       <group position={[0, 0.06 + GB.h / 2 * Math.cos(-0.2) - 0.06, 0]} rotation={[-0.2, -0.15, 0]}>
         <GameBoy3D screen={1} t={t} scorched={1} />
       </group>
-      <Bokeh />
+      <Bokeh n={24} />
       <mesh position={[0, -1.05, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[20, 20]} />
         <meshStandardMaterial color="#3A3D46" roughness={0.3} metalness={0.1} />
@@ -264,7 +266,12 @@ const BenchScene: React.FC<{ t: number; w: Shot; b: B }> = ({ t, w, b }) => {
       <Ground atmo={atmo} height={30} color="#3E5A26" />
       <directionalLight position={atmo.sun.clone().multiplyScalar(30).toArray()} intensity={2.0} color="#FFB077" />
       <group scale={S}>
-        <Grass size={80} />
+        <Grass size={200} />
+        <Path />
+        <ParkTrees />
+        <group position={[-0.6, 0, -0.7]}>
+          <LampPost />
+        </group>
         <Bench />
         <group position={[0.1, 0.47 + GB.d / 2, 0.085]} rotation={[-Math.PI / 2, 0, -Math.PI / 2]}>
           <GameBoy3D screen={w === "f5b" ? 1 : 0.15} t={t} />
@@ -352,8 +359,9 @@ const poseFor = (w: Shot, b: B): ((t: number) => Pose) => {
       ], 5);
     case "f5a":
       return kp([
-        { t: a - 0.2, pos: PM(-0.75, 0.56, 0.12), tgt: PM(0.2, 0.5, -0.02), fov: 42 },
-        { t: z + 0.15, pos: PM(-0.6, 0.55, 0.1), tgt: PM(0.2, 0.5, -0.02), fov: 42, ease: lin },
+        // high enough to see the handheld's face, the park and the low sun beyond
+        { t: a - 0.2, pos: PM(-0.62, 0.8, 0.2), tgt: PM(0.25, 0.5, 0.05), fov: 46 },
+        { t: z + 0.15, pos: PM(-0.5, 0.76, 0.16), tgt: PM(0.25, 0.5, 0.05), fov: 46, ease: lin },
       ]);
     case "f5b":
       return kp([
@@ -480,9 +488,9 @@ export const GameBoyFacts: React.FC<ExplainerProps> = (props) => {
   const towelScreen = PM(0.0, 0.035, -0.035);
   const labels: PinnedLabel[] = [
     L("no backlight", towelScreen, b.f2a + 0.5, end("f2a") - 0.1, { accent: true }),
-    L("4 × AA", PM(0, 0.02, 0.03), b.f2b + 0.6, end("f2b") - 0.1, { accent: true }),
+    L("4 × AA", PM(0, 0.02, 0.03), b.f2b + 0.4, end("f2b") - 0.1, { accent: true }),
     L("6 × AA · 4 h", PM(RIVAL_X + 0.075, 0.03, RIVAL_Z + 0.05), b.f2c + 0.6, end("f2c") - 0.1, { size: 60 }),
-    L("link cable", PM(0.05, 0.474, 0.0), b.f5b + 1.0, end("f5b") - 0.1, { accent: true, size: 60 }),
+    L("link cable", PM(0.05, 0.474, 0.0), b.f5b + 1.3, end("f5b") - 0.1, { accent: true, size: 60 }),
   ];
   const kmLabels: PinnedLabel[] = [
     L("station · 400 km", V(0, 0, 0), b.f4b + 0.4, end("f4b") - 0.1, { side: "right", size: 46 }),
@@ -499,10 +507,10 @@ export const GameBoyFacts: React.FC<ExplainerProps> = (props) => {
       extras={(t) => (
         <>
           <Credit t={t} from={b.f1a + 0.2} to={end("f1a") + 0.2} name="Gulf War" role="a soldier's handheld" chip="1990-91" />
-          <Big t={t} from={b.thirty - 0.3} to={end("f2b")} value={`${Math.round(30 * prog(t, b.thirty - 0.3, b.thirty + 0.8))} h`} label="on four AA batteries" />
+          <Big t={t} from={b.thirty - 0.3} to={end("f2c")} value={`${Math.round(30 * prog(t, b.thirty - 0.3, b.thirty + 0.8))} h`} label="on four AA batteries" />
           <Big t={t} from={b.f3a + 0.4} to={end("f3a")} value="1993" label="the first video game in space" />
-          <Big t={t} from={b.n196 - 0.4} to={end("f3b")} value={`${Math.round(196 * prog(t, b.n196 - 0.4, b.n196 + 0.6))} days`} label="on the Mir space station" />
-          <Credit t={t} from={b.f3b + 0.2} to={b.n196 - 0.5} name="Aleksandr Serebrov" role="cosmonaut" chip="1993" />
+          <Big t={t} from={b.n196 - 0.8} to={end("f3b")} value={`${Math.round(196 * prog(t, b.n196 - 0.8, b.n196 + 0.6))} days`} label="on the Mir space station" />
+          <Credit t={t} from={b.f3b + 0.2} to={b.n196 - 0.9} name="Aleksandr Serebrov" role="cosmonaut" chip="1993" />
           <Big t={t} from={b.f4a + 0.3} to={end("f4a")} value={Math.round(118690000 * Math.pow(prog(t, b.f4a + 0.3, b.nineteen + 0.5), 0.6)).toLocaleString("en-US")} label="sold, with the Game Boy Color" />
           <Big t={t} from={b.f5a + 0.2} to={end("f5a")} value="1996" label="'it's finished'" />
         </>

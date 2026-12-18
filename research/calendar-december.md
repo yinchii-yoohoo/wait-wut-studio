@@ -35,7 +35,7 @@ Rules (owner, 15 Dec; full direction in `docs/CONTENT.md`):
 |---|---|---|---|---|
 | Wed 16 Dec | Volvo gave the seatbelt away | Cars | hidden detail / story | rendered (v2.1, 42 s), `packages/volvo-belt.md` |
 | Thu 17 Dec | Both engines stop: the plane glides | Aviation | 4 what if | v1 rejected by the owner (empty skies); v3 rebuilt in the full-world look and rendered 17 Dec (52 s, 17 Dec test format); package `packages/engines-out-glide.md`; post date: owner to pick |
-| Fri 18 Dec | 5 facts about the Game Boy | Gadgets · 5 facts | series | on hold (owner, 17 Dec: quality first, glide rebuild before anything new) |
+| Fri 18 Dec | 5 facts about the Game Boy | Gadgets · 5 facts | series | storyboard approved 18 Dec (owner); rendering |
 | Sat 19 Dec | Oxygen masks: the oxygen comes from a hot chemical canister | Aviation | 2 inside the machine | v2 storyboard next (v1 rejected 15 Dec) |
 | Sun 20 Dec | Yank your seatbelt and it locks, pull slowly and it doesn't | Cars | 2 inside the machine | owner's idea 15 Dec; reuses the Volvo dummy and reel |
 | Mon 21 Dec | Can you open a plane door in flight? | Aviation | 4 what if | new; A320 doors already move; facts to check |
