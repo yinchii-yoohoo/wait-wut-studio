@@ -15,6 +15,8 @@ Rules (owner, 15 Dec; full direction in `docs/CONTENT.md`):
   references.
 - Kinds of idea: 1 hidden detail, 2 inside the machine, 3 scale, 4 what if, 5 myth vs fact (`docs/CONTENT.md`).
 
+Shuffle (owner, 18 Dec): no aviation two days in a row; car clip on Sat 19 (tyres), oxygen masks to Sun 20, seatbelt to Mon 21, plane door to Wed 23, airbags to Mon 28.
+
 ## Posted
 
 | Date | Video | Kind |
@@ -36,16 +38,16 @@ Rules (owner, 15 Dec; full direction in `docs/CONTENT.md`):
 | Wed 16 Dec | Volvo gave the seatbelt away | Cars | hidden detail / story | rendered (v2.1, 42 s), `packages/volvo-belt.md` |
 | Thu 17 Dec | Both engines stop: the plane glides | Aviation | 4 what if | v1 rejected by the owner (empty skies); v3 rebuilt in the full-world look and rendered 17 Dec (52 s, 17 Dec test format); package `packages/engines-out-glide.md`; post date: owner to pick |
 | Fri 18 Dec | 5 facts about the Game Boy | Gadgets · 5 facts | series | rendered 18 Dec, not posted: owner said it is not what he wants (18 Dec) |
-| Sat 19 Dec | Oxygen masks: the oxygen comes from a hot chemical canister | Aviation | 2 inside the machine | v2 storyboard next (v1 rejected 15 Dec) |
-| Sun 20 Dec | Yank your seatbelt and it locks, pull slowly and it doesn't | Cars | 2 inside the machine | owner's idea 15 Dec; reuses the Volvo dummy and reel |
-| Mon 21 Dec | Can you open a plane door in flight? | Aviation | 4 what if | new; A320 doors already move; facts to check |
+| Sat 19 Dec | Your tyres have a birthday | Cars | 1 hidden detail | owner picked for today, 18 Dec (moved from 28 Dec): facts and storyboard tonight |
+| Sun 20 Dec | Oxygen masks: the oxygen comes from a hot chemical canister | Aviation | 2 inside the machine | v2: full rebuild in the glide style; owner to OK the script first (moved from 19 Dec, 18 Dec) |
+| Mon 21 Dec | Yank your seatbelt and it locks, pull slowly and it doesn't | Cars | 2 inside the machine | owner's idea 15 Dec; reuses the Volvo dummy and reel (moved from 20 Dec, 18 Dec) |
 | Tue 22 Dec | The first text message said "Merry Christmas" | Tech (seasonal) | story | kept by the owner |
-| Wed 23 Dec | Airbags open faster than you blink | Cars | 2 inside the machine | 9 Dec pipeline; no crash shown |
+| Wed 23 Dec | Can you open a plane door in flight? | Aviation | 4 what if | new; A320 doors already move; facts to check (moved from 21 Dec, 18 Dec) |
 | Thu 24 Dec | Why a moving bike doesn't fall over | Bikes | 5 myth vs fact | new; facts to check (it isn't mainly the spinning wheels) |
 | Fri 25 Dec | 5 facts about Porsche | Cars · 5 facts | series | picked 7 Dec |
 | Sat 26 Dec | The biggest ships are all 399.9 m: longer than the Eiffel Tower is tall, and the reason is port fees | Ships | 3 scale | owner's test of the scale kind (15 Dec) |
 | Sun 27 Dec | Train wheels are cones | Trains | hidden detail | 12 Dec scan #5; owner to confirm |
-| Mon 28 Dec | Your tyres have a birthday | Cars | 1 hidden detail | 12 Dec scan #3; owner to confirm |
+| Mon 28 Dec | Airbags open faster than you blink | Cars | 2 inside the machine | 9 Dec pipeline; no crash shown (moved from 23 Dec, 18 Dec) |
 | Tue 29 Dec | Plane wings bend 7.6 m (25 ft) | Aviation | 3 scale | 9 Dec pipeline |
 | Wed 30 Dec | A car engine makes about 100 explosions a second | Cars | 2 inside the machine | needs a detailed engine model (owner picks from the shortlist) |
 | Thu 31 Dec | Why plane windows have round corners | Aviation | story | 9 Dec pipeline; say "sharp-cornered openings" |
