@@ -30,13 +30,13 @@ Shuffle (owner, 18 Dec): no aviation two days in a row; car clip on Sat 19 (tyre
 | Sun 13 Dec | The black dots on your windscreen | Cars |
 | Mon 14 Dec | Planes get hit by lightning | Aviation |
 | Tue 15 Dec | The first digital camera took 23 s per photo | Tech (`packages/first-digital-camera.md`) |
+| Wed 16 Dec | Volvo gave the seatbelt away | Cars (`packages/volvo-belt.md`) |
+| Thu 17 Dec | Both engines stop: the plane glides | Aviation (`packages/engines-out-glide.md`; 1,116 YouTube views after ~1.5 days) |
 
 ## Coming up
 
 | Date | Video | Transport | Idea kind | Status |
 |---|---|---|---|---|
-| Wed 16 Dec | Volvo gave the seatbelt away | Cars | hidden detail / story | rendered (v2.1, 42 s), `packages/volvo-belt.md` |
-| Thu 17 Dec | Both engines stop: the plane glides | Aviation | 4 what if | v1 rejected by the owner (empty skies); v3 rebuilt in the full-world look and rendered 17 Dec (52 s, 17 Dec test format); package `packages/engines-out-glide.md`; post date: owner to pick |
 | Fri 18 Dec | 5 facts about the Game Boy | Gadgets · 5 facts | series | rendered 18 Dec, not posted: owner said it is not what he wants (18 Dec) |
 | Sat 19 Dec | Your tyres have a birthday | Cars | 1 hidden detail | owner picked for today, 18 Dec (moved from 28 Dec): facts and storyboard tonight |
 | Sun 20 Dec | Oxygen masks: the oxygen comes from a hot chemical canister | Aviation | 2 inside the machine | v2: full rebuild in the glide style; owner to OK the script first (moved from 19 Dec, 18 Dec) |
