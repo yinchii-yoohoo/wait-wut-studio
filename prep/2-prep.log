@@ -1,0 +1,619 @@
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/bmw-5-facts-v3.json public/audio/bmw-5-facts-v3-voice.wav public/audio/bmw-5-facts-v3-timeline.json
+[0;93m2026-12-18 17:26:49.005521803 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper heard 122 words
+  whisper heard 21 words, script has 19: spreading -> 'Four: the Isetta bubble car had one door, the whole front, and the steering wheel swung out with it.'
+  0.20-  3.59  hook       You see this badge every day. Yet few know these five facts.
+  3.89-  6.45  f1a        Number one: that badge isn't a spinning propeller.
+  6.45-  6.95  sting      
+  6.75- 14.39  f1b        That idea came from an advert in 1929. The blue and white are the colours of Bavaria, BMW's home.
+ 14.69- 24.23  f2         Two: BMW started out making aeroplane engines. In 1919, one carried a plane almost ten kilometres up, an unofficial world record.
+ 24.52- 33.16  f3         Three: BMW's first car, in 1929, wasn't even its own design. It was the British Austin Seven, built under licence.
+ 33.77- 39.23  f4         Four: the Isetta bubble car had one door, the whole front, and the steering wheel swung out with it.
+ 39.53- 44.26  f5         Five: BMW's headquarters in Munich is shaped like four engine cylinders.
+ 44.56- 47.19  cta        Now you know. Follow for one of these every day.
+total 47.49
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 47.49 --drop 6.452 --seed 81 --style soft --out public/audio/bmw-5-facts-v3-music.wav
+music public/audio/bmw-5-facts-v3-music.wav {'mode': 'minor', 'key': 57, 'bpm': 96.0, 'prog': [0, 3, 6, 5]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 6.452,14.689,24.525,33.765,39.527,44.563 --seconds 47.49 --out public/audio/bmw-5-facts-v3-sfx.wav
+sfx public/audio/bmw-5-facts-v3-sfx.wav [6.452, 14.689, 24.525, 33.765, 39.527, 44.563]
+prep done: {"id": "bmw-5-facts-v3", "frames": 1425, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1099], [1100, 1319], [1320, 1424]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/bmw-5-facts.json public/audio/bmw-5-facts-voice.wav public/audio/bmw-5-facts-timeline.json
+[0;93m2026-12-18 17:27:11.984634578 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  split at 0.48s (pause 120 ms)
+whisper heard 114 words
+  whisper heard 21 words, script has 25: spreading -> 'Two: BMW started out making aeroplane engines. In 1919, one carried a plane to nine thousand seven hundred and sixty metres, an unofficial world record.'
+  0.20-  2.65  hook       Five things you didn't know about BMW.
+  2.95-  6.17  f1a        Number one: the blue and white badge isn't a spinning propeller.
+  6.67-  7.68  sting      Wait... what?!
+  8.18- 15.81  f1b        That idea came from an advert in 1929. The blue and white are the colours of Bavaria, BMW's home.
+ 16.11- 27.00  f2         Two: BMW started out making aeroplane engines. In 1919, one carried a plane to nine thousand seven hundred and sixty metres, an unofficial world record.
+ 27.30- 34.66  f3         Three: BMW's first car, in 1929, was a small British car, the Austin Seven, built under licence.
+ 34.95- 41.08  f4         Four: the tiny Isetta bubble car had one door, right at the front, and the steering wheel swung out with it.
+ 41.38- 46.11  f5         Five: BMW's headquarters in Munich is shaped like four engine cylinders.
+ 46.41- 47.91  outro      Which one surprised you most?
+total 53.11
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 53.11 --drop 6.675 --seed 81 --style soft --out public/audio/bmw-5-facts-music.wav
+music public/audio/bmw-5-facts-music.wav {'mode': 'minor', 'key': 57, 'bpm': 96.0, 'prog': [0, 3, 6, 5]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 6.675,7.575,16.115,27.295,34.955,41.377,46.413 --seconds 53.11 --out public/audio/bmw-5-facts-sfx.wav
+sfx public/audio/bmw-5-facts-sfx.wav [6.675, 7.575, 16.115, 27.295, 34.955, 41.377, 46.413]
+prep done: {"id": "bmw-5-facts", "frames": 1594, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1099], [1100, 1319], [1320, 1539], [1540, 1593]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/cabin-lights-v2.json public/audio/cabin-lights-v2-voice.wav public/audio/cabin-lights-v2-timeline.json
+[0;93m2026-12-18 17:27:32.173666057 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+whisper heard 81 words
+  whisper heard 16 words, script has 15: spreading -> 'So if you ever had to get out fast, your eyes would already be ready.'
+  0.20-  2.40  hook       Why do planes turn the lights down to land?
+  2.70-  3.94  hint       It's all about your eyes.
+  3.94-  4.43  sting      
+  4.24-  7.82  eyes       Coming from a bright cabin, your eyes need time to see in the dark.
+  8.12- 11.11  path       And in the dark, the glowing path to the exit stands out.
+ 11.40- 15.65  shade      Same with the window shade: the crew needs to see outside and pick the safe side.
+ 15.95- 19.54  payoff     So if you ever had to get out fast, your eyes would already be ready.
+ 19.54- 22.16  cta        Now you know. Follow for one of these every day.
+total 22.46
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 22.46 --drop 3.935 --seed 83 --style soft --out public/audio/cabin-lights-v2-music.wav
+music public/audio/cabin-lights-v2-music.wav {'mode': 'minor', 'key': 62, 'bpm': 104.0, 'prog': [0, 3, 6, 5]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 3.935,4.235,8.119,11.405,15.951,19.535 --seconds 22.46 --out public/audio/cabin-lights-v2-sfx.wav
+sfx public/audio/cabin-lights-v2-sfx.wav [3.935, 4.235, 8.119, 11.405, 15.951, 19.535]
+prep done: {"id": "cabin-lights-v2", "frames": 674, "chunks": [[0, 219], [220, 439], [440, 659], [660, 673]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/cabin-lights-v3.json public/audio/cabin-lights-v3-voice.wav public/audio/cabin-lights-v3-timeline.json
+[0;93m2026-12-18 17:27:43.462608054 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+whisper heard 126 words
+  whisper heard 14 words, script has 13: spreading -> "That's why crews dim the lights for take-off and landing, especially at night."
+  0.20-  2.40  hook       Why do planes turn the lights down to land?
+  2.70-  4.81  nap        And no, it's not so you can take a nap.
+  4.81-  5.31  sting      
+  5.11-  6.35  eyes       It's all about your eyes.
+  6.65- 12.54  adapt      Step from a bright room into the dark, and for a moment you can barely see. Your eyes need time to adjust.
+ 12.84- 16.91  when       That's why crews dim the lights for take-off and landing, especially at night.
+ 17.21- 23.01  path       Then, if you ever had to get out fast, your eyes are ready, and the glowing path to the exit stands out.
+ 23.31- 28.92  shade      Same with the window shades: open, so everyone can see outside, and the crew can pick the safe side.
+ 29.22- 33.32  payoff     So it's not nap time. It's your eyes getting a head start, just in case.
+ 33.32- 35.94  cta        Now you know. Follow for one of these every day.
+total 36.24
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 36.24 --drop 4.809 --seed 83 --style soft --out public/audio/cabin-lights-v3-music.wav
+music public/audio/cabin-lights-v3-music.wav {'mode': 'minor', 'key': 62, 'bpm': 104.0, 'prog': [0, 3, 6, 5]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 4.809,5.109,12.835,17.209,23.312,29.223,33.319 --seconds 36.24 --out public/audio/cabin-lights-v3-sfx.wav
+sfx public/audio/cabin-lights-v3-sfx.wav [4.809, 5.109, 12.835, 17.209, 23.312, 29.223, 33.319]
+prep done: {"id": "cabin-lights-v3", "frames": 1088, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1087]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/cabin-lights.json public/audio/cabin-lights-voice.wav public/audio/cabin-lights-timeline.json
+[0;93m2026-12-18 17:28:01.141768322 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  split at 0.48s (pause 120 ms)
+whisper heard 102 words
+  whisper heard 7 words, script has 8: spreading -> 'Picture a night flight, coming in to land.'
+  whisper heard 12 words, script has 13: spreading -> "It's for your eyes. They need time to get used to the dark."
+  whisper heard 7 words, script has 8: spreading -> 'Will you notice it on your next flight?'
+  0.20-  2.40  hook       Why do planes turn the lights down to land?
+  2.70-  4.89  night      Picture a night flight, coming in to land.
+  5.20-  7.18  dim        Suddenly, the cabin lights go dim.
+  7.48-  9.59  tease      And no, it's not so you can take a nap.
+ 10.09- 11.09  sting      Wait... what?!
+ 11.59- 14.54  eyes       It's for your eyes. They need time to get used to the dark.
+ 14.84- 21.09  path       So if everyone ever had to get out fast, in the dark or in smoke, you'd already see the glowing path to the exit.
+ 21.39- 28.51  shade      Same reason they ask you to open your window shade. Everyone can spot trouble outside, and the crew can pick the safe side.
+ 28.81- 30.48  outro      Will you notice it on your next flight?
+total 35.68
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 35.68 --drop 10.091 --seed 83 --style soft --out public/audio/cabin-lights-music.wav
+music public/audio/cabin-lights-music.wav {'mode': 'minor', 'key': 62, 'bpm': 104.0, 'prog': [0, 3, 6, 5]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 5.195,10.091,10.991,11.593,14.837,21.388,28.813 --seconds 35.68 --out public/audio/cabin-lights-sfx.wav
+sfx public/audio/cabin-lights-sfx.wav [5.195, 10.091, 10.991, 11.593, 14.837, 21.388, 28.813]
+prep done: {"id": "cabin-lights", "frames": 1071, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1070]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/engines-out-glide.json public/audio/engines-out-glide-voice.wav public/audio/engines-out-glide-timeline.json
+[0;93m2026-12-18 17:28:16.411482395 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+whisper heard 144 words
+  whisper heard 11 words, script has 14: spreading -> "So it can glide over a hundred and fifty kilometres. That's an hour's drive."
+  whisper heard 11 words, script has 14: spreading -> 'In 2001, an Airbus A330 glided a hundred and twenty kilometres to the Azores.'
+  0.20-  3.25  hook       This plane just lost both engines, and it's still flying.
+  3.56-  5.79  hint       Its wings don't need engines to make lift.
+  6.09-  9.80  stakes     But with nothing pushing, it slows down until the wings stop lifting.
+ 10.10- 13.57  hill       So the pilots lower the nose, like rolling down a gentle hill.
+ 13.88- 17.27  ratio      For every foot it drops, it slides about fifteen feet forward.
+ 17.57- 21.51  height     And it starts about thirty-five thousand feet up, higher than Mount Everest.
+ 21.81- 26.00  range      So it can glide over a hundred and fifty kilometres. That's an hour's drive.
+ 26.30- 30.48  power      But the engines also turn the pumps and generators that move the controls.
+ 30.78- 33.98  rat        So a little windmill drops out of the belly and spins in the wind.
+ 34.28- 38.54  ratpower   It pumps fluid to the controls and makes electricity, so the pilots can steer.
+ 38.84- 45.27  proof      In 2001, an Airbus A330 glided a hundred and twenty kilometres to the Azores.
+ 45.56- 48.10  survived   All 306 people on board survived.
+ 48.40- 51.58  payoff     So with no engines, a plane doesn't fall. It glides.
+total 51.88
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 51.88 --drop 6.086 --seed 417 --style soft --out public/audio/engines-out-glide-music.wav
+music public/audio/engines-out-glide-music.wav {'mode': 'minor', 'key': 58, 'bpm': 96.0, 'prog': [0, 6, 5, 6]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 0.600:drop*0.6,3.555:whoosh,6.086:whoosh,10.098:whoosh,17.567:whoosh,21.814:whoosh,26.295:whoosh,31.600:open,38.843:whoosh,48.403:whoosh,16.000:pop,23.536:pop,34.277:click-firm,45.760:pop,18.220:pop --seconds 51.88 --out public/audio/engines-out-glide-sfx.wav
+sfx public/audio/engines-out-glide-sfx.wav [(0.6, 'drop*0.6'), (3.555, 'whoosh'), (6.086, 'whoosh'), (10.098, 'whoosh'), (17.567, 'whoosh'), (21.814, 'whoosh'), (26.295, 'whoosh'), (31.6, 'open'), (38.843, 'whoosh'), (48.403, 'whoosh'), (16.0, 'pop'), (23.536, 'pop'), (34.277, 'click-firm'), (45.76, 'pop'), (18.22, 'pop')]
+prep done: {"id": "engines-out-glide", "frames": 1557, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1099], [1100, 1319], [1320, 1539], [1540, 1556]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/first-bug.json public/audio/first-bug-voice.wav public/audio/first-bug-timeline.json
+[0;93m2026-12-18 17:28:40.082492507 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  split at 0.48s (pause 120 ms)
+whisper heard 120 words
+  whisper heard 11 words, script has 10: spreading -> '1947, Harvard. The Mark II computer filled a whole room.'
+  whisper heard 14 words, script has 15: spreading -> 'It was a joke! Engineers already called glitches bugs. Thomas Edison did, back in 1878.'
+  0.20-  2.27  hook       Why do we call computer glitches bugs?
+  2.57-  4.81  crash      When an app crashes, we say it has a bug.
+  5.11-  7.16  tease      But one famous bug had real wings.
+  7.66-  8.66  sting      Wait... what?!
+  9.16- 14.04  rewind     1947, Harvard. The Mark II computer filled a whole room.
+ 14.35- 17.89  relay      Inside, rows of little switches called relays clicked on and off.
+ 18.19- 21.96  moth       One day a relay failed. Stuck between its contacts was a moth!
+ 22.26- 26.38  log        The team taped it into the logbook: first actual case of bug being found.
+ 26.68- 33.93  joke       It was a joke! Engineers already called glitches bugs. Thomas Edison did, back in 1878.
+ 34.23- 37.84  hopper     Grace Hopper was on that team, and her talks made the story famous.
+ 38.14- 41.23  museum     The moth is still in that logbook, kept by the Smithsonian.
+ 41.53- 43.34  outro      What's the weirdest bug you've ever hit?
+total 48.55
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 48.55 --drop 7.657 --seed 47 --style soft --out public/audio/first-bug-music.wav
+music public/audio/first-bug-music.wav {'mode': 'minor', 'key': 57, 'bpm': 104.0, 'prog': [5, 6, 0, 0]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 7.657,8.557,15.545,18.187,22.263,41.532 --seconds 48.55 --out public/audio/first-bug-sfx.wav
+sfx public/audio/first-bug-sfx.wav [7.657, 8.557, 15.545, 18.187, 22.263, 41.532]
+prep done: {"id": "first-bug", "frames": 1457, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1099], [1100, 1319], [1320, 1456]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/first-digital-camera.json public/audio/first-digital-camera-voice.wav public/audio/first-digital-camera-timeline.json
+[0;93m2026-12-18 17:29:00.852815866 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+whisper heard 110 words
+  whisper heard 12 words, script has 11: spreading -> 'Inside: a movie-camera lens, a tiny sensor, and a tape recorder.'
+  whisper heard 12 words, script has 10: spreading -> 'Just ten thousand black-and-white pixels, and that took 23 seconds.'
+  whisper heard 14 words, script has 12: spreading -> 'So the slow part was never the photo. It was the tape.'
+  0.20-  2.95  hook       This camera needs 23 seconds for one photo.
+  3.25-  4.92  hint       The slow part isn't the picture.
+  4.92-  5.42  sting      
+  5.22-  9.27  who        Kodak engineer Steve Sasson built it in 1975.
+  9.57- 13.60  explode    Inside: a movie-camera lens, a tiny sensor, and a tape recorder.
+ 13.90- 16.27  assemble   Click. The photo itself is taken in a blink.
+ 16.57- 20.09  tape       But then it all has to be written onto a cassette tape, bit by bit.
+ 20.39- 24.42  pixels     Just ten thousand black-and-white pixels, and that took 23 seconds.
+ 24.72- 27.13  tv         To see it, you played the tape back on a TV.
+ 27.43- 29.91  bosses     Kodak's bosses weren't sure anyone wanted one.
+ 30.21- 33.42  payoff     So the slow part was never the photo. It was the tape.
+ 33.42- 35.93  cta        Now you know. Follow for one of these every day.
+total 36.23
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 36.23 --drop 4.918 --seed 175 --style soft --out public/audio/first-digital-camera-music.wav
+music public/audio/first-digital-camera-music.wav {'mode': 'minor', 'key': 62, 'bpm': 96.0, 'prog': [5, 6, 0, 0]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 0.000:tick*0.6,1.040:whoosh,3.250:whoosh,4.918:stamp,5.218:whoosh,7.060:pop,9.571:explode,9.871:part*0.5,9.941:part*0.5,10.011:part*0.5,10.081:part*0.5,10.151:part*0.5,10.221:part*0.5,13.823:assemble,16.571:whoosh,18.300:click-firm,20.391:tick,23.617:pop,24.723:whoosh,26.520:toggle-on,27.434:whoosh,30.208:whoosh,32.942:reveal,33.421:whoosh,18.900:whoosh,16.771:open,13.820:click-firm --seconds 36.23 --out public/audio/first-digital-camera-sfx.wav
+sfx public/audio/first-digital-camera-sfx.wav [(0.0, 'tick*0.6'), (1.04, 'whoosh'), (3.25, 'whoosh'), (4.918, 'stamp'), (5.218, 'whoosh'), (7.06, 'pop'), (9.571, 'explode'), (9.871, 'part*0.5'), (9.941, 'part*0.5'), (10.011, 'part*0.5'), (10.081, 'part*0.5'), (10.151, 'part*0.5'), (10.221, 'part*0.5'), (13.823, 'assemble'), (16.571, 'whoosh'), (18.3, 'click-firm'), (20.391, 'tick'), (23.617, 'pop'), (24.723, 'whoosh'), (26.52, 'toggle-on'), (27.434, 'whoosh'), (30.208, 'whoosh'), (32.942, 'reveal'), (33.421, 'whoosh'), (18.9, 'whoosh'), (16.771, 'open'), (13.82, 'click-firm')]
+prep done: {"id": "first-digital-camera", "frames": 1087, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1086]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/fuel-arrow-v2.json public/audio/fuel-arrow-v2-voice.wav public/audio/fuel-arrow-v2-timeline.json
+[0;93m2026-12-18 17:29:19.754523853 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  split at 0.48s (pause 120 ms)
+whisper heard 117 words
+  whisper heard 14 words, script has 15: spreading -> "By 1989, it was showing up in Ford cars. Now it's on almost every car."
+  0.20-  1.89  hook       Which side is your fuel door on?
+  2.19-  4.77  pump       You pull up to the pump, and... it's on the wrong side.
+  5.07-  7.39  check      So you lean out the window to check. Again.
+  7.69-  9.78  tell       But your car has been telling you all along.
+ 10.28- 11.29  sting      Wait... what?!
+ 11.79- 15.03  gauge      Look at your fuel gauge. See the tiny arrow next to the pump?
+ 15.33- 17.59  points     It points to the side your fuel door is on.
+ 17.89- 21.00  hose       Not the hose on the icon. That one can go either way.
+ 21.30- 27.98  inventor   Thank Ford engineer Jim Moylan. In 1986, he got soaked filling up on the wrong side in the rain.
+ 28.28- 33.62  first      By 1989, it was showing up in Ford cars. Now it's on almost every car.
+ 34.12- 36.82  outro      Go check your dashboard. Which way does yours point?
+total 42.02
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 42.02 --drop 10.283 --seed 23 --style soft --out public/audio/fuel-arrow-v2-music.wav
+music public/audio/fuel-arrow-v2-music.wav {'mode': 'minor', 'key': 57, 'bpm': 100.0, 'prog': [5, 6, 0, 0]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 10.283,11.183,15.928,28.281,34.115 --seconds 42.02 --out public/audio/fuel-arrow-v2-sfx.wav
+sfx public/audio/fuel-arrow-v2-sfx.wav [10.283, 11.183, 15.928, 28.281, 34.115]
+prep done: {"id": "fuel-arrow-v2", "frames": 1261, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1099], [1100, 1260]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/fuel-arrow.json public/audio/fuel-arrow-voice.wav public/audio/fuel-arrow-timeline.json
+[0;93m2026-12-18 17:29:37.708888811 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+whisper heard 85 words
+  whisper heard 4 words, script has 2: spreading -> 'Wait... what?!'
+  0.20-  1.86  hook       Which side is your fuel cap on?
+  2.16-  6.50  notOne     Most people hop out and check. But most cars have been telling you this whole time.
+  7.00-  7.87  sting      Wait... what?!
+  8.37- 13.60  arrow      See the tiny arrow next to the fuel pump icon? It points to the side your fuel cap is on.
+ 13.90- 18.46  hose       Careful though. The hose on the pump icon doesn't count. It can point either way.
+ 18.76- 24.41  inventor   The idea is credited to a Ford designer named Jim Moylan, back in 1986.
+ 24.91- 27.62  outro      Go check your dashboard. Which way does yours point?
+total 32.82
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 32.82 --drop 6.995 --seed 23 --style soft --out public/audio/fuel-arrow-music.wav
+music public/audio/fuel-arrow-music.wav {'mode': 'minor', 'key': 57, 'bpm': 100.0, 'prog': [5, 6, 0, 0]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 6.995,10.769,18.761,24.914 --seconds 32.82 --out public/audio/fuel-arrow-sfx.wav
+sfx public/audio/fuel-arrow-sfx.wav [6.995, 10.769, 18.761, 24.914]
+prep done: {"id": "fuel-arrow", "frames": 985, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 984]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/lego-1958-v2.json public/audio/lego-1958-v2-voice.wav public/audio/lego-1958-v2-timeline.json
+[0;93m2026-12-18 17:30:04.517781088 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  split at 0.48s (pause 120 ms)
+whisper heard 104 words
+  whisper heard 7 words, script has 8: spreading -> 'It clicks right on! The secret is underneath.'
+  whisper heard 12 words, script has 13: spreading -> 'Five days later, LEGO filed the patent. At one fifty-eight in the afternoon!'
+  0.20-  3.83  hook       Will a LEGO brick from 1958 fit one made today?
+  4.13-  6.11  apart      They were made almost seventy years apart.
+  6.41-  7.33  try        Let's try.
+  7.83-  8.83  sting      Wait... what?!
+  9.33- 11.74  fits       It clicks right on! The secret is underneath.
+ 12.04- 15.78  tubes      In 1958, LEGO added hollow tubes under the brick.
+ 16.07- 19.83  clutch     They squeeze in between the studs below. LEGO calls it clutch power.
+ 20.13- 24.99  inventor   Godtfred Kirk Christiansen sketched the tubes in January 1958.
+ 25.29- 29.92  patent     Five days later, LEGO filed the patent. At one fifty-eight in the afternoon!
+ 30.22- 33.59  same       The size has never changed, so old and new bricks still fit.
+ 33.89- 38.93  bonus      And six bricks of one colour can be put together in over 915 million ways.
+ 39.23- 40.72  outro      What was your first LEGO set?
+total 45.92
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 45.92 --drop 7.828 --seed 58 --style soft --out public/audio/lego-1958-v2-music.wav
+music public/audio/lego-1958-v2-music.wav {'mode': 'major', 'key': 60, 'bpm': 104.0, 'prog': [0, 5, 3, 4]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 7.828,8.728,12.441,25.293,33.893,39.228 --seconds 45.92 --out public/audio/lego-1958-v2-sfx.wav
+sfx public/audio/lego-1958-v2-sfx.wav [7.828, 8.728, 12.441, 25.293, 33.893, 39.228]
+prep done: {"id": "lego-1958-v2", "frames": 1378, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1099], [1100, 1319], [1320, 1377]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/lego-1958.json public/audio/lego-1958-voice.wav public/audio/lego-1958-timeline.json
+[0;93m2026-12-18 17:30:23.105284236 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+whisper heard 91 words
+  whisper heard 1 words, script has 2: spreading -> "Let's try..."
+  whisper heard 1 words, script has 2: spreading -> 'Wait... what?!'
+  whisper heard 18 words, script has 19: spreading -> 'Bonus: six classic two by four bricks of one colour can be combined in more than 915 million ways.'
+  0.20-  3.83  hook       Will a LEGO brick from 1958 fit one made today?
+  4.13-  5.88  notOne     That's almost seventy years apart.
+  6.18-  7.16  snap       Let's try...
+  7.96-  8.83  sting      Wait... what?!
+  9.33- 10.46  fits       It clicks right on.
+ 10.76- 16.20  tubes      The secret is underneath. In 1958, LEGO added hollow tubes under the brick.
+ 16.50- 20.47  clutch     The tubes grip the studs of the brick below. LEGO calls it clutch power.
+ 20.77- 25.91  same       That design has stayed the same ever since, so bricks made decades apart still fit together.
+ 26.21- 33.21  bonus      Bonus: six classic two by four bricks of one colour can be combined in more than 915 million ways.
+ 33.71- 35.20  outro      What was your first LEGO set?
+total 40.4
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 40.4 --drop 7.957 --seed 47 --style soft --out public/audio/lego-1958-music.wav
+music public/audio/lego-1958-music.wav {'mode': 'minor', 'key': 57, 'bpm': 104.0, 'prog': [5, 6, 0, 0]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 7.957,10.762,26.211,33.709 --seconds 40.4 --out public/audio/lego-1958-sfx.wav
+sfx public/audio/lego-1958-sfx.wav [7.957, 10.762, 26.211, 33.709]
+prep done: {"id": "lego-1958", "frames": 1212, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1099], [1100, 1211]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/lightning.json public/audio/lightning-voice.wav public/audio/lightning-timeline.json
+[0;93m2026-12-18 17:30:39.698608086 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+whisper heard 116 words
+  whisper heard 9 words, script has 10: spreading -> 'Lightning just hit this plane. So why is everyone fine?'
+  whisper heard 7 words, script has 8: spreading -> 'An airliner gets hit about once a year.'
+  whisper heard 17 words, script has 16: spreading -> "So inside, you'd see a flash, maybe hear a bang, and the flight just keeps going."
+  0.55-  3.64  hook       Lightning just hit this plane. So why is everyone fine?
+  3.94-  5.12  hint       Watch where it goes.
+  5.12-  5.62  sting      
+  5.42-  8.38  skin       It lands on the nose and races along the metal skin.
+  8.68- 12.31  outside    That skin is a shell around you, and the current stays on the outside.
+ 12.61- 17.94  path       The plane is just one stop on the bolt's path, from one cloud to another cloud or the ground.
+ 18.24- 25.28  exit       So it leaves from another tip, like the tail or a wingtip, because sharp tips are where lightning jumps on and off most easily.
+ 25.58- 27.71  fact       An airliner gets hit about once a year.
+ 28.02- 32.35  payoff     So inside, you'd see a flash, maybe hear a bang, and the flight just keeps going.
+ 32.35- 34.97  cta        Now you know. Follow for one of these every day.
+total 35.27
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 35.27 --drop 5.117 --seed 149 --style soft --out public/audio/lightning-music.wav
+music public/audio/lightning-music.wav {'mode': 'minor', 'key': 59, 'bpm': 108.0, 'prog': [0, 5, 2, 6]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 0.000:sample=public/sfx/recorded/thunder-strike-foad.wav*2,19.940:thunder-far,5.117,5.417,8.682,12.609,18.242,28.015,32.346 --seconds 35.27 --out public/audio/lightning-sfx.wav
+sfx public/audio/lightning-sfx.wav [(0.0, 'sample=public/sfx/recorded/thunder-strike-foad.wav*2'), (19.94, 'thunder-far'), 5.117, 5.417, 8.682, 12.609, 18.242, 28.015, 32.346]
+prep done: {"id": "lightning", "frames": 1059, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1058]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/plane-ashtray.json public/audio/plane-ashtray-voice.wav public/audio/plane-ashtray-timeline.json
+[0;93m2026-12-18 17:30:56.251684093 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  split at 0.48s (pause 120 ms)
+whisper heard 115 words
+  whisper heard 12 words, script has 11: spreading -> 'Right there on the door: a no-smoking sign, and an ashtray.'
+  whisper heard 16 words, script has 15: spreading -> "It's the law! US rules say every airliner toilet needs an ashtray by the door."
+  whisper heard 9 words, script has 10: spreading -> 'The ashtray gives it a safe place to go out.'
+  whisper heard 10 words, script has 8: spreading -> 'Most US flights went smoke-free back in 1990.'
+  0.20-  3.87  hook       Smoking is banned on planes. So why do they still have ashtrays?
+  4.17-  6.99  door       Next flight, walk to the back and look at the toilet door.
+  7.29- 10.66  tiny       Right there on the door: a no-smoking sign, and an ashtray.
+ 10.96- 13.15  tease      On a plane where nobody's allowed to smoke.
+ 13.65- 14.66  sting      Wait... what?!
+ 15.16- 19.79  rule       It's the law! US rules say every airliner toilet needs an ashtray by the door.
+ 20.09- 22.92  even       Even when smoking is banned everywhere else on board.
+ 23.22- 28.79  reason     Because someone might still sneak a cigarette. Tossed in the bin, it could set the paper towels on fire.
+ 29.09- 31.44  safe       The ashtray gives it a safe place to go out.
+ 31.74- 35.19  history    Most US flights went smoke-free back in 1990.
+ 35.49- 36.90  outro      Have you ever spotted one?
+total 42.1
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 42.1 --drop 13.653 --seed 71 --style soft --out public/audio/plane-ashtray-music.wav
+music public/audio/plane-ashtray-music.wav {'mode': 'minor', 'key': 63, 'bpm': 100.0, 'prog': [0, 3, 6, 5]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 13.653,14.553,15.156,29.091,31.737,35.493 --seconds 42.1 --out public/audio/plane-ashtray-sfx.wav
+sfx public/audio/plane-ashtray-sfx.wav [13.653, 14.553, 15.156, 29.091, 31.737, 35.493]
+prep done: {"id": "plane-ashtray", "frames": 1263, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1099], [1100, 1262]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/plane-window-v2.json public/audio/plane-window-v2-voice.wav public/audio/plane-window-v2-timeline.json
+[0;93m2026-12-18 17:31:13.490487337 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  split at 0.48s (pause 120 ms)
+whisper heard 121 words
+  0.20-  2.29  hook       Why do plane windows have a tiny hole?
+  2.59-  6.54  look       Next time you fly, look closely at your window. There's a tiny hole in it.
+  6.84-  9.04  notMistake It's not a crack. And it's not a mistake.
+  9.54- 10.54  sting      Wait... what?!
+ 11.04- 13.23  three      Most airliner windows have three panes.
+ 13.54- 15.88  scratch    The one you can touch is just a scratch guard.
+ 16.18- 20.13  outer      The outer pane is the real hero. It holds back the cabin pressure.
+ 20.43- 27.70  hole       The hole sits in the middle pane. Air flows through it, so the pressure lands on the outer pane, and the middle one waits as a backup.
+ 28.00- 31.31  moisture   Bonus: it lets moisture out, so your window doesn't fog up.
+ 31.61- 33.96  acrylic    Oh, and it's not even glass. It's acrylic.
+ 34.46- 37.29  outro      Next flight, look for the hole. Did you know it was there?
+total 42.49
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 42.49 --drop 9.535 --seed 11 --style soft --out public/audio/plane-window-v2-music.wav
+music public/audio/plane-window-v2-music.wav {'mode': 'minor', 'key': 57, 'bpm': 108.0, 'prog': [0, 5, 2, 6]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 9.535,10.435,31.609,34.456 --seconds 42.49 --out public/audio/plane-window-v2-sfx.wav
+sfx public/audio/plane-window-v2-sfx.wav [9.535, 10.435, 31.609, 34.456]
+prep done: {"id": "plane-window-v2", "frames": 1275, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1099], [1100, 1274]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/plane-window-v3.json public/audio/plane-window-v3-voice.wav public/audio/plane-window-v3-timeline.json
+[0;93m2026-12-18 17:31:39.169496610 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  split at 0.48s (pause 120 ms)
+whisper heard 121 words
+  0.20-  2.29  hook       Why do plane windows have a tiny hole?
+  2.59-  6.54  look       Next time you fly, look closely at your window. There's a tiny hole in it.
+  6.84-  9.04  notMistake It's not a crack. And it's not a mistake.
+  9.54- 10.54  sting      Wait... what?!
+ 11.04- 13.23  three      Most airliner windows have three panes.
+ 13.54- 15.88  scratch    The one you can touch is just a scratch guard.
+ 16.18- 20.13  outer      The outer pane is the real hero. It holds back the cabin pressure.
+ 20.43- 27.70  hole       The hole sits in the middle pane. Air flows through it, so the pressure lands on the outer pane, and the middle one waits as a backup.
+ 28.00- 31.31  moisture   Bonus: it lets moisture out, so your window doesn't fog up.
+ 31.61- 33.96  acrylic    Oh, and it's not even glass. It's acrylic.
+ 34.46- 37.29  outro      Next flight, look for the hole. Did you know it was there?
+total 42.49
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 42.49 --drop 9.535 --seed 11 --style soft --out public/audio/plane-window-v3-music.wav
+music public/audio/plane-window-v3-music.wav {'mode': 'minor', 'key': 57, 'bpm': 108.0, 'prog': [0, 5, 2, 6]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 9.535,10.435,31.609,34.456 --seconds 42.49 --out public/audio/plane-window-v3-sfx.wav
+sfx public/audio/plane-window-v3-sfx.wav [9.535, 10.435, 31.609, 34.456]
+prep done: {"id": "plane-window-v3", "frames": 1275, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1099], [1100, 1274]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/plane-window.json public/audio/plane-window-voice.wav public/audio/plane-window-timeline.json
+[0;93m2026-12-18 17:31:56.312633325 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+whisper heard 108 words
+  whisper heard 7 words, script has 8: spreading -> "Oh, and it's not even glass. It's acrylic."
+  0.20-  2.29  hook       Why do plane windows have a tiny hole?
+  2.59-  5.34  notOne     It's not a mistake. And it's not one window either.
+  5.84-  6.72  sting      Wait... what?!
+  7.22-  9.41  three      Most airliner windows have three panes.
+  9.71- 12.06  scratch    The one you can touch is just a scratch guard.
+ 12.36- 16.31  outer      The outer pane is the real hero. It holds back the cabin pressure.
+ 16.61- 24.33  hole       The hole sits in the middle pane. Cabin air flows through it, so the pressure lands on the outer pane, and the middle one waits as a backup.
+ 24.63- 27.94  moisture   Bonus: it lets moisture out, so your window doesn't fog up.
+ 28.24- 30.58  acrylic    Oh, and it's not even glass. It's acrylic.
+ 31.08- 33.92  outro      Next flight, look for the hole. Did you know it was there?
+total 39.12
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 39.12 --drop 5.843 --seed 11 --style soft --out public/audio/plane-window-music.wav
+music public/audio/plane-window-music.wav {'mode': 'minor', 'key': 57, 'bpm': 108.0, 'prog': [0, 5, 2, 6]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 5.843,6.843,28.237,31.084 --seconds 39.12 --out public/audio/plane-window-sfx.wav
+sfx public/audio/plane-window-sfx.wav [5.843, 6.843, 28.237, 31.084]
+prep done: {"id": "plane-window", "frames": 1174, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1099], [1100, 1173]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/power-symbol.json public/audio/power-symbol-voice.wav public/audio/power-symbol-timeline.json
+[0;93m2026-12-18 17:32:12.694416579 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  split at 0.48s (pause 120 ms)
+whisper heard 94 words
+  whisper heard 5 words, script has 6: spreading -> 'Did you already know this one?'
+  0.20-  2.06  hook       Your power button is a secret code.
+  2.36-  5.88  tv         You press it on your TV, your phone and your laptop every day.
+  6.18-  7.99  tease      But it isn't just a random picture.
+  8.49-  9.49  sting      Wait... what?!
+  9.99- 12.02  split      Look closer. It's a one and a zero.
+ 12.32- 16.61  binary     Engineers labelled switches in binary. One meant on, zero meant off.
+ 16.91- 19.15  strip      That's why power strips still say I and O.
+ 19.45- 25.61  join       Put the one inside the zero, and you get this symbol. It became a world standard in 1973.
+ 25.91- 29.32  world      And because it's a symbol, not a word, it works in every language.
+ 29.62- 31.05  outro      Did you already know this one?
+total 36.25
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 36.25 --drop 8.489 --seed 73 --style soft --out public/audio/power-symbol-music.wav
+music public/audio/power-symbol-music.wav {'mode': 'minor', 'key': 62, 'bpm': 108.0, 'prog': [0, 3, 6, 5]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 8.489,9.389,10.992,20.647,26.312,29.625 --seconds 36.25 --out public/audio/power-symbol-sfx.wav
+sfx public/audio/power-symbol-sfx.wav [8.489, 9.389, 10.992, 20.647, 26.312, 29.625]
+prep done: {"id": "power-symbol", "frames": 1088, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1087]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/sting-test-2.json public/audio/sting-test-2-voice.wav public/audio/sting-test-2-timeline.json
+[0;93m2026-12-18 17:32:27.590507272 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+whisper heard 25 words
+  whisper heard 1 words, script has 2: spreading -> 'Wait... what?'
+  whisper heard 1 words, script has 2: spreading -> 'Number two.'
+  whisper heard 1 words, script has 2: spreading -> 'Wait, what?'
+  whisper heard 1 words, script has 2: spreading -> 'Number three.'
+  whisper heard 1 words, script has 2: spreading -> 'Wait... whaaat?'
+  whisper heard 1 words, script has 2: spreading -> 'Number four.'
+  whisper heard 1 words, script has 2: spreading -> 'Wait... what?'
+  whisper heard 1 words, script has 2: spreading -> 'Number five.'
+  whisper heard 2 words, script has 3: spreading -> 'Wait, wait... what?'
+  whisper heard 1 words, script has 2: spreading -> 'Number six.'
+  whisper heard 1 words, script has 2: spreading -> 'Waaait... what?'
+  0.20-  1.05             Number one.
+  1.55-  2.37             Wait... what?
+  3.77-  4.64             Number two.
+  5.14-  5.78             Wait, what?
+  7.18-  8.03             Number three.
+  8.53-  9.40             Wait... whaaat?
+ 10.80- 11.69             Number four.
+ 12.19- 12.93             Wait... what?
+ 14.33- 15.25             Number five.
+ 15.75- 16.61             Wait, wait... what?
+ 18.01- 18.95             Number six.
+ 19.45- 20.31             Waaait... what?
+total 20.61
++ ffmpeg -y -loglevel error -i public/audio/sting-test-2-voice.wav -c:a aac -b:a 160k renders/sting-test-2.m4a
+done (audio only)
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/sting-test-3.json public/audio/sting-test-3-voice.wav public/audio/sting-test-3-timeline.json
+[0;93m2026-12-18 17:32:35.371522048 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  split at 0.48s (pause 120 ms)
+  split at 0.48s (pause 120 ms)
+  split at 0.48s (pause 120 ms)
+  split at 0.48s (pause 120 ms)
+  split at 0.48s (pause 110 ms)
+  split at 0.48s (pause 110 ms)
+whisper heard 18 words
+  whisper heard 1 words, script has 2: spreading -> 'Number one.'
+  whisper heard 1 words, script has 2: spreading -> 'Wait... what?!'
+  whisper heard 0 words, script has 2: spreading -> 'Number two.'
+  whisper heard 0 words, script has 2: spreading -> 'Number three.'
+  whisper heard 1 words, script has 2: spreading -> 'Wait... what?!'
+  whisper heard 0 words, script has 2: spreading -> 'Number four.'
+  whisper heard 1 words, script has 2: spreading -> 'Wait... what?!'
+  whisper heard 0 words, script has 2: spreading -> 'Number five.'
+  whisper heard 1 words, script has 2: spreading -> 'Wait... what?'
+  whisper heard 0 words, script has 2: spreading -> 'Number six.'
+  whisper heard 1 words, script has 2: spreading -> 'Wait... what?'
+  0.20-  1.05             Number one.
+  1.55-  2.59             Wait... what?!
+  3.99-  4.86             Number two.
+  5.36-  6.36             Wait... what?!
+  7.76-  8.62             Number three.
+  9.12- 10.09             Wait... what?!
+ 11.49- 12.39             Number four.
+ 12.89- 13.83             Wait... what?!
+ 15.23- 16.15             Number five.
+ 16.65- 17.63             Wait... what?
+ 19.03- 19.97             Number six.
+ 20.47- 21.43             Wait... what?
+total 21.73
++ ffmpeg -y -loglevel error -i public/audio/sting-test-3-voice.wav -c:a aac -b:a 160k renders/sting-test-3.m4a
+done (audio only)
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/sting-test-4.json public/audio/sting-test-4-voice.wav public/audio/sting-test-4-timeline.json
+[0;93m2026-12-18 17:32:44.443483683 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  split at 0.48s (pause 120 ms)
+  split at 0.48s (pause 120 ms)
+  split at 0.48s (pause 120 ms)
+  split at 0.48s (pause 120 ms)
+  split at 0.48s (pause 110 ms)
+whisper heard 15 words
+  whisper heard 1 words, script has 2: spreading -> 'Number one.'
+  whisper heard 0 words, script has 2: spreading -> 'Number two.'
+  whisper heard 1 words, script has 2: spreading -> 'Wait... what?!'
+  whisper heard 0 words, script has 2: spreading -> 'Number three.'
+  whisper heard 0 words, script has 2: spreading -> 'Wait... what?!'
+  whisper heard 0 words, script has 2: spreading -> 'Number four.'
+  whisper heard 0 words, script has 2: spreading -> 'Wait... what?!'
+  whisper heard 0 words, script has 2: spreading -> 'Number five.'
+  whisper heard 1 words, script has 2: spreading -> 'Wait... what?'
+  0.20-  1.05             Number one.
+  1.55-  2.56             Wait... what?!
+  3.96-  4.83             Number two.
+  5.33-  6.30             Wait... what?!
+  7.70-  8.56             Number three.
+  9.06- 10.00             Wait... what?!
+ 11.40- 12.30             Number four.
+ 12.80- 13.72             Wait... what?!
+ 15.12- 16.04             Number five.
+ 16.54- 17.49             Wait... what?
+total 17.79
++ ffmpeg -y -loglevel error -i public/audio/sting-test-4-voice.wav -c:a aac -b:a 160k renders/sting-test-4.m4a
+done (audio only)
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/sting-test.json public/audio/sting-test-voice.wav public/audio/sting-test-timeline.json
+[0;93m2026-12-18 17:32:51.335566276 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+whisper heard 18 words
+  whisper heard 1 words, script has 2: spreading -> 'Number one.'
+  whisper heard 1 words, script has 2: spreading -> 'Wait... what?!'
+  whisper heard 0 words, script has 2: spreading -> 'Number two.'
+  whisper heard 0 words, script has 2: spreading -> 'Number three.'
+  whisper heard 1 words, script has 2: spreading -> 'Wait. WHAT?!'
+  whisper heard 0 words, script has 2: spreading -> 'Number four.'
+  whisper heard 1 words, script has 4: spreading -> 'Wait, wait, wait... what?!'
+  whisper heard 0 words, script has 2: spreading -> 'Number five.'
+  whisper heard 1 words, script has 3: spreading -> 'Whoa, wait... what?!'
+  whisper heard 1 words, script has 2: spreading -> 'Number six.'
+  whisper heard 1 words, script has 2: spreading -> 'Wait... what?!'
+  0.20-  1.05             Number one.
+  1.55-  2.62             Wait... what?!
+  4.02-  4.89             Number two.
+  5.39-  6.27             Wait... what?!
+  7.67-  8.52             Number three.
+  9.02-  9.76             Wait. WHAT?!
+ 11.16- 12.05             Number four.
+ 12.55- 13.71             Wait, wait, wait... what?!
+ 15.11- 16.03             Number five.
+ 16.53- 17.59             Whoa, wait... what?!
+ 19.00- 19.93             Number six.
+ 20.43- 21.16             Wait... what?!
+total 21.46
++ ffmpeg -y -loglevel error -i public/audio/sting-test-voice.wav -c:a aac -b:a 160k renders/sting-test.m4a
+done (audio only)
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/test-voice.json public/audio/test-voice-voice.wav public/audio/test-voice-timeline.json
+[0;93m2026-12-18 17:33:00.416648502 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+whisper heard 16 words
+  whisper heard 5 words, script has 6: spreading -> "It's not one window. It's three."
+  0.15-  2.24             Why do plane windows have a tiny hole?
+  4.00-  5.07             Wait... what?!
+  5.90-  7.65             It's not one window. It's three.
+total 10
+sample am_michael
+sample am_puck
+sample bf_emma
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 10 --drop 4.0 --seed 7 --style soft --out public/audio/test-voice-music.wav
+music public/audio/test-voice-music.wav {'mode': 'minor', 'key': 63, 'bpm': 104.0, 'prog': [5, 6, 0, 0]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 4.000,5.730 --seconds 10 --out public/audio/test-voice-sfx.wav
+sfx public/audio/test-voice-sfx.wav [4.0, 5.73]
+prep done: {"id": "test-voice", "frames": 300, "chunks": [[0, 219], [220, 299]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/traffic-light-1868.json public/audio/traffic-light-1868-voice.wav public/audio/traffic-light-1868-timeline.json
+[0;93m2026-12-18 17:33:11.622415297 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+  split at 0.48s (pause 120 ms)
+whisper heard 151 words
+  whisper heard 14 words, script has 13: spreading -> 'London, December 1868. Outside Parliament, the roads were jammed with horses and carriages.'
+  whisper heard 11 words, script has 12: spreading -> 'So railway manager John Peake Knight borrowed an idea from the trains.'
+  whisper heard 12 words, script has 13: spreading -> 'At night, red and green gas lamps. A policeman worked it by hand.'
+  whisper heard 9 words, script has 8: spreading -> 'Meanwhile, in 1886, the first car came along.'
+  whisper heard 6 words, script has 7: spreading -> 'How long was your longest red light?'
+  0.20-  2.08  hook       Are traffic lights older than cars?
+  2.38-  5.77  red        We wait at red lights every day. They were made for cars, right?
+  6.07-  8.69  tease      But the very first one never saw a single car.
+  9.19- 10.20  sting      Wait... what?!
+ 10.70- 17.97  year       London, December 1868. Outside Parliament, the roads were jammed with horses and carriages.
+ 18.27- 22.32  knight     So railway manager John Peake Knight borrowed an idea from the trains.
+ 22.62- 26.80  arms       By day, it had two arms. Arms up meant stop. Arms down meant go.
+ 27.11- 31.07  lamps      At night, red and green gas lamps. A policeman worked it by hand.
+ 31.37- 35.34  boom       A month later, a gas leak made it explode, and the policeman was hurt.
+ 35.64- 39.12  gone       So it was taken down, and London gave up for over fifty years.
+ 39.42- 43.58  car        Meanwhile, in 1886, the first car came along.
+ 43.88- 51.02  electric   As cars filled the streets, Cleveland in the USA switched on the first electric traffic light, in 1914.
+ 54.02- 55.86  outro      How long was your longest red light?
+total 61.06
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 61.06 --drop 9.193 --seed 68 --style soft --out public/audio/traffic-light-1868-music.wav
+music public/audio/traffic-light-1868-music.wav {'mode': 'major', 'key': 60, 'bpm': 104.0, 'prog': [0, 5, 3, 4]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 9.193,10.093,22.924,32.973,39.419,54.025,48.879 --seconds 61.06 --out public/audio/traffic-light-1868-sfx.wav
+sfx public/audio/traffic-light-1868-sfx.wav [9.193, 10.093, 22.924, 32.973, 39.419, 54.025, 48.879]
+prep done: {"id": "traffic-light-1868", "frames": 1832, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1099], [1100, 1319], [1320, 1539], [1540, 1759], [1760, 1831]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/volvo-belt.json public/audio/volvo-belt-voice.wav public/audio/volvo-belt-timeline.json
+[0;93m2026-12-18 17:33:34.967759543 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+whisper heard 124 words
+  whisper heard 10 words, script has 11: spreading -> 'Brake hard, the weight swings, and a tooth locks the reel.'
+  whisper heard 13 words, script has 12: spreading -> 'In 1958, Volvo filed the patent, then opened it to every carmaker.'
+  whisper heard 12 words, script has 10: spreading -> "That's why almost every car belt today has three points."
+  0.20-  3.23  hook       Volvo invented this belt, then gave it away for free.
+  3.54-  4.74  hint       The secret is its shape.
+  4.74-  5.24  sting      
+  5.04- 10.53  who        Nils Bohlin, who used to design jet ejection seats, made it in 1959.
+ 10.83- 14.13  old        Older belts buckled at your ribs, right over soft organs.
+ 14.43- 18.06  vee        His belt makes a V: one strap on your hips, one on your chest.
+ 18.36- 20.39  low        Both are anchored low, beside your hip.
+ 20.69- 23.97  explode    Inside the pillar: a reel of belt, wound in by a spring.
+ 24.47- 26.56  sensor     Below it hangs a tiny weight that can swing.
+ 27.06- 30.16  assemble   Brake hard, the weight swings, and a tooth locks the reel.
+ 30.46- 35.81  patent     In 1958, Volvo filed the patent, then opened it to every carmaker.
+ 36.11- 39.24  payoff     That's why almost every car belt today has three points.
+ 39.24- 41.74  cta        Now you know. Follow for one of these every day.
+total 42.04
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 42.04 --drop 4.744 --seed 216 --style soft --out public/audio/volvo-belt-music.wav
+music public/audio/volvo-belt-music.wav {'mode': 'major', 'key': 63, 'bpm': 96.0, 'prog': [0, 3, 5, 4]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 0.400:impact-soft,1.760:whoosh,3.535:whoosh,4.744:stamp,5.044:whoosh,7.320:pop,10.827:whoosh,12.000:impact-soft,14.433:whoosh,16.560:pop,17.480:pop,20.687:explode,20.987:part*0.5,21.057:part*0.5,21.127:part*0.5,21.197:part*0.5,21.267:part*0.5,26.983:assemble,29.312:click-firm,30.456:whoosh,30.632:stamp,34.406:pop,36.111:whoosh,38.343:tick,38.662:reveal,39.236:whoosh,18.360:whoosh,18.860:pop,27.063:impact-soft,24.472:whoosh --seconds 42.04 --out public/audio/volvo-belt-sfx.wav
+sfx public/audio/volvo-belt-sfx.wav [(0.4, 'impact-soft'), (1.76, 'whoosh'), (3.535, 'whoosh'), (4.744, 'stamp'), (5.044, 'whoosh'), (7.32, 'pop'), (10.827, 'whoosh'), (12.0, 'impact-soft'), (14.433, 'whoosh'), (16.56, 'pop'), (17.48, 'pop'), (20.687, 'explode'), (20.987, 'part*0.5'), (21.057, 'part*0.5'), (21.127, 'part*0.5'), (21.197, 'part*0.5'), (21.267, 'part*0.5'), (26.983, 'assemble'), (29.312, 'click-firm'), (30.456, 'whoosh'), (30.632, 'stamp'), (34.406, 'pop'), (36.111, 'whoosh'), (38.343, 'tick'), (38.662, 'reveal'), (39.236, 'whoosh'), (18.36, 'whoosh'), (18.86, 'pop'), (27.063, 'impact-soft'), (24.472, 'whoosh')]
+prep done: {"id": "volvo-belt", "frames": 1262, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1099], [1100, 1261]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/windscreen-dots.json public/audio/windscreen-dots-voice.wav public/audio/windscreen-dots-timeline.json
+[0;93m2026-12-18 17:33:55.813552319 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+whisper heard 112 words
+  whisper heard 8 words, script has 7: spreading -> 'The answer starts in a red-hot oven.'
+  whisper heard 22 words, script has 21: spreading -> 'The dots fix that: they fade from black to clear, so the heat changes gently, and the glass comes out smooth.'
+  0.20-  3.34  hook       Every car has these black dots. Nobody knows why.
+  3.64-  5.58  hint       The answer starts in a red-hot oven.
+  5.58-  6.08  sting      
+  5.88-  9.23  band       First, the black band hides the glue that holds the glass in.
+  9.53- 12.54  uv         And it blocks sunlight, which would slowly wear that glue out.
+ 12.84- 16.14  oven       To curve it, the glass is baked in an oven until it goes soft.
+ 16.44- 19.49  faster     But the black band heats up much faster than the clear glass.
+ 19.79- 24.23  edge       Where hot meets cool at a hard edge, the glass bends unevenly and looks wavy.
+ 24.53- 30.70  payoff     The dots fix that: they fade from black to clear, so the heat changes gently, and the glass comes out smooth.
+ 30.70- 33.32  cta        Now you know. Follow for one of these every day.
+total 33.62
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 33.62 --drop 5.577 --seed 131 --style soft --out public/audio/windscreen-dots-music.wav
+music public/audio/windscreen-dots-music.wav {'mode': 'minor', 'key': 60, 'bpm': 100.0, 'prog': [5, 6, 0, 0]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 5.577,5.877,12.835,19.792,24.529,30.695 --seconds 33.62 --out public/audio/windscreen-dots-sfx.wav
+sfx public/audio/windscreen-dots-sfx.wav [5.577, 5.877, 12.835, 19.792, 24.529, 30.695]
+prep done: {"id": "windscreen-dots", "frames": 1009, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1008]]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python voice/tts.py jobs/wooden-mouse.json public/audio/wooden-mouse-voice.wav public/audio/wooden-mouse-timeline.json
+[0;93m2026-12-18 17:34:11.656702261 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+whisper heard 82 words
+  whisper heard 6 words, script has 7: spreading -> "What's the oldest gadget you still use?"
+  0.20-  2.23  hook       What was the first computer mouse made of?
+  2.53-  4.17  notOne     Not plastic. Not metal.
+  4.67-  5.54  sting      Wait... what?!
+  6.04-  9.78  wood       Wood! A carved wooden block, built in 1964.
+ 10.08- 15.41  wheels     Underneath, two metal wheels at right angles. One tracked side to side, the other up and down.
+ 15.71- 17.52  button     And on top? Just one button.
+ 17.82- 22.03  who        Doug Engelbart came up with the idea, and engineer Bill English built it.
+ 22.33- 28.98  demo       The public first saw it in 1968. And almost sixty years later, it still looks surprisingly familiar.
+ 29.48- 31.40  outro      What's the oldest gadget you still use?
+total 36.6
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --seconds 36.6 --drop 4.669 --seed 31 --style soft --out public/audio/wooden-mouse-music.wav
+music public/audio/wooden-mouse-music.wav {'mode': 'minor', 'key': 60, 'bpm': 100.0, 'prog': [0, 6, 5, 6]}
++ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python music/compose.py --sfx --hits 4.669,10.077,23.826,29.482 --seconds 36.6 --out public/audio/wooden-mouse-sfx.wav
+sfx public/audio/wooden-mouse-sfx.wav [4.669, 10.077, 23.826, 29.482]
+prep done: {"id": "wooden-mouse", "frames": 1098, "chunks": [[0, 219], [220, 439], [440, 659], [660, 879], [880, 1097]]}
