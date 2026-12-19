@@ -404,9 +404,10 @@ const poseFor = (w: Shot, b: B): ((t: number) => Pose) => {
   switch (w) {
     case "hook":
       // low behind the rear-right tyre, pushing in as the tread tears
-      return follow(0, (t) => t, [-3.9, 0.42, 1.75], [-3.1, 0.34, 1.5], [rearRight[0] + 0.3, 0.26, rearRight[2]], 46, 0, z);
+      // low and close beside the wheel so the torn band fills the lower half of frame 1
+      return follow(0, (t) => t, [-3.2, 0.3, 1.75], [-2.6, 0.25, 1.5], [rearRight[0] - 0.35, 0.22, rearRight[2]], 44, 0, z);
     case "payoff":
-      return follow(0, (t) => t - b.payoff + 0.6, [-3.9, 0.42, 1.75], [-3.1, 0.34, 1.5], [rearRight[0] + 0.3, 0.26, rearRight[2]], 46, a, z + 0.6);
+      return follow(0, (t) => t - b.payoff + 0.6, [-3.2, 0.3, 1.75], [-2.6, 0.25, 1.5], [rearRight[0] - 0.35, 0.22, rearRight[2]], 44, a, z + 0.6);
     case "disaster": {
       // high on the outside of the bend, the car sliding towards us
       // off the outside of the bend, low and wide: the car comes round, steps out and slides at us onto the grass
