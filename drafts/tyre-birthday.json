@@ -50,7 +50,7 @@
    "note": "a statement, no event"
   }
  ],
- "wording": "Friend to friend. The failure shown is a tread separation (the typical ageing failure), not a burst; the car is shaken but stays on the road in frame 1; the disaster line shows the imagined slide off a bend, onto grass, nobody hurt on screen. No brand names. The date oval reads 4820 (week 48 of 2020).",
+ "wording": "Friend to friend. The failure shown is a tread separation (the typical ageing failure), not a burst; the car is shaken but stays on the road in frame 1; the disaster line shows the imagined slide off a bend, onto grass, nobody hurt on screen. No brand names. The date oval reads 4820 (week 48 of 2020). Reading the code (owner, 19 Dec: 'how to read tyre birthday? The clip doesn't tell'): the date is the LAST four digits of the code that starts with DOT; first two = week, last two = year (49 CFR 574.5).",
  "lines": [
   {
    "id": "hook",
@@ -93,23 +93,23 @@
   },
   {
    "id": "fix1",
-   "say": "So every tyre has its birthday stamped right here.",
+   "say": "So every tyre carries its birthday, in the code that starts with DOT.",
    "pos": "top",
    "emph": [
-    "birthday"
+    "birthday",
+    "DOT."
    ],
-   "shot": "Camera swoops low along the sidewall onto the small oval; the four digits 4820 catch the light (tiny label: week 48 · 2020)."
+   "shot": "Low swoop along the parked car's tyre: the moulded letters DOT light up, and the camera follows the code along the sidewall to its end."
   },
   {
-   "id": "problem2",
-   "say": "But it's just four tiny numbers, easy to miss.",
+   "id": "read",
+   "say": "Its last four numbers: forty-eight is the week, twenty is the year.",
    "pos": "top",
    "emph": [
-    "easy",
-    "to",
-    "miss."
+    "week,",
+    "year."
    ],
-   "shot": "Pull back fast: the oval shrinks to a speck on a dirty sidewall; a driver walks past the car without a glance."
+   "shot": "Close on the oval at the end of the code: 48 lights up (label: week 48), then 20 (label: year 2020)."
   },
   {
    "id": "fix2",
@@ -119,7 +119,7 @@
     "ten",
     "years"
    ],
-   "shot": "Workshop: the fitter levers the old tyre off the wheel and rolls it onto a scrap pile."
+   "shot": "Workshop: the fitter carries the old tyre past us, both hands on the tread, to the scrap pile."
   },
   {
    "id": "problem3",
@@ -129,7 +129,7 @@
     "years",
     "old,"
    ],
-   "shot": "Tyre shop: a customer pulls a shiny 'new' tyre from a tall rack; dust slides off; she turns it and her eyebrows go up."
+   "shot": "Tyre shop: a customer holds a 'new' tyre from the dusty rack, turns it and reads the sidewall: week 21 · 2021."
   },
   {
    "id": "payoff",
@@ -188,7 +188,91 @@
   }
  ],
  "sfx": {
-  "hits": []
+  "hits": [
+   {
+    "beat": "hook",
+    "offset": 0.35,
+    "kind": "impact"
+   },
+   {
+    "beat": "hook",
+    "offset": 0.9,
+    "kind": "impact-soft*0.6"
+   },
+   {
+    "beat": "disaster",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "disaster",
+    "word": "thrown",
+    "kind": "impact-soft"
+   },
+   {
+    "beat": "constraint",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "constraint",
+    "offset": 1.3,
+    "kind": "click-firm"
+   },
+   {
+    "beat": "problem1",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "problem1",
+    "word": "like",
+    "kind": "whoosh*0.6"
+   },
+   {
+    "beat": "problem1",
+    "word": "band",
+    "kind": "pop"
+   },
+   {
+    "beat": "fix1",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "fix1",
+    "word": "DOT",
+    "kind": "tick"
+   },
+   {
+    "beat": "read",
+    "word": "forty-eight",
+    "kind": "tick"
+   },
+   {
+    "beat": "read",
+    "word": "twenty",
+    "kind": "tick"
+   },
+   {
+    "beat": "fix2",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "fix2",
+    "word": "comes",
+    "kind": "drop*0.6"
+   },
+   {
+    "beat": "problem3",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "problem3",
+    "word": "years",
+    "kind": "tick"
+   },
+   {
+    "beat": "payoff",
+    "kind": "whoosh"
+   }
+  ]
  },
  "structure": "event-chain",
  "topicTest": "On frame 1 we SEE the tread of a nearly new-looking tyre peel off at highway speed."

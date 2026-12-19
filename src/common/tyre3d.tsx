@@ -159,8 +159,9 @@ const sidewallTex = (pts: THREE.Vector2[], from: number, to: number) => {
   return { color, bump };
 };
 
-/** the DOT code patch: "DOT 4D7Y ABC2" then the date in an oval */
-const dotTex = (code: string) =>
+/** the DOT code patch: "DOT 4D7Y ABC2" then the date in an oval. `part` picks what is drawn (for the glow map). */
+export type CodePart = "all" | "dot" | "week" | "year";
+const dotTex = (code: string, part: CodePart = "all") =>
   canvasTex(
     1600,
     320,
@@ -169,19 +170,26 @@ const dotTex = (code: string) =>
       g.fillRect(0, 0, 1600, 320);
       g.fillStyle = "#FFFFFF";
       g.strokeStyle = "#FFFFFF";
-      g.font = "700 96px Fredoka, sans-serif";
       g.textBaseline = "middle";
-      g.fillText("DOT 4D7Y ABC2", 40, 160);
-      g.lineWidth = 12;
-      g.beginPath();
-      g.ellipse(1300, 160, 230, 118, 0, 0, Math.PI * 2);
-      g.stroke();
+      g.font = "700 96px Fredoka, sans-serif";
+      if (part === "all" || part === "dot") g.fillText("DOT", 40, 160);
+      if (part === "all") g.fillText("4D7Y ABC2", 300, 160);
+      if (part === "all") {
+        g.lineWidth = 12;
+        g.beginPath();
+        g.ellipse(1300, 160, 230, 118, 0, 0, Math.PI * 2);
+        g.stroke();
+      }
       g.font = "700 150px Fredoka, sans-serif";
-      g.textAlign = "center";
-      g.fillText(code, 1300, 166);
+      g.textAlign = "right";
+      if (part === "all" || part === "week") g.fillText(code.slice(0, 2), 1296, 166);
+      g.textAlign = "left";
+      if (part === "all" || part === "year") g.fillText(code.slice(2), 1304, 166);
     },
     false,
   );
+/** where along the code (0..1 of the patch, left to right as read) a part sits */
+export const CODE_AT: Record<CodePart, number> = { all: 0.8125, dot: 0.09, week: 0.775, year: 0.85 };
 
 /** a patch that hugs the outboard sidewall between radii r0..r1 over the angle a0..a1 (radians, 0 = +X, CCW from +Z) */
 const sidewallPatch = (r0: number, r1: number, a0: number, a1: number, lift = 0.0008) => {
@@ -216,15 +224,24 @@ const sidewallPatch = (r0: number, r1: number, a0: number, a1: number, lift = 0.
 };
 /** where the DOT patch sits (angle, metres), so cameras and labels can find the date oval */
 export const DOT_AT = { a0: 0.35, a1: 0.7, r0: 0.279, r1: 0.302 }; // about 2 o'clock, clear of the wheel arch
-export const dotOvalPoint = () => {
-  // the oval is the right-hand fifth of the patch: u ~ 0.81 -> angle a1 - 0.81 (a1 - a0)... patch u runs a0->a1 reversed
-  const a = DOT_AT.a1 - 0.81 * (DOT_AT.a1 - DOT_AT.a0);
+export const dotOvalPoint = (f = 0.8125) => {
+  // canvas fraction f along the code -> angle (the patch's u runs a0 -> a1 reversed)
+  const a = DOT_AT.a1 - f * (DOT_AT.a1 - DOT_AT.a0);
   const r = (DOT_AT.r0 + DOT_AT.r1) / 2;
   return new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, 0.117);
 };
 
 // ---------- the rim ----------
-const Rim: React.FC<{ mat: THREE.Material; dark: THREE.Material; disc: THREE.Material; caliper: THREE.Material }> = ({ mat, dark, disc, caliper }) => {
+const Rim: React.FC<{ mat: THREE.Material; dark: THREE.Material; disc: THREE.Material; caliper: THREE.Material; blur?: number }> = ({ mat, dark, disc, caliper, blur = 0 }) => {
+  // at speed the spokes smear into a disc: several faint copies over the angle turned during one exposure
+  const ghost = useMemo(() => {
+    const m = (mat as THREE.MeshStandardMaterial).clone();
+    m.transparent = true;
+    m.depthWrite = false;
+    return m;
+  }, [mat]);
+  const N = blur > 0.05 ? 9 : 0;
+  ghost.opacity = Math.min(1, 2.2 / Math.max(1, N));
   const g = useMemo(() => {
     const barrel = lathe(
       [
@@ -266,9 +283,15 @@ const Rim: React.FC<{ mat: THREE.Material; dark: THREE.Material; disc: THREE.Mat
   return (
     <group>
       <mesh geometry={g.barrel} material={mat} castShadow />
-      {new Array(10).fill(0).map((_, i) => (
-        <mesh key={i} geometry={g.spoke} material={mat} rotation={[0, 0, (i / 10) * Math.PI * 2]} castShadow />
-      ))}
+      {new Array(10).fill(0).map((_, i) =>
+        N === 0 ? (
+          <mesh key={i} geometry={g.spoke} material={mat} rotation={[0, 0, (i / 10) * Math.PI * 2]} castShadow />
+        ) : (
+          new Array(N).fill(0).map((__, j) => (
+            <mesh key={`${i}-${j}`} geometry={g.spoke} material={ghost} rotation={[0, 0, (i / 10) * Math.PI * 2 + (j / (N - 1) - 0.5) * blur * 1.3]} />
+          ))
+        ),
+      )}
       <mesh geometry={g.hub} material={mat} />
       {new Array(5).fill(0).map((_, i) => {
         const a = (i / 5) * Math.PI * 2;
@@ -311,9 +334,13 @@ export type TyreProps = {
   code?: string;
   /** wheel turn (radians about Z) for everything except a peeling tread, which stays hanging off the back */
   spin?: number;
+  /** which part of the DOT code glows with dateGlow */
+  glowPart?: CodePart;
+  /** 0..1 motion blur of the spinning rim (1 = about 100 km/h) */
+  blur?: number;
 };
 
-export const Tyre3D: React.FC<TyreProps> = ({ peel = 0, t = 0, xray = 0, cracks = 0, dateGlow = 0, simple = false, noRim = false, dust = 0, code = "4820", spin = 0 }) => {
+export const Tyre3D: React.FC<TyreProps> = ({ peel = 0, t = 0, xray = 0, cracks = 0, dateGlow = 0, simple = false, noRim = false, dust = 0, code = "4820", spin = 0, glowPart = "all", blur = 0 }) => {
   const seg = simple ? 64 : 240;
   const base = useMemo(() => {
     const cp = carcassProfile();
@@ -366,7 +393,7 @@ export const Tyre3D: React.FC<TyreProps> = ({ peel = 0, t = 0, xray = 0, cracks 
           bumpMap: dotBump,
           bumpScale: 2.5,
           emissive: new THREE.Color("#FFB070"),
-          emissiveMap: dotBump,
+          emissiveMap: dotBump, // swapped per part below
           emissiveIntensity: 0,
           polygonOffset: true,
           polygonOffsetFactor: -2,
@@ -375,7 +402,7 @@ export const Tyre3D: React.FC<TyreProps> = ({ peel = 0, t = 0, xray = 0, cracks 
   }, [seg, simple, code]);
 
   // the tread cap, minus the peeled arc
-  const peelArc = peel * 1.4; // radians torn off at full peel
+  const peelArc = peel * 2.0; // radians of bare belt at full peel (about 0.67 m)
   const cap = useMemo(() => {
     const prof = capProfile();
     // keep the bump texture running around the full tyre: lathe uv u goes 0..1 over phiLength
@@ -388,54 +415,95 @@ export const Tyre3D: React.FC<TyreProps> = ({ peel = 0, t = 0, xray = 0, cracks 
     }
   }, [base, peelArc]);
 
-  // the torn strip: hangs off the back of the tyre and drags along the road behind it, flapping.
-  // Tyre-local, not spinning: the root is at ROOT (rear, a little below the axle); the bare arc is above it.
-  const ROOT = 3.75; // radians in the wheel plane (0 = forward), about 215 deg: rear, low
+  // the torn strip (tread separation): the tread and its top belt tear off as one band, hanging from the back of the
+  // tyre and thrashing along the road. Outer face = tread blocks, inner face = bare steel cords, ragged edges, a frayed
+  // end. Tyre-local and not spinning: the root sits at ROOT (rear, a little below the axle); the bare arc is above it.
+  const ROOT = 3.75; // radians in the wheel plane (0 = forward), about 215 deg
+  const stripMats = useMemo(() => {
+    if (simple) return null;
+    const tb2 = treadBump();
+    return [
+      new THREE.MeshStandardMaterial({ color: "#1E1F22", roughness: 0.92, bumpMap: tb2, bumpScale: 2.6, side: THREE.DoubleSide }),
+      base.belt,
+      new THREE.MeshStandardMaterial({ color: "#2A2A2C", roughness: 1 }),
+    ];
+  }, [simple, base]);
   const strip = useMemo(() => {
-    if (peel <= 0.001) return null;
-    const L = Math.max(0.05, peelArc * TYRE.R * 1.1);
-    const N = 40;
-    const w = 0.17, th = TYRE.tread;
-    const pos: number[] = [], idx: number[] = [], uv: number[] = [];
+    if (peel <= 0.001 || simple) return null;
+    const L = Math.max(0.05, peel * 0.95); // metres of loose tread band
+    const N = 64;
+    const th = TYRE.tread + 0.003;
+    const pos: number[] = [], uv: number[] = [];
     const root = new THREE.Vector3(Math.cos(ROOT) * TYRE.R, Math.sin(ROOT) * TYRE.R, 0);
+    const back = new THREE.Vector3(-Math.sin(ROOT), Math.cos(ROOT), 0).negate(); // tangent, round the wheel backwards
     const pts: THREE.Vector3[] = [];
+    const ground = -TYRE.R + 0.006;
     for (let i = 0; i <= N; i++) {
       const s = i / N, d = s * L;
-      const p = root.clone().add(new THREE.Vector3(-d * 0.92, -d * 0.55, 0));
-      p.y += Math.sin(t * 24 - s * 8) * 0.05 * s * (1 - s * 0.4);
-      p.z += Math.sin(t * 19 - s * 6) * 0.025 * s;
-      p.y = Math.max(p.y, -TYRE.R + 0.004);
+      // leaves along the tangent, bends back and down onto the road, and whips: a wave running down its length
+      const p = root.clone().addScaledVector(back, Math.min(d, 0.12));
+      const rest = Math.max(0, d - 0.12);
+      p.x -= rest * 0.95;
+      p.y -= rest * 0.35;
+      const wave = Math.sin(t * 26 - s * 11) * (0.03 + 0.16 * s * s) + Math.sin(t * 41 - s * 17) * 0.025 * s;
+      p.y += wave;
+      p.z += Math.sin(t * 15 - s * 7) * 0.07 * s;
+      // it slaps the road and bounces off it
+      if (p.y < ground) p.y = ground + (ground - p.y) * 0.25;
       pts.push(p);
     }
+    const halfW = (s: number) => 0.088 * (1 - 0.35 * s * s) + 0.009 * Math.sin(s * 47 + 1.3) * s + 0.006 * Math.sin(s * 113) * s;
+    const twist = (s: number) => Math.sin(t * 19 - s * 9) * 0.9 * s;
     for (let i = 0; i <= N; i++) {
+      const s = i / N;
       const p = pts[i];
-      const nx = pts[Math.min(N, i + 1)].clone().sub(pts[Math.max(0, i - 1)]).normalize();
-      const up = new THREE.Vector3(0, 0, 1).cross(nx).normalize();
+      const tg = pts[Math.min(N, i + 1)].clone().sub(pts[Math.max(0, i - 1)]).normalize();
+      const across = new THREE.Vector3(0, 0, 1).applyAxisAngle(tg, twist(s));
+      const up = across.clone().cross(tg).normalize().negate();
+      const hw = halfW(s);
+      // 4 verts per row: outer L, outer R, inner L, inner R
       for (const [sz, so] of [
         [-1, 0],
         [1, 0],
         [-1, 1],
         [1, 1],
       ] as const) {
-        const q = p.clone().add(new THREE.Vector3(0, 0, (sz * w) / 2)).addScaledVector(up, so * th);
+        const ragged = sz * hw * (so ? 0.97 : 1);
+        const q = p.clone().addScaledVector(across, ragged).addScaledVector(up, -so * th);
         pos.push(q.x, q.y, q.z);
-        uv.push(i / N, (sz + 1) / 2);
+        uv.push(((s * L) / (2 * Math.PI * TYRE.R)) * 1.0, (sz + 1) / 2);
       }
     }
+    const outer: number[] = [], inner: number[] = [], edge: number[] = [];
     for (let i = 0; i < N; i++) {
       const a = i * 4, b = a + 4;
-      idx.push(a, b, a + 1, a + 1, b, b + 1);
-      idx.push(a + 2, a + 3, b + 2, a + 3, b + 3, b + 2);
-      idx.push(a, a + 2, b, a + 2, b + 2, b);
-      idx.push(a + 1, b + 1, a + 3, a + 3, b + 1, b + 3);
+      outer.push(a, b, a + 1, a + 1, b, b + 1);
+      inner.push(a + 2, a + 3, b + 2, a + 3, b + 3, b + 2);
+      edge.push(a, a + 2, b, a + 2, b + 2, b, a + 1, b + 1, a + 3, a + 3, b + 1, b + 3);
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
-    g.setIndex(idx);
+    g.setIndex([...outer, ...inner, ...edge]);
+    g.addGroup(0, outer.length, 0);
+    g.addGroup(outer.length, inner.length, 1);
+    g.addGroup(outer.length + inner.length, edge.length, 2);
     g.computeVertexNormals();
-    return g;
-  }, [peel, peelArc, t]);
+    // frayed steel cords sticking out of the torn end
+    const end = pts[N], tg = pts[N].clone().sub(pts[N - 4]).normalize();
+    const cords: number[] = [];
+    for (let k = 0; k < 18; k++) {
+      const z = (k / 17 - 0.5) * 0.12;
+      const o = end.clone().add(new THREE.Vector3(0, 0, z));
+      const len = 0.02 + ((k * 37) % 11) * 0.004;
+      const bend = new THREE.Vector3(((k * 13) % 7) * 0.003 - 0.01, ((k * 7) % 5) * 0.004 - 0.008, 0);
+      const e = o.clone().addScaledVector(tg, len).add(bend);
+      cords.push(o.x, o.y, o.z, e.x, e.y, e.z);
+    }
+    const cg = new THREE.BufferGeometry();
+    cg.setAttribute("position", new THREE.Float32BufferAttribute(cords, 3));
+    return { g, cg };
+  }, [peel, t, simple]);
 
   // cracks between the belt edges, growing with `cracks`
   const crackTex = useMemo(() => {
@@ -480,8 +548,13 @@ export const Tyre3D: React.FC<TyreProps> = ({ peel = 0, t = 0, xray = 0, cracks 
   base.capMat.opacity = 1 - 0.8 * xray;
   base.capMat.depthWrite = xray < 0.5;
   base.rubber.color.set(dust > 0 ? new THREE.Color(RUBBER).lerp(new THREE.Color("#6A6660"), dust * 0.5) : RUBBER);
+  const glowMap = useMemo(() => (simple ? null : dotTex(code, glowPart)), [code, glowPart, simple]);
   if (base.dotMat) {
-    base.dotMat.emissiveIntensity = dateGlow * 1.6;
+    if (glowMap && base.dotMat.emissiveMap !== glowMap) {
+      base.dotMat.emissiveMap = glowMap;
+      base.dotMat.needsUpdate = true;
+    }
+    base.dotMat.emissiveIntensity = dateGlow * 2.2;
     base.dotMat.transparent = xray > 0.01;
     base.dotMat.opacity = 1 - 0.8 * xray;
   }
@@ -494,7 +567,14 @@ export const Tyre3D: React.FC<TyreProps> = ({ peel = 0, t = 0, xray = 0, cracks 
       <group rotation={[0, 0, capTurn]}>
         <mesh geometry={cap} material={base.capMat} castShadow receiveShadow renderOrder={2} />
       </group>
-      {strip && <mesh geometry={strip} material={base.capMat} castShadow />}
+      {strip && stripMats && (
+        <>
+          <mesh geometry={strip.g} material={stripMats} castShadow receiveShadow />
+          <lineSegments geometry={strip.cg}>
+            <lineBasicMaterial color="#6F757C" />
+          </lineSegments>
+        </>
+      )}
       <group rotation={[0, 0, spin]}>
       <mesh geometry={base.carcass} material={base.rubber} castShadow receiveShadow renderOrder={2} />
       {!simple && (
@@ -511,7 +591,7 @@ export const Tyre3D: React.FC<TyreProps> = ({ peel = 0, t = 0, xray = 0, cracks 
           {base.dotPatch && base.dotMat && <mesh geometry={base.dotPatch} material={base.dotMat} renderOrder={3} />}
         </>
       )}
-      {!noRim && <Rim mat={base.rim} dark={base.dark} disc={base.disc} caliper={base.caliper} />}
+      {!noRim && <Rim mat={base.rim} dark={base.dark} disc={base.disc} caliper={base.caliper} blur={blur} />}
       </group>
     </group>
   );

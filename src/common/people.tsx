@@ -39,6 +39,15 @@ export type Clip =
 /** one action: starts at `from` (seconds of t); `speed` scales it; loop (default true) or hold the last pose */
 export type Act = { clip: Clip; from: number; speed?: number; loop?: boolean; offset?: number };
 
+/** ground speed (m/s) at which the "Walking" clip's planted foot stays still, for a person `height` metres tall.
+ *  Measured 19 Dec 2026 from the clip (scripts/tools/clip-feet.mjs): the planted toe moves back at about 1.72 m/s on
+ *  the 1.83 m animation rig. Move a walking Person at this speed, or the feet slide. */
+export const walkSpeed = (height = 1.75, speed = 1) => 1.72 * (height / 1.83) * speed;
+
+type V3 = [number, number, number];
+/** hands and head that follow real objects (two-bone IK on top of the clip), in the same space as `position` */
+export type Reach = { left?: V3; right?: V3; weight?: number; look?: V3; lookWeight?: number; poleBack?: number };
+
 const ANIMS = "models/characters/mixamo-animations.glb";
 const strip = (name: string) => name.replace(/^mixamorig\d*:?/, "");
 
@@ -160,7 +169,9 @@ export const Person: React.FC<{
   /** metres tall (default 1.75; the files come in different units, so every person is scaled to this) */
   height?: number;
   visible?: boolean;
-}> = ({ who, t, acts, position, facing = 0, height, visible = true }) => {
+  /** put the hands on something (a tyre, a steering wheel) and turn the head to look at a point */
+  reach?: Reach;
+}> = ({ who, t, acts, position, facing = 0, height, visible = true, reach }) => {
   const rig = useCharacter(who);
   const anims = useClips();
   const clips = useMemo(() => fitClips(anims.clips, anims.hipRest, rig.hipRest, anims.rest, rig.rest), [anims, rig]);
@@ -202,6 +213,7 @@ export const Person: React.FC<{
   rig.mixer.update(0);
 
   const k = (height ?? 1.75) / rig.height;
+  if (reach) applyReach(rig.scene, reach, position ?? [0, 0, 0], facing, k, rig.foot);
   return (
     <group position={position} rotation={[0, facing, 0]} scale={k} visible={visible}>
       <group position={[0, -rig.foot, 0]}>
@@ -209,4 +221,69 @@ export const Person: React.FC<{
       </group>
     </group>
   );
+};
+
+// ---------- hands on objects: analytic two-bone IK in the rig's own space ----------
+const _v = () => new THREE.Vector3();
+const toRig = (p: V3, pos: V3, facing: number, k: number, foot: number) =>
+  new THREE.Vector3(p[0] - pos[0], p[1] - pos[1], p[2] - pos[2]).applyAxisAngle(new THREE.Vector3(0, 1, 0), -facing).divideScalar(k).add(new THREE.Vector3(0, foot, 0));
+const worldQuat = (o: THREE.Object3D) => o.getWorldQuaternion(new THREE.Quaternion());
+/** turn bone `b` (in world space) so that the direction from its origin to `from` points at `to` */
+const aim = (b: THREE.Object3D, from: THREE.Vector3, to: THREE.Vector3, w: number) => {
+  const o = b.getWorldPosition(_v());
+  const d0 = from.clone().sub(o).normalize(), d1 = to.clone().sub(o).normalize();
+  if (d0.lengthSq() < 1e-9 || d1.lengthSq() < 1e-9) return;
+  const q = new THREE.Quaternion().setFromUnitVectors(d0, d1);
+  if (w < 1) q.slerp(new THREE.Quaternion(), 1 - w);
+  const wq = q.multiply(worldQuat(b));
+  const pq = b.parent ? worldQuat(b.parent) : new THREE.Quaternion();
+  b.quaternion.copy(pq.invert().multiply(wq));
+  b.updateMatrixWorld(true);
+};
+const applyReach = (scene: THREE.Object3D, r: Reach, pos: V3, facing: number, k: number, foot: number) => {
+  const parent = scene.parent;
+  // work with the rig at its own origin (the scene graph above it is not updated yet during render)
+  scene.parent = null;
+  scene.updateMatrixWorld(true);
+  const bone = (n: string) => scene.getObjectByName(n);
+  const w = r.weight ?? 1;
+  for (const side of ["Left", "Right"] as const) {
+    const target = side === "Left" ? r.left : r.right;
+    if (!target) continue;
+    const arm = bone(`${side}Arm`), fore = bone(`${side}ForeArm`), hand = bone(`${side}Hand`);
+    if (!arm || !fore || !hand) continue;
+    const T = toRig(target, pos, facing, k, foot);
+    const A = arm.getWorldPosition(_v()), B = fore.getWorldPosition(_v()), C = hand.getWorldPosition(_v());
+    const l1 = A.distanceTo(B), l2 = B.distanceTo(C);
+    const AT = T.clone().sub(A);
+    const d = Math.min(AT.length(), (l1 + l2) * 0.995);
+    const dir = AT.normalize();
+    // elbows bend down, a little out and back
+    const out = side === "Left" ? 1 : -1;
+    const pole = new THREE.Vector3(out * 0.6, -1, -(r.poleBack ?? 0.5)).normalize();
+    const pv = pole.clone().sub(dir.clone().multiplyScalar(pole.dot(dir))).normalize();
+    const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
+    const h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+    const E = A.clone().add(dir.clone().multiplyScalar(a)).add(pv.multiplyScalar(h));
+    const Tc = A.clone().add(dir.clone().multiplyScalar(d));
+    aim(arm, B, E, w);
+    aim(fore, hand.getWorldPosition(_v()), Tc, w);
+  }
+  if (r.look) {
+    const head = bone("Head"), neck = bone("Neck");
+    const L = toRig(r.look, pos, facing, k, foot);
+    const lw = r.lookWeight ?? 0.8;
+    for (const [b, f] of [
+      [neck, 0.4],
+      [head, 0.6],
+    ] as const) {
+      if (!b) continue;
+      // the head's forward is the character's +Z at rest: aim a point in front of it at the target
+      const o = b.getWorldPosition(_v());
+      const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(worldQuat(scene)).multiplyScalar(0.3).add(o);
+      const fwdNow = new THREE.Vector3(0, 0, 0.3).applyQuaternion(worldQuat(head ?? b)).add(o);
+      aim(b, fwdNow.lengthSq() ? fwdNow : fwd, L, lw * f);
+    }
+  }
+  scene.parent = parent;
 };

@@ -12,20 +12,20 @@ import { Pose, SceneCanvas, V } from "../common/three";
 import { Timeline, beatOf, prog } from "../common/timeline";
 import { CutScene, K, Seg, lin, path } from "../common/cuts";
 import { ATMO_DEFAULT, Atmo, Ground, PhotoSky, Terrain, U, hdriSunDir, m2u, useHdri } from "../common/world";
-import { Person } from "../common/people";
-import { Tyre3D, TYRE, dotOvalPoint } from "../common/tyre3d";
-import { Car, CarPark, Chunks, DepthGauge, Dust, Road, Roadside, RubberBand, TyreRack, Verge, WHEELS, Workshop } from "./props";
+import { Person, walkSpeed } from "../common/people";
+import { CODE_AT, DOT_AT, Tyre3D, dotOvalPoint } from "../common/tyre3d";
+import { Car, CarPark, Chunks, DepthGauge, Dust, Road, Roadside, RubberBand, SEDAN, TyreRack, Verge, WHEELS, Workshop } from "./props";
 
 const S = 1 / U;
 const PM = (x: number, y: number, z: number) => V(x * S, y * S, z * S);
 const FL = 0.006 * S;
 
-type Shot = "hook" | "disaster" | "constraint" | "problem1" | "band" | "fix1" | "problem2" | "fix2" | "problem3" | "payoff";
-const ORDER: Shot[] = ["hook", "disaster", "constraint", "problem1", "band", "fix1", "problem2", "fix2", "problem3", "payoff"];
+type Shot = "hook" | "disaster" | "constraint" | "problem1" | "band" | "fix1" | "read" | "fix2" | "problem3" | "payoff";
+const ORDER: Shot[] = ["hook", "disaster", "constraint", "problem1", "band", "fix1", "read", "fix2", "problem3", "payoff"];
 const TR: Record<Shot, Seg<Shot>["tr"]> = {
-  hook: "none", disaster: "whipR", constraint: "push", problem1: "push", band: "cut", fix1: "whipL", problem2: "push", fix2: "whipR", problem3: "whipL", payoff: "whipR",
+  hook: "none", disaster: "whipR", constraint: "push", problem1: "push", band: "cut", fix1: "whipL", read: "push", fix2: "whipR", problem3: "whipL", payoff: "whipR",
 };
-type B = Record<Shot, number> & { end: number };
+type B = Record<Shot, number> & { end: number; yearAt: number };
 const word = (tl: Timeline, id: string, w: string, fb: number) => {
   const l = tl.lines.find((x) => x.id === id);
   const h = l?.words?.find((x) => x.text.toLowerCase().replace(/[^a-z0-9-]/g, "").startsWith(w));
@@ -35,15 +35,31 @@ const beats = (tl: Timeline): B => {
   const o = {} as Record<Shot, number>;
   for (const s of ORDER) if (s !== "band") o[s] = beatOf(tl, s);
   o.band = word(tl, "problem1", "like", o.problem1 + 2.0) - 0.15;
-  return { ...o, end: tl.seconds };
+  const yearAt = word(tl, "read", "twenty", o.read + 2.2);
+  return { ...o, yearAt, end: tl.seconds };
 };
 const segments = (b: B): Seg<Shot>[] => ORDER.map((w) => ({ w, a: w === "hook" ? -1 : b[w] - 0.1, tr: TR[w] }));
 
 // ---------- the motorway (hook, payoff) and the bend (disaster) ----------
 const V_ROAD = 27; // m/s, about 100 km/h
-const BONNET_Y = 1.012;
-const LOOSE = { x: 2.6, z: 2.2, yaw: 0.5 }; // the loose wheel on the workshop floor
-const SHOP_TYRE = { x: 0.49, y: 1.19, z: 0.3, yaw: -0.46 }; // where the pulled tyre ends up, facing the camera // top of the bonnet near the windscreen (metres), checked on stills
+/** where the seated driver's feet origin goes so the hips land on the sedan's cushion (checked on a cut-away still) */
+const DRIVER = { x: 0.24, y: 0.05 };
+const BONNET_Y = SEDAN.bonnet.y;
+const LOOSE = { x: 3.0, z: 2.4, yaw: 0.5 }; // the loose wheel on the workshop floor
+const CARRY = { x0: 2.6, z: 1.5 }; // the fitter's path in fix2 (walking towards -x)
+/** the tyre she pulls off the rack in problem3: slot, then where she holds it (sidewall towards her and the camera) */
+const HOLD = { x: 0.49, y: 1.04, z: -0.1 };
+const BUYER = { x: 0.49, z: 0.18 }; // she stands in the aisle facing the rack (-z)
+/** turn that brings the middle of the code to 12 o'clock, so it reads level, left to right */
+const CODE_SPIN = Math.PI / 2 - (DOT_AT.a0 + DOT_AT.a1) / 2;
+const Z_AXIS = new THREE.Vector3(0, 0, 1);
+/** a point on the code of a tyre turned by CODE_SPIN, in the tyre's own frame (metres, before the wheel's size scale) */
+const codePoint = (f: number) => dotOvalPoint(f).applyAxisAngle(Z_AXIS, CODE_SPIN);
+/** a point on the rear-right tyre's DOT code (canvas fraction f along the code), in car space */
+const codeOnCar = (f: number) => {
+  const o = codePoint(f).multiplyScalar(WHEELS.k);
+  return new THREE.Vector3(WHEELS.rear + o.x, WHEELS.R + o.y, WHEELS.halfTrack + o.z);
+}; // top of the bonnet near the windscreen (metres), checked on stills
 const STRAIGHT = new THREE.LineCurve3(new THREE.Vector3(-400, 0, 0), new THREE.Vector3(2400, 0, 0));
 const BEND = new THREE.CatmullRomCurve3([
   new THREE.Vector3(-300, 0, 0),
@@ -103,10 +119,29 @@ const Sun: React.FC<{ dir: THREE.Vector3; at: THREE.Vector3; size?: number; inte
 
 const outdoorAtmo = (sun: THREE.Vector3): Atmo => ({ ...ATMO_DEFAULT, seaY: -m2u(50), sun, horizon: "#DCE8F2", haze: "#C9D9E6", rho: 3.2e-4, scaleH: m2u(1200) });
 
-const Driver: React.FC<{ t: number; tense?: number }> = ({ t }) => (
-  // right-hand drive: the driver sits on the car's right (+z)
-  <Person who="pete" t={t} acts={[{ clip: "Driving", from: -2, loop: true }]} position={[-0.32, 0.18, 0.37]} facing={Math.PI / 2} height={1.76} />
-);
+/** the driver: seated clip placed so the hips sit on the cushion, both hands IK'd onto the rim at ten to two.
+ *  `grip` pulls the hands in a little and the head forward when the tyre lets go. */
+export const DRIVER_AT: [number, number, number] = [DRIVER.x, DRIVER.y, SEDAN.seat.z];
+export const Driver: React.FC<{ t: number; grip?: number }> = ({ t, grip = 0 }) => {
+  const w = SEDAN.wheel;
+  const tilt = 0.42; // the rim leans back towards the driver
+  // a point on the rim at a clock angle (0 = top, + towards the car's right), wrist a few cm behind the rim
+  const rim = (deg: number): [number, number, number] => {
+    const a = (deg * Math.PI) / 180, r = 0.165;
+    return [w.x - Math.cos(a) * r * Math.sin(tilt) - 0.045 - grip * 0.01, w.y + Math.cos(a) * r * Math.cos(tilt), w.z + Math.sin(a) * r];
+  };
+  return (
+    <Person
+      who="kate"
+      t={t}
+      acts={[{ clip: "Driving", from: -2, loop: true }]}
+      position={DRIVER_AT}
+      facing={Math.PI / 2}
+      height={1.7}
+      reach={{ left: rim(-62), right: rim(62), look: [w.x + 30, 1.15, w.z], lookWeight: 0.4 + grip * 0.3 }}
+    />
+  );
+};
 
 const Motorway: React.FC<{ t: number; w: Shot; b: B }> = ({ t, w, b }) => {
   const info = useHdri("cumulus");
@@ -130,13 +165,17 @@ const Motorway: React.FC<{ t: number; w: Shot; b: B }> = ({ t, w, b }) => {
       <group scale={S}>
         <Sun dir={sunDir} at={carAt} size={7} />
         <Verge size={1600} position={[600, -0.02, 0]} />
-        <Road curve={STRAIGHT} length={2800} />
+        <Road curve={STRAIGHT} length={2800} streak={1} />
         <Roadside x0={-150} x1={400} n={40} />
         <group position={carAt.toArray()}>
-          <Car distance={x} rr={{ peel, t }} sag={sag} />
-          <Driver t={t} />
+          <Car distance={x} rr={{ peel, t }} sag={sag} shake={calm ? 0.15 : 0.3 + peel * 0.7} t={t} blur={1} />
+          <Driver t={t} grip={calm ? 0 : prog(t, 0.6, 1.2)} />
         </group>
-        {!calm && <Chunks t={t} t0={0.5} from={new THREE.Vector3(carAt.x - 1.4, 0, carAt.z + 0.8)} v={V_ROAD} />}
+        {!calm && <Chunks t={t} t0={0.5} from={new THREE.Vector3(carAt.x + WHEELS.rear - 0.3, 0, carAt.z + WHEELS.halfTrack)} v={V_ROAD} />}
+        {!calm && (
+          // grey rubber smoke where the loose band slaps the road, left behind as the car drives on
+          <Dust t={t} t0={0.4} amount={0.55} rgb="150,150,152" size={0.5} at={(s) => new THREE.Vector3(V_ROAD * (0.4 + s) + WHEELS.rear - 0.7, 0, carAt.z + WHEELS.halfTrack)} />
+        )}
       </group>
     </>
   );
@@ -162,7 +201,7 @@ const Bend: React.FC<{ t: number; b: B }> = ({ t, b }) => {
         <Road curve={BEND} length={BEND_LEN} barrier={false} />
         <Roadside x0={-120} x1={260} n={34} off={30} />
         <group position={c.p.toArray()} rotation={[0, c.yaw, c.slip * 0.03]}>
-          <Car distance={c.dist} rr={{ peel: 1, t }} sag={0.03} />
+          <Car distance={c.dist} rr={{ peel: 1, t }} sag={0.03} shake={0.6} t={t} blur={0.8} />
           <Driver t={t} />
         </group>
         <Dust t={t} t0={b.disaster + 0.8} amount={1} at={(s) => {
@@ -185,9 +224,9 @@ const Garage: React.FC<{ t: number; w: Shot; b: B }> = ({ t, w, b }) => {
   const xray = w === "problem1" ? prog(t, b.problem1 + 0.1, b.problem1 + 0.7) : 0;
   const cracks = w === "problem1" ? prog(t, b.problem1 + 0.5, b.band - 0.05) : 0;
   const probe = w === "constraint" ? prog(t, b.constraint + 0.5, b.constraint + 1.3, Easing.out(Easing.cubic)) : 0;
-  // fix2: the fitter rolls the old tyre to the scrap pile
-  const walk = w === "fix2" ? Math.max(0, t - b.fix2 - 0.2) : 0;
-  const rollX = 1.0 - walk * 1.1;
+  // fix2: the fitter carries the old tyre past us, at the walk clip's own speed so his feet don't slide
+  const v = walkSpeed(1.75);
+  const px = CARRY.x0 - v * Math.max(0, t - (b.fix2 - 0.3));
   return (
     <>
       <ShopLight />
@@ -196,26 +235,43 @@ const Garage: React.FC<{ t: number; w: Shot; b: B }> = ({ t, w, b }) => {
         {w !== "fix2" && <Car distance={0} />}
         {w !== "fix2" && (
           // the wheel off the car, standing on the floor: the tread check and the look inside happen on it
-          <group position={[LOOSE.x, TYRE.R, LOOSE.z]} rotation={[0, LOOSE.yaw, 0]}>
+          <group position={[LOOSE.x, WHEELS.R, LOOSE.z]} rotation={[0, LOOSE.yaw, 0]} scale={WHEELS.k}>
             <Tyre3D xray={xray} cracks={cracks} />
           </group>
         )}
         {w === "constraint" && (
           // the gauge comes in level with the axle, probe into the front of the tread (+x side of the rear-right tyre)
-          <group position={[LOOSE.x, 2 * TYRE.R + 0.004 + (1 - prog(t, b.constraint, b.constraint + 0.5, Easing.out(Easing.cubic))) * 0.14, LOOSE.z + 0.018]}>
+          <group position={[LOOSE.x, 2 * WHEELS.R + 0.004 + (1 - prog(t, b.constraint, b.constraint + 0.5, Easing.out(Easing.cubic))) * 0.14, LOOSE.z + 0.018]}>
             <DepthGauge probe={probe} />
           </group>
         )}
         {w === "fix2" && (
           <>
-            <group position={[rollX - 0.3, TYRE.R, 1.25]}>
-              <group rotation={[0, 0, walk / TYRE.R]}>
-                <Tyre3D noRim code="4820" />
-              </group>
-            </group>
-            <Person who="remy" t={t} acts={[{ clip: "Walking", from: b.fix2 - 0.5, loop: true }]} position={[rollX + 0.05, 0, 1.6]} facing={-Math.PI / 2} />
-            {/* the scrap pile the tyre rolls to */}
-            <group position={[-3.6, 0, 1.4]}>
+            {/* he carries it at his side with one hand hooked over the bead, the way fitters carry a loose tyre;
+                it swings a little with his steps */}
+            {(() => {
+              const sway = 0.06 * Math.sin(((t - b.fix2) / 1.067) * Math.PI * 2);
+              const grip: [number, number, number] = [px - 0.02, 0.74, CARRY.z + 0.3];
+              return (
+                <>
+                  <group position={grip} rotation={[0, 0, sway]}>
+                    <group position={[0, -0.215, 0.03]} scale={WHEELS.k}>
+                      <Tyre3D noRim code="4820" dust={0.4} />
+                    </group>
+                  </group>
+                  <Person
+                    who="remy"
+                    t={t}
+                    acts={[{ clip: "Walking", from: b.fix2 - 0.8, loop: true }]}
+                    position={[px, 0, CARRY.z]}
+                    facing={-Math.PI / 2}
+                    reach={{ left: grip, look: [px - 2.5, 0.9, CARRY.z], lookWeight: 0.25 }}
+                  />
+                </>
+              );
+            })()}
+            {/* the scrap pile he is heading for */}
+            <group position={[-5.2, 0, 1.6]}>
               {new Array(7).fill(0).map((_, i) => (
                 <group key={i} position={[(i % 3) * 0.25 - 0.25, 0.12 + Math.floor(i / 3) * 0.2, (i % 2) * 0.3]} rotation={[Math.PI / 2 + (i % 3) * 0.3, 0, i]}>
                   <Tyre3D simple noRim dust={0.8} />
@@ -235,7 +291,10 @@ const Park: React.FC<{ t: number; w: Shot; b: B }> = ({ t, w, b }) => {
   const yaw = 2.4 - (info.sunU - 0.5) * Math.PI * 2;
   const sunDir = hdriSunDir(info, yaw);
   const atmo = outdoorAtmo(sunDir);
-  const glow = w === "fix1" ? prog(t, b.fix1 + 0.9, b.fix1 + 1.5) : w === "problem2" ? 1 - prog(t, b.problem2, b.problem2 + 0.8) : 0;
+  // fix1: DOT lights up; read: the week, then the year
+  const readYear = b.read + (b.yearAt - b.read);
+  const glowPart = w === "fix1" ? "dot" : w === "read" ? (t < readYear - 0.1 ? "week" : "year") : "all";
+  const glow = w === "fix1" ? prog(t, b.fix1 + 1.4, b.fix1 + 2.0) : w === "read" ? Math.min(prog(t, b.read + 0.3, b.read + 0.7), 1) : 0;
   const stretch = w === "band" ? prog(t, b.band, b.band + 0.7) : 0;
   const snap = w === "band" ? prog(t, b.band + 0.75, b.band + 0.95) : 0;
   return (
@@ -250,7 +309,7 @@ const Park: React.FC<{ t: number; w: Shot; b: B }> = ({ t, w, b }) => {
         <Sun dir={sunDir} at={new THREE.Vector3(0, 0, 0)} size={9} intensity={2.8} />
         <CarPark />
         <Roadside x0={-60} x1={60} n={14} off={34} />
-        <Car distance={0} rr={{ dateGlow: glow }} />
+        <Car distance={0} rr={{ dateGlow: glow, glowPart }} heroSpin={CODE_SPIN} />
         {/* neighbours in the next bays */}
         <group position={[0.2, 0, -2.6]}>
           <Car distance={0} paint="#D9D6CF" />
@@ -258,12 +317,9 @@ const Park: React.FC<{ t: number; w: Shot; b: B }> = ({ t, w, b }) => {
         <group position={[-0.3, 0, 6.4]} rotation={[0, Math.PI, 0]}>
           <Car distance={0} paint="#7A1E22" />
         </group>
-        {w === "problem2" && (
-          <Person who="kate" t={t} acts={[{ clip: "Walking", from: b.problem2 - 1, loop: true }]} position={[-1.0 + (t - b.problem2) * 1.3, 0, 1.75]} facing={Math.PI / 2} />
-        )}
         {w === "band" && (
           // on the sunny bonnet, near the windscreen
-          <group position={[1.35, BONNET_Y, 0.1]}>
+          <group position={[SEDAN.bonnet.x, BONNET_Y + 0.002, 0.1]}>
             <RubberBand stretch={stretch} snap={snap} />
           </group>
         )}
@@ -274,7 +330,7 @@ const Park: React.FC<{ t: number; w: Shot; b: B }> = ({ t, w, b }) => {
 
 // ---------- the tyre shop (problem3) ----------
 const Shop: React.FC<{ t: number; b: B }> = ({ t, b }) => {
-  const pull = prog(t, b.problem3 + 0.3, b.problem3 + 1.3, Easing.inOut(Easing.cubic));
+  const pull = prog(t, b.problem3 - 0.2, b.problem3 + 1.0, Easing.inOut(Easing.cubic));
   const look = prog(t, b.problem3 + 1.5, b.problem3 + 2.2);
   return (
     <>
@@ -295,22 +351,31 @@ const Shop: React.FC<{ t: number; b: B }> = ({ t, b }) => {
             <TyreRack dust={0.15 + i * 0.1} />
           </group>
         ))}
-        {/* the "new" tyre she pulls out of the second shelf */}
-        <group position={[SHOP_TYRE.x, SHOP_TYRE.y, -0.6 + pull * 0.9]} rotation={[0, Math.PI / 2 - pull * (Math.PI / 2 + 0.46), 0]}>
-          <Tyre3D noRim dust={0.45} code="2121" dateGlow={prog(t, b.problem3 + 1.6, b.problem3 + 2.1)} />
-        </group>
-        <Dust t={t} t0={b.problem3 + 0.4} amount={0.35} at={() => new THREE.Vector3(0.5, 0.9 - 0.3, -0.3)} />
-        <Person
-          who="megan"
-          t={t}
-          acts={[
-            { clip: "PickingUpObject", from: b.problem3 - 0.4 },
-            { clip: "Surprised", from: b.problem3 + 1.5 },
-          ]}
-          position={[1.0, 0, 0.55]}
-          facing={-Math.PI / 2 - 0.4 + look * 0.4}
-          height={1.68}
-        />
+        {(() => {
+          // she has just taken it off the rack: it comes up from waist height to where she can read it
+          const pos = new THREE.Vector3(HOLD.x, HOLD.y - 0.22 * (1 - pull), HOLD.z + 0.06 * (1 - pull));
+          const yaw = 0;
+          const q = new THREE.Quaternion();
+          // wrists just outside the tread at 3 and 9 o'clock, a little behind its centre line (fingers round the tread)
+          const hand = (side: 1 | -1) => new THREE.Vector3(0.395 * side, -0.02, 0.05).applyQuaternion(q).add(pos).toArray() as [number, number, number];
+          const lookAt = codePoint(0.5).applyQuaternion(q).add(pos).toArray() as [number, number, number];
+          return (
+            <>
+              <group position={pos.toArray()} rotation={[0, yaw, 0]}>
+                <Tyre3D noRim dust={0.45} code="2121" spin={CODE_SPIN} dateGlow={prog(t, b.problem3 + 1.6, b.problem3 + 2.1)} />
+              </group>
+              <Person
+                who="megan"
+                t={t}
+                acts={[{ clip: "Idle", from: b.problem3 - 2, loop: true }]}
+                position={[BUYER.x, 0, BUYER.z]}
+                facing={Math.PI}
+                height={1.68}
+                reach={{ left: hand(-1), right: hand(1), look: lookAt, lookWeight: 0.35 + look * 0.5, poleBack: 0.5 }}
+              />
+            </>
+          );
+        })()}
       </group>
     </>
   );
@@ -377,36 +442,44 @@ const poseFor = (w: Shot, b: B): ((t: number) => Pose) => {
         { t: z + 0.1, pos: PM(1.56, BONNET_Y + 0.055, 0.23), tgt: PM(1.35, BONNET_Y + 0.005, 0.1), fov: 40, ease: lin },
       ], 0.002 * S);
     case "fix1": {
-      // low swoop along the sidewall onto the date oval
-      const o = dotOvalPoint();
-      const at = new THREE.Vector3(WHEELS.rear + o.x, 0.3353 + o.y, WHEELS.halfTrack + o.z);
+      // low swoop along the sidewall, settling square-on to the start of the code ("DOT")
+      const at = codeOnCar(CODE_AT.dot), mid = codeOnCar(CODE_AT.all);
       return kp([
-        { t: a - 0.2, pos: PM(at.x + 1.3, 0.35, at.z + 1.4), tgt: PM(at.x - 0.2, 0.35, at.z), fov: 44 },
-        { t: a + 1.0, pos: PM(at.x + 0.22, at.y + 0.02, at.z + 0.32), tgt: PM(at.x, at.y, at.z), fov: 36, ease: E },
-        { t: z + 0.2, pos: PM(at.x + 0.15, at.y + 0.015, at.z + 0.24), tgt: PM(at.x, at.y, at.z), fov: 36, ease: lin },
+        { t: a - 0.2, pos: PM(mid.x + 1.5, 0.35, mid.z + 1.4), tgt: PM(mid.x - 0.2, 0.33, mid.z), fov: 44 },
+        { t: a + 1.3, pos: PM(at.x + 0.05, at.y + 0.03, at.z + 0.36), tgt: PM(at.x + 0.02, at.y, at.z), fov: 34, ease: E },
+        { t: z + 0.2, pos: PM(at.x + 0.04, at.y + 0.025, at.z + 0.3), tgt: PM(at.x + 0.02, at.y, at.z), fov: 34, ease: lin },
       ], 0.002 * S);
     }
-    case "problem2": {
-      const o = dotOvalPoint();
-      const at = new THREE.Vector3(WHEELS.rear + o.x, 0.3353 + o.y, WHEELS.halfTrack + o.z);
+    case "read": {
+      // slide along the code: the week digits, then the year digits
+      const wk = codeOnCar(CODE_AT.week), yr = codeOnCar(CODE_AT.year);
+      const ty = b.yearAt;
       return kp([
-        { t: a - 0.1, pos: PM(at.x + 0.15, at.y + 0.015, at.z + 0.24), tgt: PM(at.x, at.y, at.z), fov: 36 },
-        { t: a + 0.9, pos: PM(at.x + 3.6, 1.7, at.z + 3.0), tgt: PM(at.x + 0.6, 0.55, at.z - 0.6), fov: 46, ease: Easing.out(Easing.cubic) },
-        { t: z + 0.2, pos: PM(at.x + 4.0, 1.8, at.z + 3.2), tgt: PM(at.x + 0.6, 0.55, at.z - 0.6), fov: 46, ease: lin },
-      ]);
+        { t: a - 0.1, pos: PM(wk.x + 0.02, wk.y + 0.02, wk.z + 0.24), tgt: PM(wk.x, wk.y, wk.z), fov: 32 },
+        { t: ty - 0.35, pos: PM(wk.x + 0.015, wk.y + 0.018, wk.z + 0.22), tgt: PM(wk.x, wk.y, wk.z), fov: 32, ease: lin },
+        { t: ty + 0.15, pos: PM(yr.x + 0.015, yr.y + 0.018, yr.z + 0.22), tgt: PM(yr.x, yr.y, yr.z), fov: 32, ease: E },
+        { t: z + 0.2, pos: PM(yr.x + 0.01, yr.y + 0.016, yr.z + 0.2), tgt: PM(yr.x, yr.y, yr.z), fov: 32, ease: lin },
+      ], 0.002 * S);
     }
     case "fix2": {
-      const x0 = 1.0;
+      // tracking beside him as he carries it to the scrap pile
+      const v = walkSpeed(1.75);
+      const px = (t: number) => CARRY.x0 - v * Math.max(0, t - (b.fix2 - 0.3));
+      return (t: number) => {
+        const x = px(t);
+        const k = Math.max(0, Math.min(1, (t - a) / (z - a)));
+        return { pos: PM(x - 0.5 - k * 0.3, 1.3, CARRY.z + 2.7), target: PM(x - 0.35, 0.95, CARRY.z), fov: 44 } as Pose;
+      };
+    }
+    case "problem3": {
+      // over her right shoulder: the rack, then the code on the tyre in her hands
+      const o = codePoint(CODE_AT.all).add(new THREE.Vector3(HOLD.x, HOLD.y, HOLD.z));
       return kp([
-        { t: a - 0.2, pos: PM(x0 + 1.6, 1.0, 4.6), tgt: PM(x0 - 0.3, 0.5, 1.2), fov: 44 },
-        { t: z + 0.2, pos: PM(x0 - 2.6, 1.1, 4.8), tgt: PM(x0 - 4.2, 0.6, 1.3), fov: 44, ease: lin },
+        { t: a - 0.2, pos: PM(BUYER.x + 1.3, 1.45, BUYER.z + 1.9), tgt: PM(BUYER.x - 0.1, 1.1, BUYER.z - 0.3), fov: 42 },
+        { t: a + 1.6, pos: PM(BUYER.x + 0.66, 1.72, BUYER.z + 0.3), tgt: PM(o.x, o.y, o.z), fov: 27, ease: E },
+        { t: z + 0.2, pos: PM(BUYER.x + 0.62, 1.7, BUYER.z + 0.25), tgt: PM(o.x, o.y, o.z), fov: 25, ease: lin },
       ]);
     }
-    case "problem3":
-      return kp([
-        { t: a - 0.2, pos: PM(-0.6, 1.35, 2.6), tgt: PM(0.75, 1.1, -0.1), fov: 42 },
-        { t: z + 0.2, pos: PM(-0.45, 1.3, 2.2), tgt: PM(0.75, 1.1, 0.0), fov: 42, ease: lin },
-      ]);
   }
   return () => ({ pos: PM(0, 1, 5), target: PM(0, 0, 0), fov: 40 } as Pose);
 };
@@ -441,7 +514,7 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose> }> = ({ b
         );
       case "band":
       case "fix1":
-      case "problem2":
+      case "read":
         return (
           <SceneCanvas pose={poses[w]} env={0.3} near={0.0008} far={4e5} logDepth shadows>
             <Park t={t} w={w} b={b} />
@@ -477,13 +550,13 @@ export const TyreBirthday: React.FC<ExplainerProps> = (props) => {
     return segs[i + 1]?.a ?? b.end;
   };
   const main = (t: number) => P[shotOf(t)](t);
-  const o = dotOvalPoint();
-  const oval = PM(WHEELS.rear + o.x, 0.3353 + o.y, WHEELS.halfTrack + o.z);
-  const so = o.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), SHOP_TYRE.yaw);
-  const shopOval = PM(SHOP_TYRE.x + so.x, SHOP_TYRE.y + so.y, SHOP_TYRE.z + so.z);
+  const P3 = (v: THREE.Vector3) => PM(v.x, v.y, v.z);
+  const shopOval = P3(codePoint(CODE_AT.all).add(new THREE.Vector3(HOLD.x, HOLD.y, HOLD.z)));
   const labels: PinnedLabel[] = [
-    { text: "week 48 · 2020", at: () => oval, from: b.fix1 + 1.2, to: end("fix1") + 0.3, size: 56, accent: true, side: "left" },
-    { text: "week 21 · 2021", at: () => shopOval, from: b.problem3 + 1.7, to: end("problem3") - 0.05, size: 56, accent: true, side: "left" },
+    { text: "DOT", at: () => P3(codeOnCar(CODE_AT.dot)), from: b.fix1 + 1.6, to: end("fix1") - 0.05, size: 60, accent: true, side: "left" },
+    { text: "week 48", at: () => P3(codeOnCar(CODE_AT.week)), from: b.read + 0.3, to: end("read") - 0.05, size: 60, accent: true, side: "left" },
+    { text: "year 2020", at: () => P3(codeOnCar(CODE_AT.year)), from: b.read + 1.0, to: end("read") - 0.05, size: 60, accent: true, side: "right" },
+    { text: "made 2021", at: () => shopOval, from: b.problem3 + 1.7, to: end("problem3") - 0.05, size: 56, accent: true, side: "left" },
   ];
   return (
     <Explainer

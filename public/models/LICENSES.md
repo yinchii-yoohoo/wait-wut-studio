@@ -22,3 +22,6 @@ Mixamo people are an owner-approved exception (13 Dec) to "stylised only": semi-
 CC0 needs no credit; kept in the repo (not fetched at render time) so renders never depend on the network.
 - `qwantani_dusk_2_puresky_4k.hdr`: "Qwantani Dusk 2 (Pure Sky)" by Greg Zaal and Jarod Guest, Poly Haven, CC0. https://polyhaven.com/a/qwantani_dusk_2_puresky
 - `belfast_sunset_puresky_4k.hdr`: "Belfast Sunset (Pure Sky)" by Greg Zaal, Dimitrios Savva and Jarod Guest, Poly Haven, CC0. https://polyhaven.com/a/belfast_sunset_puresky
+
+## Sedan (tyre birthday, 19 Dec 2026)
+- `sedan-car.glb`: exported from `Sedan Car.blend` on the owner's Mac (wheels and tyres removed; ours go on in code), textures resized to 2048 px WebP. Original: "Generic Sedan Car" by MMCWorks, CC BY 4.0 (Fab). Credit in the post description: "Generic Sedan Car by MMCWorks (CC BY 4.0)".

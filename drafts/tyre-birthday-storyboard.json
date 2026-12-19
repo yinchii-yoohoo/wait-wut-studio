@@ -1,8 +1,8 @@
 {
- "title": "Tyre birthday · storyboard v1 (about 33 s, event-chain structure)",
+ "title": "Tyre birthday · storyboard v2 (about 35 s, event-chain structure)",
  "shots": [
   {
-   "name": "Hook: the tread peels off",
+   "name": "Hook: the tread tears off",
    "a": 0,
    "b": 3.9,
    "frames": [
@@ -12,13 +12,13 @@
    ],
    "tr": "frame 1 (loop)",
    "say": "This tyre just peeled apart at highway speed, with almost new tread.",
-   "moves": "Low beside the blue hatchback at about 100 km/h on a sunny country motorway. The rear tyre's tread has torn loose and drags on the road behind it; rubber chunks bounce away. The driver is at the wheel.",
+   "moves": "Low beside a realistic grey sedan at about 100 km/h. The tread band rips loose and flails behind the wheel: rubber blocks on the outside, bare steel cords inside, frayed wire ends, chunks and grey rubber smoke. Road blurred by speed, spokes blurred, the car shudders.",
    "note": "No crash: the car stays in its lane."
   },
   {
    "name": "Disaster: in a bend",
    "a": 3.9,
-   "b": 8.1,
+   "b": 8.0,
    "frames": [
     132,
     180,
@@ -26,12 +26,12 @@
    ],
    "tr": "whip",
    "say": "In a bend, that would have thrown the car straight off the road.",
-   "moves": "What could have happened: the same car on a bend in the hills. The rear steps out and it slides straight on, off the road and across the grass, in a cloud of dust, towards the camera.",
+   "moves": "The same car on a bend in the hills, sliding wide across the lane onto the grass with a dust trail.",
    "note": "Nobody hurt on screen; it stops on the grass."
   },
   {
    "name": "Constraint: the tread looked perfect",
-   "a": 8.1,
+   "a": 8.0,
    "b": 11.6,
    "frames": [
     255,
@@ -40,97 +40,97 @@
    ],
    "tr": "push",
    "say": "And no tread check would have caught it. It looked perfect.",
-   "moves": "Back in the workshop, before the trip: the wheel off the car on the floor. A tread-depth gauge drops into a deep, perfect groove.",
-   "note": "Shows why nobody would have changed it."
+   "moves": "Workshop, before the trip: a depth gauge drops into a deep groove of the same tyre. Plenty of tread.",
+   "note": "Why nobody would have changed it."
   },
   {
    "name": "Problem: dried out inside",
    "a": 11.6,
-   "b": 15.5,
+   "b": 15.4,
    "frames": [
     376,
-    396,
-    456
+    400,
+    450
    ],
    "tr": "push, then a cut",
    "say": "But inside, the rubber had dried out, like an old rubber band.",
-   "moves": "The rubber goes see-through: two steel belts inside, and orange cracks spreading along their edges. Cut on 'like': a rubber band in the sun on a car bonnet stretches and snaps.",
-   "note": "The x-ray is a 2 s look inside the real wheel, not a separate hologram world."
+   "moves": "The rubber goes see-through: two steel belts inside, and cracks spreading through the rubber. Cut on 'like': an old rubber band on the car's bonnet stretches and snaps.",
+   "note": ""
   },
   {
    "name": "Fix: the birthday on the side",
-   "a": 15.5,
-   "b": 18.5,
+   "a": 15.4,
+   "b": 19.5,
    "frames": [
-    477,
-    509,
-    546
+    480,
+    530,
+    570
    ],
    "tr": "whip",
-   "say": "So every tyre has its birthday stamped right here.",
-   "moves": "A low swoop along the sidewall of the parked car's tyre onto the little oval. The four numbers 4820 catch the light. Label: week 48 · 2020.",
-   "note": "The only text label in the first half."
+   "say": "So every tyre carries its birthday, in the code that starts with DOT.",
+   "moves": "Parked car. A low swoop along the sidewall onto the moulded code, which now sits level at the top of the tyre. 'DOT' lights up and gets a label.",
+   "note": "Code turned to 12 o'clock so it reads left to right."
   },
   {
-   "name": "Problem: easy to miss",
-   "a": 18.5,
-   "b": 21.5,
+   "name": "How to read it",
+   "a": 19.5,
+   "b": 23.4,
    "frames": [
-    568,
     600,
-    637
+    650,
+    690
    ],
    "tr": "push",
-   "say": "But it's just four tiny numbers, easy to miss.",
-   "moves": "From the glowing oval, the camera rushes back (about 1 s) until the numbers are lost on the sidewall; the driver walks past the car without a glance.",
-   "note": ""
+   "say": "Its last four numbers: forty-eight is the week, twenty is the year.",
+   "moves": "Close on the oval '4820'. '48' lights up with the label 'week 48', then the camera slides to '20' as it lights up with 'year 2020'. Both labels stay until the cut.",
+   "note": "New shot (your note: the clip didn't say how to read it)."
   },
   {
    "name": "Fix: ten years and it comes off",
-   "a": 21.5,
-   "b": 25.6,
+   "a": 23.4,
+   "b": 27.5,
    "frames": [
-    659,
-    707,
-    760
+    720,
+    770,
+    810
    ],
    "tr": "whip",
    "say": "So tyre makers say: ten years old, it comes off, whatever the tread.",
-   "moves": "In the workshop, a fitter rolls the old tyre past us to the scrap pile in the corner.",
-   "note": ""
+   "moves": "Workshop: a fitter walks past carrying the old tyre at his side, hand hooked over the bead, the tyre swinging with his steps; camera tracks beside him towards the scrap pile.",
+   "note": "Walk speed matched to the clip so the feet don't slide."
   },
   {
    "name": "Problem: 'new' tyres can be old",
-   "a": 25.6,
-   "b": 29.5,
+   "a": 27.5,
+   "b": 31.3,
    "frames": [
-    782,
-    826,
-    875
+    835,
+    880,
+    925
    ],
    "tr": "whip",
    "say": "But a brand-new tyre can already be years old, sitting in storage.",
-   "moves": "A tyre shop. A customer pulls a shiny 'new' tyre off a dusty rack; it turns to us and its date glows: week 21 · 2021. She looks surprised.",
+   "moves": "Tyre shop aisle. A customer lifts a tyre she has taken off the rack, hands on the tread at 3 and 9 o'clock, and looks at its code; over her shoulder the oval reads 2121, label 'made 2021'.",
    "note": "Shop and tyres have no brand."
   },
   {
    "name": "Payoff: the calm version of frame 1",
-   "a": 29.5,
-   "b": 32.9,
+   "a": 31.3,
+   "b": 34.8,
    "frames": [
-    898,
-    935,
-    977
+    950,
+    990,
+    1030
    ],
    "tr": "whip (loop)",
    "say": "So read the birthday before you buy, because one day…",
-   "moves": "Same motorway, same low angle as frame 1, but the tyres are whole and the car rolls on smoothly. The follow button pops. The line ends '…because one day' and runs straight into 'This tyre just peeled apart…' as it loops.",
+   "moves": "Same motorway, same low angle as frame 1, tyres intact; the follow button shows. The last words run into line 1.",
    "note": "Same framing as frame 1, so the loop is seamless."
   }
  ],
  "footer": [
-  "Structure: hook → disaster → constraint → But/So chain (3 problems, 2 fixes) → payoff that loops into line 1 (guidebook section 23).",
-  "Voice C, soft music; no stamp, no spoken follow line; the follow button shows over the payoff. Sounds: one per event, added before the render.",
-  "Car: our blue hatchback (in the repo; the realistic sedan needs the Mac to export). Tyre: new detailed 235/40 R19 build with moulded lettering and date oval."
+  "Structure: hook → disaster → constraint → But/So chain → payoff that loops into line 1 (guidebook section 23).",
+  "Car: realistic sedan from our library (Sedan Car.blend, CC BY MMCWorks, credit in the post). Driver, fitter and customer: hands placed on the wheel and tyre by code, checked in cut-away stills for clipping.",
+  "Voice C, soft music, one sound per event; no stamp, no spoken follow line; the follow button shows over the payoff."
  ]
 }

@@ -1,7 +1,7 @@
 // Props for "tyre birthday" (19 Dec 2026), all in METRES (wrap in a group scaled 1/U inside a world.tsx scene).
 import React, { useMemo } from "react";
 import * as THREE from "three";
-import { BlenderHatchback, HATCHBACK } from "../common/hatchback3d";
+import { BlenderSedan, SEDAN } from "../common/sedan3d";
 import { Tyre3D, TyreProps } from "../common/tyre3d";
 import { roundedBoxGeometry } from "../common/three";
 import { Tree } from "../gameboy/props";
@@ -44,7 +44,7 @@ const asphaltDraw = (g: CanvasRenderingContext2D, w: number, h: number) => {
 
 // ---------- the motorway ----------
 /** A road ribbon along a curve (metres, y = 0): two lanes with a dashed centre line, edge lines, hard shoulders. */
-export const Road: React.FC<{ curve: THREE.Curve<THREE.Vector3>; length: number; width?: number; barrier?: boolean }> = ({ curve, length, width = 11, barrier: withBarrier = true }) => {
+export const Road: React.FC<{ curve: THREE.Curve<THREE.Vector3>; length: number; width?: number; barrier?: boolean; streak?: number }> = ({ curve, length, width = 11, barrier: withBarrier = true, streak = 0 }) => {
   const { geo, mat, barrier } = useMemo(() => {
     const N = Math.max(40, Math.round(length / 2));
     const pos: number[] = [], uv: number[] = [], idx: number[] = [];
@@ -91,6 +91,22 @@ export const Road: React.FC<{ curve: THREE.Curve<THREE.Vector3>; length: number;
           c.fillStyle = gr;
           c.fillRect(px(m - 0.5), 0, px(1), 1024);
         }
+        // seen from a car doing 100 km/h the surface smears along the road: stack shifted copies
+        if (streak > 0) {
+          const copy = document.createElement("canvas");
+          copy.width = 1024;
+          copy.height = 1024;
+          copy.getContext("2d")!.drawImage(c.canvas, 0, 0);
+          const n = 24, span = streak * 90;
+          c.globalAlpha = 1 / n * 1.6;
+          for (let k = 0; k < n; k++) {
+            const dy = (k / (n - 1) - 0.5) * span;
+            c.drawImage(copy, 0, dy);
+            c.drawImage(copy, 0, dy - 1024);
+            c.drawImage(copy, 0, dy + 1024);
+          }
+          c.globalAlpha = 1;
+        }
       },
       undefined,
     );
@@ -112,7 +128,7 @@ export const Road: React.FC<{ curve: THREE.Curve<THREE.Vector3>; length: number;
       }
     }
     return { geo: g, mat: m, barrier: { posts, rails } };
-  }, [curve, length, width]);
+  }, [curve, length, width, streak]);
   const steel = useMemo(() => new THREE.MeshStandardMaterial({ color: "#A8ADB3", metalness: 0.85, roughness: 0.35 }), []);
   const postRef = React.useRef<THREE.InstancedMesh>(null);
   const railRef = React.useRef<THREE.InstancedMesh>(null);
@@ -175,34 +191,46 @@ export const Roadside: React.FC<{ x0: number; x1: number; off?: number; n?: numb
 };
 
 // ---------- the car on four hero tyres ----------
+// The realistic sedan from the model library (MMCWorks, CC BY 4.0), its own wheels replaced by Tyre3D scaled to its
+// 0.35 m wheel radius.
 export const WHEELS = {
-  front: 1.335,
-  rear: -1.335,
-  halfTrack: 1.561 / 2,
+  front: SEDAN.front,
+  rear: SEDAN.rear,
+  halfTrack: SEDAN.halfTrack,
+  R: SEDAN.wheelR,
+  /** Tyre3D is built at 0.3353 m: scale to the sedan's wheel */
+  k: SEDAN.wheelR / 0.3353,
 };
-/** the hatchback, its own wheels swapped for Tyre3D. `rr` props go to the rear-right (the hero tyre, on the camera side). */
 export const Car: React.FC<{
   distance: number;
   paint?: string;
   rr?: TyreProps;
   all?: TyreProps;
-  layers?: Parameters<typeof BlenderHatchback>[0]["layers"];
-  lights?: number;
   /** the rear-right corner drops as the tread tears (metres) */
   sag?: number;
   /** which wheel gets the `rr` props: rear-right (default) or front-right */
   hero?: "rr" | "fr";
-}> = ({ distance, paint, rr = {}, all = {}, layers = {}, lights = 1, sag = 0, hero = "rr" }) => {
-  const roll = -distance / 0.3353;
+  /** 0..1 shudder from the failing tyre; needs t */
+  shake?: number;
+  t?: number;
+  /** 0..1 spoke blur (1 at about 100 km/h) */
+  blur?: number;
+  /** extra turn of the hero wheel (radians, about its own axle, + = anticlockwise seen from its outer side) */
+  heroSpin?: number;
+}> = ({ distance, paint, rr = {}, all = {}, sag = 0, hero = "rr", shake = 0, t = 0, blur = 0, heroSpin = 0 }) => {
+  const roll = -distance / WHEELS.R;
   const W = (x: number, side: 1 | -1, isHero: boolean) => (
-    <group position={[x, 0.3353 - (isHero ? sag : 0), side * WHEELS.halfTrack]} rotation={[0, side === 1 ? 0 : Math.PI, 0]}>
-      <Tyre3D {...all} {...(isHero ? rr : {})} spin={side === 1 ? roll : -roll} />
+    <group position={[x, WHEELS.R - (isHero ? sag : 0), side * WHEELS.halfTrack]} rotation={[0, side === 1 ? 0 : Math.PI, 0]} scale={WHEELS.k}>
+      <Tyre3D blur={blur} {...all} {...(isHero ? rr : {})} spin={(side === 1 ? roll : -roll) + (isHero ? heroSpin : 0)} />
     </group>
   );
   return (
     <group>
-      <group rotation={[sag * 0.6, 0, 0]}>
-        <BlenderHatchback layers={{ Wheels: false, ...layers }} paint={paint} lights={lights} controls={{ distance }} />
+      <group
+        position={[0, shake * 0.006 * Math.sin(t * 53), 0]}
+        rotation={[sag * 0.5 + shake * 0.008 * Math.sin(t * 47), 0, shake * 0.006 * Math.sin(t * 31 + 1)]}
+      >
+        <BlenderSedan paint={paint} />
       </group>
       {W(WHEELS.front, 1, hero === "fr")}
       {W(WHEELS.rear, 1, hero === "rr")}
@@ -211,11 +239,11 @@ export const Car: React.FC<{
     </group>
   );
 };
-export { HATCHBACK };
+export { SEDAN };
 
 /** rubber chunks flung from the torn tread, bouncing on the road behind the car (world positions, metres) */
 export const Chunks: React.FC<{ t: number; t0: number; from: THREE.Vector3; v: number }> = ({ t, t0, from, v }) => {
-  const parts = useMemo(() => new Array(14).fill(0).map((_, i) => ({ dx: rnd() * 2 - 1, vz: (rnd() - 0.2) * 3, vy: 1.5 + rnd() * 3, s: 0.03 + rnd() * 0.07, delay: rnd() * 0.8, spin: rnd() * 10 })), []);
+  const parts = useMemo(() => new Array(26).fill(0).map((_, i) => ({ dx: rnd() * 2 - 1, vz: (rnd() - 0.2) * 3, vy: 1.2 + rnd() * 3.2, s: 0.025 + rnd() * 0.09, delay: rnd() * 2.6, spin: rnd() * 14 })), []);
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#1E1F22", roughness: 0.9 }), []);
   return (
     <group>
@@ -242,17 +270,17 @@ export const Chunks: React.FC<{ t: number; t0: number; from: THREE.Vector3; v: n
 };
 
 /** dust kicked up as the car slides onto the grass: soft billboards that grow and fade */
-const dustTex = () =>
+const dustTex = (rgb = "196,176,140") =>
   canvasTex(128, 128, (g) => {
     const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64);
-    gr.addColorStop(0, "rgba(196,176,140,0.85)");
-    gr.addColorStop(0.5, "rgba(186,166,132,0.35)");
-    gr.addColorStop(1, "rgba(180,160,128,0)");
+    gr.addColorStop(0, `rgba(${rgb},0.85)`);
+    gr.addColorStop(0.5, `rgba(${rgb},0.35)`);
+    gr.addColorStop(1, `rgba(${rgb},0)`);
     g.fillStyle = gr;
     g.fillRect(0, 0, 128, 128);
   });
-export const Dust: React.FC<{ t: number; t0: number; at: (s: number) => THREE.Vector3; amount?: number }> = ({ t, t0, at, amount = 1 }) => {
-  const tex = useMemo(dustTex, []);
+export const Dust: React.FC<{ t: number; t0: number; at: (s: number) => THREE.Vector3; amount?: number; rgb?: string; size?: number }> = ({ t, t0, at, amount = 1, rgb, size = 1 }) => {
+  const tex = useMemo(() => dustTex(rgb), [rgb]);
   const puffs = useMemo(() => new Array(30).fill(0).map(() => ({ born: rnd() * 2.2, dx: (rnd() - 0.5) * 1.2, dz: (rnd() - 0.5) * 1.2, rise: 0.4 + rnd() * 0.8, size: 1 + rnd() * 1.5 })), []);
   return (
     <group>
@@ -262,7 +290,7 @@ export const Dust: React.FC<{ t: number; t0: number; at: (s: number) => THREE.Ve
         const o = at(p.born);
         const k = age / 2.5;
         return (
-          <sprite key={i} position={[o.x + p.dx * (1 + k * 2), 0.3 + p.rise * age, o.z + p.dz * (1 + k * 2)]} scale={[p.size * (1 + k * 2.5), p.size * (1 + k * 2.5), 1]}>
+          <sprite key={i} position={[o.x + p.dx * size * (1 + k * 2), 0.3 * size + p.rise * size * age, o.z + p.dz * size * (1 + k * 2)]} scale={[p.size * size * (1 + k * 2.5), p.size * size * (1 + k * 2.5), 1]}>
             <spriteMaterial map={tex} transparent opacity={(1 - k) * 0.8 * amount} depthWrite={false} />
           </sprite>
         );
@@ -334,9 +362,6 @@ export const Workshop: React.FC = () => {
       {/* a lift post and arm, a tool trolley */}
       <mesh material={m.metal} position={[2.8, 1.6, -1.6]} castShadow>
         <boxGeometry args={[0.3, 3.2, 0.3]} />
-      </mesh>
-      <mesh material={m.yellow} position={[-3.4, 0.45, 2.4]} castShadow>
-        <boxGeometry args={[0.8, 0.9, 0.5]} />
       </mesh>
       {stack(-5.6, -3.8, 6, "a")}
       {stack(-4.8, -3.9, 5, "b")}
