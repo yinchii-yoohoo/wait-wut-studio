@@ -20,8 +20,12 @@ world: brands, aircraft, trains, gadgets, toys, companies), even though single-f
 | 10 | Shinkansen | train | 2026-12-12 scan #13 | pitched 12 Dec |
 | 11 | Volkswagen Beetle | car | 2026-12-12 scan #14 | pitched 12 Dec |
 | 12 | Sony Walkman | gadget | 2026-12-12 scan #15 | pitched 12 Dec |
+| 13 | London Underground | train | 2026-12-19 scan #15 | pitched 19 Dec |
+| 14 | Vespa | scooter brand | 2026-12-19 scan #16 | pitched 19 Dec |
 
 Note: the 7 Dec extra run asked for BMW again; it was already #1, so it wasn't repeated (still open to pick).
 
-Ideas for next scans (not yet used): Flying Scotsman, Eurostar / Channel Tunnel, London Underground, Orient Express,
-Tesla, Boeing 737, Honda, Vespa, Brompton, Ducati, Titanic-era liners, Airbus A380.
+Ideas for next scans (not yet used): Flying Scotsman, Eurostar / Channel Tunnel, Orient Express,
+Tesla, Boeing 737, Honda, Brompton, Ducati, Titanic-era liners, Airbus A380.
+
+Owner, 18 Dec: the Game Boy 5 facts was not what he wants (story/pacing); the series stays. 19 Dec scan leaned to transport subjects.
