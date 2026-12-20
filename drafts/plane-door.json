@@ -1,0 +1,264 @@
+{
+ "id": "plane-door",
+ "composition": "PlaneDoor",
+ "style": "v2",
+ "ending": "payoff",
+ "structure": "event-chain",
+ "voice": "af_heart+af_bella:0.35",
+ "speed": 1.05,
+ "delivery": "expressive",
+ "gap": 0.3,
+ "music": {
+  "seed": 2212,
+  "drop": {
+   "beat": "constraint"
+  },
+  "volume": 0.35,
+  "style": "soft"
+ },
+ "topicTest": "On frame 1 we SEE a passenger pulling hard on a plane's door handle at cruising height.",
+ "wording": "Friend to friend. One mechanism: cabin pressure pushes a plug-type door outward into its frame, so it cannot move inward, and every main door must move inward first to open. A320 passenger doors are plug-type and open outward and forward after a small inward and upward movement (Airbus FCOM). The disaster line is the imagined outcome (shown in the 'what if' grade), nobody hurt on screen. The low-altitude case is the real Asiana A321 event (May 2023, about 700 ft, the plane landed safely); no airline name or logo on screen, and the incident is shown on our own unbranded A320-family plane. 'Six cars' = more than 20,000-24,000 pounds of force at cruise (CBS, LiveScience, SmarterTravel), shown with our sedan model (about 1.8 t). Heights in feet (aviation).",
+ "hookOptions": [
+  {
+   "kind": "event now",
+   "say": "This man is pulling a plane door handle at thirty-five thousand feet.",
+   "title": [
+    "He's opening the door",
+    "at [35,000] feet."
+   ],
+   "frame1": "inside the cabin at the front door: a passenger grips the door's lift handle with both hands and heaves; clouds outside the door window",
+   "score": 11,
+   "note": "event 2, clear 2, gap 2, physical 2, true 2, short 1 (12 words)"
+  },
+  {
+   "kind": "event now",
+   "say": "This passenger just grabbed the door handle, mid-flight.",
+   "title": [
+    "He just grabbed",
+    "the door [mid-flight]."
+   ],
+   "frame1": "same",
+   "score": 11,
+   "note": "short 2 but loses the height, which is the whole point"
+  },
+  {
+   "kind": "question",
+   "say": "Can you open a plane door in the middle of a flight?",
+   "title": [
+    "Can you open it",
+    "[mid-flight]?"
+   ],
+   "frame1": "door close-up",
+   "score": 7,
+   "note": "topic, not event; 'can you' is a question the picture should ask"
+  }
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "say": "This man is pulling a plane door handle at thirty-five thousand feet.",
+   "pos": "top",
+   "emph": [
+    "pulling"
+   ],
+   "captions": false,
+   "shot": "Cabin, front left door at cruise: a passenger grips the door's lift handle with both hands and heaves; the door window shows clouds far below; camera pushes in over his shoulder."
+  },
+  {
+   "id": "disaster",
+   "say": "If it opened, the air inside would blast out and drag everything with it.",
+   "pos": "top",
+   "emph": [
+    "blast"
+   ],
+   "shot": "What-if grade: the door flies outward, a storm of cabin air rushes out, magazines, cushions and a jacket are sucked through the hole, oxygen masks drop."
+  },
+  {
+   "id": "constraint",
+   "say": "You can't bolt it shut: after a crash, everyone must get out fast.",
+   "pos": "top",
+   "emph": [
+    "fast"
+   ],
+   "shot": "Same plane on the ground: the door swings open, the slide inflates and people slide down onto the runway."
+  },
+  {
+   "id": "fix1",
+   "say": "So the door is bigger than its hole, like the plug in a bathtub.",
+   "pos": "top",
+   "emph": [
+    "bigger"
+   ],
+   "shot": "Cut-away of the door edge from outside: the door is pushed outward and its stops land against the frame's stops; it cannot pass through."
+  },
+  {
+   "id": "problem1",
+   "say": "But a plug comes out the other way, so it opens inward first.",
+   "pos": "top",
+   "emph": [
+    "inward"
+   ],
+   "shot": "At the gate: a crew member lifts the handle; the door moves in a centimetre, rises, and swings outward along the fuselage."
+  },
+  {
+   "id": "fix2",
+   "say": "So up here, the air inside presses it out, as hard as six cars.",
+   "pos": "top",
+   "emph": [
+    "six cars"
+   ],
+   "shot": "Back at cruise, the man pulls again; cutaway: the rope from his hands runs to six cars stacked on the other side, and they don't move."
+  },
+  {
+   "id": "problem2",
+   "say": "But near the ground, that push fades, and one man really opened it.",
+   "pos": "top",
+   "emph": [
+    "really"
+   ],
+   "shot": "Low over the runway lights: a door pops open, wind blasts through the cabin, hair and paper whip, passengers grip their armrests."
+  },
+  {
+   "id": "payoff",
+   "say": "Everyone landed safely. And up here, it won't move, no matter how hard…",
+   "pos": "top",
+   "emph": [
+    "won't move"
+   ],
+   "shot": "Same framing as frame 1, calm: the man's hands on the handle, nothing moves, a crew member's hand on his shoulder; clouds drift below."
+  }
+ ],
+ "sfx": {
+  "hits": [
+   {
+    "beat": "hook",
+    "offset": 0.4,
+    "kind": "click-firm"
+   },
+   {
+    "beat": "disaster",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "disaster",
+    "word": "blast",
+    "kind": "impact"
+   },
+   {
+    "beat": "constraint",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "constraint",
+    "word": "crash",
+    "kind": "open"
+   },
+   {
+    "beat": "fix1",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "fix1",
+    "word": "bigger",
+    "kind": "impact-soft"
+   },
+   {
+    "beat": "problem1",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "problem1",
+    "word": "inward",
+    "kind": "open"
+   },
+   {
+    "beat": "fix2",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "fix2",
+    "word": "six",
+    "kind": "drop"
+   },
+   {
+    "beat": "problem2",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "problem2",
+    "word": "opened",
+    "kind": "impact"
+   },
+   {
+    "beat": "payoff",
+    "kind": "whoosh"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "fact": "A320 passenger doors are plug-type doors that open outward and forward (Airbus FCOM 1.52.10, quoted)",
+   "url": "https://www.pprune.org/archive/index.php/t-403244.html"
+  },
+  {
+   "fact": "Single-aisle Airbus passenger doors are plug-type doors that open upward, outward and forward, parallel to the fuselage (Airbus ATA 52 training manual)",
+   "url": "https://www.scribd.com/document/194292482/52-Doors"
+  },
+  {
+   "fact": "A320 passenger doors: plug-type, open outward and forward",
+   "url": "https://simtuts.com/type-rating/a320/aircraft-general"
+  },
+  {
+   "fact": "Airbus doors first move slightly inward and lift before swinging out",
+   "url": "https://www.pprune.org/rumours-news/652929-reuters-asiana-passenger-reportedly-opens-a321-emergency-exit-during-approach-5.html"
+  },
+  {
+   "fact": "A plug door is larger than its opening; cabin pressure seals it; 'think of an aircraft door as a drain plug' (Patrick Smith, pilot)",
+   "url": "https://news.yahoo.com/happens-open-plane-door-during-113301455.html"
+  },
+  {
+   "fact": "Cabin doors are plug-type, larger than the opening; internal pressure forces the door outward",
+   "url": "https://www.travelpulse.com/news/airlines-airports/why-an-airplane-door-won-t-open-in-mid-flight"
+  },
+  {
+   "fact": "To open the door you have to pull it inward against the pressure forcing it outward",
+   "url": "https://www.nationalgeographic.com/science/article/130528-airplane-door-open-midflight-pilot-eject"
+  },
+  {
+   "fact": "At 36,000 ft you would need to overcome more than 24,000 pounds, the weight of six cars",
+   "url": "https://www.cbsnews.com/amp/boston/news/is-it-possible-to-open-an-airplanes-emergency-exit-door-mid-flight"
+  },
+  {
+   "fact": "Force = pressure difference x door area: about 7.6 psi over a 74 x 42 in door; below that altitude little or no difference",
+   "url": "https://www.livescience.com/59750-can-you-open-plane-door-midflight.html"
+  },
+  {
+   "fact": "More than 20,000 pounds of force to open the door at a typical cruising altitude (pilot)",
+   "url": "https://smartertravel.com/is-it-possible-to-open-emergency-exit-mid-flight"
+  },
+  {
+   "fact": "A320 cabin: safety valves limit the differential to 8.6 psi; cabin altitude 8,000 ft max in auto",
+   "url": "https://theflyingengineer.com/projects/airbus-tech/aircon-pressurization-systems/"
+  },
+  {
+   "fact": "Evacuation in 90 seconds with half the exits is a certification requirement",
+   "url": "https://www.law.cornell.edu/cfr/text/14/25.803"
+  },
+  {
+   "fact": "Evacuation within 90 seconds (EASA CS 25.803)",
+   "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-large-aeroplanes-cs-25?page=27"
+  },
+  {
+   "fact": "May 2023: a passenger opened an A321 door at about 700 ft (213 m) near Daegu; the plane landed safely, 12 slightly hurt (AP)",
+   "url": "https://www.pbs.org/newshour/world/passenger-opens-exit-door-during-flight-in-south-korea"
+  },
+  {
+   "fact": "Same event: about 200 m above the ground shortly before landing (NBC)",
+   "url": "https://www.nbcnews.com/news/world/passenger-plane-flies-open-door-lands-safely-south-korea-rcna86373"
+  },
+  {
+   "fact": "Pressurisation at altitude would normally prevent such an event; the plane was at relatively low height (FlightGlobal)",
+   "url": "https://www.flightglobal.com/ops-safety/2023/05/asiana-passenger-reportedly-opens-a321-emergency-exit-during-approach-to-daegu/"
+  }
+ ]
+}
