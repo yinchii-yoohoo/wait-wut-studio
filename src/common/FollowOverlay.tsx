@@ -6,7 +6,7 @@
 // Fades out just before the loop so frame 1 stays clean. Shown by Explainer when the job ends on a `cta` line.
 import React from "react";
 import { Easing, Img, interpolate, spring, staticFile, useVideoConfig } from "remotion";
-import { FONT } from "../brand/brand";
+import { useLook } from "./look";
 import { prog } from "./timeline";
 
 const YT_RED = "#FF0033";
@@ -16,6 +16,7 @@ export const FOLLOW_LEAD = 0.5; // seconds the button shows before the call to a
 export const FOLLOW_Y = 1250; // centre line of the button (inside SAFE: above 1480)
 
 export const FollowOverlay: React.FC<{ t: number; from: number; tapAt: number; end: number; handle?: string }> = ({ t, from, tapAt: tapWord, end, handle = "@WaitWut" }) => {
+  const look = useLook();
   const { fps } = useVideoConfig();
   if (t < from - 0.05 || t > end) return null;
   const tapAt = Math.min(Math.max(tapWord, from + 1.2), end - 1.0);
@@ -40,7 +41,7 @@ export const FollowOverlay: React.FC<{ t: number; from: number; tapAt: number; e
         justifyContent: "center",
         opacity: o,
         transform: `translateY(${(1 - inK) * 40}px) scale(${0.85 + 0.15 * inK})`,
-        fontFamily: FONT,
+        fontFamily: look.textFont,
         filter: "drop-shadow(0 6px 14px rgba(0,0,0,0.4))",
       }}
     >

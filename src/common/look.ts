@@ -3,8 +3,9 @@
 // Full revert of the code: branch `pre-v2` on GitHub is main as it was before v2.
 import React, { createContext, useContext } from "react";
 import { stroke } from "./Captions";
+import { FONT, FONT_TEXT, FONT_TITLE } from "../brand/brand";
 
-export type LookName = "v1" | "v2";
+export type LookName = "v1" | "v2" | "v3";
 
 export type Look = {
   name: LookName;
@@ -15,17 +16,36 @@ export type Look = {
   captionSize: number;
   /** pinned labels: "pill" (v1, filled navy pill) or "line" (v2, hairline leader + bare text) */
   labels: "pill" | "line";
+  /** fonts and finish (v3 = premium documentary: no outline, soft shadow, calm word fades) */
+  titleFont: string;
+  textFont: string;
+  /** null = the navy outline of the given stroke width; otherwise this text-shadow */
+  shadow: string | null;
+  /** caption words pop and bounce (v1/v2) or simply fade in (v3) */
+  bounce: boolean;
+  /** label text colour follows the accent (orange) or stays white */
+  accentLabelText: boolean;
 };
 
 export const LOOKS: Record<LookName, Look> = {
-  v1: { name: "v1", captionStroke: 7, hookStroke: 8, factStroke: 8, captionSize: 80, labels: "pill" },
+  v1: { name: "v1", captionStroke: 7, hookStroke: 8, factStroke: 8, captionSize: 80, labels: "pill", titleFont: FONT, textFont: FONT, shadow: null, bounce: true, accentLabelText: true },
   // v2: thinner outlines, minimal labels (owner: "the frames are a bit too thick")
-  v2: { name: "v2", captionStroke: 4, hookStroke: 5, factStroke: 5, captionSize: 76, labels: "line" },
+  v2: { name: "v2", captionStroke: 4, hookStroke: 5, factStroke: 5, captionSize: 76, labels: "line", titleFont: FONT, textFont: FONT, shadow: null, bounce: true, accentLabelText: true },
+  // v3 (owner, 20 Dec 2026): premium documentary look. Inter Tight title, Inter text, no cartoon outline: a soft
+  // shadow keeps it readable on any background. Same 3D world grade in every shot (GUIDEBOOK section 25).
+  v3: {
+    name: "v3", captionStroke: 0, hookStroke: 0, factStroke: 0, captionSize: 60, labels: "line",
+    titleFont: FONT_TITLE, textFont: FONT_TEXT,
+    shadow: "0 2px 14px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.75)",
+    bounce: false, accentLabelText: false,
+  },
 };
 
 export const LookContext = createContext<Look>(LOOKS.v1);
 export const useLook = () => useContext(LookContext);
-export const lookOf = (name?: string): Look => (name === "v2" ? LOOKS.v2 : LOOKS.v1);
+export const lookOf = (name?: string): Look => (name === "v3" ? LOOKS.v3 : name === "v2" ? LOOKS.v2 : LOOKS.v1);
+/** the text-shadow for a given outline width in this look */
+export const finish = (look: Look, px: number) => look.shadow ?? outline(px);
 
 /** the navy outline for a given width, cached */
 const cache = new Map<number, string>();

@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { C, FONT } from "../brand/brand";
-import { outline, useLook } from "./look";
+import { C } from "../brand/brand";
+import { finish, useLook } from "./look";
 import { CaptionPos, Line, Timeline, Word } from "./timeline";
 
 // Where captions sit. Chosen per line so they never cover the thing the
@@ -75,15 +75,17 @@ const CaptionPage: React.FC<{ line: Line; page: Word[]; t: number }> = ({ line, 
           <span
             key={i}
             style={{
-              fontFamily: FONT,
-              fontWeight: 700,
+              fontFamily: look.textFont,
+              fontWeight: look.bounce ? 700 : 600,
               fontSize: look.captionSize,
               lineHeight: 1.12,
-              color: emph ? C.orange : C.offWhite,
-              textShadow: look.name === "v1" ? STROKE : outline(look.captionStroke),
-              opacity: shown ? 1 : 0.0,
+              color: emph ? C.orange : look.bounce ? C.offWhite : "#FFFFFF",
+              textShadow: look.name === "v1" ? STROKE : finish(look, look.captionStroke),
+              opacity: shown ? (look.bounce ? 1 : Math.min(1, pop * 1.4)) : 0.0,
               display: "inline-block",
-              transform: `scale(${shown ? 0.85 + 0.15 * pop + (active ? 0.08 : 0) : 0.85}) translateY(${active ? -4 : 0}px)`,
+              transform: look.bounce
+                ? `scale(${shown ? 0.85 + 0.15 * pop + (active ? 0.08 : 0) : 0.85}) translateY(${active ? -4 : 0}px)`
+                : `translateY(${shown ? (1 - Math.min(1, pop)) * 6 : 6}px)`,
             }}
           >
             {w.text}

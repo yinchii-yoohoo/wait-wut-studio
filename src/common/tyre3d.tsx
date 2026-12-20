@@ -142,7 +142,7 @@ const sidewallTex = (pts: THREE.Vector2[], from: number, to: number) => {
     // a thin ring near the rim and fine ribs near the shoulder
     g.fillRect(0, y(vRing) - 3, W, 6);
     for (let i = 0; i < 4; i++) g.fillRect(0, y(vRib) - 14 + i * 9, W, 3);
-    g.font = "700 44px Fredoka, sans-serif";
+    g.font = "700 44px Inter, sans-serif";
     g.textBaseline = "middle";
     const words = ["235/40 R19 96Y", "RADIAL TUBELESS", "M+S", "235/40 R19 96Y", "STEEL BELTED RADIAL", "MAX LOAD 710 KG"];
     words.forEach((w, i) => {
@@ -171,7 +171,7 @@ const dotTex = (code: string, part: CodePart = "all") =>
       g.fillStyle = "#FFFFFF";
       g.strokeStyle = "#FFFFFF";
       g.textBaseline = "middle";
-      g.font = "700 96px Fredoka, sans-serif";
+      g.font = "700 96px Inter, sans-serif";
       if (part === "all" || part === "dot") g.fillText("DOT", 40, 160);
       if (part === "all") g.fillText("4D7Y ABC2", 300, 160);
       if (part === "all") {
@@ -180,7 +180,7 @@ const dotTex = (code: string, part: CodePart = "all") =>
         g.ellipse(1300, 160, 230, 118, 0, 0, Math.PI * 2);
         g.stroke();
       }
-      g.font = "700 150px Fredoka, sans-serif";
+      g.font = "700 150px Inter, sans-serif";
       g.textAlign = "right";
       if (part === "all" || part === "week") g.fillText(code.slice(0, 2), 1296, 166);
       g.textAlign = "left";

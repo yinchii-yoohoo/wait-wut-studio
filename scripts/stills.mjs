@@ -4,7 +4,7 @@ import { renderStill, selectComposition } from "@remotion/renderer";
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 const [comp, outdir, list, tlPath] = process.argv.slice(2);
-const inputProps = tlPath ? { timeline: JSON.parse(fs.readFileSync(tlPath, "utf8")), music: null, sfx: null, voice: null, bare: process.env.BARE === "1" } : undefined;
+const inputProps = tlPath ? { timeline: JSON.parse(fs.readFileSync(tlPath, "utf8")), music: null, sfx: null, voice: null, bare: process.env.BARE === "1", ...(process.env.STYLE ? { style: process.env.STYLE } : {}) } : undefined;
 const chrome = execSync("which google-chrome").toString().trim();
 fs.mkdirSync(outdir, { recursive: true });
 const serveUrl = await bundle({ entryPoint: "src/index.ts" });

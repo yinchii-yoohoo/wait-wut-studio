@@ -492,3 +492,23 @@ missed because only 18 stills were looked at. Nothing goes to the owner (storybo
 4. The message to the owner says what was checked and what was found.
 Causes fixed on 20 Dec: the photo sky now wraps round (`fract` in PhotoSky; a yaw ran it off the photo's edge), and
 the `Ground` backdrop writes no depth (on the cloud render's browser it sometimes covered everything).
+
+## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
+Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's
+brain from registering a drop in quality." "Maintain the 3D animated style consistently throughout instead of shifting
+to human character models in storage rooms." The owner also wants a more documentary, premium font.
+1. **Type: look v3** (owner picked option C "modern clean"): job `"style": "v3"`. Inter Tight 700 for the hook title
+   (tight tracking, sentence case), Inter 600 for captions, labels, cards and the follow button; white text with a
+   soft shadow, **no cartoon outline**; words fade in, no bounce; orange only for the one key word. Fonts are OFL
+   (Fontsource) in `public/fonts/`. Text printed in the world (tyre codes, placards, signs) uses a plain realistic
+   font (Inter), never the rounded brand font. v1/v2 stay for re-renders of older jobs.
+2. **One world, one quality level:** every shot uses the same realistic 3D world, light and grade. No plain-wall rooms
+   or stage sets; an interior gets real detail (materials, depth, things in it) or the shot is reframed so it doesn't
+   show.
+3. **People only as part of the shot, never the star** (owner, 20 Dec): hands on a handle, an arm, passengers half
+   hidden by seats, a silhouette at a distance. No full-body characters walking through empty rooms.
+4. **The hook shows the whole event** (owner, 20 Dec: "the car drifts but the camera moves and we don't see the car
+   leave the road"). In the first ~7 s (hook + disaster) the climax happens IN FRAME and stays there: lock or track the
+   camera so the viewer sees the event start, happen and finish (the car leaving the road, the door blasting out).
+   Camera moves serve the event; they never pan away from it. Check it on the storyboard stills: one still must show
+   the climax itself.

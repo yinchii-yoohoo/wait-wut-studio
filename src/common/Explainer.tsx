@@ -17,7 +17,7 @@ import * as THREE from "three";
 import { C, FONT, fontsLoaded } from "../brand/brand";
 import { Captions, SAFE, stroke } from "./Captions";
 import { FOLLOW_LEAD, FollowOverlay } from "./FollowOverlay";
-import { LookProvider, outline, useLook } from "./look";
+import { LookProvider, finish, outline, useLook } from "./look";
 import { Outro } from "./Outro";
 import { Pose, projectToScreen } from "./three";
 import { Timeline, beatOf, prog } from "./timeline";
@@ -73,21 +73,23 @@ export const HookTitle: React.FC<{ t: number; until: number; lines: string[]; to
   const s = spring({ frame: Math.round(t * fps) + 7, fps, config: { damping: 12, stiffness: 180 } });
   // keep each hook line on one line: shrink long lines (about 1700 px / characters), never below 64
   const longest = Math.max(...lines.map((l) => l.replace(/[[\]]/g, "").length));
-  const size = sizeIn ?? Math.max(64, Math.min(86, Math.floor(1700 / Math.max(longest, 1))));
+  const v3 = look.name === "v3";
+  const size = sizeIn ?? (v3 ? Math.max(70, Math.min(98, Math.floor(1900 / Math.max(longest, 1)))) : Math.max(64, Math.min(86, Math.floor(1700 / Math.max(longest, 1)))));
   const out = 1 - prog(t, until - 0.2, until + 0.05);
   if (t > until + 0.05) return null;
   return (
     <AbsoluteFill style={{ alignItems: "center", paddingTop: top }}>
       <div
         style={{
-          transform: `scale(${0.6 + 0.4 * s}) translateY(${(1 - s) * 40}px)`,
+          transform: v3 ? `translateY(${(1 - s) * 18}px)` : `scale(${0.6 + 0.4 * s}) translateY(${(1 - s) * 40}px)`,
           opacity: Math.min(s, out),
-          fontFamily: FONT,
+          fontFamily: look.titleFont,
           fontWeight: 700,
           fontSize: size,
-          lineHeight: 1.08,
-          color: C.offWhite,
-          textShadow: look.name === "v1" ? SHADOW : outline(look.hookStroke),
+          lineHeight: v3 ? 1.04 : 1.08,
+          letterSpacing: v3 ? -2 : undefined,
+          color: v3 ? "#FFFFFF" : C.offWhite,
+          textShadow: look.name === "v1" ? SHADOW : look.shadow ? "0 4px 24px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.6)" : outline(look.hookStroke),
           textAlign: "center",
           padding: "0 60px",
         }}
@@ -161,6 +163,7 @@ const LabelView: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = (props) =
 
 /** v2 label: small ringed dot, a 2 px leader that draws out, then bare text with a thin outline. */
 const LineLabel: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = ({ t, pose, l }) => {
+  const look = useLook();
   const draw = prog(t, l.from, l.from + 0.3);
   const textIn = prog(t, l.from + 0.15, l.from + 0.45);
   const out = 1 - prog(t, l.to - 0.25, l.to);
@@ -204,11 +207,11 @@ const LineLabel: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = ({ t, pos
           right: right ? undefined : 1080 - ex + 12,
           opacity: textIn,
           transform: `translateX(${(1 - textIn) * 14 * sx}px)`,
-          fontFamily: FONT,
+          fontFamily: look.textFont,
           fontWeight: 600,
-          fontSize: size,
-          color: col,
-          textShadow: l.dark ? "0 0 4px #fff, 0 0 4px #fff, 0 0 2px #fff" : outline(3),
+          fontSize: look.name === "v3" ? size * 0.8 : size,
+          color: look.accentLabelText ? col : l.dark ? C.midnight : "#FFFFFF",
+          textShadow: l.dark ? "0 0 4px #fff, 0 0 4px #fff, 0 0 2px #fff" : finish(look, 3),
           whiteSpace: "nowrap",
           letterSpacing: 0.3,
         }}
@@ -262,13 +265,13 @@ const PillLabel: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = ({ t, pos
 export const FactCard: React.FC<{ t: number; from: number; to: number; big: string; small: string; top?: number; bigSize?: number }> = ({ t, from, to, big, small, top = 1120, bigSize = 190 }) => {
   const { fps } = useVideoConfig();
   const look = useLook();
-  const sh = look.name === "v1" ? SHADOW : outline(look.factStroke);
+  const sh = look.name === "v1" ? SHADOW : finish(look, look.factStroke);
   if (t < from || t > to) return null;
   const s = spring({ frame: Math.round((t - from) * fps), fps, config: { damping: 12, stiffness: 170 } });
   const out = 1 - prog(t, to - 0.3, to);
   return (
     <AbsoluteFill style={{ alignItems: "center", paddingTop: top }}>
-      <div style={{ opacity: Math.min(s, out), transform: `scale(${0.7 + 0.3 * s})`, textAlign: "center", fontFamily: FONT }}>
+      <div style={{ opacity: Math.min(s, out), transform: `scale(${0.7 + 0.3 * s})`, textAlign: "center", fontFamily: look.textFont }}>
         <div style={{ fontWeight: 700, fontSize: bigSize, lineHeight: 1, color: C.orange, textShadow: sh }}>{big}</div>
         <div style={{ fontWeight: 600, fontSize: 54, lineHeight: 1.15, color: C.offWhite, textShadow: sh, marginTop: 10, maxWidth: 880, marginLeft: "auto", marginRight: "auto" }}>{small}</div>
       </div>

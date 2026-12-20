@@ -44,6 +44,11 @@ mode -> back to the real world for the payoff -> spoken call to action -> loop b
 No fixed length: the content sets it (retention rules from 12 Dec 2026, guidebook sections 1, 8 and 14–17). Never the dark `Studio` backdrop, `chainCamera`, or the first-batch files
 (`src/fuel/`, `src/mouse/`, `src/lego/`, `src/plane/`), which the owner rejected.
 
+## PREMIUM LOOK from 20 Dec 2026 (owner): GUIDEBOOK section 25
+New jobs use `"style": "v3"` (Inter Tight title, Inter text, soft shadow, no outline; brand rounded font only for old
+re-renders). One realistic world and grade in every shot, no plain rooms; people only partly (hands, arms, seated);
+the hook and disaster show the whole event in frame, the camera never pans away from the climax.
+
 ## CHECK BEFORE SENDING from 20 Dec 2026 (owner): GUIDEBOOK section 24
 Run `python3 scripts/qa_scan.py out/final/<id>.mp4` (every frame: any flash = FAIL) and look at EVERY contact sheet
 (one frame per 0.5 s) as a viewer before anything goes to the owner; storyboards get the same check. Never send

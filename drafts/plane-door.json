@@ -1,7 +1,7 @@
 {
  "id": "plane-door",
  "composition": "PlaneDoor",
- "style": "v2",
+ "style": "v3",
  "ending": "payoff",
  "structure": "event-chain",
  "voice": "af_heart+af_bella:0.35",
