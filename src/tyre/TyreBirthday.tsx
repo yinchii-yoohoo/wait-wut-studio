@@ -353,15 +353,15 @@ const Shop: React.FC<{ t: number; b: B }> = ({ t, b }) => {
         ))}
         {(() => {
           // she has just taken it off the rack: it comes up from waist height to where she can read it
-          const pos = new THREE.Vector3(HOLD.x, HOLD.y - 0.22 * (1 - pull), HOLD.z + 0.06 * (1 - pull));
-          const yaw = 0;
-          const q = new THREE.Quaternion();
+          const pos = new THREE.Vector3(HOLD.x, HOLD.y - 0.06 * (1 - pull), HOLD.z);
+          // tipped back a little as she reads it
+          const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -0.18 * pull);
           // wrists just outside the tread at 3 and 9 o'clock, a little behind its centre line (fingers round the tread)
           const hand = (side: 1 | -1) => new THREE.Vector3(0.395 * side, -0.02, 0.05).applyQuaternion(q).add(pos).toArray() as [number, number, number];
           const lookAt = codePoint(0.5).applyQuaternion(q).add(pos).toArray() as [number, number, number];
           return (
             <>
-              <group position={pos.toArray()} rotation={[0, yaw, 0]}>
+              <group position={pos.toArray()} quaternion={q}>
                 <Tyre3D noRim dust={0.45} code="2121" spin={CODE_SPIN} dateGlow={prog(t, b.problem3 + 1.6, b.problem3 + 2.1)} />
               </group>
               <Person
@@ -414,11 +414,13 @@ const poseFor = (w: Shot, b: B): ((t: number) => Pose) => {
       const p0 = BEND.getPointAt(SLIDE_AT), tg = BEND.getTangentAt(SLIDE_AT);
       const out = new THREE.Vector3(-tg.z, 0, tg.x); // right of travel = outside of a left bend
       // the car slides on along the tangent and stops about 39 m on: the camera waits 75 m down that line, off to the side
-      const cam = p0.clone().addScaledVector(tg, 54).addScaledVector(out, 8).setY(2.2);
-      const look0 = p0.clone().addScaledVector(tg, -10).setY(-1.5), look1 = p0.clone().addScaledVector(tg, 36).addScaledVector(out, 2).setY(-0.5);
+      // closer and nearer eye level (owner 20 Dec: car too small, half the frame was grass)
+      // beyond where it stops (39 m on) and off its line, so it slides towards us and never through us
+      const cam = p0.clone().addScaledVector(tg, 47).addScaledVector(out, 8).setY(1.6);
+      const look0 = p0.clone().addScaledVector(tg, -4).setY(0.9), look1 = p0.clone().addScaledVector(tg, 37).setY(0.7);
       return kp([
-        { t: a, pos: PM(cam.x, cam.y, cam.z), tgt: PM(look0.x, look0.y, look0.z), fov: 40 },
-        { t: z + 0.2, pos: PM(cam.x - tg.x * 3, cam.y - 0.6, cam.z - tg.z * 3), tgt: PM(look1.x, look1.y, look1.z), fov: 38, ease: E },
+        { t: a, pos: PM(cam.x, cam.y, cam.z), tgt: PM(look0.x, look0.y, look0.z), fov: 28 },
+        { t: z + 0.2, pos: PM(cam.x - tg.x * 2, cam.y - 0.3, cam.z - tg.z * 2), tgt: PM(look1.x, look1.y, look1.z), fov: 34, ease: E },
       ], 0.03 * S);
     }
     case "constraint": {
@@ -439,8 +441,9 @@ const poseFor = (w: Shot, b: B): ((t: number) => Pose) => {
     case "band":
       // low across the hot bonnet, the windscreen behind
       return kp([
-        { t: a - 0.1, pos: PM(1.6, BONNET_Y + 0.06, 0.25), tgt: PM(1.35, BONNET_Y + 0.005, 0.1), fov: 40 },
-        { t: z + 0.1, pos: PM(1.56, BONNET_Y + 0.055, 0.23), tgt: PM(1.35, BONNET_Y + 0.005, 0.1), fov: 40, ease: lin },
+        // above the front of the bonnet looking down at the band, windscreen in the top of frame
+        { t: a - 0.1, pos: PM(SEDAN.bonnet.x + 0.62, BONNET_Y + 0.34, 0.5), tgt: PM(SEDAN.bonnet.x, BONNET_Y, 0.1), fov: 34 },
+        { t: z + 0.1, pos: PM(SEDAN.bonnet.x + 0.5, BONNET_Y + 0.28, 0.42), tgt: PM(SEDAN.bonnet.x, BONNET_Y, 0.1), fov: 32, ease: lin },
       ], 0.002 * S);
     case "fix1": {
       // low swoop along the sidewall, settling square-on to the start of the code ("DOT")

@@ -68,7 +68,6 @@ const blurId = (axis: "x" | "y", amt: number) => {
   const i = Math.min(BLUR_LEVELS.length - 1, Math.floor(amt * BLUR_LEVELS.length));
   return `url(#b${axis}${i})`;
 };
-const eIn = Easing.in(Easing.cubic);
 const eOut = Easing.out(Easing.cubic);
 /** how a shot looks while the cut INTO it (side "in") or OUT of it (side "out") is happening */
 export const trStyle = (tr: Tr, side: "in" | "out", t: number, a: number): LayerStyle | null => {
@@ -90,14 +89,12 @@ export const trStyle = (tr: Tr, side: "in" | "out", t: number, a: number): Layer
     const dir = tr === "whipL" ? [-1, 0] : tr === "whipR" ? [1, 0] : tr === "whipU" ? [0, -1] : [0, 1];
     const axis = dir[0] !== 0 ? "x" : "y";
     const span = axis === "x" ? 1080 : 1920;
-    if (side === "out") {
-      if (u >= 0.5) return { opacity: 0, dx: 0, dy: 0, scale: 1, visible: false };
-      const k = eIn(u * 2);
-      return { opacity: 1, dx: dir[0] * k * span * 0.85, dy: dir[1] * k * span * 0.85, scale: 1, filter: blurId(axis, k), visible: true };
-    }
-    if (u < 0.5) return { opacity: 0, dx: 0, dy: 0, scale: 1, visible: false };
-    const k = 1 - eOut((u - 0.5) * 2);
-    return { opacity: 1, dx: -dir[0] * k * span * 0.85, dy: -dir[1] * k * span * 0.85, scale: 1, filter: blurId(axis, k), visible: true };
+    // the two shots travel as one strip (no gap): the empty backdrop used to show between them for a few
+    // frames, a cream flash the owner saw (20 Dec)
+    const e = Easing.inOut(Easing.cubic)(Math.min(1, Math.max(0, u)));
+    const blur = Math.sin(Math.PI * Math.min(1, Math.max(0, u)));
+    const off = side === "out" ? e : e - 1;
+    return { opacity: 1, dx: dir[0] * off * span, dy: dir[1] * off * span, scale: 1, filter: blurId(axis, blur), visible: true };
   }
   if (tr === "push") {
     // fly through: the old shot rushes past us, the new one settles in from a little further back
