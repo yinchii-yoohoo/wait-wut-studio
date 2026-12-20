@@ -11,6 +11,7 @@ import {
   staticFile,
   useCurrentFrame,
   useVideoConfig,
+  getInputProps,
 } from "remotion";
 import * as THREE from "three";
 import { C, FONT, fontsLoaded } from "../brand/brand";
@@ -313,6 +314,8 @@ const ExplainerBody: React.FC<
   // Ending test (owner, 17 Dec, GUIDEBOOK section 20): no spoken cta; the follow button shows during the `payoff` line.
   const payLine = ctaLine ? undefined : timeline.lines.find((l) => l.id === "payoff");
   const p = pose(t);
+  // `bare` (input prop): picture only, no text layers; used for type and design tests
+  if ((getInputProps() as { bare?: boolean }).bare) return <AbsoluteFill>{scene}</AbsoluteFill>;
   return (
     <AbsoluteFill>
       {scene}
