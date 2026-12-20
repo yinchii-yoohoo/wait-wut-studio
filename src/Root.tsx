@@ -26,6 +26,9 @@ import { GameBoyTest } from "./gameboy/GameBoyTest";
 import { GameBoyFacts } from "./gameboy/GameBoyFacts";
 import { TyreBirthday } from "./tyre/TyreBirthday";
 import { DriverTest } from "./tyre/DriverTest";
+import { DoorTest } from "./planedoor/DoorTest";
+import { PlaneDoorClip } from "./planedoor/PlaneDoor";
+import planeDoorTimeline from "./planedoor/default-timeline.json";
 import tyreTimeline from "./tyre/default-timeline.json";
 import { OrbitTest } from "./gameboy/OrbitTest";
 import gameboyTimeline from "./gameboy/default-timeline.json";
@@ -132,6 +135,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="GlideTest" component={GlideTest} durationInFrames={4} fps={30} width={1080} height={1920} />
       <Composition id="WorldTest" component={WorldTest} durationInFrames={5} fps={30} width={1080} height={1920} />
       <Composition id="GameBoyFacts" component={GameBoyFacts} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: gameboyTimeline as Timeline, music: null, sfx: null, voice: null, style: "v2" }} />
+      <Composition id="PlaneDoor" component={PlaneDoorClip} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: planeDoorTimeline as Timeline, music: null, sfx: null, voice: null, style: "v3" }} />
       <Composition id="TyreBirthday" component={TyreBirthday} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: tyreTimeline as Timeline, music: null, sfx: null, voice: null, style: "v2" }} />
       <Composition id="OrbitTest" component={OrbitTest} durationInFrames={3} fps={30} width={1080} height={1920} />
       <Composition id="GameBoyTest" component={GameBoyTest} durationInFrames={4} fps={30} width={1080} height={1920} />
@@ -263,6 +267,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="AirlinerTest" component={AirlinerTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="AirplaneTest" component={AirplaneTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="VictorianTest" component={VictorianTest} durationInFrames={64} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
+      <Composition id="DoorTest" component={DoorTest} durationInFrames={60} fps={30} width={1080} height={1920} />
       <Composition id="DriverTest" component={DriverTest} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="HatchbackTest" component={HatchbackTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="StyleTest" component={StyleTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ look: "light" as "light" | "holo" }} />

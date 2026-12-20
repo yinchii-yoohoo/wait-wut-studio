@@ -46,7 +46,7 @@ export const walkSpeed = (height = 1.75, speed = 1) => 1.72 * (height / 1.83) * 
 
 type V3 = [number, number, number];
 /** hands and head that follow real objects (two-bone IK on top of the clip), in the same space as `position` */
-export type Reach = { left?: V3; right?: V3; weight?: number; look?: V3; lookWeight?: number; poleBack?: number };
+export type Reach = { left?: V3; right?: V3; weight?: number; look?: V3; lookWeight?: number; poleBack?: number; /** 0..1 close the fingers round a handle or rope */ grip?: number; /** finger curl axis (local), default x */ gripAxis?: "x" | "z" };
 
 const ANIMS = "models/characters/mixamo-animations.glb";
 const strip = (name: string) => name.replace(/^mixamorig\d*:?/, "");
@@ -268,6 +268,19 @@ const applyReach = (scene: THREE.Object3D, r: Reach, pos: V3, facing: number, k:
     const Tc = A.clone().add(dir.clone().multiplyScalar(d));
     aim(arm, B, E, w);
     aim(fore, hand.getWorldPosition(_v()), Tc, w);
+    if (r.grip) {
+      const ax = r.gripAxis === "z" ? new THREE.Vector3(0, 0, side === "Left" ? -1 : 1) : new THREE.Vector3(1, 0, 0);
+      for (const f of ["Index", "Middle", "Ring", "Pinky"])
+        for (let j = 1; j <= 3; j++) {
+          const b = bone(`${side}Hand${f}${j}`);
+          if (b) b.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(ax, r.grip * (j === 1 ? 1.0 : 1.25)));
+        }
+      for (let j = 2; j <= 3; j++) {
+        const b = bone(`${side}HandThumb${j}`);
+        if (b) b.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(ax, r.grip * 0.5));
+      }
+      scene.updateMatrixWorld(true);
+    }
   }
   if (r.look) {
     const head = bone("Head"), neck = bone("Neck");

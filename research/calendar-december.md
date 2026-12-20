@@ -38,7 +38,7 @@ Shuffle (owner, 18 Dec): no aviation two days in a row; car clip on Sat 19 (tyre
 
 | Date | Video | Transport | Idea kind | Status |
 |---|---|---|---|---|
-| Tue 22 Dec | Can you open a plane door in flight? | Aviation | 4 what if | new; facts to check; A320neo model |
+| Tue 22 Dec | Can you open a plane door in flight? | Aviation | 4 what if | storyboard v1 sent 21 Dec (script approved 20 Dec); render after owner approval |
 | Thu 24 Dec | The biggest ships are all 399.9 m: longer than the Eiffel Tower is tall, because of port fees | Ships | 3 scale | owner's scale test; research in `research/2026-12-15-ship-scale.md`; needs a ship model |
 | Sat 26 Dec | Train wheels are cones | Trains | 1 hidden detail | new story structure; train model from the library |
 

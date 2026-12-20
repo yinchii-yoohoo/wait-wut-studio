@@ -147,9 +147,12 @@ export type A320Controls = {
   rudder?: number; // radians; + = trailing edge to the left
   ghost?: number; // 0..1: x-ray view, the skin fades to a faint shell (control surfaces stay solid)
   surfaceTint?: string; // colour the control surfaces (e.g. when they're powered)
+  hide?: string[]; // mesh-name keys to hide (e.g. ["DoorL1"] when a scene brings its own moving door)
+  /** move door L1's outer skin (DoorL1 + its placards): pivot = the door centre when closed, then this pose */
+  doorL1?: { pivot: [number, number, number]; position: [number, number, number]; rotation: [number, number, number] };
 };
 
-export const A320neo: React.FC<A320Controls & { onRig?: (r: Rig) => void }> = ({ fanSpin = 0, fanBlur = 0, rat = 1, ratSpin = 0, gear = false, ratAngle = 1.45, aileron = 0, elevator = 0, rudder = 0, ghost = 0, surfaceTint }) => {
+export const A320neo: React.FC<A320Controls & { onRig?: (r: Rig) => void }> = ({ fanSpin = 0, fanBlur = 0, rat = 1, ratSpin = 0, gear = false, ratAngle = 1.45, aileron = 0, elevator = 0, rudder = 0, ghost = 0, surfaceTint, hide, doorL1 }) => {
   const { scene } = useLoader(GLTFLoader, URL);
   const rig = useMemo(() => build(scene), [scene]);
   const set = (k: string, a: number) => {
@@ -198,6 +201,18 @@ export const A320neo: React.FC<A320Controls & { onRig?: (r: Rig) => void }> = ({
   if (rig.ratSpin) rig.ratSpin.rotation.x = ratSpin;
   for (const d of rig.ratDoors) d.visible = rat > 0.02;
   for (const g of rig.gear) g.visible = gear;
+  if (doorL1) {
+    const r = rig as Rig & { door1?: THREE.Group };
+    if (!r.door1) {
+      const ms: THREE.Object3D[] = [];
+      rig.root.traverse((o) => { if ((o as THREE.Mesh).isMesh && has(o, "DoorL1") && !has(o, "DoorL1Inner")) ms.push(o); });
+      r.door1 = pivot(rig.root, ms, new THREE.Vector3(...doorL1.pivot));
+      r.door1.userData.p0 = new THREE.Vector3(...doorL1.pivot);
+    }
+    r.door1.position.set(...doorL1.position);
+    r.door1.rotation.set(...doorL1.rotation);
+  }
+  if (hide?.length) rig.root.traverse((o) => { if ((o as THREE.Mesh).isMesh && has(o, ...hide)) o.visible = false; });
   return (
     <group>
       <primitive object={rig.root} />
