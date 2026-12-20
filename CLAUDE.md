@@ -150,8 +150,9 @@ Thin text and minimal labels (`src/common/look.ts`), exploded views (`src/common
   or images taken from other creators or news sites.
 - Audio: Kokoro voice (Apache-2.0) and music from `music/compose.py` only, so
   everything is owned and cross-posts to all platforms without claims.
-- Brand colours in `src/brand/brand.ts`. Video font: Fredoka (OFL). The logo
-  font is Canva-licensed, so the logo itself is used as an image.
+- Brand colours in `src/brand/brand.ts`. Video fonts (look v3, owner 20 Dec): Inter Tight (titles) and Inter
+  (everything else), both OFL; Fredoka only for re-renders of v1/v2 jobs. The logo font is Canva-licensed, so the
+  logo itself is used as an image.
 - Remotion skills are in `.claude/skills` (3D rules: `remotion-markup/3d.md`). For the 2D layer
   (hook title, captions, fact cards, labels) use the `impeccable` skill's polish/typeset/
   colorize passes; it does not apply to 3D models.
