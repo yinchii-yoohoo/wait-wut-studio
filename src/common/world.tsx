@@ -238,7 +238,8 @@ export const PhotoSky: React.FC<{ atmo: Atmo; name: SkyName; yaw: number; exposu
 void main(){
   vec3 d = normalize(vDir);
   float phi = atan(d.z, d.x) - uYaw;
-  vec2 uv = vec2(phi / 6.2831853 + 0.5, asin(clamp(d.y, -1.0, 1.0)) / 3.1415927 + 0.5);
+  // wrap round: with a yaw the angle can run past either end of the photo, and the texture clamps (a plain band)
+  vec2 uv = vec2(fract(phi / 6.2831853 + 0.5), asin(clamp(d.y, -1.0, 1.0)) / 3.1415927 + 0.5);
   // explicit level 0: no mip jump at the u seam or the pole (they showed as a wedge and rings looking up)
   vec3 c = textureLod(uMap, uv, 0.0).rgb * uExp;
   if (uProc > 0.5) { gl_FragColor = vec4(graded(skyCol(d)), 1.0);
@@ -857,6 +858,7 @@ float vn(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
   return mix(mix(h21(i), h21(i+vec2(1,0)), u.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), u.x), u.y); }
 void main(){ float n = vn(vW.xz * 0.002) * 0.6 + vn(vW.xz * 0.012) * 0.4; vec3 col = uCol * (0.7 + 0.5 * n) * (0.4 + 0.9 * max(uSun.y, 0.0)); col = hazed(col, vW); gl_FragColor = vec4(graded(col), 1.0);
 ` + TAIL_F + `}`,
+        depthWrite: false,
       }),
     [],
   );
@@ -865,6 +867,9 @@ void main(){ float n = vn(vW.xz * 0.002) * 0.6 + vn(vW.xz * 0.012) * 0.4; vec3 c
   const cx = Math.round(camera.position.x / 200) * 200, cz = Math.round(camera.position.z / 200) * 200;
   return (
     <mesh position={[cx, atmo.seaY + m2u(height), cz]} rotation={[-Math.PI / 2, 0, 0]} material={mat} frustumCulled={false} renderOrder={-6}>
+      {/* drawn first as a backdrop under the terrain; it writes no depth, so it can never cover anything
+          (on the cloud render's browser its depth sometimes came out as "nearest": a flat green block over the
+          car on 33 frames of the tyre clip, 19 Dec) */}
       <planeGeometry args={[4e5, 4e5, 1, 1]} />
     </mesh>
   );

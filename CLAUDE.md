@@ -44,6 +44,11 @@ mode -> back to the real world for the payoff -> spoken call to action -> loop b
 No fixed length: the content sets it (retention rules from 12 Dec 2026, guidebook sections 1, 8 and 14–17). Never the dark `Studio` backdrop, `chainCamera`, or the first-batch files
 (`src/fuel/`, `src/mouse/`, `src/lego/`, `src/plane/`), which the owner rejected.
 
+## CHECK BEFORE SENDING from 20 Dec 2026 (owner): GUIDEBOOK section 24
+Run `python3 scripts/qa_scan.py out/final/<id>.mp4` (every frame: any flash = FAIL) and look at EVERY contact sheet
+(one frame per 0.5 s) as a viewer before anything goes to the owner; storyboards get the same check. Never send
+something I would not post myself.
+
 ## STORY STRUCTURE from 19 Dec 2026 (owner): GUIDEBOOK section 23 wins over every older story rule
 Every new single-topic clip: 1 `hook` (the strange/dangerous event happening on screen) -> 2 `disaster` (show what
 should have happened; never the answer) -> 3 `constraint` -> 4 chain of `fixN` ("So…") and `problemN` ("But…", each a

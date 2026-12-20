@@ -477,3 +477,18 @@ Rules for every beat:
 
 All scripts not yet posted were removed on 19 Dec (oxygen masks, Game Boy); every new clip starts from this section,
 first the tyre birthday clip.
+
+## 24. CHECK BEFORE SENDING (owner, 20 Dec 2026, after the tyre clip was not posted)
+Owner: "The video flash and some part are missing like the sky. You need to check clearly every time." The tyre render
+had a flat green block over the picture on 45 frames and a sky that stopped in a hard edge in the bend shot; both were
+missed because only 18 stills were looked at. Nothing goes to the owner (storyboard or video) until all of this is done:
+1. **Every frame scanned:** `python3 scripts/qa_scan.py out/final/<id>.mp4`. Any flash frame = FAIL: fix and render
+   again, never send.
+2. **Every half second looked at:** the scan's contact sheets (one frame per 0.5 s), every sheet, as a viewer on a
+   phone: sky and ground complete edge to edge, no plain bands or holes, nothing passing through anything, every
+   shot readable in 2 s (what am I looking at?), text inside the safe area and on screen long enough.
+3. **Storyboards too:** the same viewer check on every still, and a list of what is still weak goes in the message.
+   If I would not post it myself, it is not sent as "ready".
+4. The message to the owner says what was checked and what was found.
+Causes fixed on 20 Dec: the photo sky now wraps round (`fract` in PhotoSky; a yaw ran it off the photo's edge), and
+the `Ground` backdrop writes no depth (on the cloud render's browser it sometimes covered everything).
