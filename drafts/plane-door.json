@@ -71,43 +71,43 @@
    "emph": [
     "blast"
    ],
-   "shot": "What-if grade: the door flies outward, a storm of cabin air rushes out, magazines, cushions and a jacket are sucked through the hole, oxygen masks drop."
+   "shot": "What-if grade, real chaos with camera shake: the door rips off into the sky; the cabin fills with white fog in an instant (what really happens when the pressure drops); everything loose streams toward the hole and out: papers, blankets, pillows, cups, phones, bags from popped-open overhead bins, a drinks cart sliding down the aisle; oxygen masks drop and whip towards the door; passengers' hair and clothes yanked sideways while they clutch their armrests."
   },
   {
    "id": "constraint",
-   "say": "You can't bolt it shut: after a crash, everyone must get out fast.",
+   "say": "But you can't lock it tight. After a crash, it has to open fast.",
    "pos": "top",
    "emph": [
     "fast"
    ],
-   "shot": "Same plane on the ground: the door swings open, the slide inflates and people slide down onto the runway."
+   "shot": "On the ground after a hard landing: the door swings open, the slide inflates, people slide out."
   },
   {
    "id": "fix1",
-   "say": "So the door is bigger than its hole, like the plug in a bathtub.",
+   "say": "So instead, it's wider than its doorway, and it can't fall out.",
    "pos": "top",
    "emph": [
     "bigger"
    ],
-   "shot": "Cut-away of the door edge from outside: the door is pushed outward and its stops land against the frame's stops; it cannot pass through."
+   "shot": "Outside view, door glowing: it pushes outward and catches on the edges of its doorway, like a lid too big for its hole."
   },
   {
    "id": "problem1",
-   "say": "But a plug comes out the other way, so it opens inward first.",
+   "say": "But to open it, you first have to pull it inside.",
    "pos": "top",
    "emph": [
     "inward"
    ],
-   "shot": "At the gate: a crew member lifts the handle; the door moves in a centimetre, rises, and swings outward along the fuselage."
+   "shot": "At the gate: a crew member lifts the handle; the door comes into the cabin a little, rises, then swings outward along the plane."
   },
   {
    "id": "fix2",
-   "say": "So up here, the air inside presses it out, as hard as six cars.",
+   "say": "So up here, the air pushes it out, as hard as six cars.",
    "pos": "top",
    "emph": [
     "six cars"
    ],
-   "shot": "Back at cruise, the man pulls again; cutaway: the rope from his hands runs to six cars stacked on the other side, and they don't move."
+   "shot": "Back at cruise, the man pulls again; cutaway: his pull against six stacked cars that don't budge."
   },
   {
    "id": "problem2",
@@ -150,7 +150,7 @@
    },
    {
     "beat": "constraint",
-    "word": "crash",
+    "word": "open",
     "kind": "open"
    },
    {
@@ -159,7 +159,7 @@
    },
    {
     "beat": "fix1",
-    "word": "bigger",
+    "word": "wider",
     "kind": "impact-soft"
    },
    {
@@ -168,7 +168,7 @@
    },
    {
     "beat": "problem1",
-    "word": "inward",
+    "word": "inside",
     "kind": "open"
    },
    {
