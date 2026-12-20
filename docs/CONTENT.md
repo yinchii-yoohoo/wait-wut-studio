@@ -38,7 +38,8 @@ A fun fact alone isn't enough. Every single-fact clip must leave the viewer able
   trivia, dig deeper or drop it.
 
 ## Posting
-- **One post every day** (owner, 15 Dec: he wants to keep testing things), 19:30–21:00 Bangkok.
+- **Every other day (owner, 20 Dec; was daily from 15 Dec)**, 19:30–21:00 Bangkok. The owner picks each clip;
+  only ideas that might make a hit get made, and the time saved goes into quality.
 - One "5 facts" a week on Fridays (old subject rules, see above).
 - Never two of the same kind of transport back to back.
 - Calendar: `research/calendar-december.md` (the project doc `claude/content-calendar.md` mirrors it).
