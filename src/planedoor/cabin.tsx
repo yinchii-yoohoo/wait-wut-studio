@@ -6,6 +6,7 @@
 // with texture and depth (window reveals, bin seams, carpet weave, seat fabric), and real cabin light.
 import React, { useMemo } from "react";
 import * as THREE from "three";
+import SKIN_SECTION from "./skin-section.json";
 
 export const CAB = {
   floor: 3.86,
@@ -202,18 +203,23 @@ export const inDoor = (x: number, y: number, m = 0) => {
 };
 
 /** a point on the lining at height y on side s (-1 left, +1 right) */
-/** the A320neo's real skin half-width at station x and height y (sliced from the model 21 Dec; it tapers above the
- *  door toward the nose). Everything in the cabin is clamped `margin` inside it so nothing pokes out. */
-const SKIN = { x: [12.6, 13.8, 14.5, 15.0, 15.3, 15.6], top: [6.3, 6.23, 6.14, 6.05, 5.98, 5.89], a: [1.99, 1.95, 1.88, 1.81, 1.76, 1.72] };
+/** the A320neo's real skin half-width at station x and height y, from slices of the model (skin-section.json,
+ *  21 Dec; conservative: it never reads wider than the skin). It tapers above the door toward the nose. Everything in
+ *  the cabin is clamped `margin` inside it so nothing pokes out. */
+const SEC = SKIN_SECTION as { x: number[]; y: number[]; hw: number[][]; top: number[] };
+const SKIN = { x: SEC.x, top: SEC.top };
 const lerpTab = (xs: number[], ys: number[], x: number) => {
   if (x <= xs[0]) return ys[0];
   for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + ((ys[i] - ys[i - 1]) * (x - xs[i - 1])) / (xs[i] - xs[i - 1]);
   return ys[ys.length - 1];
 };
+const rowAt = (i: number, y: number) => lerpTab(SEC.y, SEC.hw[i], y);
 export const skinZ = (x: number, y: number, margin = 0.08) => {
-  const c = 4.2, b = lerpTab(SKIN.x, SKIN.top, x) - c, a = lerpTab(SKIN.x, SKIN.a, x);
-  const u = Math.min(1, Math.abs(y - c) / b);
-  return Math.max(0, a * Math.sqrt(1 - u * u) - margin);
+  // the narrower of the two neighbouring slices (the skin only narrows toward the nose)
+  let i = SEC.x.findIndex((v) => v >= x);
+  if (i < 0) i = SEC.x.length - 1;
+  const j = Math.max(0, i - 1);
+  return Math.max(0, Math.min(rowAt(i, y), rowAt(j, y)) - margin);
 };
 /** clamp a geometry's vertices (world space after `m`) inside the skin */
 export const fitInside = (g: THREE.BufferGeometry, m?: THREE.Matrix4, margin = 0.08) => {
@@ -223,6 +229,8 @@ export const fitInside = (g: THREE.BufferGeometry, m?: THREE.Matrix4, margin = 0
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i);
     if (m) v.applyMatrix4(m);
+    const top = lerpTab(SKIN.x, SKIN.top, v.x) - margin - 0.04;
+    if (v.y > top) v.y = top; // the crown drops toward the nose
     const zm = skinZ(v.x, v.y, margin);
     if (Math.abs(v.z) > zm) v.z = Math.sign(v.z) * zm;
     if (inv) v.applyMatrix4(inv);
@@ -521,9 +529,10 @@ const Ceiling: React.FC<{ xa: number; xb: number; m: Mats }> = ({ xa, xb, m }) =
     const pos: number[] = [], uv: number[] = [], idx: number[] = [];
     for (let i = 0; i <= nx; i++) {
       const x = xa + ((xb - xa) * i) / nx;
-      const hw = Math.min(1.4, skinZ(x, y + 0.03, 0.06));
+      const yc = Math.min(y, lerpTab(SKIN.x, SKIN.top, x) - 0.16);
+      const hw = Math.min(1.4, skinZ(x, yc + 0.03, 0.06));
       for (let k = 0; k <= nz; k++) {
-        pos.push(x, y, -hw + (2 * hw * k) / nz);
+        pos.push(x, yc, -hw + (2 * hw * k) / nz);
         uv.push(i / nx, k / nz);
       }
     }
@@ -539,13 +548,12 @@ const Ceiling: React.FC<{ xa: number; xb: number; m: Mats }> = ({ xa, xb, m }) =
     g.computeVertexNormals();
     return g;
   }, [xa, xb]);
-  const len = xb - xa;
   return (
     <group>
       <mesh geometry={geo} material={m.liningDouble} receiveShadow />
       {[-1, 1].map((s) => (
-        <mesh key={s} material={m.glow} position={[(xa + xb) / 2 - 0.3, CAB.ceiling - 0.004, s * 0.4]} rotation={[Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[len - 0.6, 0.04]} />
+        <mesh key={s} material={m.glow} position={[(xa + 13.9) / 2, CAB.ceiling - 0.004, s * 0.4]} rotation={[Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[13.9 - xa, 0.04]} />
         </mesh>
       ))}
     </group>
@@ -555,18 +563,8 @@ const Ceiling: React.FC<{ xa: number; xb: number; m: Mats }> = ({ xa, xb, m }) =
 /** door surround (the trim frame around the opening) and the flight attendant's jump seat beside it */
 const DoorArea: React.FC<{ s: -1 | 1; m: Mats }> = ({ s, m }) => {
   const d = CAB.door;
-  const frame = useMemo(() => rbox(0.08, 1, 0.05, 0.015), []);
-  const zEdge = (y: number) => wallZ(y, s) - s * 0.02;
-  const posts: [number, number, number, number][] = [
-    [d.x0 - 0.04, (d.y0 + d.y1) / 2, 1, d.y1 - d.y0],
-    [d.x1 + 0.04, (d.y0 + d.y1) / 2, 1, d.y1 - d.y0],
-  ];
   return (
     <group>
-      {posts.map(([x, y, , h], i) => (
-        <mesh key={i} geometry={frame} material={m.trim} position={[x, y, zEdge(y)]} scale={[1, h, 1]} />
-      ))}
-      <mesh geometry={frame} material={m.trim} position={[(d.x0 + d.x1) / 2, d.y1 + 0.04, zEdge(d.y1)]} rotation={[0, 0, Math.PI / 2]} scale={[1, d.x1 - d.x0 + 0.16, 1]} />
       {/* threshold plate */}
       <mesh material={m.metal} position={[(d.x0 + d.x1) / 2, d.y0 + 0.006, s * 1.62]}>
         <boxGeometry args={[d.x1 - d.x0, 0.012, 0.3]} />

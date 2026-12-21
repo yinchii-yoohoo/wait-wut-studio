@@ -375,20 +375,22 @@ export const Hoist: React.FC<{ heave: number; Car: React.FC<{ i: number }> }> = 
 
 // ---------- the section view (fix1) ----------
 /** cut the whole scene at height y (metres, scene scale k): everything above is removed, like an architect's section */
-export const SectionCut: React.FC<{ y: number; k: number; on?: boolean }> = ({ y, k, on = true }) => {
+/** cut the whole scene: keep what lies on the side of the plane that `normal` points to (n.p + d*k > 0) */
+export const SectionCut: React.FC<{ y: number; k: number; on?: boolean; normal?: [number, number, number] }> = ({ y, k, on = true, normal = [0, -1, 0] }) => {
   const { gl } = useThree();
+  const planes = () => (on ? [new THREE.Plane(new THREE.Vector3(...normal), y * k)] : []);
   useEffect(() => {
-    gl.clippingPlanes = on ? [new THREE.Plane(new THREE.Vector3(0, -1, 0), y * k)] : [];
+    gl.clippingPlanes = planes();
     return () => {
       gl.clippingPlanes = [];
     };
-  }, [gl, y, k, on]);
-  gl.clippingPlanes = on ? [new THREE.Plane(new THREE.Vector3(0, -1, 0), y * k)] : [];
+  });
+  gl.clippingPlanes = planes();
   return null;
 };
 
 /** the door stops on the fuselage frame: blocks outside the door's edges, overlapping them (the door is wider) */
-export const DoorStops: React.FC<{ glow: number }> = ({ glow }) => {
+export const DoorStops: React.FC<{ glow: number; ends?: boolean }> = ({ glow, ends }) => {
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#FF4F28", roughness: 0.45 }), []);
   mat.emissive.set("#FF4F28").multiplyScalar(0.2 + 0.7 * glow);
   const blocks: { x: number; y: number }[] = [];
@@ -396,6 +398,11 @@ export const DoorStops: React.FC<{ glow: number }> = ({ glow }) => {
     const y = DOOR.y0 + 0.12 + (i / 11) * (DOOR.y1 - DOOR.y0 - 0.24);
     blocks.push({ x: DOOR.x0 + 0.015, y }, { x: DOOR.x1 - 0.015, y });
   }
+  if (ends)
+    for (let i = 0; i < 9; i++) {
+      const x = DOOR.x0 + 0.1 + (i / 8) * (DOOR.x1 - DOOR.x0 - 0.2);
+      blocks.push({ x, y: DOOR.y0 + 0.03 }, { x, y: DOOR.y1 - 0.03 });
+    }
   return (
     <group>
       {blocks.map((b, i) => {
@@ -403,7 +410,7 @@ export const DoorStops: React.FC<{ glow: number }> = ({ glow }) => {
         const tilt = Math.asin(Math.min(1, (b.y - CAB.cy) / (DOOR.rOut - 0.035)));
         return (
           <mesh key={i} material={mat} position={[b.x, b.y, z]} rotation={[tilt, 0, 0]}>
-            <boxGeometry args={[0.1, 0.13, 0.07]} />
+            <boxGeometry args={[0.12, 0.15, 0.09]} />
           </mesh>
         );
       })}

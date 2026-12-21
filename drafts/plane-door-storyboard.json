@@ -1,15 +1,135 @@
 {
- "title": "Plane door · storyboard v2 (look v3, 33.9 s)",
+ "title": "Plane door · storyboard v3 (look v3, 33.9 s)",
  "shots": [
-  {"name": "hook, inside", "a": 0.0, "b": 2.2, "frames": [12, 39, 63], "tr": "frame 1", "say": "This man is pulling a plane door handle…", "moves": "Fast push in over his shoulder: he heaves on the lift handle, the door rattles, clouds far below in the door window.", "note": "Title: He's opening the door / at 35,000 feet."},
-  {"name": "hook, outside", "a": 2.2, "b": 3.9, "frames": [72, 90, 114], "tr": "cut", "say": "…at thirty-five thousand feet.", "moves": "Outside: the door fills the frame, rattling in its frame; the camera pulls far back to the whole plane high above the clouds.", "note": "New: altitude is visible, not just written."},
-  {"name": "disaster (what if)", "a": 3.9, "b": 8.3, "frames": [129, 168, 234], "tr": "cut", "say": "If it opened, the air inside would blast out and drag everything with it.", "moves": "Fixed wide from the aisle, the door in frame the whole time: it tears away, papers, magazines, cups, a blanket and bags stream to the hole, masks whip toward it, the drinks cart rolls past.", "note": "Darker cabin, cooler 'what if' grade. Nobody is pulled out."},
-  {"name": "constraint", "a": 8.3, "b": 12.4, "frames": [261, 318, 366], "tr": "whip", "say": "But it can't be bolted shut. After a crash, it must open fast.", "moves": "High wide on the runway: the door swings open and the slide inflates; fire trucks race in; terminal, jet bridges, tower and parked jets behind.", "note": "New: a real airport."},
-  {"name": "fix1", "a": 12.4, "b": 16.3, "frames": [384, 429, 480], "tr": "push", "say": "So the door is bigger than its hole, and can't fall out.", "moves": "Cut through the cabin at door height, seen from above: the door's edges sit behind the orange stops of the doorway; the air pushes it out and it jams against them.", "note": "The one explain shot."},
-  {"name": "problem1", "a": 16.3, "b": 20.6, "frames": [498, 546, 606], "tr": "whip", "say": "But then the only way to open it is to pull it in first.", "moves": "At the stand: a crew member's arm lifts the handle; the door comes in, rises, swings out; apron, baggage train, next jet and terminal outside.", "note": "Person only partly."},
-  {"name": "fix2", "a": 20.6, "b": 25.0, "frames": [630, 684, 738], "tr": "whip", "say": "So up here, the air inside holds it shut, as hard as six cars.", "moves": "At cruise: a cable from the door's skin runs out to six cars hanging in the sky, pulling the door outward. Slow push in.", "note": "Your chained-cars idea, cars pulling OUT (the real direction of the push)."},
-  {"name": "problem2", "a": 25.0, "b": 29.7, "frames": [762, 828, 876], "tr": "whip", "say": "But near the ground, the air stops holding it, and one man really opened it.", "moves": "Outside, low over farmland, gear down; on 'opened' the door pops open.", "note": "Label: about 700 ft. Unbranded plane."},
-  {"name": "payoff", "a": 29.7, "b": 33.9, "frames": [900, 954, 1008], "tr": "whip", "say": "Everyone landed safely. And up here, it won't move, no matter how hard…", "moves": "Same door, calm: he pulls, nothing moves; the camera eases back to exactly frame 1 so the clip loops. Follow button pops and taps.", "note": ""}
+  {
+   "name": "hook, inside",
+   "a": 0.0,
+   "b": 2.2,
+   "frames": [
+    12,
+    39,
+    63
+   ],
+   "tr": "frame 1",
+   "say": "This man is pulling a plane door handle…",
+   "moves": "Fast push in over his shoulder: he heaves on the lift handle, the door rattles, clouds far below in the door window.",
+   "note": "Title: He's opening the door / at 35,000 feet."
+  },
+  {
+   "name": "hook, outside",
+   "a": 2.2,
+   "b": 3.9,
+   "frames": [
+    72,
+    90,
+    114
+   ],
+   "tr": "cut",
+   "say": "…at thirty-five thousand feet.",
+   "moves": "Outside: the door fills the frame, rattling in its frame; the camera pulls far back to the whole plane high above the clouds.",
+   "note": "New: altitude is visible, not just written."
+  },
+  {
+   "name": "disaster (what if)",
+   "a": 3.9,
+   "b": 8.3,
+   "frames": [
+    129,
+    168,
+    234
+   ],
+   "tr": "cut",
+   "say": "If it opened, the air inside would blast out and drag everything with it.",
+   "moves": "Fixed wide from the aisle, the door in frame the whole time: it tears away, papers, magazines, cups, a blanket and bags stream to the hole, masks whip toward it, the drinks cart rolls past.",
+   "note": "Darker cabin, cooler 'what if' grade. Nobody is pulled out."
+  },
+  {
+   "name": "constraint",
+   "a": 8.3,
+   "b": 12.4,
+   "frames": [
+    261,
+    318,
+    366
+   ],
+   "tr": "whip",
+   "say": "But it can't be bolted shut. After a crash, it must open fast.",
+   "moves": "High wide on the runway: the door swings open and the slide inflates; fire trucks race in; terminal, jet bridges, tower and parked jets behind.",
+   "note": "New: a real airport."
+  },
+  {
+   "name": "fix1",
+   "a": 12.4,
+   "b": 16.3,
+   "frames": [
+    384,
+    440,
+    470
+   ],
+   "tr": "push",
+   "say": "So the door is bigger than its hole, and can't fall out.",
+   "moves": "The plane cut across at the door, seen from the front: the whole cabin, and the door as a curved panel in the wall whose top and bottom sit behind the orange lips of its doorway. On 'fall' the air shoves it out and it jams against them (lips flash).",
+   "note": "New: the whole door, no arrows."
+  },
+  {
+   "name": "problem1",
+   "a": 16.3,
+   "b": 20.6,
+   "frames": [
+    498,
+    546,
+    606
+   ],
+   "tr": "whip",
+   "say": "But then the only way to open it is to pull it in first.",
+   "moves": "At the stand: a crew member's arm lifts the handle; the door comes in, rises, swings out; apron, baggage train, next jet and terminal outside.",
+   "note": "Person only partly."
+  },
+  {
+   "name": "fix2",
+   "a": 20.6,
+   "b": 25.0,
+   "frames": [
+    630,
+    684,
+    738
+   ],
+   "tr": "whip",
+   "say": "So up here, the air inside holds it shut, as hard as six cars.",
+   "moves": "At cruise: a cable from the door's skin to six cars hanging in the sky (two wide, three deep), pulling the door outward. Slow push in.",
+   "note": "Your chained-cars idea, cars pulling OUT (the real direction of the push)."
+  },
+  {
+   "name": "problem2",
+   "a": 25.0,
+   "b": 29.7,
+   "frames": [
+    762,
+    828,
+    876
+   ],
+   "tr": "whip",
+   "say": "But near the ground, the air stops holding it, and one man really opened it.",
+   "moves": "Outside, low over farmland, gear down; on 'opened' the door pops open.",
+   "note": "Label: about 700 ft. Door opens with nothing sticking out of the plane."
+  },
+  {
+   "name": "payoff",
+   "a": 29.7,
+   "b": 33.9,
+   "frames": [
+    900,
+    954,
+    1008
+   ],
+   "tr": "whip",
+   "say": "Everyone landed safely. And up here, it won't move, no matter how hard…",
+   "moves": "Same door, calm: he pulls, nothing moves; the camera eases back to exactly frame 1 so the clip loops. Follow button pops and taps.",
+   "note": ""
+  }
  ],
- "footer": ["Fixed since v1: nothing pokes out of the plane (cabin fitted to the real fuselage shape), smooth plane skin, real airport and farmland, darker cabin, new lines 3-7.", "Stills from the real composition (no voice yet). Every frame of the render gets the flash check before it comes to you."]
+ "footer": [
+  "Fixed since v2: shot 5 shows the whole door with no arrows; the frame pieces that stuck out of the plane by the door and the cockpit are gone (the cabin is now fitted to the plane's measured shape).",
+  "Stills from the real composition (no voice yet). Every frame of the render gets the flash check before it comes to you."
+ ]
 }

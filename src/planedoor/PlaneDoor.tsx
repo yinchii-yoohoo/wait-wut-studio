@@ -20,7 +20,7 @@ import { BlenderSedan, SEDAN } from "../common/sedan3d";
 import { CAB, Cabin, wallZ } from "./cabin";
 import { DOOR, Doorway, PlaneDoor, doorPose } from "./door";
 import { Apron, ApproachLightsBig, BaggageTrain, Farmland, FireTruck, Grass, Terminal, Tower } from "./airport";
-import { AirArrows, Cart, Debris, DoorStops, Fog, Masks, SectionCut, Slide } from "./props";
+import { Cart, Debris, DoorStops, Fog, Masks, SectionCut, Slide } from "./props";
 
 const S = 1 / U;
 const PM = (x: number, y: number, z: number) => V(x * S, y * S, z * S);
@@ -264,8 +264,8 @@ const SixCars: React.FC<{ sway: number }> = ({ sway }) => {
   const sp = SPREAD.clone().add(new THREE.Vector3(sway, 0, sway * 0.5));
   // two rows of three cars under a spreader beam, each on four straps
   const cars = Array.from({ length: 6 }, (_, i) => {
-    const row = Math.floor(i / 3), col = i % 3;
-    return new THREE.Vector3(sp.x + (col - 1) * 5.4, sp.y - 6 - row * 2.6, sp.z + (row - 0.5) * 2.6);
+    const row = Math.floor(i / 2), col = i % 2;
+    return new THREE.Vector3(sp.x + (col - 0.5) * 5.4, sp.y - 5 - row * 2.3, sp.z + (row - 1) * 2.7);
   });
   return (
     <group>
@@ -274,7 +274,7 @@ const SixCars: React.FC<{ sway: number }> = ({ sway }) => {
       </mesh>
       {seg(EYE, sp, 0.03, m.steel, "cable")}
       <mesh material={m.steel} position={sp}>
-        <boxGeometry args={[16, 0.35, 0.35]} />
+        <boxGeometry args={[11, 0.35, 0.35]} />
       </mesh>
       {cars.map((c, i) => (
         <group key={i}>
@@ -311,7 +311,6 @@ const Seated: React.FC<{ t: number }> = ({ t }) => (
   </>
 );
 
-const SECTION_Y = 4.95; // the cut through the door (fix1)
 const APPROACH = { alt: 213, v: 72 }; // about 700 ft, about 140 knots
 
 // ---------- cameras ----------
@@ -374,8 +373,9 @@ const poseFor = (w: Shot, b: B): ((t: number) => Pose) => {
     case "fix1":
       // outside at cruise, the skin fades: the orange frame lip sits over the door's edge
       return kp([
-        { t: a - 0.2, pos: PM(13.78, 7.4, -0.1), tgt: PM(13.78, 4.7, -1.45), fov: 46 },
-        { t: z + 0.2, pos: PM(13.78, 6.9, -0.4), tgt: PM(13.78, 4.7, -1.5), fov: 42, ease: E },
+        { t: a - 0.2, pos: PM(18.6, 4.9, 1.2), tgt: PM(13.6, 4.7, -1.0), fov: 50 },
+        { t: a + 1.6, pos: PM(16.9, 4.85, -0.7), tgt: PM(13.78, 4.82, -1.8), fov: 50, ease: E },
+        { t: z + 0.2, pos: PM(16.6, 4.85, -0.85), tgt: PM(13.78, 4.82, -1.82), fov: 48, ease: lin },
       ]);
     case "problem1":
       // at the gate, behind the crew member's shoulder: the door comes in, rises, and swings out into daylight
@@ -401,7 +401,7 @@ const poseFor = (w: Shot, b: B): ((t: number) => Pose) => {
 
 // ---------- shots ----------
 
-const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose> }> = ({ b, poses }) => {
+const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose>; tl0: Timeline }> = ({ b, poses, tl0 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -469,18 +469,19 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose> }> = ({ b
         );
       }
       case "fix1": {
-        // a section through the cabin at door height, seen from above: the door is wider than its doorway, its
-        // edges sit inside the stops; the air pushes it out and it jams harder against them
-        const push = 0.03 * sm(b.wider - 0.1, b.wider + 0.12, t);
-        const hit = sm(b.wider, b.wider + 0.12, t) * (1 - 0.6 * sm(b.wider + 0.5, b.wider + 1.4, t));
+        // the plane cut across at the door, seen from the front: the whole cabin section, the door a curved panel in
+        // the wall whose ends sit behind the orange lips of its doorway. The air shoves it out; it jams against them.
+        const jam = word(tl0, "fix1", "fall", b.fix1 + 2.4);
+        const push = 0.035 * sm(jam - 0.12, jam, t);
+        const hit = sm(jam - 0.05, jam + 0.1, t) * (1 - 0.5 * sm(jam + 0.6, jam + 1.6, t));
         return (
           <SceneCanvas pose={poses[w]} env={0.12} near={0.004} far={4e5} logDepth>
-            <SectionCut y={SECTION_Y} k={S} />
-            <CruiseWorld t={t} noSky lights />
+            <SectionCut y={13.78} k={S} normal={[-1, 0, 0]} />
+            <CruiseWorld t={t} lights />
             <group scale={S}>
               <Airliner door={{ push, glow: hit, section: true }} t={t} />
-              <DoorStops glow={hit} />
-              <AirArrows t={t} y={SECTION_Y - 0.25} on={sm(b.fix1 + 0.2, b.fix1 + 0.7, t)} />
+              <DoorStops glow={hit} ends />
+              <Seated t={t} />
             </group>
           </SceneCanvas>
         );
@@ -575,7 +576,7 @@ export const PlaneDoorClip: React.FC<ExplainerProps> = (props) => {
   return (
     <Explainer
       {...props}
-      scene={<Scene b={b} poses={P} />}
+      scene={<Scene b={b} poses={P} tl0={tl} />}
       pose={main}
       hook={["He's opening the door", "at [35,000] feet."]}
       question={["", ""]}
