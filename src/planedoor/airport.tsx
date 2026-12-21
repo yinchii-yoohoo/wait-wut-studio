@@ -268,43 +268,102 @@ const Wheels: React.FC<{ xs: number[]; z: number; r?: number; mat: THREE.Materia
   </>
 );
 
-/** an airport fire truck (crash tender): red body, a roof light bar that flashes, a roof monitor */
+/** an airport crash tender: long red body with roller-shutter lockers and a reflective stripe, a low forward cab with
+ *  a wrap-round windscreen, a roof monitor (water cannon), flashing light bars, three axles */
 export const FireTruck: React.FC<{ position: [number, number, number]; heading?: number; t: number }> = ({ position, heading = 0, t }) => {
-  const m = useMemo(
-    () => ({
-      body: new THREE.MeshStandardMaterial({ color: "#C3241B", roughness: 0.35, metalness: 0.2 }),
-      white: new THREE.MeshStandardMaterial({ color: "#EDEDEA", roughness: 0.5 }),
-      glass: new THREE.MeshStandardMaterial({ color: "#1F2A33", roughness: 0.1, metalness: 0.6 }),
+  const m = useMemo(() => {
+    const side = canvasTex(1024, 256, (g) => {
+      g.fillStyle = "#C21F16";
+      g.fillRect(0, 0, 1024, 256);
+      // roller-shutter lockers
+      for (let i = 0; i < 4; i++) {
+        const x0 = 330 + i * 165;
+        g.fillStyle = "#B9BEC4";
+        g.fillRect(x0, 40, 150, 140);
+        g.fillStyle = "rgba(0,0,0,0.18)";
+        for (let y = 44; y < 180; y += 9) g.fillRect(x0, y, 150, 2);
+      }
+      // reflective chevron stripe
+      g.fillStyle = "#F2F2EE";
+      g.fillRect(0, 196, 1024, 26);
+      g.fillStyle = "#E8C21A";
+      for (let x = 0; x < 1024; x += 40) {
+        g.beginPath(); g.moveTo(x, 222); g.lineTo(x + 20, 196); g.lineTo(x + 34, 196); g.lineTo(x + 14, 222); g.fill();
+      }
+    });
+    return {
+      side: new THREE.MeshStandardMaterial({ map: side, roughness: 0.35, metalness: 0.15 }),
+      body: new THREE.MeshStandardMaterial({ color: "#C21F16", roughness: 0.35, metalness: 0.15 }),
+      black: new THREE.MeshStandardMaterial({ color: "#1C1D20", roughness: 0.7 }),
+      chrome: new THREE.MeshStandardMaterial({ color: "#C9CDD2", roughness: 0.2, metalness: 0.9 }),
+      glass: new THREE.MeshStandardMaterial({ color: "#14202B", roughness: 0.05, metalness: 0.7 }),
       tyre: new THREE.MeshStandardMaterial({ color: "#151515", roughness: 0.9 }),
+      lamp: new THREE.MeshBasicMaterial({ color: "#FFF6E0", toneMapped: false }),
       blue: new THREE.MeshBasicMaterial({ color: "#3D7BFF", toneMapped: false }),
       red: new THREE.MeshBasicMaterial({ color: "#FF2A1A", toneMapped: false }),
-      off: new THREE.MeshStandardMaterial({ color: "#552222", roughness: 0.4 }),
-      body2: rbox(11, 2.6, 3.0, 0.25),
-      cab: rbox(2.6, 1.6, 2.9, 0.3),
-    }),
-    [],
-  );
-  const flash = Math.floor(t * 6) % 2 === 0;
+      off: new THREE.MeshStandardMaterial({ color: "#3A1A1A", roughness: 0.4 }),
+      box: rbox(8.0, 2.5, 2.9, 0.18),
+      cab: rbox(3.0, 2.0, 2.9, 0.35),
+    };
+  }, []);
+  const flash = Math.floor(t * 7) % 2 === 0;
+  // the body: side faces carry the locker texture (box faces 4 and 5 = +z/-z)
+  const bodyMats = [m.body, m.body, m.body, m.body, m.side, m.side];
   return (
     <group position={position} rotation={[0, heading, 0]}>
-      <mesh geometry={m.body2} material={m.body} position={[0, 2.4, 0]} castShadow />
-      <mesh geometry={m.cab} material={m.body} position={[4.3, 4.3, 0]} castShadow />
-      <mesh material={m.glass} position={[5.62, 4.4, 0]}>
-        <boxGeometry args={[0.05, 1.0, 2.6]} />
+      <mesh material={m.black} position={[0.4, 0.95, 0]}>
+        <boxGeometry args={[11.2, 0.5, 2.7]} />
       </mesh>
-      <mesh material={m.white} position={[0, 2.6, 1.505]}>
-        <planeGeometry args={[10.4, 0.25]} />
+      <mesh material={bodyMats} position={[-1.3, 2.55, 0]} castShadow>
+        <boxGeometry args={[8.0, 2.7, 2.9]} />
       </mesh>
-      <mesh material={flash ? m.blue : m.off} position={[4.3, 5.2, -0.6]}>
-        <boxGeometry args={[0.4, 0.18, 0.9]} />
+      <mesh geometry={m.cab} material={m.body} position={[4.3, 2.3, 0]} castShadow />
+      {/* wrap-round windscreen and side windows */}
+      <mesh material={m.glass} position={[5.79, 2.75, 0]}>
+        <boxGeometry args={[0.04, 1.0, 2.6]} />
       </mesh>
-      <mesh material={flash ? m.off : m.red} position={[4.3, 5.2, 0.6]}>
-        <boxGeometry args={[0.4, 0.18, 0.9]} />
+      {[-1, 1].map((s) => (
+        <mesh key={s} material={m.glass} position={[4.6, 2.75, s * 1.455]}>
+          <boxGeometry args={[1.8, 0.9, 0.02]} />
+        </mesh>
+      ))}
+      <mesh material={m.chrome} position={[5.85, 1.0, 0]}>
+        <boxGeometry args={[0.12, 0.35, 2.8]} />
       </mesh>
-      <mesh material={m.white} position={[2.5, 4.0, 0]} rotation={[0, 0, -0.3]}>
-        <cylinderGeometry args={[0.12, 0.18, 1.6, 10]} />
+      {[-1, 1].map((s) => (
+        <mesh key={`h${s}`} material={m.lamp} position={[5.86, 1.55, s * 1.05]}>
+          <boxGeometry args={[0.04, 0.18, 0.4]} />
+        </mesh>
+      ))}
+      {/* light bars: cab roof and the back corner */}
+      {[-0.6, 0.6].map((z, i) => (
+        <mesh key={`lb${z}`} material={(flash ? i === 0 : i === 1) ? (i === 0 ? m.blue : m.red) : m.off} position={[4.4, 3.4, z]}>
+          <boxGeometry args={[0.35, 0.16, 1.0]} />
+        </mesh>
+      ))}
+      <mesh material={flash ? m.off : m.blue} position={[-5.2, 4.0, 1.2]}>
+        <sphereGeometry args={[0.16, 10, 8]} />
       </mesh>
-      <Wheels xs={[-3.6, -1.6, 3.4]} z={1.35} r={0.65} mat={m.tyre} />
+      {/* roof monitor (water cannon) */}
+      <mesh material={m.chrome} position={[3.2, 4.0, 0]}>
+        <cylinderGeometry args={[0.18, 0.25, 0.3, 12]} />
+      </mesh>
+      <mesh material={m.chrome} position={[3.6, 4.15, 0]} rotation={[0, 0, -1.2]}>
+        <cylinderGeometry args={[0.08, 0.11, 1.0, 10]} />
+      </mesh>
+      {/* three axles of big tyres with silver hubs */}
+      {[-3.8, -2.2, 3.6].map((x) =>
+        [-1, 1].map((s) => (
+          <group key={`${x}${s}`} position={[x, 0.68, s * 1.3]} rotation={[Math.PI / 2, 0, 0]}>
+            <mesh material={m.tyre} castShadow>
+              <cylinderGeometry args={[0.68, 0.68, 0.45, 24]} />
+            </mesh>
+            <mesh material={m.chrome} position={[0, s * 0.23, 0]}>
+              <cylinderGeometry args={[0.34, 0.34, 0.02, 18]} />
+            </mesh>
+          </group>
+        )),
+      )}
     </group>
   );
 };

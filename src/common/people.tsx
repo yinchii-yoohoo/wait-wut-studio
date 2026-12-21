@@ -46,7 +46,7 @@ export const walkSpeed = (height = 1.75, speed = 1) => 1.72 * (height / 1.83) * 
 
 type V3 = [number, number, number];
 /** hands and head that follow real objects (two-bone IK on top of the clip), in the same space as `position` */
-export type Reach = { left?: V3; right?: V3; weight?: number; look?: V3; lookWeight?: number; poleBack?: number; /** 0..1 close the fingers round a handle or rope */ grip?: number; /** finger curl axis (local), default x */ gripAxis?: "x" | "z" };
+export type Reach = { left?: V3; right?: V3; weight?: number; look?: V3; lookWeight?: number; poleBack?: number; /** 0..1 close the fingers round a handle or rope */ grip?: number; /** finger curl axis (local), default x */ gripAxis?: "x" | "z"; /** turn the hands: fingers point along `fingers`, the palm faces `palm` (world directions) */ handDir?: { fingers: V3; palm: V3; palmAxis?: "x" | "-x" | "z" | "-z" } };
 
 const ANIMS = "models/characters/mixamo-animations.glb";
 const strip = (name: string) => name.replace(/^mixamorig\d*:?/, "");
@@ -268,6 +268,27 @@ const applyReach = (scene: THREE.Object3D, r: Reach, pos: V3, facing: number, k:
     const Tc = A.clone().add(dir.clone().multiplyScalar(d));
     aim(arm, B, E, w);
     aim(fore, hand.getWorldPosition(_v()), Tc, w);
+    if (r.handDir) {
+      // world rotation that takes the bone's +Y to the finger direction and the palm axis to the palm direction
+      const Y = new THREE.Vector3(0, 1, 0);
+      const f = new THREE.Vector3(...r.handDir.fingers).applyAxisAngle(Y, -facing).normalize();
+      const pl = new THREE.Vector3(...r.handDir.palm).applyAxisAngle(Y, -facing);
+      pl.sub(f.clone().multiplyScalar(pl.dot(f))).normalize();
+      const ax = r.handDir.palmAxis ?? "z";
+      const pa = ax === "x" ? new THREE.Vector3(1, 0, 0) : ax === "-x" ? new THREE.Vector3(-1, 0, 0) : ax === "z" ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 0, -1);
+      // a mirrored palm axis for the left hand
+      if (side === "Left" && (ax === "x" || ax === "-x")) pa.x *= -1;
+      const third = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), pa);
+      const m0 = new THREE.Matrix4().makeBasis(third, new THREE.Vector3(0, 1, 0), pa);
+      const thirdW = new THREE.Vector3().crossVectors(f, pl);
+      const m1 = new THREE.Matrix4().makeBasis(thirdW, f, pl);
+      const qWorld = new THREE.Quaternion().setFromRotationMatrix(m1.multiply(m0.clone().transpose()));
+      const parentQ = new THREE.Quaternion();
+      hand.parent!.getWorldQuaternion(parentQ);
+      const local = parentQ.invert().multiply(qWorld);
+      hand.quaternion.slerp(local, w);
+      scene.updateMatrixWorld(true);
+    }
     if (r.grip) {
       const ax = r.gripAxis === "z" ? new THREE.Vector3(0, 0, side === "Left" ? -1 : 1) : new THREE.Vector3(1, 0, 0);
       for (const f of ["Index", "Middle", "Ring", "Pinky"])

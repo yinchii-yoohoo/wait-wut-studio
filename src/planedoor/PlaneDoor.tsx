@@ -169,13 +169,13 @@ const AirportWorld: React.FC<{ alt?: number; lights?: boolean; runwayX?: number;
 
 // ---------- the plane and its door ----------
 type DoorState = { open?: number; rip?: number; ripSpin?: number; handle?: number; push?: number; glow?: number; section?: boolean; view?: "cruise" | "ground" };
-const Airliner: React.FC<{ door: DoorState; gear?: boolean; ghost?: number; cabin?: boolean; t?: number; fan?: boolean; hideDoorSkin?: boolean }> = ({ door, gear, ghost = 0, cabin = true, t = 0, fan = true, hideDoorSkin }) => {
+const Airliner: React.FC<{ door: DoorState; gear?: boolean; ghost?: number; cabin?: boolean; t?: number; fan?: boolean; hideDoorSkin?: boolean; dim?: number }> = ({ door, gear, ghost = 0, cabin = true, t = 0, fan = true, hideDoorSkin, dim = 1 }) => {
   const pose = doorPose(door.open ?? 0, door.rip ?? 0, door.ripSpin ?? 0);
   pose.position[2] -= door.push ?? 0;
   return (
     <group>
       <A320neo hide={["DoorL1Inner", "DoorHingeL1", ...(gear ? ["Static-Elements"] : []), ...(hideDoorSkin ? ["DoorL1"] : [])]} doorL1={pose} gear={gear} ghost={ghost} fanBlur={fan ? 1 : 0} fanSpin={t * 40} />
-      {cabin && <Cabin k={S} sky={door.view ?? "cruise"} />}
+      {cabin && <Cabin k={S} sky={door.view ?? "cruise"} dim={dim} />}
       <Doorway />
       <PlaneDoor open={door.open} rip={door.rip} ripSpin={door.ripSpin} handle={door.handle} push={door.push} glow={door.glow} section={door.section} view={door.view} />
     </group>
@@ -195,7 +195,7 @@ const handlePts = (lift: number) => {
 };
 
 const MAN = { x: 13.74, z: -0.98 };
-export const Man: React.FC<{ t: number; heave: number; gripAxis?: "x" | "z"; grip?: number }> = ({ t, heave, gripAxis = "z", grip = 0.9 }) => {
+export const Man: React.FC<{ t: number; heave: number; gripAxis?: "x" | "z"; grip?: number; off?: [number, number, number]; palmAxis?: "x" | "-x" | "z" | "-z" }> = ({ t, heave, gripAxis = "z", grip = 0.9, off = [0, -0.08, 0.1], palmAxis = "z" }) => {
   const h = handlePts(heave * 0.05);
   const pull = new THREE.Vector3(0, 0, 0.03 * heave);
   return (
@@ -206,7 +206,7 @@ export const Man: React.FC<{ t: number; heave: number; gripAxis?: "x" | "z"; gri
       position={[MAN.x, CAB.floor, MAN.z]}
       facing={Math.PI}
       height={1.78}
-      reach={{ right: h.grip.clone().add(pull).add(new THREE.Vector3(0, -0.012, 0.045)).toArray() as [number, number, number], left: h.arm.clone().add(pull).add(new THREE.Vector3(0, -0.012, 0.045)).toArray() as [number, number, number], look: [13.8, 5.2, -1.7], lookWeight: 0.6, poleBack: 0.3, grip, gripAxis }}
+      reach={{ left: h.grip.clone().add(pull).add(new THREE.Vector3(...off)).toArray() as [number, number, number], right: h.arm.clone().add(pull).add(new THREE.Vector3(...off)).toArray() as [number, number, number], look: [13.8, 5.2, -1.7], lookWeight: 0.6, poleBack: 0.3, grip, gripAxis, handDir: { fingers: [0, 0.2, -1], palm: [0, 1, 0], palmAxis } }}
     />
   );
 };
@@ -439,11 +439,11 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose>; tl0: Tim
         const rip = sm(b.opened, b.opened + 0.6, t);
         const t0 = b.opened + 0.15;
         return (
-          <div style={{ position: "absolute", inset: 0, filter: "saturate(0.7) contrast(1.18) brightness(0.86)" }}>
+          <div style={{ position: "absolute", inset: 0, filter: "saturate(0.85) contrast(1.25) brightness(0.8)" }}>
             <SceneCanvas pose={poses[w]} env={0.06} near={0.002} far={4e5} logDepth>
               <CruiseWorld t={t} />
               <group scale={S}>
-                <Airliner door={{ rip, ripSpin: 2.2, handle: 1 }} t={t} />
+                <Airliner door={{ rip, ripSpin: 2.2, handle: 1 }} t={t} dim={1 - 0.5 * sm(b.opened, b.opened + 0.3, t) * (0.85 + 0.15 * Math.sin(t * 31))} />
                 <Seated t={t} />
                 <Debris t={t} t0={t0} />
                 <Fog t={t} t0={t0 + 0.05} />
@@ -504,7 +504,7 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose>; tl0: Tim
                 position={[13.3, CAB.floor, -1.08]}
                 facing={Math.PI * 1.04}
                 height={1.68}
-                reach={{ right: h.grip.toArray() as [number, number, number], weight: hold, look: [13.8, 4.9, -1.7], lookWeight: 0.5 }}
+                reach={{ right: h.grip.clone().add(new THREE.Vector3(0, -0.08, 0.1)).toArray() as [number, number, number], weight: hold, look: [13.8, 4.9, -1.7], lookWeight: 0.5, grip: 0.95, gripAxis: "z", handDir: { fingers: [0, 0.2, -1], palm: [0, 1, 0], palmAxis: "z" } }}
               />
             </group>
           </SceneCanvas>

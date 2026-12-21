@@ -141,7 +141,7 @@ const fabric = (base: string, seed: number) => {
 
 type Mats = ReturnType<typeof makeMats>;
 const makeMats = () => {
-  const lining = new THREE.MeshStandardMaterial({ color: "#E9E6DF", roughness: 0.62, bumpMap: noiseTex(3, 0.35, [40, 40]), bumpScale: 0.25 });
+  const lining = new THREE.MeshStandardMaterial({ color: "#DCD7CE", roughness: 0.62, bumpMap: noiseTex(3, 0.35, [40, 40]), bumpScale: 0.25 });
   const trim = new THREE.MeshStandardMaterial({ color: "#C9C6BF", roughness: 0.5 });
   const darkTrim = new THREE.MeshStandardMaterial({ color: "#5D6168", roughness: 0.55 });
   const metal = new THREE.MeshStandardMaterial({ color: "#B7BCC2", roughness: 0.32, metalness: 0.85 });
@@ -640,11 +640,11 @@ const Front: React.FC<{ m: Mats }> = ({ m }) => {
   );
 };
 
-export type CabinProps = { sky?: string; rows?: number; recline?: number[]; /** the scene scale the cabin sits in (lights keep their reach) */ k?: number };
+export type CabinProps = { sky?: string; rows?: number; recline?: number[]; /** the scene scale the cabin sits in (lights keep their reach) */ k?: number; /** 0..1 cabin light level (the lights dip when the door goes) */ dim?: number };
 
 /** the forward cabin, for shots in the door bay and looking down the aisle */
-export const Cabin: React.FC<CabinProps> = ({ sky = "cruise", rows = CAB.rows, k = 1 }) => {
-  const kI = Math.pow(k, 1.5);
+export const Cabin: React.FC<CabinProps> = ({ sky = "cruise", rows = CAB.rows, k = 1, dim = 1 }) => {
+  const kI = Math.pow(k, 1.5) * dim;
   const m = useMemo(makeMats, []);
   const g = SeatGeo();
   const xa = CAB.row1 - rows * CAB.rowPitch - 0.4, xb = 15.45;
@@ -670,7 +670,7 @@ export const Cabin: React.FC<CabinProps> = ({ sky = "cruise", rows = CAB.rows, k
       <Ceiling xa={xa} xb={xb} m={m} />
       <Front m={m} />
       {/* cabin light: warm fill from the ceiling strips, plus window light */}
-      <hemisphereLight args={["#FFF1DE", "#4A443C", 0.38]} />
+      <hemisphereLight args={["#FFF1DE", "#4A443C", 0.38 * (0.5 + 0.5 * dim)]} />
       {Array.from({ length: 10 }, (_, i) => (
         <pointLight key={i} position={[14.8 - i * 1.6, 5.8, 0]} intensity={1.0 * kI} distance={4 * k} decay={1.5} color="#FFE9CC" />
       ))}

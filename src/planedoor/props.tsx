@@ -73,7 +73,7 @@ export const Debris: React.FC<{ t: number; t0: number }> = ({ t, t0 }) => {
       }
     };
     const seatTop = () => new THREE.Vector3(CAB.row1 - 0.2 - Math.floor(r01(s * 2.3) * 4) * CAB.rowPitch, CAB.floor + 0.55 + r01(s) * 0.5, -0.2 - r01(s * 7.7) * 1.4);
-    const aisle = () => new THREE.Vector3(12.9 - r01(s * 2.9) * 2.6, CAB.floor + 0.2 + r01(s) * 1.0, (r01(s * 4.1) - 0.5) * 0.6);
+    const aisle = () => new THREE.Vector3(12.9 - r01(s * 2.9) * 1.6, CAB.floor + 0.2 + r01(s) * 1.0, (r01(s * 4.1) - 0.5) * 0.6);
     const bin = () => new THREE.Vector3(CAB.row1 - 0.5 - Math.floor(r01(s * 6.1) * 4) * 1.06, CAB.binBottom + 0.1, -1.05);
     add(0, 110, () => (r01(s * 9.3) > 0.5 ? seatTop() : aisle()), [0.05, 2.6]); // papers
     add(6, 30, seatTop, [0.1, 2.4]); // magazines
@@ -124,7 +124,7 @@ export const Fog: React.FC<{ t: number; t0: number }> = ({ t, t0 }) => {
         const pull = Math.pow(sm(0, 3, dt - q.d), 1.5);
         const p = q.p.clone().lerp(DOOR_C, pull * 0.55);
         const m = mats[i];
-        m.opacity = a * 0.08;
+        m.opacity = a * 0.045;
         return <sprite key={i} material={m} position={p} scale={[q.s * (1 + dt * 0.4), q.s * (1 + dt * 0.4), 1]} />;
       })}
     </group>

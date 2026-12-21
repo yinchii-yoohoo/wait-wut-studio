@@ -132,17 +132,32 @@
   "hits": [
    {
     "beat": "hook",
-    "offset": 0.4,
+    "offset": 0.3,
     "kind": "click-firm"
+   },
+   {
+    "beat": "hook",
+    "offset": 1.0,
+    "kind": "click-soft*0.6"
+   },
+   {
+    "beat": "hook",
+    "word": "at",
+    "kind": "whoosh"
    },
    {
     "beat": "disaster",
     "kind": "whoosh"
+   },
+   {
+    "beat": "disaster",
+    "word": "opened",
+    "kind": "impact"
    },
    {
     "beat": "disaster",
     "word": "blast",
-    "kind": "impact"
+    "kind": "whoosh"
    },
    {
     "beat": "constraint",
@@ -150,7 +165,7 @@
    },
    {
     "beat": "constraint",
-    "word": "open",
+    "word": "crash",
     "kind": "open"
    },
    {
@@ -159,7 +174,7 @@
    },
    {
     "beat": "fix1",
-    "word": "wider",
+    "word": "fall",
     "kind": "impact-soft"
    },
    {
@@ -168,7 +183,12 @@
    },
    {
     "beat": "problem1",
-    "word": "inside",
+    "offset": 0.3,
+    "kind": "click-firm"
+   },
+   {
+    "beat": "problem1",
+    "word": "pull",
     "kind": "open"
    },
    {
