@@ -5,6 +5,7 @@
 // Moving parts are wrapped at load time in pivot groups (fans about the engine axis, RAT about its hinge).
 import React, { useMemo } from "react";
 import * as THREE from "three";
+import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { useLoader } from "@react-three/fiber";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { staticFile } from "remotion";
@@ -39,6 +40,17 @@ const pivot = (root: THREE.Object3D, objs: THREE.Object3D[], at: THREE.Vector3) 
   return g;
 };
 
+// smoothed geometry is made once per source geometry, so extra copies of the plane share it
+const CREASED = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry>();
+const creased = (g: THREE.BufferGeometry) => {
+  let c = CREASED.get(g);
+  if (!c) {
+    c = toCreasedNormals(g, (40 * Math.PI) / 180);
+    CREASED.set(g, c);
+  }
+  return c;
+};
+
 const build = (scene: THREE.Object3D): Rig => {
   const root = new THREE.Group();
   const s = scene.clone(true);
@@ -57,6 +69,8 @@ const build = (scene: THREE.Object3D): Rig => {
       for (const x of Array.isArray(m.material) ? m.material : [m.material]) {
         if (/LandingGears/i.test(x.name)) (x as THREE.MeshStandardMaterial).color?.set("#5E656E");
       }
+      // the skin is low-poly: smooth its shading so close-ups don't show flat facets (creases over 40 deg stay sharp)
+      if (/Fuselage|Wing|Nacelle|Engine|Intake|Fairing|Hstab|Vstab|Tail|Stabil|Door/i.test(m.name)) m.geometry = creased(m.geometry);
       meshes.push(m);
     }
   });

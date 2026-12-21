@@ -181,9 +181,11 @@ const makeMats = () => {
   const headrest = fabric("#D9D6CE", 25);
   const glow = new THREE.MeshBasicMaterial({ color: "#FFF4DE" });
   const bluePlastic = new THREE.MeshStandardMaterial({ color: "#2B3550", roughness: 0.4 });
+  const liningDouble = lining.clone();
+  liningDouble.side = THREE.DoubleSide;
   const revealMat = lining.clone();
   revealMat.side = THREE.DoubleSide;
-  return { revealMat, lining, trim, darkTrim, metal, carpet, seat, seatAccent, headrest, glow, bluePlastic };
+  return { liningDouble, revealMat, lining, trim, darkTrim, metal, carpet, seat, seatAccent, headrest, glow, bluePlastic };
 };
 
 // ---------- the lining: one curved surface per side, with the windows cut out and the door left open ----------
@@ -200,6 +202,37 @@ export const inDoor = (x: number, y: number, m = 0) => {
 };
 
 /** a point on the lining at height y on side s (-1 left, +1 right) */
+/** the A320neo's real skin half-width at station x and height y (sliced from the model 21 Dec; it tapers above the
+ *  door toward the nose). Everything in the cabin is clamped `margin` inside it so nothing pokes out. */
+const SKIN = { x: [12.6, 13.8, 14.5, 15.0, 15.3, 15.6], top: [6.3, 6.23, 6.14, 6.05, 5.98, 5.89], a: [1.99, 1.95, 1.88, 1.81, 1.76, 1.72] };
+const lerpTab = (xs: number[], ys: number[], x: number) => {
+  if (x <= xs[0]) return ys[0];
+  for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + ((ys[i] - ys[i - 1]) * (x - xs[i - 1])) / (xs[i] - xs[i - 1]);
+  return ys[ys.length - 1];
+};
+export const skinZ = (x: number, y: number, margin = 0.08) => {
+  const c = 4.2, b = lerpTab(SKIN.x, SKIN.top, x) - c, a = lerpTab(SKIN.x, SKIN.a, x);
+  const u = Math.min(1, Math.abs(y - c) / b);
+  return Math.max(0, a * Math.sqrt(1 - u * u) - margin);
+};
+/** clamp a geometry's vertices (world space after `m`) inside the skin */
+export const fitInside = (g: THREE.BufferGeometry, m?: THREE.Matrix4, margin = 0.08) => {
+  const p = g.attributes.position as THREE.BufferAttribute;
+  const inv = m ? m.clone().invert() : undefined;
+  const v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    if (m) v.applyMatrix4(m);
+    const zm = skinZ(v.x, v.y, margin);
+    if (Math.abs(v.z) > zm) v.z = Math.sign(v.z) * zm;
+    if (inv) v.applyMatrix4(inv);
+    p.setXYZ(i, v.x, v.y, v.z);
+  }
+  p.needsUpdate = true;
+  g.computeVertexNormals();
+  return g;
+};
+
 export const wallZ = (y: number, s: -1 | 1, r = CAB.r) => s * Math.sqrt(Math.max(0, r * r - (y - CAB.cy) ** 2));
 
 const windowXs = () => {
@@ -234,7 +267,7 @@ const Sidewall: React.FC<{ s: -1 | 1; xa: number; xb: number; m: Mats; y0?: numb
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
     g.setIndex(idx);
-    g.computeVertexNormals();
+    fitInside(g);
     // window holes: an alpha map in the same u (x) / v (height) space
     const W = 4096, H = 256;
     const alpha = canvasTex(
@@ -427,7 +460,7 @@ const Bins: React.FC<{ s: -1 | 1; xa: number; xb: number; m: Mats }> = ({ s, xa,
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
     g.setIndex(idx);
-    g.computeVertexNormals();
+    fitInside(g);
     // end cap at the forward end (the door bay side)
     const sh = new THREE.Shape(prof.map(([q, h]) => new THREE.Vector2(q, h)));
     const cg = new THREE.ShapeGeometry(sh, 8);
@@ -483,15 +516,36 @@ const Bins: React.FC<{ s: -1 | 1; xa: number; xb: number; m: Mats }> = ({ s, xa,
 
 /** ceiling: a flat centre panel with two warm light strips, curving down to the bins */
 const Ceiling: React.FC<{ xa: number; xb: number; m: Mats }> = ({ xa, xb, m }) => {
+  const geo = useMemo(() => {
+    const nx = Math.ceil((xb - xa) / 0.1), nz = 16, y = CAB.ceiling;
+    const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+    for (let i = 0; i <= nx; i++) {
+      const x = xa + ((xb - xa) * i) / nx;
+      const hw = Math.min(1.4, skinZ(x, y + 0.03, 0.06));
+      for (let k = 0; k <= nz; k++) {
+        pos.push(x, y, -hw + (2 * hw * k) / nz);
+        uv.push(i / nx, k / nz);
+      }
+    }
+    for (let i = 0; i < nx; i++)
+      for (let k = 0; k < nz; k++) {
+        const a = i * (nz + 1) + k, b = a + 1, c = a + nz + 1, d = c + 1;
+        idx.push(a, b, c, b, d, c);
+      }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    return g;
+  }, [xa, xb]);
   const len = xb - xa;
   return (
-    <group position={[(xa + xb) / 2, 0, 0]}>
-      <mesh material={m.lining} position={[0, CAB.ceiling, 0]} rotation={[Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[len, 2.8]} />
-      </mesh>
+    <group>
+      <mesh geometry={geo} material={m.liningDouble} receiveShadow />
       {[-1, 1].map((s) => (
-        <mesh key={s} material={m.glow} position={[0, CAB.ceiling - 0.004, s * 0.4]} rotation={[Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[len, 0.04]} />
+        <mesh key={s} material={m.glow} position={[(xa + xb) / 2 - 0.3, CAB.ceiling - 0.004, s * 0.4]} rotation={[Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[len - 0.6, 0.04]} />
         </mesh>
       ))}
     </group>
@@ -534,7 +588,21 @@ const DoorArea: React.FC<{ s: -1 | 1; m: Mats }> = ({ s, m }) => {
 const Front: React.FC<{ m: Mats }> = ({ m }) => {
   const cart = useMemo(() => rbox(0.4, 1.0, 0.3, 0.02), []);
   // forward bulkhead: a disc that fits inside the fuselage section, with the cockpit door
-  const disc = useMemo(() => new THREE.CircleGeometry(CAB.r - 0.02, 48), []);
+  const BX = 15.45;
+  const disc = useMemo(() => {
+    const g = new THREE.CircleGeometry(1, 64);
+    const top = lerpTab(SKIN.x, SKIN.top, BX) - 0.1;
+    const bot = CAB.floor - 0.05;
+    g.scale(skinZ(BX, 4.2, 0.08), (top - bot) / 2, 1);
+    g.rotateY(-Math.PI / 2);
+    g.translate(BX, (top + bot) / 2, 0);
+    return fitInside(g);
+  }, []);
+  const box = (w: number, h: number, d: number, x: number, y: number, z: number) => {
+    const g = new THREE.BoxGeometry(w, h, d, 2, 6, 4);
+    g.translate(x, y, z);
+    return fitInside(g);
+  };
   const lavTex = useMemo(() => {
     const c = document.createElement("canvas");
     c.width = 256;
@@ -555,23 +623,21 @@ const Front: React.FC<{ m: Mats }> = ({ m }) => {
   }, []);
   const lav = useMemo(() => new THREE.MeshStandardMaterial({ map: lavTex, roughness: 0.6 }), [lavTex]);
   const H = CAB.binBottom + 0.08 - CAB.floor;
+  const galley = useMemo(() => box(0.8, H, 1.0, 15.0, CAB.floor + H / 2, 1.05), [H]);
+  const lavBox = useMemo(() => box(0.8, H, 1.0, 15.0, CAB.floor + H / 2, -1.0), [H]);
   return (
     <group>
-      <mesh geometry={disc} material={m.lining} position={[15.56, CAB.cy, 0]} rotation={[0, -Math.PI / 2, 0]} />
-      <mesh material={m.darkTrim} position={[15.545, CAB.floor + 1.0, 0.0]} rotation={[0, -Math.PI / 2, 0]}>
+      <mesh geometry={disc} material={m.liningDouble} />
+      <mesh material={m.darkTrim} position={[BX - 0.01, CAB.floor + 1.0, 0.0]} rotation={[0, -Math.PI / 2, 0]}>
         <planeGeometry args={[0.8, 1.95]} />
       </mesh>
       {/* galley block on the right: below the bin line, the upper lining covers above it */}
-      <mesh material={m.metal} position={[15.1, CAB.floor + H / 2, 1.05]}>
-        <boxGeometry args={[0.8, H, 1.0]} />
-      </mesh>
+      <mesh material={m.metal} geometry={galley} />
       {[0.7, 1.1].map((z, i) => (
         <mesh key={i} geometry={cart} material={m.metal} position={[14.68, CAB.floor + 0.52, z]} rotation={[0, Math.PI / 2, 0]} />
       ))}
       {/* lavatory on the left, its door facing aft */}
-      <mesh material={[m.lining, lav, m.lining, m.lining, m.lining, m.lining]} position={[15.1, CAB.floor + H / 2, -1.0]}>
-        <boxGeometry args={[0.85, H, 1.0]} />
-      </mesh>
+      <mesh material={[m.lining, lav, m.lining, m.lining, m.lining, m.lining]} geometry={lavBox} />
     </group>
   );
 };
@@ -583,7 +649,7 @@ export const Cabin: React.FC<CabinProps> = ({ sky = "cruise", rows = CAB.rows, k
   const kI = Math.pow(k, 1.5);
   const m = useMemo(makeMats, []);
   const g = SeatGeo();
-  const xa = CAB.row1 - rows * CAB.rowPitch - 0.4, xb = 15.55;
+  const xa = CAB.row1 - rows * CAB.rowPitch - 0.4, xb = 15.45;
   const fw = wallZ(CAB.floor + 0.01, 1);
   return (
     <group>
@@ -606,9 +672,9 @@ export const Cabin: React.FC<CabinProps> = ({ sky = "cruise", rows = CAB.rows, k
       <Ceiling xa={xa} xb={xb} m={m} />
       <Front m={m} />
       {/* cabin light: warm fill from the ceiling strips, plus window light */}
-      <hemisphereLight args={["#FFF4E4", "#5A5248", 0.5]} />
+      <hemisphereLight args={["#FFF1DE", "#4A443C", 0.38]} />
       {Array.from({ length: 10 }, (_, i) => (
-        <pointLight key={i} position={[14.8 - i * 1.6, 5.8, 0]} intensity={1.3 * kI} distance={4 * k} decay={1.5} color="#FFE9CC" />
+        <pointLight key={i} position={[14.8 - i * 1.6, 5.8, 0]} intensity={1.0 * kI} distance={4 * k} decay={1.5} color="#FFE9CC" />
       ))}
       {Array.from({ length: 5 }, (_, i) => (
         <pointLight key={`f${i}`} position={[14.2 - i * 3, 4.9, 0]} intensity={0.8 * kI} distance={4 * k} decay={1.5} color="#FFF1E0" />

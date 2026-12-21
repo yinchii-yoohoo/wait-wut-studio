@@ -25,3 +25,5 @@ CC0 needs no credit; kept in the repo (not fetched at render time) so renders ne
 
 ## Sedan (tyre birthday, 19 Dec 2026)
 - `sedan-car.glb`: exported from `Sedan Car.blend` on the owner's Mac (wheels and tyres removed; ours go on in code), textures resized to 2048 px WebP. Original: "Generic Sedan Car" by MMCWorks, CC BY 4.0 (Fab). Credit in the post description: "Generic Sedan Car by MMCWorks (CC BY 4.0)".
+- `public/textures/concrete_floor_03_*_2k.jpg`: "Concrete Floor 03" by Poly Haven, CC0. https://polyhaven.com/a/concrete_floor_03
+- `public/textures/grass_ground_*_2k.jpg`: "Grass Ground" by Poly Haven, CC0. https://polyhaven.com/a/grass_ground

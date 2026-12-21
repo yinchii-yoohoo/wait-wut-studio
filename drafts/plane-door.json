@@ -62,7 +62,7 @@
     "pulling"
    ],
    "captions": false,
-   "shot": "Cabin, front left door at cruise: a passenger grips the door's lift handle with both hands and heaves; the door window shows clouds far below; camera pushes in over his shoulder."
+   "shot": "Two shots: inside, his hands and arms yanking the lift handle, the door rattles; then outside at cruise, the door rattling in its frame, the camera pulls far back to the whole plane above the clouds."
   },
   {
    "id": "disaster",
@@ -75,7 +75,7 @@
   },
   {
    "id": "constraint",
-   "say": "But you can't lock it tight. After a crash, it has to open fast.",
+   "say": "But it can't be bolted shut. After a crash, it must open fast.",
    "pos": "top",
    "emph": [
     "fast"
@@ -84,7 +84,7 @@
   },
   {
    "id": "fix1",
-   "say": "So instead, it's wider than its doorway, and it can't fall out.",
+   "say": "So the door is bigger than its hole, and can't fall out.",
    "pos": "top",
    "emph": [
     "bigger"
@@ -93,7 +93,7 @@
   },
   {
    "id": "problem1",
-   "say": "But to open it, you first have to pull it inside.",
+   "say": "But then the only way to open it is to pull it in first.",
    "pos": "top",
    "emph": [
     "inward"
@@ -102,21 +102,21 @@
   },
   {
    "id": "fix2",
-   "say": "So up here, the air pushes it out, as hard as six cars.",
+   "say": "So up here, the air inside holds it shut, as hard as six cars.",
    "pos": "top",
    "emph": [
     "six cars"
    ],
-   "shot": "Back at cruise, the man pulls again; cutaway: his pull against six stacked cars that don't budge."
+   "shot": "Outside at cruise: a steel cable runs from the door's outer face out to six cars hanging in the sky, pulling the door outward; he heaves inward and it doesn't move. (The cars stand for the cabin air pushing out; owner OK 21 Dec.)"
   },
   {
    "id": "problem2",
-   "say": "But near the ground, that push fades, and one man really opened it.",
+   "say": "But near the ground, the air stops holding it, and one man really opened it.",
    "pos": "top",
    "emph": [
     "really"
    ],
-   "shot": "Low over the runway lights: a door pops open, wind blasts through the cabin, hair and paper whip, passengers grip their armrests."
+   "shot": "Outside, low over farmland at about 700 ft, gear down; on 'opened' the door pops open."
   },
   {
    "id": "payoff",

@@ -19,7 +19,8 @@ import { Person } from "../common/people";
 import { BlenderSedan, SEDAN } from "../common/sedan3d";
 import { CAB, Cabin, wallZ } from "./cabin";
 import { DOOR, Doorway, PlaneDoor, doorPose } from "./door";
-import { AirArrows, ApproachLights, Cart, Debris, DoorStops, Fog, HOIST, Hoist, Masks, SectionCut, Slide } from "./props";
+import { Apron, ApproachLightsBig, BaggageTrain, Farmland, FireTruck, Grass, Terminal, Tower } from "./airport";
+import { AirArrows, Cart, Debris, DoorStops, Fog, Masks, SectionCut, Slide } from "./props";
 
 const S = 1 / U;
 const PM = (x: number, y: number, z: number) => V(x * S, y * S, z * S);
@@ -31,10 +32,10 @@ const sm = (a: number, b: number, t: number) => {
   return u * u * (3 - 2 * u);
 };
 
-type Shot = "hook" | "disaster" | "constraint" | "fix1" | "problem1" | "fix2" | "problem2" | "payoff";
-const ORDER: Shot[] = ["hook", "disaster", "constraint", "fix1", "problem1", "fix2", "problem2", "payoff"];
+type Shot = "hook" | "hookOut" | "disaster" | "constraint" | "fix1" | "problem1" | "fix2" | "problem2" | "payoff";
+const ORDER: Shot[] = ["hook", "hookOut", "disaster", "constraint", "fix1", "problem1", "fix2", "problem2", "payoff"];
 const TR: Record<Shot, Seg<Shot>["tr"]> = {
-  hook: "none", disaster: "cut", constraint: "whipR", fix1: "push", problem1: "whipL", fix2: "whipR", problem2: "whipL", payoff: "whipR",
+  hook: "none", hookOut: "cut", disaster: "cut", constraint: "whipR", fix1: "push", problem1: "whipL", fix2: "whipR", problem2: "whipL", payoff: "whipR",
 };
 type B = Record<Shot, number> & { end: number; opened: number; blast: number; wider: number; six: number; opened2: number };
 const word = (tl: Timeline, id: string, w: string, fb: number) => {
@@ -44,7 +45,8 @@ const word = (tl: Timeline, id: string, w: string, fb: number) => {
 };
 const beats = (tl: Timeline): B => {
   const o = {} as Record<Shot, number>;
-  for (const s of ORDER) o[s] = beatOf(tl, s);
+  for (const s of ORDER) if (s !== "hookOut") o[s] = beatOf(tl, s);
+  o.hookOut = word(tl, "hook", "at", 2.2) + 0.05; // outside for "at thirty-five thousand feet"
   return {
     ...o,
     opened: word(tl, "disaster", "opened", o.disaster + 0.3),
@@ -106,6 +108,50 @@ const ApronPaint: React.FC = () => {
     </group>
   );
 };
+
+/** beside the runway after the landing: grass, the terminal and tower across the field, parked jets, and the
+ *  fire trucks racing in with their lights going (constraint shot) */
+const RunwaySide: React.FC<{ t: number; t0: number }> = ({ t, t0 }) => {
+  const k = t - t0;
+  return (
+    <group>
+      <Grass center={[-300, 280]} size={[3000, 500]} />
+      <Grass center={[-300, -280]} size={[3000, 500]} />
+      {/* across the field, in the camera's line of sight past the plane's nose */}
+      <group position={[-330, 0, 390]} rotation={[0, -0.72, 0]}>
+        <Apron center={[0, -70]} size={[620, 180]} />
+        <Terminal position={[0, 0, 0]} length={480} />
+        <group position={[-120, 0, -55]} rotation={[0, -Math.PI / 2, 0]}>
+          <A320neo gear hide={["Static-Elements"]} />
+        </group>
+        <group position={[40, 0, -55]} rotation={[0, -Math.PI / 2, 0]}>
+          <A320neo gear hide={["Static-Elements"]} />
+        </group>
+      </group>
+      <Tower position={[-150, 0, 330]} />
+      {[0, 1].map((i) => {
+        const u = Math.min(1, Math.max(0, (k - i * 0.35) / 4.5));
+        const p0 = new THREE.Vector3(-170 - i * 24, 0, 44 + i * 9), p1 = new THREE.Vector3(-25 - i * 24, 0, 44 + i * 9);
+        const p = p0.lerp(p1, 1 - Math.pow(1 - u, 1.6));
+        return <FireTruck key={i} position={p.toArray() as [number, number, number]} heading={0} t={t + i * 0.3} />;
+      })}
+    </group>
+  );
+};
+
+/** a remote stand at the gate (problem1): apron, a baggage train, the next jet, the terminal behind */
+const Stand: React.FC = () => (
+  <group>
+    <Apron center={[0, -90]} size={[400, 220]} />
+    <Grass center={[0, -260]} size={[900, 120]} />
+    <BaggageTrain position={[9, 0, -17]} heading={0.15} />
+    <group position={[-6, 0, -72]}>
+      <A320neo gear hide={["Static-Elements"]} />
+    </group>
+    <Terminal position={[0, 0, -185]} rotation={Math.PI} length={500} />
+    <Tower position={[-260, 0, -230]} />
+  </group>
+);
 
 const AirportWorld: React.FC<{ alt?: number; lights?: boolean; runwayX?: number; ground?: string }> = ({ alt = 0, lights = true, runwayX = -900, ground = "#8E8C84" }) => {
   const info = useHdri("cumulus");
@@ -194,6 +240,54 @@ const LightCar: React.FC<{ paint: string }> = ({ paint }) => {
 };
 const PAINTS = ["#2B3A55", "#8A8F96", "#6E1F1F", "#D7D9DC", "#1E1F22", "#3F5A3A"];
 
+/** six cars hanging in the sky from a cable fixed to the door's outer skin: the door is pulled outward as hard as
+ *  the cabin air pushes it (fix2). Metres, plane frame. */
+const EYE = new THREE.Vector3(13.78, 4.75, -1.99);
+const SPREAD = new THREE.Vector3(13.6, -5.5, -12.5);
+const SixCars: React.FC<{ sway: number }> = ({ sway }) => {
+  const m = useMemo(
+    () => ({
+      steel: new THREE.MeshStandardMaterial({ color: "#8E959C", roughness: 0.35, metalness: 0.85 }),
+      strap: new THREE.MeshStandardMaterial({ color: "#E2B52A", roughness: 0.6 }),
+    }),
+    [],
+  );
+  const seg = (a: THREE.Vector3, b: THREE.Vector3, r: number, mat: THREE.Material, key: string) => {
+    const d = b.clone().sub(a);
+    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
+    return (
+      <mesh key={key} material={mat} position={a.clone().lerp(b, 0.5)} quaternion={q}>
+        <cylinderGeometry args={[r, r, d.length(), 10]} />
+      </mesh>
+    );
+  };
+  const sp = SPREAD.clone().add(new THREE.Vector3(sway, 0, sway * 0.5));
+  // two rows of three cars under a spreader beam, each on four straps
+  const cars = Array.from({ length: 6 }, (_, i) => {
+    const row = Math.floor(i / 3), col = i % 3;
+    return new THREE.Vector3(sp.x + (col - 1) * 5.4, sp.y - 6 - row * 2.6, sp.z + (row - 0.5) * 2.6);
+  });
+  return (
+    <group>
+      <mesh material={m.steel} position={EYE} rotation={[0, 0, Math.PI / 2]}>
+        <torusGeometry args={[0.09, 0.025, 8, 20]} />
+      </mesh>
+      {seg(EYE, sp, 0.03, m.steel, "cable")}
+      <mesh material={m.steel} position={sp}>
+        <boxGeometry args={[16, 0.35, 0.35]} />
+      </mesh>
+      {cars.map((c, i) => (
+        <group key={i}>
+          {[-1.6, 1.6].map((dx) => seg(new THREE.Vector3(c.x + dx * 0.3, sp.y, sp.z), new THREE.Vector3(c.x + dx, c.y + 1.45, c.z), 0.03, m.strap, `s${i}${dx}`))}
+          <group position={[c.x, c.y, c.z]} rotation={[0, (i - 2.5) * 0.04, 0]}>
+            <LightCar paint={PAINTS[i]} />
+          </group>
+        </group>
+      ))}
+    </group>
+  );
+};
+
 /** seated passengers near the door (seen from behind in the wide shot) */
 const SEATED: { row: number; seat: number; who: "megan" | "kate" | "louise" | "remy" | "pete" }[] = [
   { row: 0, seat: 2, who: "megan" },
@@ -218,7 +312,6 @@ const Seated: React.FC<{ t: number }> = ({ t }) => (
 );
 
 const SECTION_Y = 4.95; // the cut through the door (fix1)
-const HOIST_AT: [number, number, number] = [6, 0, -30]; // the hoist on the apron, off the plane's left side
 const APPROACH = { alt: 213, v: 72 }; // about 700 ft, about 140 knots
 
 // ---------- cameras ----------
@@ -230,11 +323,34 @@ const poseFor = (w: Shot, b: B): ((t: number) => Pose) => {
   const shakeAt = (t: number, amp: number) => V(Math.sin(t * 37) * amp, Math.sin(t * 29 + 1) * amp, Math.sin(t * 43 + 2) * amp);
   switch (w) {
     case "hook":
-    case "payoff":
-      // over his right shoulder, pushing in on his hands and the handle
+    case "payoff": {
+      // close on his hands yanking the lift handle, handheld (calm on the payoff)
+      const base = kp([
+        // the payoff runs the hook's push-in backwards, so its last frame is frame 1 (the loop)
+        ...(w === "hook"
+          ? [
+              { t: -0.2, pos: PM(12.3, 5.65, 0.45), tgt: PM(13.8, 4.95, -1.62), fov: 54 },
+              { t: b.hookOut, pos: PM(12.95, 5.48, -0.25), tgt: PM(13.8, 4.92, -1.62), fov: 48, ease: Easing.out(Easing.cubic) },
+            ]
+          : [
+              { t: a - 0.2, pos: PM(12.95, 5.48, -0.25), tgt: PM(13.8, 4.92, -1.62), fov: 48 },
+              { t: b.end, pos: PM(12.3, 5.65, 0.45), tgt: PM(13.8, 4.95, -1.62), fov: 54, ease: lin },
+            ]),
+      ]);
+      const amp = w === "hook" ? 0.006 : 0.0015;
+      return (t: number) => {
+        const p = base(t);
+        const sh = shakeAt(t * 0.6, amp * S);
+        return { ...p, pos: p.pos.clone().add(sh), target: p.target.clone().add(sh) };
+      };
+    }
+    case "hookOut":
+      // outside at cruise: the door fills the frame, rattling; the camera pulls far back to show the whole plane
+      // high above the clouds
       return kp([
-        { t: w === "hook" ? -0.2 : a - 0.2, pos: PM(12.75, 5.55, -0.05), tgt: PM(13.8, 4.95, -1.62), fov: 52 },
-        { t: z + 0.2, pos: PM(12.95, 5.45, -0.3), tgt: PM(13.8, 4.92, -1.62), fov: 48, ease: lin },
+        { t: a - 0.05, pos: PM(13.9, 5.1, -4.6), tgt: PM(13.78, 4.8, -1.9), fov: 38 },
+        { t: a + 0.45, pos: PM(13.9, 5.1, -4.9), tgt: PM(13.78, 4.8, -1.9), fov: 38, ease: lin },
+        { t: z + 0.1, pos: PM(-2, 16, -52), tgt: PM(6, 1.5, 0), fov: 40, ease: Easing.inOut(Easing.cubic) },
       ]);
     case "disaster": {
       // fixed wide from the aisle: the whole door, the seats and the bins in frame; it shakes when the door goes
@@ -252,8 +368,8 @@ const poseFor = (w: Shot, b: B): ((t: number) => Pose) => {
     case "constraint":
       // outside on the runway, low off the left side, ahead of the door: door, slide and the ground in one frame
       return kp([
-        { t: a - 0.2, pos: PM(27, 2.6, -20), tgt: PM(13.4, 2.7, -5.2), fov: 40 },
-        { t: z + 0.2, pos: PM(25.5, 2.5, -18.5), tgt: PM(13.4, 2.6, -5.2), fov: 40, ease: lin },
+        { t: a - 0.2, pos: PM(36, 14, -30), tgt: PM(6, 6.5, 8), fov: 44 },
+        { t: z + 0.2, pos: PM(33, 12.5, -27), tgt: PM(6, 6.5, 8), fov: 44, ease: lin },
       ]);
     case "fix1":
       // outside at cruise, the skin fades: the orange frame lip sits over the door's edge
@@ -267,16 +383,12 @@ const poseFor = (w: Shot, b: B): ((t: number) => Pose) => {
         { t: a - 0.2, pos: PM(14.6, 5.4, -0.2), tgt: PM(13.6, 4.85, -1.65), fov: 56 },
         { t: z + 0.2, pos: PM(14.55, 5.38, -0.15), tgt: PM(13.9, 4.8, -1.8), fov: 58, ease: lin },
       ]);
-    case "fix2": {
-      // on the apron: from his hands up the rope to the six cars
-      const o = V(...HOIST_AT);
-      const st = HOIST.stack.clone().add(o), hd = HOIST.hands.clone().add(o);
+    case "fix2":
+      // outside at cruise: from the cable on the door's skin, pull back and down to the six cars hanging off it
       return kp([
-        { t: a - 0.2, pos: PM(st.x + 7.2, 1.7, st.z + 6.2), tgt: PM(hd.x, 2.4, hd.z), fov: 50 },
-        { t: a + 1.6, pos: PM(st.x + 8.2, 2.4, st.z + 9.0), tgt: PM(st.x + 1.5, 5.0, st.z), fov: 52, ease: E },
-        { t: z + 0.2, pos: PM(st.x + 9.5, 3.2, st.z + 12.5), tgt: PM(st.x + 1.0, 5.6, st.z), fov: 52, ease: E },
+        { t: a - 0.2, pos: PM(4, -2, -40), tgt: PM(13.8, -3.0, -8), fov: 56 },
+        { t: z + 0.2, pos: PM(7, -0.5, -33), tgt: PM(13.8, -2.5, -7), fov: 54, ease: lin },
       ]);
-    }
     case "problem2":
       // low over the approach lights, beside the door from outside, ground rushing below
       return kp([
@@ -298,13 +410,27 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose> }> = ({ b
     switch (w) {
       case "hook":
       case "payoff": {
-        const heave = w === "hook" ? 0.6 + 0.4 * Math.abs(Math.sin(t * 5)) : 0.3;
+        const hard = w === "hook";
+        const heave = hard ? 0.6 + 0.4 * Math.abs(Math.sin(t * 7)) : 0.3;
+        const rattle = hard ? 0.003 * Math.sin(t * 53) * Math.abs(Math.sin(t * 7)) : 0;
         return (
           <SceneCanvas pose={poses[w]} env={0.06} near={0.002} far={4e5} logDepth>
             <CruiseWorld t={t} />
             <group scale={S}>
-              <Airliner door={{ handle: heave * 0.05 }} t={t} />
+              <Airliner door={{ handle: heave * 0.07, push: rattle }} t={t} />
               <Man t={t} heave={heave} />
+            </group>
+          </SceneCanvas>
+        );
+      }
+      case "hookOut": {
+        const rattle = 0.006 * Math.sin(t * 53) * Math.abs(Math.sin(t * 7));
+        return (
+          <SceneCanvas pose={poses[w]} env={0.35} near={0.004} far={4e5} logDepth>
+            <CruiseWorld t={t} lights />
+            <group scale={S}>
+              <Airliner door={{ handle: 0.05, push: rattle }} t={t} />
+              <Man t={t} heave={0.8} />
             </group>
           </SceneCanvas>
         );
@@ -322,7 +448,7 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose> }> = ({ b
                 <Debris t={t} t0={t0} />
                 <Fog t={t} t0={t0 + 0.05} />
                 <Masks t={t} t0={t0 + 0.3} />
-                <Cart x={11.6} slide={sm(t0 + 0.3, t0 + 2.6, t)} />
+                <Cart x={8.6} slide={sm(t0 + 0.3, t0 + 2.6, t)} />
               </group>
             </SceneCanvas>
           </div>
@@ -337,6 +463,7 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose> }> = ({ b
             <group scale={S}>
               <Airliner door={{ open, view: "ground" }} gear cabin t={t} fan={false} />
               <Slide inflate={inflate} />
+              <RunwaySide t={t} t0={b.constraint} />
             </group>
           </SceneCanvas>
         );
@@ -368,6 +495,7 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose> }> = ({ b
             <group scale={S}>
               <Airliner door={{ open, view: "ground" }} t={t} fan={false} />
               <ApronPaint />
+              <Stand />
               <Person
                 who="louise"
                 t={t}
@@ -382,27 +510,13 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose> }> = ({ b
         );
       }
       case "fix2": {
-        const heave = sm(b.fix2 + 0.2, b.fix2 + 0.8, t) * (0.85 + 0.15 * Math.sin(t * 6));
-        const hd = HOIST.hands.clone().add(V(...HOIST_AT));
+        const sway = Math.sin(t * 1.3) * 0.04;
         return (
-          <SceneCanvas pose={poses[w]} env={0.35} near={0.004} far={4e5} logDepth shadows>
-            <AirportWorld />
+          <SceneCanvas pose={poses[w]} env={0.35} near={0.004} far={4e5} logDepth>
+            <CruiseWorld t={t} lights />
             <group scale={S}>
-              <group position={[-20, 0, 18]} rotation={[0, 0.5, 0]}>
-                <Airliner door={{}} gear cabin={false} t={t} fan={false} />
-              </group>
-              <group position={HOIST_AT}>
-                <Hoist heave={heave} Car={({ i }) => <LightCar paint={PAINTS[i]} />} />
-              </group>
-              <Person
-                who="remy"
-                t={t}
-                acts={[{ clip: "Idle", from: -3, loop: true }]}
-                position={[hd.x + 0.42, 0, hd.z]}
-                facing={-Math.PI / 2}
-                height={1.78}
-                reach={{ right: [hd.x, hd.y + 0.25, hd.z], left: [hd.x - 0.02, hd.y + 0.55, hd.z], look: [hd.x - 1, 6, hd.z], lookWeight: 0.6 }}
-              />
+              <Airliner door={{}} t={t} />
+              <SixCars sway={sway} />
             </group>
           </SceneCanvas>
         );
@@ -415,7 +529,12 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose> }> = ({ b
             <group position={[-m2u(fly), 0, 0]}>
               <AirportWorld alt={0} runwayX={2600} ground="#6E7A55" />
               <group scale={S}>
-                <ApproachLights x0={2600 - RUNWAY.len / 2} n={30} />
+                <group position={[0, -0.4, 0]}>
+                  <Farmland center={[900, 0]} size={7000} />
+                </group>
+                <Grass center={[2600, 120]} size={[3800, 180]} />
+                <Grass center={[2600, -120]} size={[3800, 180]} />
+                <ApproachLightsBig x0={2600 - RUNWAY.len / 2} n={30} />
               </group>
             </group>
             <group position={[0, m2u(APPROACH.alt), 0]} rotation={[0, 0, 0.05]}>
@@ -452,7 +571,6 @@ export const PlaneDoorClip: React.FC<ExplainerProps> = (props) => {
   const main = (t: number) => P[shotOf(t)](t);
   const labels: PinnedLabel[] = [
     { text: "about 700 ft", at: () => PM(16.2, APPROACH.alt + 0.6, -0.6), from: b.problem2 + 0.6, to: end("problem2") - 0.05, size: 56, accent: true, side: "left" },
-    { text: "6 cars", at: () => PM(HOIST_AT[0] + 2.7, 6.0, HOIST_AT[2] + 1.2), from: b.six + 0.1, to: end("fix2") - 0.05, size: 60, accent: true, side: "right" },
   ];
   return (
     <Explainer
