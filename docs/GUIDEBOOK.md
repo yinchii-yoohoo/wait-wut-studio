@@ -512,3 +512,12 @@ to human character models in storage rooms." The owner also wants a more documen
    camera so the viewer sees the event start, happen and finish (the car leaving the road, the door blasting out).
    Camera moves serve the event; they never pan away from it. Check it on the storyboard stills: one still must show
    the climax itself.
+5. **No arrows, ever** (owner, 21 Dec: "didn't we mention that arrows won't help"): section 23's "events, not
+   diagrams" covers explain shots too. Show the force as something happening in the world (the door jamming against
+   its lips, six cars hanging off a cable), never as arrows, counters or icons.
+6. **Nothing may poke through a model** (owner, 21 Dec): anything we build inside a licensed model (a cabin, an
+   engine bay) is fitted to the model's measured shape (planes: `src/planedoor/skin-section.json` + `fitInside()` in
+   `src/planedoor/cabin.tsx`). Before sending, look at every outside shot for parts sticking out, at every door, the
+   crown and the nose.
+7. **Explain cutaways stay whole** (owner, 21 Dec: the top-down cut made the door "seem half way"): cut so the object
+   the line is about is seen complete (e.g. the plane cut across in front of the door, not the door cut in half).
