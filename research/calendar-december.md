@@ -38,7 +38,7 @@ Shuffle (owner, 18 Dec): no aviation two days in a row; car clip on Sat 19 (tyre
 
 | Date | Video | Transport | Idea kind | Status |
 |---|---|---|---|---|
-| Tue 22 Dec | Can you open a plane door in flight? | Aviation | 4 what if | owner approved render 21 Dec 22:43 (storyboard v3); rendering; frame check before sending; package `packages/plane-door.md` |
+| Tue 22 Dec | Can you open a plane door in flight? | Aviation | 4 what if | video sent to the owner 22 Dec 11:30 (5th render, frame check passed); ready to post; package `packages/plane-door.md` |
 | Thu 24 Dec | The biggest ships are all 399.9 m: longer than the Eiffel Tower is tall, because of port fees | Ships | 3 scale | owner's scale test; research in `research/2026-12-15-ship-scale.md`; needs a ship model |
 | Sat 26 Dec | Train wheels are cones | Trains | 1 hidden detail | new story structure; train model from the library |
 
