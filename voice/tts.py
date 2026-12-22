@@ -47,6 +47,33 @@ def write_wav(path, mono):
         w.writeframes(data.tobytes())
 
 
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+UNITS = ("(?:kilo|centi|milli)?(?:met(?:re|er)s?|grams?)|feet|foot|inch(?:es)?|miles?|tonn?es?|tons?|pounds?|lit(?:re|er)s?|"
+         "degrees|horsepower|volts|watts|dollars|euros|people|passengers|cars|planes|ships|trains|times|hours|days|years|km|mm|kg|hp")
+
+
+def spoken(line):
+    """What the voice reads. The captions keep the script's own text.
+    Kokoro reads 2023 as "two thousand twenty three" and 1975 as "nineteen hundred seventy five"; people say "twenty
+    twenty-three" and "nineteen seventy-five" (owner, 22 Dec 2026), so years are written out (1100-1999 and 2010-2099;
+    2001-2009 already read right). A number followed by a unit is a quantity and is left alone.
+    A line's "speak" key overrides the reading of the whole line."""
+    if line.get("speak"):
+        return line["speak"]
+    two = lambda n: ONES[n] if n < 20 else TENS[n // 10] + ("-" + ONES[n % 10] if n % 10 else "")
+
+    def year(m):
+        c, n = int(m.group(1)), int(m.group(2))
+        if c == 20 and n < 10:
+            return m.group(0)
+        return two(c) + (" hundred" if n == 0 else " oh " + ONES[n] if n < 10 else " " + two(n))
+
+    return re.sub(r"(?<![\d,.])(1[1-9]|20)(\d\d)(?![\d,.]\d|\d|s\b)(?!\s+(?:%s)\b)" % UNITS, year, line["say"])
+
+
 def words_of(text):
     return [w for w in re.findall(r"\S+", text)]
 
@@ -113,7 +140,35 @@ def whisper_words(mono44k):
         return None
 
 
-def align(line_text, start, end, heard):
+def match_words(script, inside, start, end):
+    """Times for the script's words when whisper wrote some of them differently (a year as three words):
+    matching words keep their heard times, the words between them share the gap."""
+    import difflib
+
+    a, b = [norm(w) for w in script], [norm(w["text"]) for w in inside]
+    hit = {}
+    for i, j, n in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(n):
+            hit[i + k] = inside[j + k]
+    if len(hit) < 0.6 * len(script):
+        return None
+    out, i = [None] * len(script), 0
+    while i < len(script):
+        if i in hit:
+            out[i] = {"text": script[i], "start": round(hit[i]["start"], 3), "end": round(hit[i]["end"], 3)}
+            i += 1
+            continue
+        j = i
+        while j < len(script) and j not in hit:
+            j += 1
+        s = hit[i - 1]["end"] if i - 1 in hit else start
+        e = hit[j]["start"] if j in hit else end
+        out[i:j] = spread_words(" ".join(script[i:j]), s, max(e, s + 0.1))
+        i = j
+    return out
+
+
+def align(line_text, start, end, heard, respelled=False):
     """Use whisper times for the script's own words when they line up."""
     script = words_of(line_text)
     if heard is None:
@@ -124,6 +179,11 @@ def align(line_text, start, end, heard):
             {"text": s, "start": round(h["start"], 3), "end": round(h["end"], 3)}
             for s, h in zip(script, inside)
         ]
+    if respelled:
+        m = match_words(script, inside, start, end)
+        if m:
+            print(f"  matched by word -> {line_text!r}")
+            return m
     print(f"  whisper heard {len(inside)} words, script has {len(script)}: spreading -> {line_text!r}")
     return spread_words(line_text, start, end)
 
@@ -215,9 +275,9 @@ def main():
                 audios.append(np.zeros(0))
                 continue
             if expressive:
-                audios.append(apply_fx(delivery.say(kokoro, l, line_roles[n], voice, speed, SR_OUT, resample), l))
+                audios.append(apply_fx(delivery.say(kokoro, {**l, "say": spoken(l)}, line_roles[n], voice, speed, SR_OUT, resample), l))
                 continue
-            samples, sr = kokoro.create(l["say"], voice=voice, speed=l.get("speed", speed), lang="en-us")
+            samples, sr = kokoro.create(spoken(l), voice=voice, speed=l.get("speed", speed), lang="en-us")
             audios.append(apply_fx(resample(np.asarray(samples, dtype=np.float64), sr, SR_OUT), l))
         durations = [len(a) / SR_OUT - (0.5 if l.get("echo") else 0) for a, l in zip(audios, lines)]
 
@@ -250,7 +310,7 @@ def main():
                 "pos": l.get("pos", "top"),
                 "captions": False if l.get("silent") else l.get("captions", True),
                 "emph": l.get("emph", []),
-                "words": [] if l.get("silent") else align(l["say"], start, end, heard),
+                "words": [] if l.get("silent") else align(l["say"], start, end, heard, spoken(l) != l["say"]),
                 **({"silent": True} if l.get("silent") else {}),
             }
         )
@@ -268,7 +328,7 @@ def main():
             for l in lines:
                 if l.get("silent"):
                     continue
-                s, sr = kokoro.create(l["say"], voice=v, speed=job.get("speed", 1.0), lang="en-us")
+                s, sr = kokoro.create(spoken(l), voice=v, speed=job.get("speed", 1.0), lang="en-us")
                 sample.append(resample(np.asarray(s, dtype=np.float64), sr, SR_OUT))
                 sample.append(np.zeros(int(0.3 * SR_OUT)))
             mono = np.concatenate(sample)

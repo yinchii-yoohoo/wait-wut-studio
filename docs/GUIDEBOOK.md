@@ -526,6 +526,10 @@ Added 22 Dec after the owner watched the plane-door video ("almost perfect"):
     (`<id>-picture.mp4`, `<id>-props.json`). A change to captions, title, labels or orange words never needs the 3D again:
     put the three files in `out/layers/` and run `python3 scripts/retext.py jobs/<id>.json out/final/<new>.mp4`.
 18. **No "…" on screen** (owner, 22 Dec): the open ending of the last line is for the voice; captions drop the dots.
+19. **Numbers are checked the way the voice reads them** (owner, 22 Dec: "isn't the year read as twenty twenty-three?").
+    `voice/tts.py` writes years out for the voice ("twenty twenty-three", "nineteen seventy-five"); the caption still shows
+    2023. Before a render, look at the pronunciation of every line with a number, name or unit
+    (`python3 scripts/say_check.py jobs/<id>.json`); a line's `"speak"` key changes only what is said.
 
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's
