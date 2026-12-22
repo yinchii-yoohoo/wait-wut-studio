@@ -90,7 +90,7 @@ the kinds of transport. Trains joined the channel topics on 10 Dec.
 **Owner rule (15 Dec): transportation only** (cars, planes, trains, buses, bikes, scooters, ships…); gadgets,
 toys, tech and AI are out for single facts; the "5 facts" series keeps its old subject rules. Scope and the five kinds of idea: `docs/CONTENT.md`.
 
-**23 Dec 2026, picks for 26 Dec - 3 Jan (GUIDEBOOK section 26 version of 01:42):** picked train wheels, seatbelt lock, plane tyres go
+**23 Dec 2026, picks for 24 Dec - 1 Jan (GUIDEBOOK section 26 version of 01:42):** picked train wheels, seatbelt lock, plane tyres go
 flat, train door, ABS. Not picked: oxygen masks. Rejected the same night: laminated window vs escape hammer (hard to understand),
 phantom tail lights, helmet date, brake fluid, power bank on planes. Offered, then withdrawn under the new rule as too much like
 road-safety adverts: reclined seat, bottle under the brake, car door and motorbike, escalator brushes, static at the petrol pump,

@@ -1,4 +1,4 @@
-# Wait Wut?! posting calendar · 7 Dec 2026 – 1 Jan 2027 (revised 23 Dec: new pipeline to 3 Jan)
+# Wait Wut?! posting calendar · 7 Dec 2026 – 1 Jan 2027 (revised 23 Dec: new pipeline to 1 Jan)
 
 Source of truth for every chat. The project doc `claude/content-calendar.md` is a copy for reading on the phone:
 change this file first, then the copy, in the same turn.
@@ -37,16 +37,17 @@ Shuffle (owner, 18 Dec): no aviation two days in a row; car clip on Sat 19 (tyre
 
 ## Coming up (owner picked these five, 23 Dec)
 
-Picked against GUIDEBOOK section 26 ("X, yet Y" + clever engineering). **No post on Thu 24 Dec.** Lines below are the idea, not
+Picked against GUIDEBOOK section 26 ("X, yet Y" + clever engineering). **Moved two days earlier
+(owner, 23 Dec 01:51): a post every 2 days, next one Thu 24 Dec.** Lines below are the idea, not
 the script: the owner decides and fine-tunes every script in the video chat. Full fact check before each storyboard.
 
 | Date | Video | Transport | Idea line | Status |
 |---|---|---|---|---|
-| Sat 26 Dec | Train wheels are cones | Trains | This train has no steering, yet it follows every bend | picked; script to do |
-| Mon 28 Dec | The seatbelt lock | Cars | Your seatbelt lets you lean forward, yet locks in a crash | picked; script to do; Volvo reel and dummy reusable |
-| Wed 30 Dec | Plane tyres go flat on purpose | Aviation | These plane tyres went flat, yet nothing is broken | picked; script to do; wheel close-up to build |
-| Fri 1 Jan | The train door | Trains | Her hand was in the door, yet the train drove off | picked; script to do |
-| Sun 3 Jan | ABS brakes | Cars | He's braking hard, yet the car keeps letting go | picked; script to do |
+| Thu 24 Dec | Train wheels are cones | Trains | This train has no steering, yet it follows every bend | picked; script to do |
+| Sat 26 Dec | The seatbelt lock | Cars | Your seatbelt lets you lean forward, yet locks in a crash | picked; script to do; Volvo reel and dummy reusable |
+| Mon 28 Dec | Plane tyres go flat on purpose | Aviation | These plane tyres went flat, yet nothing is broken | picked; script to do; wheel close-up to build |
+| Wed 30 Dec | The train door | Trains | Her hand was in the door, yet the train drove off | picked; script to do |
+| Fri 1 Jan | ABS brakes | Cars | He's braking hard, yet the car keeps letting go | picked; script to do |
 
 ### Notes for the scripts
 - **Train wheels:** facts in `research/2026-12-12-scan.md` #5. The cone shape steers; the flange is the backstop (never "the flange steers").
