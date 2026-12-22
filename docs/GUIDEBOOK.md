@@ -512,6 +512,15 @@ Added 22 Dec after the owner watched the plane-door video ("almost perfect"):
 12. **Hands get a close-up check** (full size crop of every shot with a hand). Hold things with `wrap` (people.tsx), wrist in
     line with the forearm, knuckles up. The old `grip` with `gripAxis "z"` bent the fingers sideways: don't use it.
 13. **Look at outside shots at full size round every opening:** a luggage bin stuck out of the skin and was missed on the sheets.
+14. **The loop is a sentence AND a picture** (owner, 22 Dec: "the script doesn't match, it won't loop"). Read the last line
+    and line 1 aloud as one sentence: "...it doesn't matter that / this man is pulling a plane door handle...". If it isn't
+    one correct sentence, rewrite the last line. The camera ends exactly on frame 1's framing, moving the same way at the same
+    speed; job `"tail": 0.1` keeps the pause short. Check: the change from last to first frame is no bigger than between two
+    normal frames.
+15. **An explain shot over 2.5 s needs something new inside it** (owner: the six cars were "stale"): the thing builds up on
+    the words (cars dropping in pair by pair), it doesn't just hang there.
+16. **Small fix after a render: use the "Patch video" workflow** (about 20 min instead of 40): it renders only the named
+    frames again and splices them in. Inputs: job, run id of the full render (kept 2 days), frames like `552-696,936-end`.
 
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's
