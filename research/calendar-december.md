@@ -43,7 +43,7 @@ the script: the owner decides and fine-tunes every script in the video chat. Ful
 
 | Date | Video | Transport | Idea line | Status |
 |---|---|---|---|---|
-| Thu 24 Dec | Train wheels are cones | Trains | This train has no steering, yet it follows every bend | script v1 sent to the owner 23 Dec (`drafts/train-wheels.json`), waiting for his OK |
+| Thu 24 Dec | Train wheels are cones | Trains | This train just went straight off the track. The only thing wrong? Its wheels | script v3 approved by the owner 23 Dec 02:05 (`drafts/train-wheels.json`); crash test clip first, then the storyboard |
 | Sat 26 Dec | The seatbelt lock | Cars | Your seatbelt lets you lean forward, yet locks in a crash | picked; script to do; Volvo reel and dummy reusable |
 | Mon 28 Dec | Plane tyres go flat on purpose | Aviation | These plane tyres went flat, yet nothing is broken | picked; script to do; wheel close-up to build |
 | Wed 30 Dec | The train door | Trains | Her hand was in the door, yet the train drove off | picked; script to do |
