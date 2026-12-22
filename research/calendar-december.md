@@ -1,4 +1,4 @@
-# Wait Wut?! posting calendar · 7 Dec 2026 – 1 Jan 2027 (revised 20 Dec: every other day, owner picks)
+# Wait Wut?! posting calendar · 7 Dec 2026 – 1 Jan 2027 (revised 23 Dec: new pipeline to 3 Jan)
 
 Source of truth for every chat. The project doc `claude/content-calendar.md` is a copy for reading on the phone:
 change this file first, then the copy, in the same turn.
@@ -33,16 +33,33 @@ Shuffle (owner, 18 Dec): no aviation two days in a row; car clip on Sat 19 (tyre
 | Wed 16 Dec | Volvo gave the seatbelt away | Cars (`packages/volvo-belt.md`) |
 | Thu 17 Dec | Both engines stop: the plane glides | Aviation (`packages/engines-out-glide.md`; 1,116 YouTube views after ~1.5 days) |
 | Sun 20 Dec | Your tyres have a birthday | Cars (`packages/tyre-birthday.md`; first clip in the GUIDEBOOK section 23 story structure) |
+| Tue 22 Dec | Can you open a plane door in flight? | Aviation (`packages/plane-door.md`; posted 19:13) |
 
-## Coming up (owner, 20 Dec)
+## Coming up (owner picked these five, 23 Dec)
 
-| Date | Video | Transport | Idea kind | Status |
+Picked against GUIDEBOOK section 26 ("X, yet Y" + clever engineering). **No post on Thu 24 Dec.** Lines below are the idea, not
+the script: the owner decides and fine-tunes every script in the video chat. Full fact check before each storyboard.
+
+| Date | Video | Transport | Idea line | Status |
 |---|---|---|---|---|
-| Tue 22 Dec | Can you open a plane door in flight? | Aviation | 4 what if | final video sent 22 Dec 16:45 (plane-door-final2.mp4, 34.8 s: voice says "twenty twenty-three"; frame check passed); ready to post; package `packages/plane-door.md` |
-| Thu 24 Dec | The biggest ships are all 399.9 m: longer than the Eiffel Tower is tall, because of port fees | Ships | 3 scale | owner's scale test; research in `research/2026-12-15-ship-scale.md`; needs a ship model |
-| Sat 26 Dec | Train wheels are cones | Trains | 1 hidden detail | new story structure; train model from the library |
+| Sat 26 Dec | Train wheels are cones | Trains | This train has no steering, yet it follows every bend | picked; script to do |
+| Mon 28 Dec | The seatbelt lock | Cars | Your seatbelt lets you lean forward, yet locks in a crash | picked; script to do; Volvo reel and dummy reusable |
+| Wed 30 Dec | Plane tyres go flat on purpose | Aviation | These plane tyres went flat, yet nothing is broken | picked; script to do; wheel close-up to build |
+| Fri 1 Jan | The train door | Trains | Her hand was in the door, yet the train drove off | picked; script to do |
+| Sun 3 Jan | ABS brakes | Cars | He's braking hard, yet the car keeps letting go | picked; script to do |
 
-After that: the owner picks the next clips (only ones that might make a hit).
+### Notes for the scripts
+- **Train wheels:** facts in `research/2026-12-12-scan.md` #5. The cone shape steers; the flange is the backstop (never "the flange steers").
+- **Seatbelt (owner's correction, 23 Dec): two separate mechanisms, don't mix them.** (1) Yanking the belt: the *webbing sensor*
+  reacts to how fast the belt is pulled out of the reel. (2) Hard braking, a crash or a rollover: the *vehicle sensor*, a small
+  hanging weight or ball, reacts to the car's movement even if the belt isn't pulled. So the "yank it at home" test shows (1), not
+  the weight. Section 26 wants one mechanism per clip: choose one, or use the other as the second twist. Only patents found so far
+  (US 4027829, 7758074, 4337906): needs a maker or safety-body source.
+- **Plane tyres:** facts in `research/2026-12-19-scan.md` #2 (fusible plugs). Give no melting temperature.
+- **Train door:** tell it as how the door decides nothing is there, not as a warning. RAIB safety digest 09/2024 (Enfield Town):
+  class 710 doors reopen for an object at least 30 mm thick; RSSB T1102: 58% of passengers think train doors reopen like lift doors.
+  UK figures, so name the place. Nobody shown hurt.
+- **ABS:** facts in `research/2026-12-19-scan.md` #4. "Up to about 15 times a second, depending on the system".
 
 ## Cut (owner, 20 Dec)
 Everything else in the old pipeline is cut. Not made unless the owner picks it again: Game Boy 5 facts (rejected
@@ -50,3 +67,6 @@ Everything else in the old pipeline is cut. Not made unless the owner picks it a
 car engine explosions, round windows, 5 facts LEGO, hairs on new tyres, 5 facts 747 / Toyota / Concorde, pilots'
 meals, jet engine hotter than its melting point. Every fact is still checked against a primary source or two
 independent ones before the storyboard.
+
+Dropped 23 Dec: ships 399.9 m (doesn't fit section 26; facts and draft v1 kept in `research/2026-12-15-ship-scale.md` and
+`drafts/`). Oxygen masks was offered again on 23 Dec and not picked.
