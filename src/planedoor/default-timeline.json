@@ -1,1 +1,667 @@
-{"seconds": 33.89, "lines": [{"id": "hook", "say": "This man is pulling a plane door handle at thirty-five thousand feet.", "start": 0.2, "end": 3.74, "pos": "top", "captions": false, "emph": ["pulling"], "words": [{"text": "This", "start": 0.2, "end": 0.45285714285714285}, {"text": "man", "start": 0.45285714285714285, "end": 0.6425000000000001}, {"text": "is", "start": 0.6425000000000001, "end": 0.7689285714285715}, {"text": "pulling", "start": 0.7689285714285715, "end": 1.2114285714285715}, {"text": "a", "start": 1.2114285714285715, "end": 1.2746428571428572}, {"text": "plane", "start": 1.2746428571428572, "end": 1.5907142857142857}, {"text": "door", "start": 1.5907142857142857, "end": 1.8435714285714286}, {"text": "handle", "start": 1.8435714285714286, "end": 2.222857142857143}, {"text": "at", "start": 2.222857142857143, "end": 2.349285714285714}, {"text": "thirty-five", "start": 2.349285714285714, "end": 2.9814285714285713}, {"text": "thousand", "start": 2.9814285714285713, "end": 3.487142857142857}, {"text": "feet.", "start": 3.487142857142857, "end": 3.7399999999999998}]}, {"id": "disaster", "say": "If it opened, the air inside would blast out and drag everything with it.", "start": 4.04, "end": 8.120000000000001, "pos": "top", "captions": true, "emph": ["blast"], "words": [{"text": "If", "start": 4.04, "end": 4.180689655172414}, {"text": "it", "start": 4.180689655172414, "end": 4.321379310344828}, {"text": "opened,", "start": 4.321379310344828, "end": 4.74344827586207}, {"text": "the", "start": 4.74344827586207, "end": 4.95448275862069}, {"text": "air", "start": 4.95448275862069, "end": 5.165517241379311}, {"text": "inside", "start": 5.165517241379311, "end": 5.587586206896552}, {"text": "would", "start": 5.587586206896552, "end": 5.939310344827587}, {"text": "blast", "start": 5.939310344827587, "end": 6.291034482758621}, {"text": "out", "start": 6.291034482758621, "end": 6.502068965517242}, {"text": "and", "start": 6.502068965517242, "end": 6.713103448275862}, {"text": "drag", "start": 6.713103448275862, "end": 6.9944827586206895}, {"text": "everything", "start": 6.9944827586206895, "end": 7.6979310344827585}, {"text": "with", "start": 7.6979310344827585, "end": 7.979310344827586}, {"text": "it.", "start": 7.979310344827586, "end": 8.12}]}, {"id": "constraint", "say": "But it can't be bolted shut. After a crash, it must open fast.", "start": 8.42, "end": 12.23, "pos": "top", "captions": true, "emph": ["fast"], "words": [{"text": "But", "start": 8.42, "end": 8.668478260869565}, {"text": "it", "start": 8.668478260869565, "end": 8.834130434782608}, {"text": "can't", "start": 8.834130434782608, "end": 9.165434782608695}, {"text": "be", "start": 9.165434782608695, "end": 9.33108695652174}, {"text": "bolted", "start": 9.33108695652174, "end": 9.82804347826087}, {"text": "shut.", "start": 9.82804347826087, "end": 10.159347826086957}, {"text": "After", "start": 10.159347826086957, "end": 10.573478260869566}, {"text": "a", "start": 10.573478260869566, "end": 10.656304347826087}, {"text": "crash,", "start": 10.656304347826087, "end": 11.070434782608695}, {"text": "it", "start": 11.070434782608695, "end": 11.236086956521739}, {"text": "must", "start": 11.236086956521739, "end": 11.567391304347826}, {"text": "open", "start": 11.567391304347826, "end": 11.898695652173913}, {"text": "fast.", "start": 11.898695652173913, "end": 12.23}]}, {"id": "fix1", "say": "So the door is bigger than its hole, and can't fall out.", "start": 12.530000000000001, "end": 16.07, "pos": "top", "captions": true, "emph": [], "words": [{"text": "So", "start": 12.530000000000001, "end": 12.69857142857143}, {"text": "the", "start": 12.69857142857143, "end": 12.951428571428574}, {"text": "door", "start": 12.951428571428574, "end": 13.28857142857143}, {"text": "is", "start": 13.28857142857143, "end": 13.457142857142859}, {"text": "bigger", "start": 13.457142857142859, "end": 13.962857142857144}, {"text": "than", "start": 13.962857142857144, "end": 14.3}, {"text": "its", "start": 14.3, "end": 14.552857142857144}, {"text": "hole,", "start": 14.552857142857144, "end": 14.89}, {"text": "and", "start": 14.89, "end": 15.142857142857144}, {"text": "can't", "start": 15.142857142857144, "end": 15.48}, {"text": "fall", "start": 15.48, "end": 15.817142857142857}, {"text": "out.", "start": 15.817142857142857, "end": 16.07}]}, {"id": "problem1", "say": "But then the only way to open it is to pull it in first.", "start": 16.37, "end": 20.450000000000003, "pos": "top", "captions": true, "emph": ["inward"], "words": [{"text": "But", "start": 16.37, "end": 16.661428571428573}, {"text": "then", "start": 16.661428571428573, "end": 17.05}, {"text": "the", "start": 17.05, "end": 17.341428571428573}, {"text": "only", "start": 17.341428571428573, "end": 17.73}, {"text": "way", "start": 17.73, "end": 18.021428571428572}, {"text": "to", "start": 18.021428571428572, "end": 18.215714285714288}, {"text": "open", "start": 18.215714285714288, "end": 18.604285714285716}, {"text": "it", "start": 18.604285714285716, "end": 18.79857142857143}, {"text": "is", "start": 18.79857142857143, "end": 18.992857142857147}, {"text": "to", "start": 18.992857142857147, "end": 19.187142857142863}, {"text": "pull", "start": 19.187142857142863, "end": 19.57571428571429}, {"text": "it", "start": 19.57571428571429, "end": 19.770000000000007}, {"text": "in", "start": 19.770000000000007, "end": 19.964285714285722}, {"text": "first.", "start": 19.964285714285722, "end": 20.450000000000006}]}, {"id": "fix2", "say": "So up here, the air inside holds it shut, as hard as six cars.", "start": 20.75, "end": 24.83, "pos": "top", "captions": true, "emph": ["six cars"], "words": [{"text": "So", "start": 20.75, "end": 20.927391304347825}, {"text": "up", "start": 20.927391304347825, "end": 21.10478260869565}, {"text": "here,", "start": 21.10478260869565, "end": 21.4595652173913}, {"text": "the", "start": 21.4595652173913, "end": 21.72565217391304}, {"text": "air", "start": 21.72565217391304, "end": 21.99173913043478}, {"text": "inside", "start": 21.99173913043478, "end": 22.52391304347826}, {"text": "holds", "start": 22.52391304347826, "end": 22.967391304347824}, {"text": "it", "start": 22.967391304347824, "end": 23.14478260869565}, {"text": "shut,", "start": 23.14478260869565, "end": 23.4995652173913}, {"text": "as", "start": 23.4995652173913, "end": 23.676956521739125}, {"text": "hard", "start": 23.676956521739125, "end": 24.031739130434776}, {"text": "as", "start": 24.031739130434776, "end": 24.2091304347826}, {"text": "six", "start": 24.2091304347826, "end": 24.47521739130434}, {"text": "cars.", "start": 24.47521739130434, "end": 24.82999999999999}]}, {"id": "problem2", "say": "But near the ground, the air stops holding it, and one man really opened it.", "start": 25.13, "end": 29.48, "pos": "top", "captions": true, "emph": ["really"], "words": [{"text": "But", "start": 25.13, "end": 25.351186440677964}, {"text": "near", "start": 25.351186440677964, "end": 25.646101694915252}, {"text": "the", "start": 25.646101694915252, "end": 25.867288135593217}, {"text": "ground,", "start": 25.867288135593217, "end": 26.30966101694915}, {"text": "the", "start": 26.30966101694915, "end": 26.530847457627114}, {"text": "air", "start": 26.530847457627114, "end": 26.75203389830508}, {"text": "stops", "start": 26.75203389830508, "end": 27.120677966101688}, {"text": "holding", "start": 27.120677966101688, "end": 27.63677966101694}, {"text": "it,", "start": 27.63677966101694, "end": 27.784237288135586}, {"text": "and", "start": 27.784237288135586, "end": 28.00542372881355}, {"text": "one", "start": 28.00542372881355, "end": 28.226610169491515}, {"text": "man", "start": 28.226610169491515, "end": 28.44779661016948}, {"text": "really", "start": 28.44779661016948, "end": 28.890169491525413}, {"text": "opened", "start": 28.890169491525413, "end": 29.332542372881345}, {"text": "it.", "start": 29.332542372881345, "end": 29.47999999999999}]}, {"id": "payoff", "say": "Everyone landed safely. And up here, it won't move, no matter how hard\u2026", "start": 29.78, "end": 33.59, "pos": "top", "captions": true, "emph": ["won't move"], "words": [{"text": "Everyone", "start": 29.78, "end": 30.344444444444445}, {"text": "landed", "start": 30.344444444444445, "end": 30.767777777777777}, {"text": "safely.", "start": 30.767777777777777, "end": 31.19111111111111}, {"text": "And", "start": 31.19111111111111, "end": 31.402777777777775}, {"text": "up", "start": 31.402777777777775, "end": 31.543888888888887}, {"text": "here,", "start": 31.543888888888887, "end": 31.82611111111111}, {"text": "it", "start": 31.82611111111111, "end": 31.967222222222222}, {"text": "won't", "start": 31.967222222222222, "end": 32.24944444444444}, {"text": "move,", "start": 32.24944444444444, "end": 32.531666666666666}, {"text": "no", "start": 32.531666666666666, "end": 32.672777777777775}, {"text": "matter", "start": 32.672777777777775, "end": 33.09611111111111}, {"text": "how", "start": 33.09611111111111, "end": 33.30777777777777}, {"text": "hard\u2026", "start": 33.30777777777777, "end": 33.589999999999996}]}]}
+{
+ "seconds": 46.08,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "This man is pulling a plane door handle at thirty-five thousand feet.",
+   "start": 0.2,
+   "end": 4.894,
+   "pos": "top",
+   "captions": false,
+   "emph": [
+    "pulling"
+   ],
+   "words": [
+    {
+     "text": "This",
+     "start": 0.2,
+     "end": 0.513
+    },
+    {
+     "text": "man",
+     "start": 0.513,
+     "end": 0.748
+    },
+    {
+     "text": "is",
+     "start": 0.748,
+     "end": 0.904
+    },
+    {
+     "text": "pulling",
+     "start": 0.904,
+     "end": 1.452
+    },
+    {
+     "text": "a",
+     "start": 1.452,
+     "end": 1.608
+    },
+    {
+     "text": "plane",
+     "start": 1.608,
+     "end": 2.0
+    },
+    {
+     "text": "door",
+     "start": 2.0,
+     "end": 2.312
+    },
+    {
+     "text": "handle",
+     "start": 2.312,
+     "end": 2.782
+    },
+    {
+     "text": "at",
+     "start": 2.782,
+     "end": 2.938
+    },
+    {
+     "text": "thirty-five",
+     "start": 2.938,
+     "end": 3.721
+    },
+    {
+     "text": "thousand",
+     "start": 3.721,
+     "end": 4.347
+    },
+    {
+     "text": "feet.",
+     "start": 4.347,
+     "end": 4.894
+    }
+   ]
+  },
+  {
+   "id": "disaster",
+   "say": "If it opened, the air inside would blast out and drag everything with it.",
+   "start": 5.194,
+   "end": 10.63,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "blast"
+   ],
+   "words": [
+    {
+     "text": "If",
+     "start": 5.194,
+     "end": 5.364
+    },
+    {
+     "text": "it",
+     "start": 5.364,
+     "end": 5.534
+    },
+    {
+     "text": "opened,",
+     "start": 5.534,
+     "end": 6.298
+    },
+    {
+     "text": "the",
+     "start": 6.298,
+     "end": 6.553
+    },
+    {
+     "text": "air",
+     "start": 6.553,
+     "end": 6.808
+    },
+    {
+     "text": "inside",
+     "start": 6.808,
+     "end": 7.318
+    },
+    {
+     "text": "would",
+     "start": 7.318,
+     "end": 7.742
+    },
+    {
+     "text": "blast",
+     "start": 7.742,
+     "end": 8.167
+    },
+    {
+     "text": "out",
+     "start": 8.167,
+     "end": 8.422
+    },
+    {
+     "text": "and",
+     "start": 8.422,
+     "end": 8.676
+    },
+    {
+     "text": "drag",
+     "start": 8.676,
+     "end": 9.016
+    },
+    {
+     "text": "everything",
+     "start": 9.016,
+     "end": 9.865
+    },
+    {
+     "text": "with",
+     "start": 9.865,
+     "end": 10.205
+    },
+    {
+     "text": "it.",
+     "start": 10.205,
+     "end": 10.63
+    }
+   ]
+  },
+  {
+   "id": "constraint",
+   "say": "But it can't be bolted shut. After a crash, it must open fast.",
+   "start": 10.93,
+   "end": 15.994,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "fast"
+   ],
+   "words": [
+    {
+     "text": "But",
+     "start": 10.93,
+     "end": 11.196
+    },
+    {
+     "text": "it",
+     "start": 11.196,
+     "end": 11.374
+    },
+    {
+     "text": "can't",
+     "start": 11.374,
+     "end": 11.818
+    },
+    {
+     "text": "be",
+     "start": 11.818,
+     "end": 11.996
+    },
+    {
+     "text": "bolted",
+     "start": 11.996,
+     "end": 12.529
+    },
+    {
+     "text": "shut.",
+     "start": 12.529,
+     "end": 13.151
+    },
+    {
+     "text": "After",
+     "start": 13.151,
+     "end": 13.595
+    },
+    {
+     "text": "a",
+     "start": 13.595,
+     "end": 13.773
+    },
+    {
+     "text": "crash,",
+     "start": 13.773,
+     "end": 14.484
+    },
+    {
+     "text": "it",
+     "start": 14.484,
+     "end": 14.662
+    },
+    {
+     "text": "must",
+     "start": 14.662,
+     "end": 15.017
+    },
+    {
+     "text": "open",
+     "start": 15.017,
+     "end": 15.372
+    },
+    {
+     "text": "fast.",
+     "start": 15.372,
+     "end": 15.994
+    }
+   ]
+  },
+  {
+   "id": "fix1",
+   "say": "So the door is bigger than its hole, and can't fall out.",
+   "start": 16.294,
+   "end": 20.989,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "So",
+     "start": 16.294,
+     "end": 16.486
+    },
+    {
+     "text": "the",
+     "start": 16.486,
+     "end": 16.773
+    },
+    {
+     "text": "door",
+     "start": 16.773,
+     "end": 17.157
+    },
+    {
+     "text": "is",
+     "start": 17.157,
+     "end": 17.348
+    },
+    {
+     "text": "bigger",
+     "start": 17.348,
+     "end": 17.923
+    },
+    {
+     "text": "than",
+     "start": 17.923,
+     "end": 18.306
+    },
+    {
+     "text": "its",
+     "start": 18.306,
+     "end": 18.594
+    },
+    {
+     "text": "hole,",
+     "start": 18.594,
+     "end": 19.264
+    },
+    {
+     "text": "and",
+     "start": 19.264,
+     "end": 19.552
+    },
+    {
+     "text": "can't",
+     "start": 19.552,
+     "end": 20.031
+    },
+    {
+     "text": "fall",
+     "start": 20.031,
+     "end": 20.414
+    },
+    {
+     "text": "out.",
+     "start": 20.414,
+     "end": 20.989
+    }
+   ]
+  },
+  {
+   "id": "problem1",
+   "say": "But then the only way to open it is to pull it in first.",
+   "start": 21.289,
+   "end": 26.724,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "inward"
+   ],
+   "words": [
+    {
+     "text": "But",
+     "start": 21.289,
+     "end": 21.651
+    },
+    {
+     "text": "then",
+     "start": 21.651,
+     "end": 22.134
+    },
+    {
+     "text": "the",
+     "start": 22.134,
+     "end": 22.497
+    },
+    {
+     "text": "only",
+     "start": 22.497,
+     "end": 22.98
+    },
+    {
+     "text": "way",
+     "start": 22.98,
+     "end": 23.342
+    },
+    {
+     "text": "to",
+     "start": 23.342,
+     "end": 23.584
+    },
+    {
+     "text": "open",
+     "start": 23.584,
+     "end": 24.067
+    },
+    {
+     "text": "it",
+     "start": 24.067,
+     "end": 24.308
+    },
+    {
+     "text": "is",
+     "start": 24.308,
+     "end": 24.55
+    },
+    {
+     "text": "to",
+     "start": 24.55,
+     "end": 24.792
+    },
+    {
+     "text": "pull",
+     "start": 24.792,
+     "end": 25.275
+    },
+    {
+     "text": "it",
+     "start": 25.275,
+     "end": 25.516
+    },
+    {
+     "text": "in",
+     "start": 25.516,
+     "end": 25.758
+    },
+    {
+     "text": "first.",
+     "start": 25.758,
+     "end": 26.724
+    }
+   ]
+  },
+  {
+   "id": "fix2",
+   "say": "So up here, the air inside holds it shut, as hard as six cars.",
+   "start": 27.024,
+   "end": 32.459,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "six cars"
+   ],
+   "words": [
+    {
+     "text": "So",
+     "start": 27.024,
+     "end": 27.222
+    },
+    {
+     "text": "up",
+     "start": 27.222,
+     "end": 27.419
+    },
+    {
+     "text": "here,",
+     "start": 27.419,
+     "end": 28.111
+    },
+    {
+     "text": "the",
+     "start": 28.111,
+     "end": 28.408
+    },
+    {
+     "text": "air",
+     "start": 28.408,
+     "end": 28.704
+    },
+    {
+     "text": "inside",
+     "start": 28.704,
+     "end": 29.297
+    },
+    {
+     "text": "holds",
+     "start": 29.297,
+     "end": 29.791
+    },
+    {
+     "text": "it",
+     "start": 29.791,
+     "end": 29.989
+    },
+    {
+     "text": "shut,",
+     "start": 29.989,
+     "end": 30.68
+    },
+    {
+     "text": "as",
+     "start": 30.68,
+     "end": 30.878
+    },
+    {
+     "text": "hard",
+     "start": 30.878,
+     "end": 31.273
+    },
+    {
+     "text": "as",
+     "start": 31.273,
+     "end": 31.471
+    },
+    {
+     "text": "six",
+     "start": 31.471,
+     "end": 31.768
+    },
+    {
+     "text": "cars.",
+     "start": 31.768,
+     "end": 32.459
+    }
+   ]
+  },
+  {
+   "id": "problem2",
+   "say": "But near the ground, that push is almost gone. In 2023, a passenger in South Korea opened one just before landing.",
+   "start": 32.759,
+   "end": 40.787,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "2023"
+   ],
+   "words": [
+    {
+     "text": "But",
+     "start": 32.759,
+     "end": 32.993
+    },
+    {
+     "text": "near",
+     "start": 32.993,
+     "end": 33.305
+    },
+    {
+     "text": "the",
+     "start": 33.305,
+     "end": 33.539
+    },
+    {
+     "text": "ground,",
+     "start": 33.539,
+     "end": 34.24
+    },
+    {
+     "text": "that",
+     "start": 34.24,
+     "end": 34.552
+    },
+    {
+     "text": "push",
+     "start": 34.552,
+     "end": 34.864
+    },
+    {
+     "text": "is",
+     "start": 34.864,
+     "end": 35.02
+    },
+    {
+     "text": "almost",
+     "start": 35.02,
+     "end": 35.487
+    },
+    {
+     "text": "gone.",
+     "start": 35.487,
+     "end": 36.033
+    },
+    {
+     "text": "In",
+     "start": 36.033,
+     "end": 36.189
+    },
+    {
+     "text": "2023,",
+     "start": 36.189,
+     "end": 36.734
+    },
+    {
+     "text": "a",
+     "start": 36.734,
+     "end": 36.89
+    },
+    {
+     "text": "passenger",
+     "start": 36.89,
+     "end": 37.592
+    },
+    {
+     "text": "in",
+     "start": 37.592,
+     "end": 37.747
+    },
+    {
+     "text": "South",
+     "start": 37.747,
+     "end": 38.137
+    },
+    {
+     "text": "Korea",
+     "start": 38.137,
+     "end": 38.527
+    },
+    {
+     "text": "opened",
+     "start": 38.527,
+     "end": 38.994
+    },
+    {
+     "text": "one",
+     "start": 38.994,
+     "end": 39.228
+    },
+    {
+     "text": "just",
+     "start": 39.228,
+     "end": 39.54
+    },
+    {
+     "text": "before",
+     "start": 39.54,
+     "end": 40.008
+    },
+    {
+     "text": "landing.",
+     "start": 40.008,
+     "end": 40.787
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "The plane landed safely. But up here, he can pull all day\u2026",
+   "start": 41.087,
+   "end": 45.781,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "all day"
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 41.087,
+     "end": 41.353
+    },
+    {
+     "text": "plane",
+     "start": 41.353,
+     "end": 41.796
+    },
+    {
+     "text": "landed",
+     "start": 41.796,
+     "end": 42.327
+    },
+    {
+     "text": "safely.",
+     "start": 42.327,
+     "end": 43.124
+    },
+    {
+     "text": "But",
+     "start": 43.124,
+     "end": 43.39
+    },
+    {
+     "text": "up",
+     "start": 43.39,
+     "end": 43.567
+    },
+    {
+     "text": "here,",
+     "start": 43.567,
+     "end": 44.187
+    },
+    {
+     "text": "he",
+     "start": 44.187,
+     "end": 44.364
+    },
+    {
+     "text": "can",
+     "start": 44.364,
+     "end": 44.63
+    },
+    {
+     "text": "pull",
+     "start": 44.63,
+     "end": 44.984
+    },
+    {
+     "text": "all",
+     "start": 44.984,
+     "end": 45.25
+    },
+    {
+     "text": "day\u2026",
+     "start": 45.25,
+     "end": 45.781
+    }
+   ]
+  }
+ ]
+}

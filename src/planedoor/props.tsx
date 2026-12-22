@@ -459,3 +459,26 @@ export const AirArrows: React.FC<{ t: number; y: number; on: number }> = ({ t, y
     </group>
   );
 };
+
+// ---------- the landing ----------
+/** the puff of blue-white smoke when the main wheels touch; it stays on the runway while the plane rolls on */
+export const TyreSmoke: React.FC<{ t: number; t0: number; v: number }> = ({ t, t0, v }) => {
+  const puffs = useMemo(
+    () => Array.from({ length: 44 }, (_, i) => ({ sd: i % 2 ? 1 : -1, d: r01(i * 2.7) * 0.4, s: 1.0 + r01(i * 4.1) * 1.5, y: r01(i * 6.3), z: (r01(i * 8.9) - 0.5) * 1.6 })),
+    [],
+  );
+  const mats = useMemo(() => puffs.map(() => new THREE.SpriteMaterial({ map: softTex(), color: "#E9EDF2", transparent: true, depthWrite: false, opacity: 0 })), [puffs]);
+  return (
+    <group>
+      {puffs.map((q, i) => {
+        const k = t - t0 - q.d;
+        if (k <= 0) return null;
+        mats[i].opacity = 0.75 * Math.min(1, k * 14) * Math.exp(-k * 1.6);
+        // dragged along by the wheels at first, then left behind
+        const x = 1.1 - v * (k - 0.12 * (1 - Math.exp(-k / 0.12)));
+        const r = q.s * (0.7 + 3.2 * Math.sqrt(k));
+        return <sprite key={i} material={mats[i]} position={[x, 0.3 + r * 0.28 + q.y * k * 1.6, q.sd * 3.86 + q.z * (0.4 + k)]} scale={[r * 1.3, r, 1]} />;
+      })}
+    </group>
+  );
+};

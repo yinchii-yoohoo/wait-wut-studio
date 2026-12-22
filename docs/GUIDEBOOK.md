@@ -505,6 +505,14 @@ Added 22 Dec after three plane-door renders failed this check (every still in th
    picture jumps where the pieces join.
 9. **Captions against what is behind them:** no orange word over a red part, no white word over a white plane or cloud.
 
+Added 22 Dec after the owner watched the plane-door video ("almost perfect"):
+10. **A real event needs its context in the same line:** when and where ("In 2023, a passenger in South Korea..."), and the
+    outcome is SHOWN (the plane touching down), not only said. A bare "one man really opened it" confuses.
+11. **No shot where a person just stands:** 2 s at most, and they must be doing something. This includes the last shot.
+12. **Hands get a close-up check** (full size crop of every shot with a hand). Hold things with `wrap` (people.tsx), wrist in
+    line with the forearm, knuckles up. The old `grip` with `gripAxis "z"` bent the fingers sideways: don't use it.
+13. **Look at outside shots at full size round every opening:** a luggage bin stuck out of the skin and was missed on the sheets.
+
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's
 brain from registering a drop in quality." "Maintain the 3D animated style consistently throughout instead of shifting

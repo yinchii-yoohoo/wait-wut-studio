@@ -473,8 +473,9 @@ const Bins: React.FC<{ s: -1 | 1; xa: number; xb: number; m: Mats }> = ({ s, xa,
     const sh = new THREE.Shape(prof.map(([q, h]) => new THREE.Vector2(q, h)));
     const cg = new THREE.ShapeGeometry(sh, 8);
     cg.rotateY(s < 0 ? -Math.PI / 2 : -Math.PI / 2);
-    cg.scale(1, 1, s < 0 ? -1 : 1);
+    cg.scale(1, 1, -s); // inward from the wall (it was mirrored: the left cap stood outside the skin)
     cg.translate(xb, CAB.binBottom, z0);
+    fitInside(cg);
     const vS = (L[9] / tot) * 1024, vF = (L[np - 3] / tot) * 1024; // where the bottom ends / the front ends
     const nLids = Math.round(len / 1.06);
     const W = 4096, H = 1024;

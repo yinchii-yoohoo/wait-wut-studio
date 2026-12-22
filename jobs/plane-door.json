@@ -109,21 +109,21 @@
   },
   {
    "id": "problem2",
-   "say": "But near the ground, the air stops holding it, and one man really opened it.",
+   "say": "But near the ground, that push is almost gone. In 2023, a passenger in South Korea opened one just before landing.",
    "pos": "top",
    "emph": [
-    "really"
+    "2023"
    ],
-   "shot": "Outside, low over farmland at about 700 ft, gear down; on 'opened' the door pops open."
+   "shot": "Behind and above the whole plane, low over the fields with the runway ahead; on 'In 2023' close beside the door; on 'opened' it swings open."
   },
   {
    "id": "payoff",
-   "say": "Everyone landed safely. And up here, it won't move, no matter how hard…",
+   "say": "The plane landed safely. But up here, he can pull all day…",
    "pos": "top",
    "emph": [
-    "won't move"
+    "all day"
    ],
-   "shot": "Same framing as frame 1, calm: the man's hands on the handle, nothing moves, a crew member's hand on his shoulder; clouds drift below."
+   "shot": "Touchdown with the door still open, smoke from the wheels; on 'But up here' back to the man at cruise, heaving, about 2 s, meeting frame 1."
   }
  ],
  "sfx": {
@@ -208,8 +208,28 @@
     "kind": "impact"
    },
    {
+    "beat": "problem2",
+    "word": "in",
+    "kind": "whoosh*0.7"
+   },
+   {
     "beat": "payoff",
+    "kind": "whoosh*0.7"
+   },
+   {
+    "beat": "payoff",
+    "word": "landed",
+    "kind": "impact-soft"
+   },
+   {
+    "beat": "payoff",
+    "word": "but",
     "kind": "whoosh"
+   },
+   {
+    "beat": "payoff",
+    "word": "pull",
+    "kind": "click-firm"
    }
   ]
  },
@@ -277,6 +297,10 @@
   {
    "fact": "Pressurisation at altitude would normally prevent such an event; the plane was at relatively low height (FlightGlobal)",
    "url": "https://www.flightglobal.com/ops-safety/2023/05/asiana-passenger-reportedly-opens-a321-emergency-exit-during-approach-to-daegu/"
+  },
+  {
+   "fact": "26 May 2023, South Korea: a passenger opened an A321 emergency door at about 700 ft, minutes before landing at Daegu; the plane landed safely with the door still open",
+   "url": "https://www.rnz.co.nz/news/world/490756/asiana-airlines-passenger-arrested-for-opening-plane-door-during-south-korea-flight"
   }
  ]
 }

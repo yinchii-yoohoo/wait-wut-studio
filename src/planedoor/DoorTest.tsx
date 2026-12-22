@@ -6,26 +6,21 @@ import { SceneCanvas } from "../common/three";
 import { A320neo } from "../common/a320neo";
 import { Cabin } from "./cabin";
 import { PlaneDoor, Doorway } from "./door";
-import { Man } from "./PlaneDoor";
+import { Crew } from "./PlaneDoor";
 
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
-const OFF: [number, number, number][] = [
-  [0, -0.07, 0.08],
-  [0, -0.08, 0.1],
-  [0, -0.06, 0.07],
-  [0, -0.075, 0.06],
-  [0, -0.07, 0.08],
-];
+const VAR: Partial<React.ComponentProps<typeof Crew>>[] = [{}, { over: false }, { f: [0.6, 0, -1] }, { back: 0.07, off: 0.03 }];
 export const DoorTest: React.FC = () => {
-  const f = useCurrentFrame() % OFF.length;
+  const f = useCurrentFrame();
+  const lift = [0, 0.5, 1][f % 3];
   return (
-    <SceneCanvas pose={() => ({ pos: V(14.35, 5.05, -0.85), target: V(13.7, 4.88, -1.6), fov: 40 })} env={0.1} near={0.02} far={2000}>
+    <SceneCanvas pose={() => ({ pos: V(14.5, 5.4, -0.45), target: V(13.65, 4.98, -1.6), fov: 34 })} env={0.1} near={0.02} far={2000}>
       <color attach="background" args={["#9EC4EC"]} />
       <A320neo hide={["DoorL1Inner", "DoorHingeL1"]} />
       <Cabin />
       <Doorway />
-      <PlaneDoor handle={0.05} />
-      <Man t={0} heave={0.7} grip={1} off={OFF[f]} />
+      <PlaneDoor handle={lift} />
+      <Crew t={0} lift={lift} {...VAR[Math.floor(f / 3)]} />
     </SceneCanvas>
   );
 };

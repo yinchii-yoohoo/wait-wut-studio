@@ -46,7 +46,7 @@ export const walkSpeed = (height = 1.75, speed = 1) => 1.72 * (height / 1.83) * 
 
 type V3 = [number, number, number];
 /** hands and head that follow real objects (two-bone IK on top of the clip), in the same space as `position` */
-export type Reach = { left?: V3; right?: V3; weight?: number; look?: V3; lookWeight?: number; poleBack?: number; /** 0..1 close the fingers round a handle or rope */ grip?: number; /** finger curl axis (local), default x */ gripAxis?: "x" | "z"; /** turn the hands: fingers point along `fingers`, the palm faces `palm` (world directions) */ handDir?: { fingers: V3; palm: V3; palmAxis?: "x" | "-x" | "z" | "-z" } };
+export type Reach = { left?: V3; right?: V3; weight?: number; look?: V3; lookWeight?: number; poleBack?: number; /** 0..1 close the fingers round a handle or rope */ /** 0..1: close the hand round a bar lying across the palm (replaces grip) */ wrap?: number; thumb?: [number, number, number, number]; grip?: number; /** finger curl axis (local), default x */ gripAxis?: "x" | "z"; /** turn the hands: fingers point along `fingers`, the palm faces `palm` (world directions) */ handDir?: { fingers: V3; palm: V3; palmAxis?: "x" | "-x" | "z" | "-z" } };
 
 const ANIMS = "models/characters/mixamo-animations.glb";
 const strip = (name: string) => name.replace(/^mixamorig\d*:?/, "");
@@ -171,7 +171,9 @@ export const Person: React.FC<{
   visible?: boolean;
   /** put the hands on something (a tyre, a steering wheel) and turn the head to look at a point */
   reach?: Reach;
-}> = ({ who, t, acts, position, facing = 0, height, visible = true, reach }) => {
+  /** skin brightness, 1 = as made */
+  skin?: number;
+}> = ({ who, t, acts, position, facing = 0, height, visible = true, reach, skin = 1 }) => {
   const rig = useCharacter(who);
   const anims = useClips();
   const clips = useMemo(() => fitClips(anims.clips, anims.hipRest, rig.hipRest, anims.rest, rig.rest), [anims, rig]);
@@ -213,6 +215,11 @@ export const Person: React.FC<{
   rig.mixer.update(0);
 
   const k = (height ?? 1.75) / rig.height;
+  if (skin !== 1)
+    rig.scene.traverse((o) => {
+      const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+      if (m && !Array.isArray(m) && /^body/i.test(o.name)) m.color.setScalar(skin); // skin under close cabin light blows out
+    });
   if (reach) applyReach(rig.scene, reach, position ?? [0, 0, 0], facing, k, rig.foot);
   return (
     <group position={position} rotation={[0, facing, 0]} scale={k} visible={visible}>
@@ -289,7 +296,24 @@ const applyReach = (scene: THREE.Object3D, r: Reach, pos: V3, facing: number, k:
       hand.quaternion.slerp(local, w);
       scene.updateMatrixWorld(true);
     }
-    if (r.grip) {
+    if (r.wrap !== undefined) {
+      // a real fist round a bar: every finger joint bends about the hand's own x (toward the palm, +z), the four
+      // fingers slightly different, the thumb closing from the other side
+      const set = (n: string, e: THREE.Euler) => {
+        const b = bone(n);
+        if (!b) return;
+        if (!b.userData.q0) b.userData.q0 = b.quaternion.clone();
+        b.quaternion.copy(b.userData.q0).multiply(new THREE.Quaternion().setFromEuler(e));
+      };
+      const g = r.wrap, sx = side === "Left" ? 1 : -1;
+      const F: [string, number][] = [["Index", 0.94], ["Middle", 1], ["Ring", 1.04], ["Pinky", 1.08]];
+      F.forEach(([f, m]) => [0.95, 1.25, 0.75].forEach((c, j) => set(`${side}Hand${f}${j + 1}`, new THREE.Euler(c * g * m, 0, 0))));
+      const th = r.thumb ?? [0.8, 1.5, 0.9, 0.9];
+      set(`${side}HandThumb1`, new THREE.Euler(th[0] * g, 0, -sx * th[1] * g));
+      set(`${side}HandThumb2`, new THREE.Euler(th[2] * g, 0, -sx * 0.2 * g));
+      set(`${side}HandThumb3`, new THREE.Euler(th[3] * g, 0, -sx * 0.2 * g));
+      scene.updateMatrixWorld(true);
+    } else if (r.grip) {
       const ax = r.gripAxis === "z" ? new THREE.Vector3(0, 0, side === "Left" ? -1 : 1) : new THREE.Vector3(1, 0, 0);
       for (const f of ["Index", "Middle", "Ring", "Pinky"])
         for (let j = 1; j <= 3; j++) {
