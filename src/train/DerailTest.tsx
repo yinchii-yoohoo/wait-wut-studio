@@ -105,7 +105,7 @@ export const DerailTest: React.FC = () => {
   return (
     <AbsoluteFill>
       <SceneCanvas pose={pose} shadows env={0} far={4e5} near={0.05} logDepth>
-        <RailWorld t={t} sunAt={new THREE.Vector3(c.x + 2, 0, c.z + 3)} blades={[{ s: [56, 118], d: [3.2, 46], n: 46000 }, { s: [-20, 60], d: [3.2, 40], n: 30000 }, { s: [-10, 110], d: [-9, -3.2], n: 9000 }]}>
+        <RailWorld t={t} sunAt={new THREE.Vector3(c.x + 2, 0, c.z + 3)} blades={[{ s: [84, 117], d: [3.2, 13], n: 30000 }, { s: [56, 118], d: [3.2, 46], n: 46000 }, { s: [-20, 60], d: [3.2, 40], n: 30000 }, { s: [-10, 110], d: [-9, -3.2], n: 9000 }]}>
           <Trees /><DerailTrain t={t} /><DerailFx t={t} />
         </RailWorld>
       </SceneCanvas>

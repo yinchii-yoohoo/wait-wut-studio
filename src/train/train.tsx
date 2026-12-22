@@ -172,7 +172,7 @@ export const CarBody: React.FC<{ nose?: boolean; tail?: boolean }> = ({ nose = f
           {/* coupler, lifeguard, wipers, destination display */}
           <mesh position={[9.85, Y(0.86), 0]} rotation={[0, 0, Math.PI / 2]} material={o.dark} castShadow><cylinderGeometry args={[0.13, 0.13, 0.9, 20]} /></mesh>
           {B([10.3, Y(0.86), 0], [0.22, 0.42, 0.42], o.grey)}
-          {B([9.0, Y(0.8), 0], [0.5, 0.3, 1.9])}{B([8.95, Y(0.5), 0.75], [0.05, 0.42, 0.16])}{B([8.95, Y(0.5), -0.75], [0.05, 0.42, 0.16])}
+          {B([9.2, Y(0.8), 0], [0.4, 0.3, 1.9])}{B([9.25, Y(0.5), 0.75], [0.05, 0.42, 0.16])}{B([9.25, Y(0.5), -0.75], [0.05, 0.42, 0.16])}
           <mesh position={[noseX(0, 3.08, 0.5) + 0.03, Y(3.08), 0]} rotation={[0, Math.PI / 2, 0]}><group /></mesh>
           <group position={[noseX(0, 3.1, 0.5) + 0.02, Y(3.1), 0]} rotation={[0, Math.PI / 2, 0]}>
             <mesh rotation={[-0.83, 0, 0]} material={o.led}><planeGeometry args={[1.15, 0.22]} /></mesh>
@@ -235,7 +235,7 @@ export const BogieFrame: React.FC = () => {
       {[1, -1].map((s) => (
         <group key={s} position={[0, 0, s * 1.03]}>
           {B([0, 0.02, 0], [1.5, 0.2, 0.17])}
-          {B([1.05, 0.15, 0], [0.95, 0.15, 0.17])}{B([-1.05, 0.15, 0], [0.95, 0.15, 0.17])}
+          {B([1.2, 0.15, 0], [1.26, 0.15, 0.17])}{B([-1.2, 0.15, 0], [1.26, 0.15, 0.17])}
           {[1, -1].map((k) => (
             <group key={k} position={[k * 1.25, 0, 0]}>
               {B([0, -0.12, 0.02], [0.32, 0.28, 0.22])}
@@ -248,7 +248,7 @@ export const BogieFrame: React.FC = () => {
           <mesh position={[0.55, 0.18, 0.12]} rotation={[0, 0, 1.25]} material={o.steel}><cylinderGeometry args={[0.03, 0.03, 0.5, 12]} /></mesh>
         </group>
       ))}
-      {B([0, 0.04, 0], [0.5, 0.24, 2.0])}{B([1.55, 0.1, 0], [0.12, 0.12, 1.9])}{B([-1.55, 0.1, 0], [0.12, 0.12, 1.9])}
+      {B([0, 0.04, 0], [0.5, 0.24, 2.0])}{B([1.78, 0.15, 0], [0.1, 0.13, 2.1])}{B([-1.78, 0.15, 0], [0.1, 0.13, 2.1])}
     </group>
   );
 };
