@@ -527,7 +527,7 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose>; tl0: Tim
         );
       }
       case "problem2": {
-        const open = 0.55 * sm(b.opened2 - 0.1, b.opened2 + 0.35, t);
+        const open = 0.86 * sm(b.opened2 - 0.25, b.opened2 + 0.4, t); // far enough along its arm that a phone viewer sees the gap
         const fly = (t - b.problem2) * APPROACH.v;
         return (
           <SceneCanvas pose={poses[w]} env={0.35} near={0.004} far={4e5} logDepth>
