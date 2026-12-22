@@ -1,0 +1,125 @@
+{
+ "id": "ships-399",
+ "composition": "Ships399",
+ "style": "v3",
+ "structure": "event-chain",
+ "ending": "payoff",
+ "tail": 0.1,
+ "voice": "af_heart+af_bella:0.35",
+ "speed": 1.05,
+ "delivery": "expressive",
+ "gap": 0.3,
+ "music": {
+  "seed": 399,
+  "drop": {
+   "beat": "constraint"
+  },
+  "volume": 0.35,
+  "style": "soft"
+ },
+ "hook": [
+  "It's taller than",
+  "the [Eiffel Tower]"
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "say": "This ship is taller than the Eiffel Tower, and it stopped growing on purpose.",
+   "captions": false,
+   "shot": "A container ship swings upright out of the sea, water pouring off, and towers over the Eiffel Tower beside it."
+  },
+  {
+   "id": "disaster",
+   "say": "You'd think one big wave would snap it in half.",
+   "emph": [
+    "snap"
+   ],
+   "shot": "Storm. A wave lifts the ship's middle, the deck cracks open and it breaks in two, containers spilling into the sea."
+  },
+  {
+   "id": "constraint",
+   "say": "But that's not why. One old tanker was even longer.",
+   "emph": [
+    "longer"
+   ],
+   "shot": "Calm sea. A huge tanker slides past behind our ship and its bow keeps coming, well past ours."
+  },
+  {
+   "id": "fix1",
+   "say": "So they could just make it longer.",
+   "emph": [
+    "longer"
+   ],
+   "shot": "The ship pulls apart in the middle, a new section drops in, containers rain onto it."
+  },
+  {
+   "id": "problem1",
+   "say": "But ports charge by length. Past four hundred metres, the price jumps.",
+   "emph": [
+    "price",
+    "jumps"
+   ],
+   "shot": "The stretched ship slides along the quay; its bow crosses a big painted 400 m line and shoves a small ship out of the next berth. Small label: +20% (one port's price list)."
+  },
+  {
+   "id": "fix2",
+   "say": "So they made it fatter instead. Twenty-four boxes across.",
+   "emph": [
+    "fatter"
+   ],
+   "shot": "The ship is back to size, then swells sideways, row after row of containers popping in."
+  },
+  {
+   "id": "problem2",
+   "say": "But any fatter, and the cranes can't reach.",
+   "emph": [
+    "can't"
+   ],
+   "shot": "A quay crane at full stretch, one row too far: the box swings short and drops into the water."
+  },
+  {
+   "id": "payoff",
+   "say": "So the biggest ships stop at 399.9 metres. One hand short. So remember…",
+   "emph": [
+    "399.9"
+   ],
+   "speak": "So the biggest ships stop at three hundred ninety-nine point nine metres. One hand short. So remember…",
+   "shot": "Close-up: a hand just fits between the bow and the painted 400 m line; then the ship is standing beside the Eiffel Tower again, framed like frame 1."
+  }
+ ],
+ "sources": [
+  {
+   "fact": "Largest container ships are all 399.9 m; reason 'purely financial': over 400 m counts as oversized, higher docking fees at many ports; crane reach limits width to about 60 m (Guinness World Records)",
+   "url": "https://www.guinnessworldrecords.com/world-records/106922-largest-container-ship-capacity"
+  },
+  {
+   "fact": "Mega ships stay just under 400 m to avoid the next berthing-fee bracket; cranes reach 23-24 rows (T. Bebbington, ex navigating officer, The Maritime Executive, 2017, opinion)",
+   "url": "https://maritime-executive.com/editorials/50000-teu-the-future-or-not"
+  },
+  {
+   "fact": "Primary price list: berth occupancy, 350-400 m US$2,908.77, above 400 m US$3,490.52 for the first 24 h = +20% (Yilport Takoradi, Ghana, from 1 Dec 2024)",
+   "url": "https://www.yilport.com/en/images/PartDocuments/tariffs_atsl_guide_containers.pdf"
+  },
+  {
+   "fact": "Same step in the national tariff: US$2,916.05 -> 3,499.26 (Ghana Ports and Harbours Authority, June 2022)",
+   "url": "https://cdn.gac.com/prod/docs/GHANA_JUNE-2022-REVISED-PORT-TARIFFS.pdf"
+  },
+  {
+   "fact": "Eiffel Tower is 330 m since 15 Mar 2022 (official site)",
+   "url": "https://www.toureiffel.paris/en/news/history-and-culture/300-330-meters-story-towers-height"
+  },
+  {
+   "fact": "Longest ship ever: tanker Seawise Giant / Mont, 458.45 m, scrapped 2010 (Guinness)",
+   "url": "https://www.guinnessworldrecords.com/world-records/517826-longest-ship-ever"
+  },
+  {
+   "fact": "MOL Comfort (316 m) broke in two after two large waves, 17 Jun 2013 (Bahamas Maritime Authority report)",
+   "url": "https://www.bahamasmaritime.com/wp-content/uploads/2020/10/BMA-Investigation-Report-Loss-of-the-MOL-Comfort.pdf"
+  },
+  {
+   "fact": "24 container rows side by side, 399.9 m x 61.3-61.5 m (Marine Insight)",
+   "url": "https://www.marineinsight.com/?p=1206942"
+  }
+ ],
+ "notes": "Not the whole story, keep wording soft: the Suez Canal also lists 400 m as the maximum without special permission (Suezmax, findaport), and berths and turning basins are built for 400 m."
+}
