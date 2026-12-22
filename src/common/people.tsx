@@ -294,11 +294,18 @@ const applyReach = (scene: THREE.Object3D, r: Reach, pos: V3, facing: number, k:
       for (const f of ["Index", "Middle", "Ring", "Pinky"])
         for (let j = 1; j <= 3; j++) {
           const b = bone(`${side}Hand${f}${j}`);
-          if (b) b.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(ax, r.grip * (j === 1 ? 1.0 : 1.25)));
+          // absolute (rest pose x curl): the clip may not key the fingers, so multiplying would build up frame by frame
+          if (b) {
+            if (!b.userData.q0) b.userData.q0 = b.quaternion.clone();
+            b.quaternion.copy(b.userData.q0).multiply(new THREE.Quaternion().setFromAxisAngle(ax, r.grip * (j === 1 ? 1.0 : 1.25)));
+          }
         }
       for (let j = 2; j <= 3; j++) {
         const b = bone(`${side}HandThumb${j}`);
-        if (b) b.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(ax, r.grip * 0.5));
+        if (b) {
+          if (!b.userData.q0) b.userData.q0 = b.quaternion.clone();
+          b.quaternion.copy(b.userData.q0).multiply(new THREE.Quaternion().setFromAxisAngle(ax, r.grip * 0.5));
+        }
       }
       scene.updateMatrixWorld(true);
     }

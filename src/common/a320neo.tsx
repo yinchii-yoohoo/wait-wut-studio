@@ -71,6 +71,8 @@ const build = (scene: THREE.Object3D): Rig => {
       }
       // the skin is low-poly: smooth its shading so close-ups don't show flat facets (creases over 40 deg stay sharp)
       if (/Fuselage|Wing|Nacelle|Engine|Intake|Fairing|Hstab|Vstab|Tail|Stabil|Door/i.test(m.name)) m.geometry = creased(m.geometry);
+      // the windscreen's texture is an alpha mask: you saw the sky straight through the cockpit. Dark, opaque glass.
+      if (/Windsheild/i.test(m.name)) m.material = new THREE.MeshStandardMaterial({ name: "cockpit-glass", color: "#10161D", roughness: 0.12, metalness: 0.5, side: THREE.DoubleSide });
       // the skin is one surface: draw its inside too, so cut-away and cabin views never see through it
       if (/Fuselage/i.test(m.name)) for (const mt of Array.isArray(m.material) ? m.material : [m.material]) mt.side = THREE.DoubleSide;
       meshes.push(m);

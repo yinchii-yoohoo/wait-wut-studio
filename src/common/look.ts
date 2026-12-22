@@ -36,7 +36,7 @@ export const LOOKS: Record<LookName, Look> = {
   v3: {
     name: "v3", captionStroke: 0, hookStroke: 0, factStroke: 0, captionSize: 60, labels: "line",
     titleFont: FONT_TITLE, textFont: FONT_TEXT,
-    shadow: "0 2px 14px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.75)",
+    shadow: "0 2px 22px rgba(0,0,0,0.7), 0 2px 8px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.85)",
     bounce: false, accentLabelText: false,
   },
 };

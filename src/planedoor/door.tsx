@@ -6,7 +6,7 @@
 // forward on its arm, staying parallel to the fuselage. `rip` 0..1 = the disaster version: the door tears away outward.
 import React, { useMemo } from "react";
 import * as THREE from "three";
-import { CAB, wallZ, rbox, cruiseView, groundView } from "./cabin";
+import { CAB, wallZ, rbox, cruiseView, groundView, skinZ } from "./cabin";
 
 export const DOOR = CAB.door;
 const cx = (DOOR.x0 + DOOR.x1) / 2;
@@ -110,16 +110,6 @@ const useDoorParts = () =>
       g.font = "600 20px Inter, sans-serif";
       g.textAlign = "center";
       g.fillText("LIFT TO OPEN", 256, 604);
-      // arrow up on the placard
-      g.strokeStyle = "#3E434B";
-      g.lineWidth = 4;
-      g.beginPath();
-      g.moveTo(340, 606);
-      g.lineTo(340, 588);
-      g.moveTo(333, 595);
-      g.lineTo(340, 588);
-      g.lineTo(347, 595);
-      g.stroke();
       // fine grain
       for (let i = 0; i < 9000; i++) {
         g.fillStyle = Math.random() < 0.5 ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)";
@@ -263,5 +253,59 @@ export const Doorway: React.FC = () => {
     return g;
   }, []);
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#A9ACB0", roughness: 0.55, metalness: 0.3, side: THREE.DoubleSide }), []);
-  return <mesh geometry={geo} material={[mat]} position={[cx, cyD, wallZ(cyD, -1, CAB.r + 0.02)]} />;
+  // a smooth moulding on the cabin side: it covers the lining's stepped cut edge
+  const trim = useMemo(() => {
+    const hw = (DOOR.x1 - DOOR.x0) / 2, hh = (DOOR.y1 - DOOR.y0) / 2, N = 40;
+    const outline = (o: number) => {
+      const w = hw + o, h = hh + o, rc = DOOR.rc + o, pts: [number, number][] = [];
+      const arc = (ax: number, ay: number, a0: number) => {
+        for (let i = 0; i <= 14; i++) { const a = a0 + (i / 14) * (Math.PI / 2); pts.push([ax + rc * Math.cos(a), ay + rc * Math.sin(a)]); }
+      };
+      const line = (x0: number, y0: number, x1: number, y1: number) => { for (let i = 1; i < N; i++) pts.push([x0 + ((x1 - x0) * i) / N, y0 + ((y1 - y0) * i) / N]); };
+      arc(w - rc, h - rc, 0); line(w - rc, h, -(w - rc), h);
+      arc(-(w - rc), h - rc, Math.PI / 2); line(-w, h - rc, -w, -(h - rc));
+      arc(-(w - rc), -(h - rc), Math.PI); line(-(w - rc), -h, w - rc, -h);
+      arc(w - rc, -(h - rc), Math.PI * 1.5); line(w, -(h - rc), w, h - rc);
+      pts.push(pts[0]);
+      return pts;
+    };
+    // a shallow profile across the moulding: [offset from the door outline, height off the lining]
+    const prof: [number, number][] = [[-0.012, -0.03], [-0.008, 0.012], [0.035, 0.02], [0.07, 0.012], [0.08, -0.05]];
+    const rings = prof.map(([o]) => outline(o));
+    const pos: number[] = [], idx: number[] = [], n = rings[0].length, m = prof.length;
+    // the wall curve is smooth, the skin clamp is not: spread the clamp over 14 cm (local maximum, then a mean),
+    // so the moulding bends smoothly and never sits deeper than the skin allows
+    const loop = n - 1, mid = rings[2], curve = (x: number, y: number) => Math.abs(wallZ(y, -1, CAB.r));
+    const s: number[] = [0];
+    for (let i = 1; i <= loop; i++) s.push(s[i - 1] + Math.hypot(mid[i][0] - mid[i - 1][0], mid[i][1] - mid[i - 1][1]));
+    const gap = (i: number, j: number) => { const d = Math.abs(s[i] - s[j]); return Math.min(d, s[loop] - d); };
+    const near = Array.from({ length: loop }, (_, i) => Array.from({ length: loop }, (_, j) => j).filter((j) => gap(i, j) < 0.14));
+    const cut = Array.from({ length: loop }, (_, i) => Math.max(...rings.map((r) => {
+      const x = cx + r[i][0], y = cyD + r[i][1];
+      return Math.max(0, curve(x, y) - skinZ(x, y, 0.08));
+    })));
+    const hi = near.map((js) => Math.max(...js.map((j) => cut[j])));
+    const depth = near.map((js, i) => {
+      let a = 0, w = 0;
+      for (const j of js) { const k = (1 - gap(i, j) / 0.14) * (s[j + 1] - s[(j || 1) - 1]); a += k * hi[j]; w += k; }
+      return a / w;
+    });
+    const at = (i: number, k: number) => curve(cx + rings[k][i][0], cyD + rings[k][i][1]) - depth[i % loop];
+    for (let i = 0; i < n; i++)
+      for (let k = 0; k < m; k++) pos.push(cx + rings[k][i][0], cyD + rings[k][i][1], -(at(i, k) - prof[k][1]));
+    for (let i = 0; i < n - 1; i++)
+      for (let k = 0; k < m - 1; k++) { const a = i * m + k, b = a + 1, c = a + m, d = c + 1; idx.push(a, c, b, b, c, d); }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    return g;
+  }, []);
+  const trimMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#BDB9B1", roughness: 0.5, side: THREE.DoubleSide }), []);
+  return (
+    <group>
+      <mesh geometry={geo} material={[mat]} position={[cx, cyD, wallZ(cyD, -1, CAB.r + 0.02)]} />
+      <mesh geometry={trim} material={trimMat} />
+    </group>
+  );
 };

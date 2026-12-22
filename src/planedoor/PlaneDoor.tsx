@@ -195,7 +195,7 @@ const handlePts = (lift: number) => {
 };
 
 const MAN = { x: 13.74, z: -0.98 };
-export const Man: React.FC<{ t: number; heave: number; gripAxis?: "x" | "z"; grip?: number; off?: [number, number, number]; palmAxis?: "x" | "-x" | "z" | "-z" }> = ({ t, heave, gripAxis = "z", grip = 0.9, off = [0, -0.08, 0.1], palmAxis = "z" }) => {
+export const Man: React.FC<{ t: number; heave: number; gripAxis?: "x" | "z"; grip?: number; off?: [number, number, number]; palmAxis?: "x" | "-x" | "z" | "-z" }> = ({ t, heave, gripAxis = "z", grip = 0.9, off = [-0.05, -0.08, 0.1], palmAxis = "z" }) => {
   const h = handlePts(heave * 0.05);
   const pull = new THREE.Vector3(0, 0, 0.03 * heave);
   return (
@@ -387,7 +387,7 @@ const poseFor = (w: Shot, b: B): ((t: number) => Pose) => {
       // outside at cruise: from the cable on the door's skin, pull back and down to the six cars hanging off it
       return kp([
         { t: a - 0.2, pos: PM(4, -2, -40), tgt: PM(13.8, -3.0, -8), fov: 56 },
-        { t: z + 0.2, pos: PM(7, -0.5, -33), tgt: PM(13.8, -2.5, -7), fov: 54, ease: lin },
+        { t: z + 0.2, pos: PM(5, -1.5, -37), tgt: PM(13.4, -3.2, -7.5), fov: 56, ease: lin },
       ]);
     case "problem2":
       // low over the approach lights, beside the door from outside, ground rushing below
@@ -488,8 +488,9 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose>; tl0: Tim
       }
       case "problem1": {
         const open = sm(b.problem1 + 0.2, b.problem1 + 3.0, t);
-        const h = handlePts(Math.min(1, open / 0.15));
-        const hold = 1 - sm(0.3, 0.45, open);
+        const lift = sm(0, 0.15, open); // the same curve as the lever in door.tsx
+        const h = handlePts(lift);
+        const hold = 1 - sm(0.16, 0.34, open); // she lets go once the lever is up
         return (
           <SceneCanvas pose={poses[w]} env={0.3} near={0.002} far={4e5} logDepth>
             <AirportWorld lights={false} />
@@ -501,10 +502,10 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose>; tl0: Tim
                 who="louise"
                 t={t}
                 acts={[{ clip: "Idle", from: -3, loop: true }]}
-                position={[13.3, CAB.floor, -1.08]}
+                position={[13.44, CAB.floor, -1.14]}
                 facing={Math.PI * 1.04}
                 height={1.68}
-                reach={{ right: h.grip.clone().add(new THREE.Vector3(0, -0.08, 0.1)).toArray() as [number, number, number], weight: hold, look: [13.8, 4.9, -1.7], lookWeight: 0.5, grip: 0.95, gripAxis: "z", handDir: { fingers: [0, 0.2, -1], palm: [0, 1, 0], palmAxis: "z" } }}
+                reach={{ right: h.grip.clone().add(new THREE.Vector3(0.04 - 0.05 * lift, -0.07 + 0.045 * lift, 0.09)).toArray() as [number, number, number], weight: hold, look: [13.8, 4.9, -1.7], lookWeight: 0.5, grip: 0.95, gripAxis: "z", handDir: { fingers: [0, 0.2, -1], palm: [0, 1, 0], palmAxis: "z" } }}
               />
             </group>
           </SceneCanvas>

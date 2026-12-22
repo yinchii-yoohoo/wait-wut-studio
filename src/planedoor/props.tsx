@@ -1,6 +1,6 @@
 // Props for the plane door clip (21 Dec 2026), all in metres in the A320neo frame (nose +x, up +y, left -z).
-import React, { useEffect, useMemo } from "react";
-import { useThree } from "@react-three/fiber";
+import React, { useLayoutEffect, useMemo } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { CAB, rbox, wallZ } from "./cabin";
 import { DOOR } from "./door";
@@ -58,7 +58,15 @@ const KINDS = [
   { geo: () => new THREE.CylinderGeometry(0.04, 0.03, 0.1, 12), color: "#F7F7F5" }, // cup
   { geo: () => rbox(0.075, 0.155, 0.009, 0.004), color: "#16181C" }, // phone
   { geo: () => rbox(0.45, 0.3, 0.22, 0.04), color: "#3A3F48" }, // bag
-  { geo: () => new THREE.PlaneGeometry(0.9, 0.7, 6, 6), color: "#8C2B2B" }, // blanket
+  {
+    geo: () => {
+      const g = new THREE.PlaneGeometry(0.75, 0.55, 18, 14), p = g.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < p.count; i++) p.setZ(i, 0.07 * Math.sin(p.getX(i) * 13) + 0.06 * Math.sin(p.getY(i) * 11 + p.getX(i) * 6));
+      g.computeVertexNormals();
+      return g;
+    },
+    color: "#8C2B2B",
+  }, // blanket (rumpled)
   { geo: () => new THREE.BoxGeometry(0.15, 0.22, 0.012), color: "#D9C9A3" }, // magazine
 ];
 
@@ -75,7 +83,7 @@ export const Debris: React.FC<{ t: number; t0: number }> = ({ t, t0 }) => {
     const seatTop = () => new THREE.Vector3(CAB.row1 - 0.2 - Math.floor(r01(s * 2.3) * 4) * CAB.rowPitch, CAB.floor + 0.55 + r01(s) * 0.5, -0.2 - r01(s * 7.7) * 1.4);
     const aisle = () => new THREE.Vector3(12.9 - r01(s * 2.9) * 1.6, CAB.floor + 0.2 + r01(s) * 1.0, (r01(s * 4.1) - 0.5) * 0.6);
     const bin = () => new THREE.Vector3(CAB.row1 - 0.5 - Math.floor(r01(s * 6.1) * 4) * 1.06, CAB.binBottom + 0.1, -1.05);
-    add(0, 110, () => (r01(s * 9.3) > 0.5 ? seatTop() : aisle()), [0.05, 2.6]); // papers
+    add(0, 110, () => (r01(s * 9.3) > 0.5 ? seatTop() : aisle()), [0.0, 3.0]); // papers
     add(6, 30, seatTop, [0.1, 2.4]); // magazines
     add(1, 10, seatTop, [0.2, 1.1]); // pillows
     add(2, 20, seatTop, [0.05, 1.6]); // cups
@@ -91,11 +99,11 @@ export const Debris: React.FC<{ t: number; t0: number }> = ({ t, t0 }) => {
     <group>
       {flyers.map((f, i) => {
         const u = (t - t0 - f.t0) / f.dur;
-        if (u <= 0 || u >= 1) return u <= 0 ? <mesh key={i} geometry={geos[f.kind]} material={mats[f.kind]} position={f.p0} /> : null;
+        if (u <= 0 || u >= 1) return null; // nothing hangs in the air before it is pulled loose
         const p = streamPath(f.p0, u, f.seed);
         const spin = (t - t0 - f.t0) * (4 + r01(f.seed * 9) * 10);
         return (
-          <mesh key={i} geometry={geos[f.kind]} material={mats[f.kind]} position={p} rotation={[spin, spin * 0.7 + f.seed, spin * 1.3]} scale={f.size} castShadow />
+          <mesh key={i} geometry={geos[f.kind]} material={mats[f.kind]} position={p} rotation={[spin, spin * 0.7 + f.seed, spin * 1.3]} scale={f.size * Math.min(1, 0.2 + u * 14)} castShadow />
         );
       })}
     </group>
@@ -375,17 +383,23 @@ export const Hoist: React.FC<{ heave: number; Car: React.FC<{ i: number }> }> = 
 
 // ---------- the section view (fix1) ----------
 /** cut the whole scene at height y (metres, scene scale k): everything above is removed, like an architect's section */
-/** cut the whole scene: keep what lies on the side of the plane that `normal` points to (n.p + d*k > 0) */
+/** cut the whole scene: keep what lies on the side of the plane that `normal` points to (n.p + d*k > 0).
+ *  Set on the renderer right before every draw (useFrame here only sets renderer state, it animates nothing):
+ *  setting it from React effects worked for the first frame of a render chunk and was lost after (21 Dec). */
 export const SectionCut: React.FC<{ y: number; k: number; on?: boolean; normal?: [number, number, number] }> = ({ y, k, on = true, normal = [0, -1, 0] }) => {
   const { gl } = useThree();
-  const planes = () => (on ? [new THREE.Plane(new THREE.Vector3(...normal), y * k)] : []);
-  useEffect(() => {
-    gl.clippingPlanes = planes();
+  const [nx, ny, nz] = normal;
+  const planes = useMemo(() => (on ? [new THREE.Plane(new THREE.Vector3(nx, ny, nz), y * k)] : []), [on, nx, ny, nz, y, k]);
+  gl.clippingPlanes = planes;
+  useFrame(({ gl: g }) => {
+    g.clippingPlanes = planes;
+  });
+  useLayoutEffect(() => {
+    gl.clippingPlanes = planes;
     return () => {
       gl.clippingPlanes = [];
     };
-  });
-  gl.clippingPlanes = planes();
+  }, [gl, planes]);
   return null;
 };
 
