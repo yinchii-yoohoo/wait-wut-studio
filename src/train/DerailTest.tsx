@@ -85,7 +85,7 @@ export const Trees: React.FC = () => {
   }, []);
   return (<>{o.map((x, i) => <primitive key={i} object={x} />)}</>);
 };
-const CAM = { p: new THREE.Vector3(112, 1.5, 8.5) };
+const CAM = { p: new THREE.Vector3(112, 1.1, 6.6) };
 export const DerailTest: React.FC = () => {
   const { fps } = useVideoConfig();
   const t = T0 + useCurrentFrame() / fps;
@@ -94,9 +94,11 @@ export const DerailTest: React.FC = () => {
     const near = Math.max(0, 1 - Math.abs(c.x + 8 - CAM.p.x) / 26), sh = near * near * 0.05;
     const j = (k: number) => sh * (Math.sin(T * 41 + k * 5) + 0.6 * Math.sin(T * 67 + k * 11));
     const nose = c.clone().add(new THREE.Vector3(7, 0, 0)), dist = CAM.p.distanceTo(nose);
-    const look = nose.clone().add(new THREE.Vector3(-3, 0.5, -1.2));
+    // the last second drops to the plain front wheel, cutting through the earth
+    const w = THREE.MathUtils.smoothstep(T - T0, 2.3, 3.5), wheel = bodyPos("c0b0w0", T).add(new THREE.Vector3(-0.5, 0.35, 0.75));
+    const look = nose.clone().add(new THREE.Vector3(-3, 0.35, -0.3)).lerp(wheel, w);
     // a long lens at first, opening up as the train comes: its size in the frame grows steadily, never small
-    const fov = THREE.MathUtils.clamp((2 * Math.atan(9.5 / Math.pow(dist, 0.82) / 2.0) * 180) / Math.PI, 9, 44);
+    const fov = THREE.MathUtils.clamp((2 * Math.atan((6.2 - 3 * w) / Math.pow(dist, 0.82) / 2.0) * 180) / Math.PI, 9, 44);
     return { pos: new THREE.Vector3(CAM.p.x + j(1), CAM.p.y + j(2), CAM.p.z + j(3)).multiplyScalar(S), target: new THREE.Vector3(look.x + j(4), look.y + j(5), look.z + j(6)).multiplyScalar(S), fov };
   };
   const c = bodyPos("car0", t);

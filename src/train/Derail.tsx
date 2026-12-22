@@ -2,7 +2,7 @@
 // dust, ruts and crushed grass. METRES; wrap in <group scale={1/U}>.
 import React, { useMemo } from "react";
 import * as THREE from "three";
-import { fbm } from "../common/world";
+import { fbm, U } from "../common/world";
 import DATA from "./derail.json";
 import { BogieFrame, CarBody, Wheelset } from "./train";
 import { groundAt, groundXZ, mulberry, ROCKS, toSD } from "./track";
@@ -52,7 +52,7 @@ type Bit = { k0: number; path: Float32Array; size: number; soil: boolean; rot: n
 /** stones and clods thrown by the wheels: real ballistics with bounces, worked out once */
 const makeBits = (): Bit[] => {
   const r = mulberry(77), hits = PLOUGH, out: Bit[] = [];
-  const keep = 2800 / Math.max(1, hits.length);
+  const keep = 4200 / Math.max(1, hits.length);
   for (const [k, hx, hy] of hits) {
     if (r() > keep) continue;
     const x0 = hx, z0 = -hy, d = toSD(x0, z0).d, soil = Math.abs(d) > 3.2, [vx, vz] = speedAt(k), v = Math.hypot(vx, vz);
@@ -109,12 +109,23 @@ const puffTex = (seed: number) => {
   g.putImageData(im, 0, 0);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 };
+// dust fades out where it touches a car body, so a flat puff never slices the paint with a hard edge
+const CAR_INV = { value: new Array(CARS).fill(0).map(() => new THREE.Matrix4()) };
+const setCars = (t: number) => { const f = at(t); for (let i = 0; i < CARS; i++) { const q = f[NAMES.indexOf(`car${i}`)]; CAR_INV.value[i].compose(new THREE.Vector3(q[0], q[2], -q[1]), new THREE.Quaternion(q[4], q[6], -q[5], q[3]), new THREE.Vector3(1, 1, 1)).invert(); } };
+const softDust = (sh: { uniforms: Record<string, THREE.IUniform>; vertexShader: string; fragmentShader: string }) => {
+  sh.uniforms.carInv = CAR_INV;
+  sh.vertexShader = sh.vertexShader.replace("void main() {", `varying vec3 vMetre;\nvoid main() {`)
+    .replace("#include <logdepthbuf_vertex>", `vMetre = (inverse(viewMatrix) * mvPosition).xyz * float(${U.toFixed(6)});\n#include <logdepthbuf_vertex>`);
+  sh.fragmentShader = sh.fragmentShader.replace("void main() {", `varying vec3 vMetre; uniform mat4 carInv[${CARS}];\nvoid main() {`)
+    .replace("#include <alphatest_fragment>", `for (int i = 0; i < ${CARS}; i++) { vec3 q = abs((carInv[i] * vec4(vMetre, 1.0)).xyz - vec3(0.0, 0.15, 0.0)) - vec3(9.9, 1.4, 1.35); diffuseColor.a *= smoothstep(0.02, 1.0, length(max(q, 0.0))); }\n#include <alphatest_fragment>`);
+};
 const Dust: React.FC<{ t: number; amount?: number }> = ({ t, amount = 1 }) => {
   const o = useMemo(() => {
-    const r = mulberry(5), hits = PLOUGH, keep = 800 / Math.max(1, hits.length);
-    const puffs = hits.filter(() => r() < keep).map(([k, x, y]) => { const [vx, vz] = speedAt(k), soil = Math.abs(toSD(x, -y).d) > 3.2; return { t0: k / DATA.fps, x, z: -y, vx: vx * (0.25 + r() * 0.35), vz: vz * 0.3 + (r() - 0.5) * 2.4, up: 0.5 + r() * 1.3, s: 0.7 + r() * 1.2, life: 1.5 + r() * 1.8, rot: r() * 6, tex: Math.floor(r() * 3), soil, op: (soil ? 0.5 : 0.34) + r() * 0.34 }; });
+    const r = mulberry(5), hits = PLOUGH, keep = 1300 / Math.max(1, hits.length);
+    const puffs = hits.filter(() => r() < keep).map(([k, x, y]) => { const [vx, vz] = speedAt(k), soil = Math.abs(toSD(x, -y).d) > 3.2; return { t0: k / DATA.fps, x, z: -y, vx: vx * (0.25 + r() * 0.35), vz: vz * 0.3 + (r() - 0.5) * 2.4, up: 0.5 + r() * 1.3, s: 0.9 + r() * 1.7, life: 1.8 + r() * 2.2, rot: r() * 6, tex: Math.floor(r() * 3), soil, op: (soil ? 0.62 : 0.55) + r() * 0.35 }; });
     return { puffs, tex: [puffTex(1), puffTex(2), puffTex(3)] };
   }, []);
+  setCars(t);
   return (
     <group>
       {o.puffs.map((p, i) => {
@@ -122,7 +133,7 @@ const Dust: React.FC<{ t: number; amount?: number }> = ({ t, amount = 1 }) => {
         const k = age / p.life, g = (1 - Math.exp(-2.2 * age)) / 2.2, size = p.s * (0.7 + 3.4 * Math.sqrt(k));
         return (
           <sprite key={i} position={[p.x + p.vx * g, groundXZ(p.x, p.z) + 0.15 + size * 0.28 + p.up * g, p.z + p.vz * g]} scale={[size, size * 0.85, 1]}>
-            <spriteMaterial map={o.tex[p.tex]} color={p.soil ? "#A98F6C" : "#C9C2B6"} rotation={p.rot + age * 0.2} transparent depthWrite={false} opacity={amount * p.op * Math.min(1, age * 12) * Math.pow(1 - k, 1.4)} />
+            <spriteMaterial onBeforeCompile={softDust} map={o.tex[p.tex]} color={p.soil ? "#A98F6C" : "#C9C2B6"} rotation={p.rot + age * 0.2} transparent depthWrite={false} opacity={amount * p.op * Math.min(1, age * 12) * Math.pow(1 - k, 1.4)} />
           </sprite>
         );
       })}
