@@ -20,17 +20,30 @@ const MAX_WORDS = 4;
 
 // split a line into short pages, breaking after punctuation
 const pagesOf = (words: Word[]) => {
-  const pages: Word[][] = [];
+  // clauses first (a page never runs across the end of a sentence), then each clause in even pages of up to MAX_WORDS,
+  // so no word is left alone; names like "South Korea" stay on one page
+  const clauses: Word[][] = [];
   let cur: Word[] = [];
   for (const w of words) {
     cur.push(w);
-    const endsSentence = /[.,!?…:]$/.test(w.text);
-    if (cur.length >= MAX_WORDS || (endsSentence && cur.length >= 2)) {
-      pages.push(cur);
+    if (/[.!?…]$/.test(w.text) || (/[,:]$/.test(w.text) && cur.length >= 2)) {
+      clauses.push(cur);
       cur = [];
     }
   }
-  if (cur.length) pages.push(cur);
+  if (cur.length) clauses.push(cur);
+  const pages: Word[][] = [];
+  const cap = (w?: Word) => !!w && /^[A-Z][a-z]+/.test(w.text);
+  for (const c of clauses) {
+    let i = 0;
+    while (i < c.length) {
+      const left = c.length - i;
+      let n = Math.ceil(left / Math.ceil(left / MAX_WORDS));
+      if (n < left && n > 1 && i + n - 1 > 0 && cap(c[i + n - 1]) && cap(c[i + n])) n -= 1;
+      pages.push(c.slice(i, i + n));
+      i += n;
+    }
+  }
   return pages;
 };
 

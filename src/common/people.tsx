@@ -173,7 +173,9 @@ export const Person: React.FC<{
   reach?: Reach;
   /** skin brightness, 1 = as made */
   skin?: number;
-}> = ({ who, t, acts, position, facing = 0, height, visible = true, reach, skin = 1 }) => {
+  /** change clothes: mesh name (letters and digits only) -> a plain colour, or null to take it off */
+  wear?: Record<string, string | null>;
+}> = ({ who, t, acts, position, facing = 0, height, visible = true, reach, skin = 1, wear }) => {
   const rig = useCharacter(who);
   const anims = useClips();
   const clips = useMemo(() => fitClips(anims.clips, anims.hipRest, rig.hipRest, anims.rest, rig.rest), [anims, rig]);
@@ -219,6 +221,19 @@ export const Person: React.FC<{
     rig.scene.traverse((o) => {
       const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
       if (m && !Array.isArray(m) && /^body/i.test(o.name)) m.color.setScalar(skin); // skin under close cabin light blows out
+    });
+  if (wear)
+    rig.scene.traverse((o) => {
+      const key = o.name.replace(/[^a-z0-9]/gi, "");
+      if (!(key in wear) || !(o as THREE.Mesh).isMesh) return;
+      const c = wear[key], m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial;
+      if (c === null) o.visible = false;
+      else if (m.map || !m.userData.plain) {
+        m.map = null;
+        m.userData.plain = true;
+        m.color.set(c);
+        m.needsUpdate = true;
+      }
     });
   if (reach) applyReach(rig.scene, reach, position ?? [0, 0, 0], facing, k, rig.foot);
   return (

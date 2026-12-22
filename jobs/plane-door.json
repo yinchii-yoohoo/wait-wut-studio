@@ -114,7 +114,7 @@
    "emph": [
     "2023"
    ],
-   "shot": "Behind and above the whole plane, low over the fields with the runway ahead; on 'In 2023' close beside the door; on 'opened' it swings open."
+   "shot": "Behind and above, low over the fields with the runway ahead; on 'In 2023' close beside the closed door; on 'a passenger' inside, his hand lifts the lever right up; on 'opened' outside, the door swings open."
   },
   {
    "id": "payoff",
@@ -211,6 +211,16 @@
     "beat": "problem2",
     "word": "in",
     "kind": "whoosh*0.7"
+   },
+   {
+    "beat": "problem2",
+    "word": "passenger",
+    "kind": "whoosh*0.6"
+   },
+   {
+    "beat": "problem2",
+    "word": "south",
+    "kind": "click-firm"
    },
    {
     "beat": "payoff",

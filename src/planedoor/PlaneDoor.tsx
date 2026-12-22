@@ -32,10 +32,10 @@ const sm = (a: number, b: number, t: number) => {
   return u * u * (3 - 2 * u);
 };
 
-type Shot = "hook" | "hookOut" | "disaster" | "constraint" | "fix1" | "problem1" | "fix2" | "problem2" | "real" | "landing" | "payoff";
-const ORDER: Shot[] = ["hook", "hookOut", "disaster", "constraint", "fix1", "problem1", "fix2", "problem2", "real", "landing", "payoff"];
+type Shot = "hook" | "hookOut" | "disaster" | "constraint" | "fix1" | "problem1" | "fix2" | "problem2" | "real" | "lifter" | "opens" | "landing" | "payoff";
+const ORDER: Shot[] = ["hook", "hookOut", "disaster", "constraint", "fix1", "problem1", "fix2", "problem2", "real", "lifter", "opens", "landing", "payoff"];
 const TR: Record<Shot, Seg<Shot>["tr"]> = {
-  hook: "none", hookOut: "cut", disaster: "cut", constraint: "whipR", fix1: "whipU", problem1: "whipL", fix2: "whipR", problem2: "whipL", real: "cut", landing: "cut", payoff: "whipR",
+  hook: "none", hookOut: "cut", disaster: "cut", constraint: "whipR", fix1: "whipU", problem1: "whipL", fix2: "whipR", problem2: "whipL", real: "cut", lifter: "cut", opens: "cut", landing: "cut", payoff: "whipR",
 };
 type B = Record<Shot, number> & { end: number; opened: number; blast: number; wider: number; six: number; opened2: number };
 const word = (tl: Timeline, id: string, w: string, fb: number) => {
@@ -45,9 +45,11 @@ const word = (tl: Timeline, id: string, w: string, fb: number) => {
 };
 const beats = (tl: Timeline): B => {
   const o = {} as Record<Shot, number>;
-  for (const s of ORDER) if (s !== "hookOut" && s !== "real" && s !== "landing") o[s] = beatOf(tl, s);
+  for (const s of ORDER) if (s !== "hookOut" && s !== "real" && s !== "lifter" && s !== "opens" && s !== "landing") o[s] = beatOf(tl, s);
   // the real case: "In 2023, a passenger..." gets its own close shot; then the landing; then back to him, short
   o.real = word(tl, "problem2", "in", o.problem2 + 2.6) + 0.05;
+  o.lifter = word(tl, "problem2", "passenger", o.real + 2.2) - 0.05;
+  o.opens = word(tl, "problem2", "opened", o.lifter + 1.3) - 0.2;
   o.landing = o.payoff;
   o.payoff = word(tl, "payoff", "but", o.landing + 1.5) + 0.05;
   o.hookOut = word(tl, "hook", "at", 2.2) + 0.05; // outside for "at thirty-five thousand feet"
@@ -248,6 +250,26 @@ export const Crew: React.FC<{ t: number; lift: number; hold?: number; shift?: [n
   );
 };
 
+/** the 2023 passenger: his left hand on the lever's knob, lifting it right up (not the man at cruise) */
+const PASSENGER = { Ch17Vest: "#4A5568", Ch17Pants: "#3B4250", Ch17Helmet: null }; // his work vest becomes a plain dark gilet, no hard hat
+export const Lifter: React.FC<{ t: number; lift: number; f?: [number, number, number]; x?: number; z?: number }> = ({ t, lift, f = [-1, 0, -0.45], x = 14.02, z = -1.0 }) => {
+  const knob = handlePts(lift).grip.clone().add(new THREE.Vector3(0, 0, 0.045));
+  const F = new THREE.Vector3(...f).normalize();
+  const wrist = knob.addScaledVector(F, -0.05).add(new THREE.Vector3(0, 0.03, 0));
+  return (
+    <Person
+      who="pete"
+      wear={PASSENGER}
+      t={t}
+      acts={[{ clip: "Idle", from: -3, loop: true }]}
+      position={[x, CAB.floor, z]}
+      facing={Math.PI}
+      height={1.76}
+      reach={{ left: wrist.toArray() as [number, number, number], look: [13.7, 5.0, -1.7], lookWeight: 0.6, poleBack: 0.3, wrap: 1, handDir: { fingers: F.toArray() as [number, number, number], palm: [0, -1, 0], palmAxis: "z" } }}
+    />
+  );
+};
+
 /** a sedan on four plain wheels (the hero Tyre3D wheels are too heavy for six cars in one frame) */
 const LightCar: React.FC<{ paint: string }> = ({ paint }) => {
   const { tyre, rim } = useMemo(
@@ -438,6 +460,18 @@ const poseFor = (w: Shot, b: B): ((t: number) => Pose) => {
         { t: a - 0.2, pos: PM(36, 3.4, -27), tgt: PM(8, 1.0, 1), fov: 50 },
         { t: z + 0.2, pos: PM(32, 3.0, -25), tgt: PM(8, 0.8, 1), fov: 50, ease: lin },
       ]);
+    case "lifter": {
+      // inside, over his shoulder: the lever goes all the way up
+      const base = kp([
+        { t: a - 0.2, pos: PM(12.75, 5.5, -0.2), tgt: PM(13.76, 4.98, -1.62), fov: 48 },
+        { t: z + 0.2, pos: PM(13.0, 5.45, -0.45), tgt: PM(13.8, 5.06, -1.62), fov: 46, ease: lin },
+      ]);
+      return (t: number) => {
+        const p = base(t), sh = shakeAt(t * 0.6, 0.006 * S);
+        return { ...p, pos: p.pos.clone().add(sh), target: p.target.clone().add(sh) };
+      };
+    }
+    case "opens":
     case "real":
       // low over the approach lights, beside the door from outside, ground rushing below
       return kp([
@@ -566,6 +600,18 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose>; tl0: Tim
           </SceneCanvas>
         );
       }
+      case "lifter": {
+        const lift = sm(b.lifter + 0.2, b.opens - 0.1, t);
+        return (
+          <SceneCanvas pose={poses[w]} env={0.06} near={0.002} far={4e5} logDepth>
+            <AirportWorld lights={false} alt={APPROACH.alt} ground="#6E7A55" />
+            <group scale={S}>
+              <Airliner door={{ handle: lift, push: 0.002 * Math.sin(t * 47), view: "ground" }} t={t} />
+              <Lifter t={t} lift={lift} x={13.84 + 0.18 * lift} />
+            </group>
+          </SceneCanvas>
+        );
+      }
       case "landing": {
         const td = b.landing + 0.45, v = 68; // wheels touch
         const drop = 1 - sm(b.landing - 0.3, td, t), k = t - b.landing;
@@ -593,6 +639,7 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose>; tl0: Tim
         );
       }
       case "problem2":
+      case "opens":
       case "real": {
         const open = 0.86 * sm(b.opened2 - 0.25, b.opened2 + 0.4, t); // far enough along its arm that a phone viewer sees the gap
         const fly = (t - b.problem2) * APPROACH.v;
@@ -642,7 +689,7 @@ export const PlaneDoorClip: React.FC<ExplainerProps> = (props) => {
   };
   const main = (t: number) => P[shotOf(t)](t);
   const labels: PinnedLabel[] = [
-    { text: "about 700 ft", at: () => PM(16.2, APPROACH.alt + 0.6, -0.6), from: b.real + 0.25, to: end("real") - 0.05, size: 56, accent: true, side: "left" },
+    { text: "about 700 ft", at: () => PM(16.2, APPROACH.alt + 0.6, -0.6), from: b.real - 0.05, to: end("real") - 0.02, size: 56, accent: true, side: "left" },
   ];
   return (
     <Explainer
