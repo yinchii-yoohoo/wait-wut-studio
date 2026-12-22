@@ -26,6 +26,7 @@ import { GameBoyTest } from "./gameboy/GameBoyTest";
 import { GameBoyFacts } from "./gameboy/GameBoyFacts";
 import { TyreBirthday } from "./tyre/TyreBirthday";
 import { DriverTest } from "./tyre/DriverTest";
+import { DerailTest } from "./train/DerailTest";
 import { DoorTest } from "./planedoor/DoorTest";
 import { PlaneDoorClip } from "./planedoor/PlaneDoor";
 import planeDoorTimeline from "./planedoor/default-timeline.json";
@@ -72,6 +73,7 @@ import legoTimeline from "./lego/default-timeline.json";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="DerailTest" component={DerailTest} width={1080} height={1920} fps={30} durationInFrames={150} />
       <Composition
         id="PlaneWindow2"
         component={PlaneWindow2}
