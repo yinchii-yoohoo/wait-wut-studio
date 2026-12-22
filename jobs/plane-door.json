@@ -86,9 +86,7 @@
    "id": "fix1",
    "say": "So the door is bigger than its hole, and can't fall out.",
    "pos": "top",
-   "emph": [
-    "bigger"
-   ],
+   "emph": [],
    "shot": "Outside view, door glowing: it pushes outward and catches on the edges of its doorway, like a lid too big for its hole."
   },
   {

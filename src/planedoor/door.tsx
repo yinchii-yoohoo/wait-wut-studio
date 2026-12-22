@@ -111,9 +111,11 @@ const useDoorParts = () =>
       g.textAlign = "center";
       g.fillText("LIFT TO OPEN", 256, 604);
       // fine grain
+      let sd = 331;
+      const rs = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
       for (let i = 0; i < 9000; i++) {
-        g.fillStyle = Math.random() < 0.5 ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)";
-        g.fillRect(Math.random() * 512, Math.random() * 1024, 2, 2);
+        g.fillStyle = rs() < 0.5 ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)";
+        g.fillRect(rs() * 512, rs() * 1024, 2, 2);
       }
     });
     inner.flipY = true;
@@ -155,13 +157,13 @@ const sm = (a: number, b: number, t: number) => {
 
 /** where the door centre (inner face) is for a given opening; the model's outer skin follows the same pose */
 export const doorPose = (open: number, rip = 0, ripSpin = 0) => {
-  const inward = sm(0.15, 0.25, open) * (1 - sm(0.3, 0.42, open)); // comes in 6 cm, then goes back out past the frame
+  const inward = sm(0.15, 0.25, open) * (1 - sm(0.3, 0.42, open)); // comes in 14 cm (a little more than the real door, so a phone viewer sees it), then goes back out past the frame
   const rise = sm(0.18, 0.35, open) * 0.08;
   const swing = sm(0.35, 1, open); // out and forward on the arm, door stays parallel
   const zc = wallZ(cyD, -1, DOOR.rIn);
   const out = swing * 0.42 + rip * 6; // outward (-z) distance
   const fwd = swing * 0.95 + rip * -2.5; // the arm carries it forward along the skin; the rip blows it aft
-  const position: [number, number, number] = [cx + fwd, cyD + rise + rip * 0.8, zc + 0.09 * inward - out];
+  const position: [number, number, number] = [cx + fwd, cyD + rise + rip * 0.8, zc + 0.14 * inward - out];
   const rotation: [number, number, number] = [rip * ripSpin * 0.6, rip * ripSpin, rip * ripSpin * 0.3];
   return { position, rotation, pivot: [cx, cyD, zc] as [number, number, number] };
 };

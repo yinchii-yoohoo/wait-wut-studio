@@ -192,9 +192,10 @@ export const Cart: React.FC<{ x: number; slide: number }> = ({ x, slide }) => {
     [],
   );
   const k = Math.pow(slide, 1.8);
-  const px = x + k * (DOOR_C.x - 0.6 - x), pz = -k * 0.9;
+  // straight up the aisle past the first row, and only then across the open front bay toward the door
+  const px = x + k * (DOOR_C.x - 0.25 - x), turn = sm(CAB.row1 + 0.45, DOOR_C.x - 0.3, px), pz = -turn * 0.75;
   return (
-    <group position={[px, CAB.floor + 0.53, pz]} rotation={[k * 0.25, k * 0.6, 0]}>
+    <group position={[px, CAB.floor + 0.53, pz]} rotation={[turn * 0.2, turn * 0.7, 0]}>
       <mesh geometry={body} material={mat} castShadow />
       <mesh material={trim} position={[0, 0.48, 0]}>
         <boxGeometry args={[0.82, 0.04, 0.32]} />

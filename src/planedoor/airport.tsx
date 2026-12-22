@@ -11,6 +11,8 @@ const r01 = (s: number) => {
   const x = Math.sin(s * 127.1 + 311.7) * 43758.5453;
   return x - Math.floor(x);
 };
+/** repeatable random numbers: the cloud render draws these textures again on every machine */
+const seeded = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
 const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, repeat?: [number, number]) => {
   const c = document.createElement("canvas");
   c.width = w;
@@ -51,10 +53,11 @@ export const Apron: React.FC<{ center: [number, number]; size: [number, number] 
       g.fillRect(0, 0, 256, 2);
       g.fillRect(0, 0, 2, 256);
       // oil stains, here and there
+      const rs = seeded(4177);
       for (let i = 0; i < 3; i++) {
-        g.fillStyle = `rgba(30,28,25,${0.06 + 0.06 * Math.random()})`;
+        g.fillStyle = `rgba(30,28,25,${0.06 + 0.06 * rs()})`;
         g.beginPath();
-        g.ellipse(Math.random() * 256, Math.random() * 256, 20 + Math.random() * 40, 10 + Math.random() * 25, Math.random() * 3, 0, Math.PI * 2);
+        g.ellipse(rs() * 256, rs() * 256, 20 + rs() * 40, 10 + rs() * 25, rs() * 3, 0, Math.PI * 2);
         g.fill();
       }
     }, [size[0] / 5, size[1] / 5]);
@@ -128,9 +131,10 @@ export const Farmland: React.FC<{ center: [number, number]; size?: number }> = (
         g.arc(r01(i * 3.1) * W, r01(i * 4.7) * W, 1.2 + r01(i * 5.9) * 3, 0, Math.PI * 2);
         g.fill();
       }
+      const rs = seeded(913);
       const img = g.getImageData(0, 0, W, W);
       for (let i = 0; i < img.data.length; i += 4) {
-        const n2 = (Math.random() - 0.5) * 18;
+        const n2 = (rs() - 0.5) * 18;
         img.data[i] += n2; img.data[i + 1] += n2; img.data[i + 2] += n2;
       }
       g.putImageData(img, 0, 0);
@@ -171,9 +175,10 @@ const glassTex = () =>
     g.fillStyle = gr;
     g.fillRect(0, 0, 1024, 256);
     // reflected cloud streaks
+    const rs = seeded(2207);
     for (let i = 0; i < 30; i++) {
-      g.fillStyle = `rgba(255,255,255,${0.05 + Math.random() * 0.1})`;
-      g.fillRect(Math.random() * 1024, Math.random() * 120, 60 + Math.random() * 160, 6 + Math.random() * 14);
+      g.fillStyle = `rgba(255,255,255,${0.05 + rs() * 0.1})`;
+      g.fillRect(rs() * 1024, rs() * 120, 60 + rs() * 160, 6 + rs() * 14);
     }
     g.fillStyle = "#3B4148";
     for (let x = 0; x < 1024; x += 32) g.fillRect(x, 0, 3, 256);

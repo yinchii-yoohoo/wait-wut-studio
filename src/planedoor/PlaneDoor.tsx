@@ -35,7 +35,7 @@ const sm = (a: number, b: number, t: number) => {
 type Shot = "hook" | "hookOut" | "disaster" | "constraint" | "fix1" | "problem1" | "fix2" | "problem2" | "payoff";
 const ORDER: Shot[] = ["hook", "hookOut", "disaster", "constraint", "fix1", "problem1", "fix2", "problem2", "payoff"];
 const TR: Record<Shot, Seg<Shot>["tr"]> = {
-  hook: "none", hookOut: "cut", disaster: "cut", constraint: "whipR", fix1: "push", problem1: "whipL", fix2: "whipR", problem2: "whipL", payoff: "whipR",
+  hook: "none", hookOut: "cut", disaster: "cut", constraint: "whipR", fix1: "whipU", problem1: "whipL", fix2: "whipR", problem2: "whipL", payoff: "whipR",
 };
 type B = Record<Shot, number> & { end: number; opened: number; blast: number; wider: number; six: number; opened2: number };
 const word = (tl: Timeline, id: string, w: string, fb: number) => {
@@ -145,7 +145,7 @@ const Stand: React.FC = () => (
     <Apron center={[0, -90]} size={[400, 220]} />
     <Grass center={[0, -260]} size={[900, 120]} />
     <BaggageTrain position={[9, 0, -17]} heading={0.15} />
-    <group position={[-6, 0, -72]}>
+    <group position={[24, 0, -72]}>
       <A320neo gear hide={["Static-Elements"]} />
     </group>
     <Terminal position={[0, 0, -185]} rotation={Math.PI} length={500} />
@@ -238,7 +238,7 @@ const LightCar: React.FC<{ paint: string }> = ({ paint }) => {
     </group>
   );
 };
-const PAINTS = ["#2B3A55", "#8A8F96", "#6E1F1F", "#D7D9DC", "#1E1F22", "#3F5A3A"];
+const PAINTS = ["#C8322A", "#F1F2F3", "#2F6FC4", "#F2B21E", "#B9BFC6", "#3C9A5F"]; // six different cars, readable on a phone
 
 /** six cars hanging in the sky from a cable fixed to the door's outer skin: the door is pulled outward as hard as
  *  the cabin air pushes it (fix2). Metres, plane frame. */
@@ -439,11 +439,11 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose>; tl0: Tim
         const rip = sm(b.opened, b.opened + 0.6, t);
         const t0 = b.opened + 0.15;
         return (
-          <div style={{ position: "absolute", inset: 0, filter: "saturate(0.85) contrast(1.25) brightness(0.8)" }}>
+          <div style={{ position: "absolute", inset: 0, filter: "saturate(0.95) contrast(1.12) brightness(0.92)" }}>
             <SceneCanvas pose={poses[w]} env={0.06} near={0.002} far={4e5} logDepth>
               <CruiseWorld t={t} />
               <group scale={S}>
-                <Airliner door={{ rip, ripSpin: 2.2, handle: 1 }} t={t} dim={1 - 0.5 * sm(b.opened, b.opened + 0.3, t) * (0.85 + 0.15 * Math.sin(t * 31))} />
+                <Airliner door={{ rip, ripSpin: 2.2, handle: 1 }} t={t} dim={1 - 0.72 * sm(b.opened, b.opened + 0.3, t) * (0.85 + 0.15 * Math.sin(t * 31))} />
                 <Seated t={t} />
                 <Debris t={t} t0={t0} />
                 <Fog t={t} t0={t0 + 0.05} />
@@ -487,10 +487,13 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose>; tl0: Tim
         );
       }
       case "problem1": {
-        const open = sm(b.problem1 + 0.2, b.problem1 + 3.0, t);
+        // on the words: the lever goes up, "pull it in" brings the door into the cabin, "first" lets it swing out
+        const pull = word(tl0, "problem1", "pull", b.problem1 + 2.5), first = word(tl0, "problem1", "first", b.problem1 + 3.2);
+        const open = 0.15 * sm(b.problem1 + 0.3, b.problem1 + 1.2, t) + 0.13 * sm(pull - 0.15, pull + 0.35, t) + 0.72 * sm(first, b.fix2 + 0.1, t);
+        const dp = doorPose(open).position, dp0 = doorPose(0).position;
         const lift = sm(0, 0.15, open); // the same curve as the lever in door.tsx
         const h = handlePts(lift);
-        const hold = 1 - sm(0.16, 0.34, open); // she lets go once the lever is up
+        const hold = 1 - sm(0.28, 0.38, open); // she pulls the door in and lets go as it swings out
         return (
           <SceneCanvas pose={poses[w]} env={0.3} near={0.002} far={4e5} logDepth>
             <AirportWorld lights={false} />
@@ -505,7 +508,7 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose>; tl0: Tim
                 position={[13.44, CAB.floor, -1.14]}
                 facing={Math.PI * 1.04}
                 height={1.68}
-                reach={{ right: h.grip.clone().add(new THREE.Vector3(0.04 - 0.05 * lift, -0.07 + 0.045 * lift, 0.09)).toArray() as [number, number, number], weight: hold, look: [13.8, 4.9, -1.7], lookWeight: 0.5, grip: 0.95, gripAxis: "z", handDir: { fingers: [0, 0.2, -1], palm: [0, 1, 0], palmAxis: "z" } }}
+                reach={{ right: h.grip.clone().add(new THREE.Vector3(dp[0] - dp0[0], dp[1] - dp0[1], dp[2] - dp0[2]).multiplyScalar(open < 0.36 ? 1 : 0)).add(new THREE.Vector3(0.04 - 0.05 * lift, -0.07 + 0.045 * lift, 0.09)).toArray() as [number, number, number], weight: hold, look: [13.8, 4.9, -1.7], lookWeight: 0.5, grip: 0.95, gripAxis: "z", handDir: { fingers: [0, 0.2, -1], palm: [0, 1, 0], palmAxis: "z" } }}
               />
             </group>
           </SceneCanvas>
