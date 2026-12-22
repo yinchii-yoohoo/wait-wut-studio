@@ -33,8 +33,8 @@ the newest dated owner decision wins; fix the other file.
    frames on parallel machines, muted) -> `finish` (join, Remotion audio-only mix, loudness, cover,
    publish). The car model is heavy (~5 s/frame on CI), so one machine can't finish in 2 h.
    Re-run by hand: `gh workflow run render.yml -f job=jobs/<id>.json`. Failed-job logs: `ci-logs` branch.
-   Small fix after a render (22 Dec): `patch.yml` ("Patch video") renders only some frames again and splices them in,
-   about 20 min (GUIDEBOOK 24.16).
+   v3 jobs render as a clean picture + a text layer (22 Dec): text-only changes use `scripts/retext.py`, about 6 min, no 3D
+   (GUIDEBOOK 24.16-18).
 3. `scripts/run_job.py` does the work: `voice/tts.py` (Kokoro AI voice) ->
    `music/compose.py` (original music + SFX made in code) -> Remotion render ->
    loudness to -14 LUFS.
