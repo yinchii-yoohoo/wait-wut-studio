@@ -37,7 +37,7 @@ const ORDER: Shot[] = ["hook", "hookOut", "disaster", "constraint", "fix1", "pro
 const TR: Record<Shot, Seg<Shot>["tr"]> = {
   hook: "none", hookOut: "cut", disaster: "cut", constraint: "whipR", fix1: "whipU", problem1: "whipL", fix2: "whipR", problem2: "whipL", real: "cut", lifter: "cut", opens: "cut", landing: "cut", payoff: "whipR",
 };
-type B = Record<Shot, number> & { end: number; opened: number; blast: number; wider: number; six: number; opened2: number };
+type B = Record<Shot, number> & { end: number; opened: number; blast: number; wider: number; six: number; holds: number; opened2: number };
 const word = (tl: Timeline, id: string, w: string, fb: number) => {
   const l = tl.lines.find((x) => x.id === id);
   const h = l?.words?.find((x) => x.text.toLowerCase().replace(/[^a-z0-9-]/g, "").startsWith(w));
@@ -59,11 +59,18 @@ const beats = (tl: Timeline): B => {
     blast: word(tl, "disaster", "blast", o.disaster + 2),
     wider: word(tl, "fix1", "wider", o.fix1 + 1.2),
     six: word(tl, "fix2", "six", o.fix2 + 2.8),
+    holds: word(tl, "fix2", "holds", o.fix2 + 1.6),
     opened2: word(tl, "problem2", "opened", o.problem2 + 3),
     end: tl.seconds,
   };
 };
 const segments = (b: B): Seg<Shot>[] => ORDER.map((w) => ({ w, a: w === "hook" ? -1 : b[w] - 0.1, tr: TR[w] }));
+
+/** when each pair of cars is caught: the last pair lands on the word "six" */
+const carCatches = (b: B) => {
+  const a = b.fix2 + 0.45, z = b.six + 0.06;
+  return [a, b.holds + 0.06, z];
+};
 
 // ---------- the world ----------
 const CRUISE_FT = 35000;
@@ -303,7 +310,12 @@ const PAINTS = ["#C8322A", "#F1F2F3", "#2F6FC4", "#F2B21E", "#B9BFC6", "#3C9A5F"
  *  the cabin air pushes it (fix2). Metres, plane frame. */
 const EYE = new THREE.Vector3(13.78, 4.75, -1.99);
 const SPREAD = new THREE.Vector3(13.6, -5.5, -12.5);
-const SixCars: React.FC<{ sway: number }> = ({ sway }) => {
+/** the cars drop in two at a time; `catches` = when each pair is caught by its straps. jolt = how hard the cable is
+ *  being jerked right now (moves the beam, the plane and the camera) */
+const jolt = (t: number, catches: number[]) =>
+  catches.reduce((s, c) => (t < c ? s : s + Math.exp(-(t - c) * 4.5) * Math.sin((t - c) * 17)), 0);
+const FALL = 0.5; // seconds from out of frame to the catch
+const SixCars: React.FC<{ t: number; catches: number[]; sway: number }> = ({ t, catches, sway }) => {
   const m = useMemo(
     () => ({
       steel: new THREE.MeshStandardMaterial({ color: "#8E959C", roughness: 0.35, metalness: 0.85 }),
@@ -320,12 +332,19 @@ const SixCars: React.FC<{ sway: number }> = ({ sway }) => {
       </mesh>
     );
   };
-  const sp = SPREAD.clone().add(new THREE.Vector3(sway, 0, sway * 0.5));
+  const load = catches.reduce((s, c) => s + sm(c, c + 0.12, t), 0); // the cable stretches a little with every pair
+  const sp = SPREAD.clone().add(new THREE.Vector3(sway, 1.2 - 0.4 * load - 0.55 * jolt(t, catches), sway * 0.5));
   // two rows of three cars under a spreader beam, each on four straps
   const cars = Array.from({ length: 6 }, (_, i) => {
     const row = Math.floor(i / 2), col = i % 2;
-    return new THREE.Vector3(sp.x + (col - 0.5) * 5.4, sp.y - 5 - row * 2.3, sp.z + (row - 1) * 2.7);
+    // falling: from above the frame, past the beam's side (the middle pair swings in under it), then caught
+    const u = Math.min(1, Math.max(0, (t - (catches[row] - FALL)) / FALL));
+    const up = 24 * (1 - u * u);
+    const y = sp.y - 5 - row * 2.3 + up;
+    const side = row === 1 ? 3.3 * sm(sp.y - 6.5, sp.y - 2, y) : 0;
+    return new THREE.Vector3(sp.x + (col - 0.5) * 5.4, y, sp.z + (row - 1) * 2.7 + side);
   });
+  const shown = (i: number) => t >= catches[Math.floor(i / 2)] - FALL;
   return (
     <group>
       <mesh material={m.steel} position={EYE} rotation={[0, 0, Math.PI / 2]}>
@@ -336,9 +355,9 @@ const SixCars: React.FC<{ sway: number }> = ({ sway }) => {
         <boxGeometry args={[11, 0.35, 0.35]} />
       </mesh>
       {cars.map((c, i) => (
-        <group key={i}>
-          {[-1.6, 1.6].map((dx) => seg(new THREE.Vector3(c.x + dx * 0.3, sp.y, sp.z), new THREE.Vector3(c.x + dx, c.y + 1.45, c.z), 0.03, m.strap, `s${i}${dx}`))}
-          <group position={[c.x, c.y, c.z]} rotation={[0, (i - 2.5) * 0.04, 0]}>
+        <group key={i} visible={shown(i)}>
+          {c.y < sp.y - 2.2 && [-1.6, 1.6].map((dx) => seg(new THREE.Vector3(c.x + dx * 0.3, sp.y, sp.z), new THREE.Vector3(c.x + dx, c.y + 1.45, c.z), 0.03, m.strap, `s${i}${dx}`))}
+          <group position={[c.x, c.y, c.z]} rotation={[0, (i - 2.5) * 0.04, 0.1 * Math.exp(-Math.max(0, t - catches[Math.floor(i / 2)]) * 3) * Math.cos((t - catches[Math.floor(i / 2)]) * 9 + i)]}>
             <LightCar paint={PAINTS[i]} />
           </group>
         </group>
@@ -391,11 +410,26 @@ const poseFor = (w: Shot, b: B): ((t: number) => Pose) => {
               { t: b.hookOut, pos: PM(12.95, 5.48, -0.25), tgt: PM(13.8, 4.92, -1.62), fov: 48, ease: Easing.out(Easing.cubic) },
             ]
           : [
-              { t: a - 0.2, pos: PM(12.95, 5.48, -0.25), tgt: PM(13.8, 4.92, -1.62), fov: 48 },
-              { t: b.end, pos: PM(12.3, 5.65, 0.45), tgt: PM(13.8, 4.95, -1.62), fov: 54, ease: lin },
+              { t: -0.2, pos: PM(12.3, 5.65, 0.45), tgt: PM(13.8, 4.95, -1.62), fov: 54 },
+              { t: b.hookOut, pos: PM(12.95, 5.48, -0.25), tgt: PM(13.8, 4.92, -1.62), fov: 48, ease: Easing.out(Easing.cubic) },
             ]),
       ]);
-      const amp = w === "hook" ? 0.006 : 0.004;
+      if (w === "payoff") {
+        // THE LOOP: one push-in that ends exactly on frame 1, at the same speed the hook carries on with
+        const F = base(0), F2 = base(0.02), T = b.end - (a - 0.2);
+        const S0 = { pos: PM(11.75, 5.6, 0.3), tgt: PM(13.75, 4.9, -1.5), fov: 58 };
+        const her = (p0: number, p1: number, v1: number, u: number) => {
+          const u2 = u * u, u3 = u2 * u, v0 = (p1 - p0) * 0.5;
+          return (2 * u3 - 3 * u2 + 1) * p0 + (u3 - 2 * u2 + u) * v0 + (-2 * u3 + 3 * u2) * p1 + (u3 - u2) * v1 * T;
+        };
+        const h3 = (p0: THREE.Vector3, p1: THREE.Vector3, q: THREE.Vector3, u: number) =>
+          new THREE.Vector3(her(p0.x, p1.x, (q.x - p1.x) / 0.02, u), her(p0.y, p1.y, (q.y - p1.y) / 0.02, u), her(p0.z, p1.z, (q.z - p1.z) / 0.02, u));
+        return (t: number) => {
+          const u = Math.min(1, Math.max(0, 1 + (t - b.end) / T)), sh = shakeAt((t - b.end) * 0.6, 0.006 * S);
+          return { ...F, pos: h3(S0.pos, F.pos, F2.pos, u).add(sh), target: h3(S0.tgt, F.target, F2.target, u).add(sh), fov: her(S0.fov, F.fov ?? 54, ((F2.fov ?? 54) - (F.fov ?? 54)) / 0.02, u) };
+        };
+      }
+      const amp = 0.006;
       return (t: number) => {
         const p = base(t);
         const sh = shakeAt(t * 0.6, amp * S);
@@ -443,11 +477,18 @@ const poseFor = (w: Shot, b: B): ((t: number) => Pose) => {
         { t: z + 0.2, pos: PM(14.55, 5.38, -0.15), tgt: PM(13.9, 4.8, -1.8), fov: 58, ease: lin },
       ]);
     case "fix2":
-      // outside at cruise: from the cable on the door's skin, pull back and down to the six cars hanging off it
-      return kp([
-        { t: a - 0.2, pos: PM(4, -2, -40), tgt: PM(13.8, -3.0, -8), fov: 56 },
-        { t: z + 0.2, pos: PM(5, -1.5, -37), tgt: PM(13.4, -3.2, -7.5), fov: 56, ease: lin },
-      ]);
+      // outside at cruise: the cable on the door's skin; the cars drop in and jerk it, the camera swings round below them
+      {
+        const base = kp([
+          { t: a - 0.2, pos: PM(6, 1.5, -36), tgt: PM(12.9, -2.0, -8), fov: 56 },
+          { t: z + 0.2, pos: PM(20, -7.5, -40), tgt: PM(13.4, -3.4, -8.5), fov: 54, ease: lin },
+        ]);
+        return (t: number) => {
+          const p = base(t), j = jolt(t, carCatches(b));
+          const s = PM(0.1 * j, -0.28 * j, 0);
+          return { ...p, pos: p.pos.clone().add(s), target: p.target.clone().add(s.clone().multiplyScalar(0.4)) };
+        };
+      }
     case "problem2":
       // from behind and above: the whole plane low over the fields, the runway just ahead
       return kp([
@@ -494,14 +535,15 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose>; tl0: Tim
       case "hook":
       case "payoff": {
         const hard = true; // he keeps heaving at the end too: the last shot has to move
-        const heave = 0.6 + 0.4 * Math.abs(Math.sin((w === "hook" ? t : t - b.end) * 7)); // meets frame 1 at the loop
-        const rattle = hard ? 0.003 * Math.sin(t * 53) * Math.abs(Math.sin(t * 7)) : 0;
+        const tw = w === "hook" ? t : t - b.end; // the end runs on the hook's own clock, so it meets frame 1 at the loop
+        const heave = 0.6 + 0.4 * Math.abs(Math.sin(tw * 7));
+        const rattle = hard ? 0.003 * Math.sin(tw * 53) * Math.abs(Math.sin(tw * 7)) : 0;
         return (
           <SceneCanvas pose={poses[w]} env={0.06} near={0.002} far={4e5} logDepth>
-            <CruiseWorld t={t} />
+            <CruiseWorld t={tw} />
             <group scale={S}>
-              <Airliner door={{ handle: heave * 0.07, push: rattle }} t={t} />
-              <Man t={t} heave={heave} />
+              <Airliner door={{ handle: heave * 0.07, push: rattle }} t={tw} />
+              <Man t={tw} heave={heave} />
             </group>
           </SceneCanvas>
         );
@@ -589,13 +631,16 @@ const Scene: React.FC<{ b: B; poses: Record<Shot, (t: number) => Pose>; tl0: Tim
         );
       }
       case "fix2": {
-        const sway = Math.sin(t * 1.3) * 0.04;
+        const catches = carCatches(b), j = jolt(t, catches);
+        const sway = 0.35 * Math.sin((t - catches[0]) * 2.1) * sm(catches[0], catches[0] + 0.6, t);
         return (
           <SceneCanvas pose={poses[w]} env={0.35} near={0.004} far={4e5} logDepth>
             <CruiseWorld t={t} lights />
             <group scale={S}>
-              <Airliner door={{}} t={t} />
-              <SixCars sway={sway} />
+              <group position={[0, -0.14 * j, 0]} rotation={[-0.006 * j, 0, 0]}>
+                <Airliner door={{}} t={t} />
+              </group>
+              <SixCars t={t} catches={catches} sway={sway} />
             </group>
           </SceneCanvas>
         );

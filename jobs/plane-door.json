@@ -105,7 +105,7 @@
    "emph": [
     "six cars"
    ],
-   "shot": "Outside at cruise: a steel cable runs from the door's outer face out to six cars hanging in the sky, pulling the door outward; he heaves inward and it doesn't move. (The cars stand for the cabin air pushing out; owner OK 21 Dec.)"
+   "shot": "Outside at cruise: a cable on the door's skin; three pairs of cars drop in and jerk it, the last pair on 'six cars'; the door doesn't move."
   },
   {
    "id": "problem2",
@@ -118,12 +118,10 @@
   },
   {
    "id": "payoff",
-   "say": "The plane landed safely. But up here, he can pull all day…",
+   "say": "The plane landed safely. But up here, it doesn't matter that…",
    "pos": "top",
-   "emph": [
-    "all day"
-   ],
-   "shot": "Touchdown with the door still open, smoke from the wheels; on 'But up here' back to the man at cruise, heaving, about 2 s, meeting frame 1."
+   "emph": [],
+   "shot": "Touchdown with the door still open; on 'But up here' back to the man at cruise, heaving, one push-in that ends exactly on frame 1. The line runs into line 1: '...it doesn't matter that / this man is pulling a plane door handle at thirty-five thousand feet.'"
   }
  ],
  "sfx": {
@@ -195,6 +193,16 @@
    },
    {
     "beat": "fix2",
+    "offset": 0.45,
+    "kind": "drop*0.7"
+   },
+   {
+    "beat": "fix2",
+    "word": "holds",
+    "kind": "drop*0.8"
+   },
+   {
+    "beat": "fix2",
     "word": "six",
     "kind": "drop"
    },
@@ -235,11 +243,6 @@
     "beat": "payoff",
     "word": "but",
     "kind": "whoosh"
-   },
-   {
-    "beat": "payoff",
-    "word": "pull",
-    "kind": "click-firm"
    }
   ]
  },
@@ -312,5 +315,6 @@
    "fact": "26 May 2023, South Korea: a passenger opened an A321 emergency door at about 700 ft, minutes before landing at Daegu; the plane landed safely with the door still open",
    "url": "https://www.rnz.co.nz/news/world/490756/asiana-airlines-passenger-arrested-for-opening-plane-door-during-south-korea-flight"
   }
- ]
+ ],
+ "tail": 0.1
 }

@@ -1,5 +1,5 @@
 {
- "seconds": 46.08,
+ "seconds": 45.51,
  "lines": [
   {
    "id": "hook",
@@ -592,74 +592,67 @@
   },
   {
    "id": "payoff",
-   "say": "The plane landed safely. But up here, he can pull all day\u2026",
+   "say": "The plane landed safely. But up here, it doesn't matter that\u2026",
    "start": 41.087,
-   "end": 45.781,
+   "end": 45.411,
    "pos": "top",
    "captions": true,
-   "emph": [
-    "all day"
-   ],
+   "emph": [],
    "words": [
     {
      "text": "The",
      "start": 41.087,
-     "end": 41.353
+     "end": 41.315
     },
     {
      "text": "plane",
-     "start": 41.353,
-     "end": 41.796
+     "start": 41.315,
+     "end": 41.694
     },
     {
      "text": "landed",
-     "start": 41.796,
-     "end": 42.327
+     "start": 41.694,
+     "end": 42.149
     },
     {
      "text": "safely.",
-     "start": 42.327,
-     "end": 43.124
+     "start": 42.149,
+     "end": 42.832
     },
     {
      "text": "But",
-     "start": 43.124,
-     "end": 43.39
+     "start": 42.832,
+     "end": 43.059
     },
     {
      "text": "up",
-     "start": 43.39,
-     "end": 43.567
+     "start": 43.059,
+     "end": 43.211
     },
     {
      "text": "here,",
-     "start": 43.567,
-     "end": 44.187
+     "start": 43.211,
+     "end": 43.742
     },
     {
-     "text": "he",
-     "start": 44.187,
-     "end": 44.364
+     "text": "it",
+     "start": 43.742,
+     "end": 43.894
     },
     {
-     "text": "can",
-     "start": 44.364,
-     "end": 44.63
+     "text": "doesn't",
+     "start": 43.894,
+     "end": 44.425
     },
     {
-     "text": "pull",
-     "start": 44.63,
-     "end": 44.984
+     "text": "matter",
+     "start": 44.425,
+     "end": 44.88
     },
     {
-     "text": "all",
-     "start": 44.984,
-     "end": 45.25
-    },
-    {
-     "text": "day\u2026",
-     "start": 45.25,
-     "end": 45.781
+     "text": "that\u2026",
+     "start": 44.88,
+     "end": 45.411
     }
    ]
   }

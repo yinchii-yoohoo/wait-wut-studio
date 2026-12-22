@@ -87,7 +87,7 @@ def layout(job, durations):
     voiced = [o for o, l in zip(out, job["lines"]) if not l.get("silent")]
     stamps = [e for (_, e), l in zip(out, job["lines"]) if l.get("silent")]
     last_end = max(([voiced[-1][1]] if voiced else []) + stamps + [0])
-    tail = TAIL + END_HOLD if job.get("lines", [{}])[-1].get("id") == "outro" else LOOP_TAIL
+    tail = TAIL + END_HOLD if job.get("lines", [{}])[-1].get("id") == "outro" else job.get("tail", LOOP_TAIL)  # "tail": shorter when the last line runs into line 1
     total = job.get("seconds") or round(last_end + tail, 2)
     return out, total
 
