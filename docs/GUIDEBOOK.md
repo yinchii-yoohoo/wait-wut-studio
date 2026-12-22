@@ -493,6 +493,18 @@ missed because only 18 stills were looked at. Nothing goes to the owner (storybo
 Causes fixed on 20 Dec: the photo sky now wraps round (`fract` in PhotoSky; a yaw ran it off the photo's edge), and
 the `Ground` backdrop writes no depth (on the cloud render's browser it sometimes covered everything).
 
+Added 22 Dec after three plane-door renders failed this check (every still in the storyboard had looked right):
+5. **Test moving shots as a short video, not only stills,** before the cloud render (6-10 frames,
+   `npx remotion render <Comp> out/seg.mp4 --frames=A-B --concurrency=1 ...`). A cutaway that worked only on the first
+   frame of each render piece and fingers that changed pose every frame can't be seen in a still.
+6. **The action lands on its word.** The thing the voice names happens while it is said (the door comes in on "pull
+   it in"), timed from the word, not from a fixed number of seconds.
+7. **Follow every moving object along its whole path:** through seats, people, walls and the door frame. Nothing passes
+   through anything, not even for a few frames.
+8. **No `Math.random()` in textures or props** (use a seeded generator): each render machine draws its own version and the
+   picture jumps where the pieces join.
+9. **Captions against what is behind them:** no orange word over a red part, no white word over a white plane or cloud.
+
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's
 brain from registering a drop in quality." "Maintain the 3D animated style consistently throughout instead of shifting
