@@ -62,7 +62,7 @@
   },
   {
    "id": "read",
-   "say": "On a bend, the axle slides outwards. The outside wheel rides its fat part, the inside one its thin part.",
+   "say": "On a bend, the axle slides outwards. One wheel rides its fat part, the other its thin part.",
    "emph": [
     "fat",
     "thin"
