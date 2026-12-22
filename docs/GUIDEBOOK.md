@@ -561,3 +561,30 @@ to human character models in storage rooms." The owner also wants a more documen
    crown and the nose.
 7. **Explain cutaways stay whole** (owner, 21 Dec: the top-down cut made the door "seem half way"): cut so the object
    the line is about is seen complete (e.g. the plane cut across in front of the door, not the door cut in half).
+
+## 26. THE TYRE PATTERN (owner, 23 Dec 2026: "we follow that structure clearly")
+The tyre clip is our first breakout (about 68K Meta, 22.7K TikTok; YouTube stayed at 1.3K). Full breakdown and the comparison
+with the plane door: `research/2026-12-23-tyre-breakout.md`. Section 23's skeleton stays; the plane door used the same
+skeleton and started slowly, so **what fills the beats matters more**. Reference script: `jobs/tyre-birthday.json`.
+
+**Topic gate (all four, before a script is written; tell the owner if one fails):**
+1. **Mine:** most viewers own it, sit in it or use it weekly.
+2. **A trusted belief is wrong:** they think they're safe or doing it right, and they aren't.
+3. **Hidden in plain sight:** a mark, code, part or trick they can go and find on their own vehicle.
+4. **Something to do:** one check or action after watching, in one sentence.
+
+**Beats (about 33 s, 9 lines, 3-4 s each):**
+| Share of clip | id | Job | Tyre line |
+|---|---|---|---|
+| 0-11 % | `hook` | an everyday object fails on screen + why it shouldn't have | peeled apart, with almost new tread |
+| 12-20 % | `disaster` | what it would do to the driver | thrown the car off the road |
+| 21-30 % | `constraint` | the check they trust doesn't catch it | no tread check would have caught it |
+| 30-41 % | `problem1` | the hidden cause + one everyday comparison | dried out, like an old rubber band |
+| 41-54 % | `fix1` | the secret already on their own vehicle | the code that starts with DOT |
+| 55-66 % | `read` | teach how to use it, close-up, with a real example | 48 is the week, 20 is the year |
+| 67-78 % | `fix2` | the rule to judge by | ten years old, it comes off |
+| 79-89 % | `problem3` | a second twist that widens the danger | a brand-new tyre can already be years old |
+| 90-100 % | `payoff` | the action, running into line 1 | read the birthday before you buy, because one day… |
+
+Title = the event as a statement ("This Tyre Peeled Apart With Almost New Tread"), not a question.
+Never twist facts to create fear: the danger must be real and sourced. Judge a clip at 72 h, not on the first evening.

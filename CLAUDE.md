@@ -63,6 +63,11 @@ VISIBLE consequence) -> 5 `payoff` (the real answer = calm version of frame 1, l
 = one 2-3 s shot, events not diagrams, one mechanism, 25-48 s, numbers optional. Job `"structure": "event-chain"`.
 Unposted scripts were deleted 19 Dec; start fresh. Evidence: `research/2026-12-18-viral-structure.md`.
 
+## THE TYRE PATTERN from 23 Dec 2026 (owner: "follow that structure clearly"): GUIDEBOOK section 26
+First breakout (tyre birthday: ~68K Meta, 22.7K TikTok). Same skeleton as section 23, plus a topic gate: it's MINE, a trusted
+belief is wrong, something hidden I can find on my own vehicle, one thing to do. Then teach the check, and a second
+twist at ~80 %. Reference script `jobs/tyre-birthday.json`; breakdown `research/2026-12-23-tyre-breakout.md`.
+
 ## VISUALS from 17 Dec 2026: GUIDEBOOK section 21 (a full world in every frame)
 Owner rejected the empty-sky glide v1. Every frame needs an environment (ground/sea + sky with clouds or haze), depth,
 constant motion and explanation on the real model. Outdoor kit: `src/common/world.tsx` (photo skies from `public/env/`,
