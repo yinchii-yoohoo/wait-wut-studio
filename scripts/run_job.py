@@ -12,12 +12,17 @@ Split render (CI runs the pieces on several machines at once; same picture, just
   python scripts/run_job.py jobs/x.json --stage prep                          # voice, music, sfx, props, meta
   python scripts/run_job.py jobs/x.json --stage chunk --part 0 --frames 0-249 # one muted video piece
   python scripts/run_job.py jobs/x.json --stage finish                        # join + audio, loudness, cover
+
+v3 jobs are rendered as two layers (22 Dec): the pieces are picture only, and `finish` lays the text (title, captions,
+labels, follow button) and the sound on top. The clean picture and the props are published as <id>-picture.mp4 and
+<id>-props.json, so a text-only change takes minutes on any machine: scripts/retext.py.
 """
 
 import glob
 import json
 import math
 import os
+import shutil
 import subprocess
 import sys
 
@@ -49,6 +54,7 @@ timeline_path = f"public/audio/{jid}-timeline.json"
 props_path = f"out/{jid}-props.json"
 meta_path = f"out/{jid}-meta.json"
 flags = os.environ.get("RENDER_FLAGS", "").split()
+LAYERS = job.get("style") == "v3"
 CHUNK = int(os.environ.get("CHUNK_FRAMES", "250"))
 
 
@@ -113,6 +119,21 @@ def prep():
     return props
 
 
+def add_text(picture, props_file, out):
+    """Render the text layer (transparent) with the sound, and lay it over the clean picture."""
+    p = json.load(open(props_file))
+    p["textOnly"] = True
+    text_props = f"out/{jid}-text-props.json"
+    json.dump(p, open(text_props, "w"))
+    layer = f"out/{jid}-text.mov"
+    run(["npx", "remotion", "render", job["composition"], layer, f"--props={text_props}", "--codec=prores",
+         "--prores-profile=4444", "--pixel-format=yuva444p10le", "--image-format=png", "--timeout=300000",
+         "--gl=swangle", *flags])
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", picture, "-i", layer, "-filter_complex",
+         "[0:v][1:v]overlay=format=yuv420:eof_action=pass,format=yuv420p[v]", "-map", "[v]", "-map", "1:a?",
+         "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-r", "30", "-c:a", "pcm_s16le", out])
+
+
 def finish(raw):
     # loudness for social platforms (about -14 LUFS, peaks under -1.5 dB)
     final = f"renders/{jid}.mp4"
@@ -162,8 +183,13 @@ if stage == "prep":
 
 if stage == "chunk":
     part = int(arg("--part"))
+    if LAYERS:  # picture only; the text goes on in `finish`
+        p = json.load(open(props_path))
+        p["bare"] = True
+        props_path = f"out/{jid}-picture-props.json"
+        json.dump(p, open(props_path, "w"))
     run(["npx", "remotion", "render", job["composition"], f"out/{jid}-part-{part:02d}.mp4", f"--props={props_path}",
-         f"--frames={arg('--frames')}", "--muted", "--gl=swangle", "--crf=20", "--concurrency=1",
+         f"--frames={arg('--frames')}", "--muted", "--gl=swangle", "--crf=17" if LAYERS else "--crf=20", "--concurrency=1",
          "--timeout=300000",  # the first frame of a chunk loads the big models, photo skies and terrain (over 30 s on CI)
          *flags])
     sys.exit(0)
@@ -178,6 +204,12 @@ if stage == "finish":
             f.write(f"file '{os.path.abspath(p)}'\n")
     video = f"out/{jid}-video.mp4"
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"out/{jid}-parts.txt", "-c", "copy", video])
+    if LAYERS:
+        shutil.copy(video, f"renders/{jid}-picture.mp4")
+        shutil.copy(props_path, f"renders/{jid}-props.json")
+        add_text(video, props_path, f"out/{jid}-raw.mov")
+        finish(f"out/{jid}-raw.mov")
+        sys.exit(0)
     # the mix (voice, ducked music, sfx) comes from Remotion itself, audio only
     audio = f"out/{jid}-audio.wav"
     # the audio-only pass still mounts the scenes (models, photo skies), so it gets the long timeout too

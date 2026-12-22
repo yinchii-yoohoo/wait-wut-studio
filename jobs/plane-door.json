@@ -86,7 +86,9 @@
    "id": "fix1",
    "say": "So the door is bigger than its hole, and can't fall out.",
    "pos": "top",
-   "emph": [],
+   "emph": [
+    "bigger"
+   ],
    "shot": "Outside view, door glowing: it pushes outward and catches on the edges of its doorway, like a lid too big for its hole."
   },
   {
@@ -94,7 +96,7 @@
    "say": "But then the only way to open it is to pull it in first.",
    "pos": "top",
    "emph": [
-    "inward"
+    "in"
    ],
    "shot": "At the gate: a crew member lifts the handle; the door comes into the cabin a little, rises, then swings outward along the plane."
   },
@@ -103,7 +105,8 @@
    "say": "So up here, the air inside holds it shut, as hard as six cars.",
    "pos": "top",
    "emph": [
-    "six cars"
+    "six",
+    "cars"
    ],
    "shot": "Outside at cruise: a cable on the door's skin; three pairs of cars drop in and jerk it, the last pair on 'six cars'; the door doesn't move."
   },
@@ -120,7 +123,9 @@
    "id": "payoff",
    "say": "The plane landed safely. But up here, it doesn't matter that…",
    "pos": "top",
-   "emph": [],
+   "emph": [
+    "safely"
+   ],
    "shot": "Touchdown with the door still open; on 'But up here' back to the man at cruise, heaving, one push-in that ends exactly on frame 1. The line runs into line 1: '...it doesn't matter that / this man is pulling a plane door handle at thirty-five thousand feet.'"
   }
  ],

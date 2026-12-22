@@ -27,6 +27,22 @@ export type Look = {
   accentLabelText: boolean;
 };
 
+/** v3: ONE text style for the hook title and every caption (owner, 22 Dec 2026): same font, weight, size, spacing and
+ *  shadow. 84 px keeps a 21-letter title line inside the safe area; a longer title shrinks the captions with it. */
+export const TITLE_SIZE = 84;
+export const titleSize = (lines: string[]) =>
+  Math.max(66, Math.min(TITLE_SIZE, Math.floor(1780 / Math.max(1, ...lines.map((l) => l.replace(/[[\]]/g, "").length)))));
+export const titleStyle = (look: Look, size: number): React.CSSProperties => ({
+  fontFamily: look.titleFont,
+  fontWeight: 700,
+  fontSize: size,
+  lineHeight: 1.06,
+  letterSpacing: -2,
+  color: "#FFFFFF",
+  textShadow: look.shadow ?? undefined,
+  textAlign: "center",
+});
+
 export const LOOKS: Record<LookName, Look> = {
   v1: { name: "v1", captionStroke: 7, hookStroke: 8, factStroke: 8, captionSize: 80, labels: "pill", titleFont: FONT, textFont: FONT, shadow: null, bounce: true, accentLabelText: true },
   // v2: thinner outlines, minimal labels (owner: "the frames are a bit too thick")
@@ -34,7 +50,7 @@ export const LOOKS: Record<LookName, Look> = {
   // v3 (owner, 20 Dec 2026): premium documentary look. Inter Tight title, Inter text, no cartoon outline: a soft
   // shadow keeps it readable on any background. Same 3D world grade in every shot (GUIDEBOOK section 25).
   v3: {
-    name: "v3", captionStroke: 0, hookStroke: 0, factStroke: 0, captionSize: 60, labels: "line",
+    name: "v3", captionStroke: 0, hookStroke: 0, factStroke: 0, captionSize: TITLE_SIZE, labels: "line",
     titleFont: FONT_TITLE, textFont: FONT_TEXT,
     shadow: "0 2px 22px rgba(0,0,0,0.7), 0 2px 8px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.85)",
     bounce: false, accentLabelText: false,

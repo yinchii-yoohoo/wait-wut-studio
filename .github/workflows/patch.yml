@@ -1,4 +1,4 @@
-name: Patch video
+name: Patch video (one-layer renders before 22 Dec 2026 15:00)
 
 # Render only some frames again and splice them into an earlier render (22 Dec): a small fix in minutes.
 # Needs the earlier render's run id (its pieces are kept for 2 days). The voice timing outside the patched

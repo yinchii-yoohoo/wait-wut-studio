@@ -521,13 +521,20 @@ Added 22 Dec after the owner watched the plane-door video ("almost perfect"):
     the words (cars dropping in pair by pair), it doesn't just hang there.
 16. **Small fix after a render: use the "Patch video" workflow** (about 20 min instead of 40): it renders only the named
     frames again and splices them in. Inputs: job, run id of the full render (kept 2 days), frames like `552-696,936-end`.
+    (Jobs rendered before the two-layer change of 22 Dec only.)
+17. **Text is its own layer** (22 Dec): v3 videos render as a clean picture plus a text layer, and both are published
+    (`<id>-picture.mp4`, `<id>-props.json`). A change to captions, title, labels or orange words never needs the 3D again:
+    put the three files in `out/layers/` and run `python3 scripts/retext.py jobs/<id>.json out/final/<new>.mp4`.
+18. **No "…" on screen** (owner, 22 Dec): the open ending of the last line is for the voice; captions drop the dots.
 
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's
 brain from registering a drop in quality." "Maintain the 3D animated style consistently throughout instead of shifting
 to human character models in storage rooms." The owner also wants a more documentary, premium font.
-1. **Type: look v3** (owner picked option C "modern clean"): job `"style": "v3"`. Inter Tight 700 for the hook title
-   (tight tracking, sentence case), Inter 600 for captions, labels, cards and the follow button; white text with a
+1. **Type: look v3** (owner picked option C "modern clean"): job `"style": "v3"`. **One text style in the whole video**
+   (owner, 22 Dec: "the font on the first frame and every frame isn't the same size and format"): the hook title and every
+   caption use Inter Tight 700, 84 px, tight tracking, the same place, the same shadow, one orange key word per line
+   (`titleStyle` in `src/common/look.ts`). Labels use the same font, smaller; the follow button keeps Inter. White text with a
    soft shadow, **no cartoon outline**; words fade in, no bounce; orange only for the one key word. Fonts are OFL
    (Fontsource) in `public/fonts/`. Text printed in the world (tyre codes, placards, signs) uses a plain realistic
    font (Inter), never the rounded brand font. v1/v2 stay for re-renders of older jobs.

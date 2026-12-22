@@ -17,7 +17,7 @@ import * as THREE from "three";
 import { C, FONT, fontsLoaded } from "../brand/brand";
 import { Captions, SAFE, stroke } from "./Captions";
 import { FOLLOW_LEAD, FollowOverlay } from "./FollowOverlay";
-import { LookProvider, finish, outline, useLook } from "./look";
+import { LookProvider, finish, outline, titleSize, titleStyle, useLook } from "./look";
 import { Outro } from "./Outro";
 import { Pose, projectToScreen } from "./three";
 import { Timeline, beatOf, prog } from "./timeline";
@@ -74,7 +74,7 @@ export const HookTitle: React.FC<{ t: number; until: number; lines: string[]; to
   // keep each hook line on one line: shrink long lines (about 1700 px / characters), never below 64
   const longest = Math.max(...lines.map((l) => l.replace(/[[\]]/g, "").length));
   const v3 = look.name === "v3";
-  const size = sizeIn ?? (v3 ? Math.max(70, Math.min(98, Math.floor(1900 / Math.max(longest, 1)))) : Math.max(64, Math.min(86, Math.floor(1700 / Math.max(longest, 1)))));
+  const size = sizeIn ?? (v3 ? titleSize(lines) : Math.max(64, Math.min(86, Math.floor(1700 / Math.max(longest, 1)))));
   const out = 1 - prog(t, until - 0.2, until + 0.05);
   if (t > until + 0.05) return null;
   return (
@@ -92,6 +92,7 @@ export const HookTitle: React.FC<{ t: number; until: number; lines: string[]; to
           textShadow: look.name === "v1" ? SHADOW : look.shadow ? "0 4px 24px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.6)" : outline(look.hookStroke),
           textAlign: "center",
           padding: "0 60px",
+          ...(v3 ? titleStyle(look, size) : null),
         }}
       >
         {lines.map((l, i) => (
@@ -207,8 +208,8 @@ const LineLabel: React.FC<{ t: number; pose: Pose; l: PinnedLabel }> = ({ t, pos
           right: right ? undefined : 1080 - ex + 12,
           opacity: textIn,
           transform: `translateX(${(1 - textIn) * 14 * sx}px)`,
-          fontFamily: look.textFont,
-          fontWeight: 600,
+          fontFamily: look.name === "v3" ? look.titleFont : look.textFont,
+          fontWeight: look.name === "v3" ? 700 : 600,
           fontSize: look.name === "v3" ? size * 0.8 : size,
           color: look.accentLabelText ? col : l.dark ? C.midnight : "#FFFFFF",
           textShadow: l.dark ? "0 0 4px #fff, 0 0 4px #fff, 0 0 2px #fff" : finish(look, 3),
@@ -317,11 +318,13 @@ const ExplainerBody: React.FC<
   // Ending test (owner, 17 Dec, GUIDEBOOK section 20): no spoken cta; the follow button shows during the `payoff` line.
   const payLine = ctaLine ? undefined : timeline.lines.find((l) => l.id === "payoff");
   const p = pose(t);
-  // `bare` (input prop): picture only, no text layers; used for type and design tests
-  if ((getInputProps() as { bare?: boolean }).bare) return <AbsoluteFill>{scene}</AbsoluteFill>;
+  // `bare` (input prop): picture only, no text layers. `textOnly`: the text and sound on a transparent background.
+  // run_job renders v3 videos as these two layers, so a text change never needs the 3D again (22 Dec 2026).
+  const layer = getInputProps() as { bare?: boolean; textOnly?: boolean };
+  if (layer.bare) return <AbsoluteFill>{scene}</AbsoluteFill>;
   return (
     <AbsoluteFill>
-      {scene}
+      {layer.textOnly ? null : scene}
       {labels.map((l, i) => (
         <LabelView key={i} t={t} pose={p} l={l} />
       ))}
@@ -333,7 +336,7 @@ const ExplainerBody: React.FC<
         silent={stingLine?.silent}
         dur={stingLine ? stingLine.end - stingLine.start : undefined}
       />
-      <Captions timeline={timeline} />
+      <Captions timeline={timeline} size={titleSize(hook)} />
       {ctaLine ? (
         <FollowOverlay
           t={t}

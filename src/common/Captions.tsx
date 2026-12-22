@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { C } from "../brand/brand";
-import { finish, useLook } from "./look";
+import { finish, titleStyle, useLook } from "./look";
 import { CaptionPos, Line, Timeline, Word } from "./timeline";
 
 // Where captions sit. Chosen per line so they never cover the thing the
@@ -58,6 +58,28 @@ export const stroke = (px: number) => {
 };
 export const STROKE = stroke(7);
 
+const bare = (s: string) => s.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "");
+
+/** v3 caption: exactly the hook title's style (one text style in the whole video, owner 22 Dec 2026), words fading in as
+ *  they are said. The open "…" of a looping last line is for the voice only and is never shown. */
+const TitlePage: React.FC<{ line: Line; page: Word[]; t: number; size: number }> = ({ line, page, t, size }) => {
+  const look = useLook();
+  const emph = line.emph.flatMap((e) => e.split(" ")).map(bare);
+  return (
+    <div style={{ position: "absolute", top: POS_Y[line.pos], left: 1080 - SAFE.right, width: 2 * SAFE.right - 1080, ...titleStyle(look, size), textWrap: "balance" }}>
+      {page.map((w, i) => {
+        const k = Math.min(1, Math.max(0, (t - (w.start - 0.05)) / 0.12));
+        return (
+          <React.Fragment key={i}>
+            <span style={{ opacity: k, color: emph.includes(bare(w.text)) ? C.orange : undefined }}>{w.text.replace(/(…|\.\.\.)$/, "")}</span>
+            {i < page.length - 1 ? " " : ""}
+          </React.Fragment>
+        );
+      })}
+    </div>
+  );
+};
+
 const CaptionPage: React.FC<{ line: Line; page: Word[]; t: number }> = ({ line, page, t }) => {
   const { fps } = useVideoConfig();
   const look = useLook();
@@ -109,7 +131,8 @@ const CaptionPage: React.FC<{ line: Line; page: Word[]; t: number }> = ({ line, 
   );
 };
 
-export const Captions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
+export const Captions: React.FC<{ timeline: Timeline; size?: number }> = ({ timeline, size }) => {
+  const look = useLook();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -120,7 +143,7 @@ export const Captions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
   for (const p of pages) if (t >= p[0].start - 0.05) page = p;
   return (
     <AbsoluteFill>
-      <CaptionPage line={line} page={page} t={t} />
+      {look.name === "v3" ? <TitlePage line={line} page={page} t={t} size={size ?? look.captionSize} /> : <CaptionPage line={line} page={page} t={t} />}
     </AbsoluteFill>
   );
 };
