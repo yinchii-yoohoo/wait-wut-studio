@@ -161,8 +161,9 @@ export const doorPose = (open: number, rip = 0, ripSpin = 0) => {
   const rise = sm(0.18, 0.35, open) * 0.08;
   const swing = sm(0.35, 1, open); // out and forward on the arm, door stays parallel
   const zc = wallZ(cyD, -1, DOOR.rIn);
-  const out = swing * 0.42 + rip * 6; // outward (-z) distance
-  const fwd = swing * 0.95 + rip * -2.5; // the arm carries it forward along the skin; the rip blows it aft
+  const out = sm(0, 0.55, swing) * 0.5 + rip * 6; // outward (-z) distance
+  const fwd = sm(0.45, 1, swing) * 0.95 + rip * -2.5; // only once the slide pack is clear of the wall
+  // the arm carries it forward along the skin; the rip blows it aft
   const position: [number, number, number] = [cx + fwd, cyD + rise + rip * 0.8, zc + 0.14 * inward - out];
   const rotation: [number, number, number] = [rip * ripSpin * 0.6, rip * ripSpin, rip * ripSpin * 0.3];
   return { position, rotation, pivot: [cx, cyD, zc] as [number, number, number] };

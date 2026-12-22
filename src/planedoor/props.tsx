@@ -82,14 +82,16 @@ export const Debris: React.FC<{ t: number; t0: number }> = ({ t, t0 }) => {
     };
     const seatTop = () => new THREE.Vector3(CAB.row1 - 0.2 - Math.floor(r01(s * 2.3) * 4) * CAB.rowPitch, CAB.floor + 0.55 + r01(s) * 0.5, -0.2 - r01(s * 7.7) * 1.4);
     const aisle = () => new THREE.Vector3(12.9 - r01(s * 2.9) * 1.6, CAB.floor + 0.2 + r01(s) * 1.0, (r01(s * 4.1) - 0.5) * 0.6);
+    // big soft things fly along the aisle ahead of the front passengers, never through anyone or across the lens
+    const front = () => new THREE.Vector3(12.0 + r01(s * 2.9) * 0.7, CAB.floor + 0.75 + r01(s) * 0.5, -0.05 + r01(s * 4.1) * 0.25);
     const bin = () => new THREE.Vector3(CAB.row1 - 0.5 - Math.floor(r01(s * 6.1) * 4) * 1.06, CAB.binBottom + 0.1, -1.05);
     add(0, 110, () => (r01(s * 9.3) > 0.5 ? seatTop() : aisle()), [0.0, 3.0]); // papers
     add(6, 30, seatTop, [0.1, 2.4]); // magazines
-    add(1, 10, seatTop, [0.2, 1.1]); // pillows
+    add(1, 5, front, [0.2, 1.1]); // pillows
     add(2, 20, seatTop, [0.05, 1.6]); // cups
     add(3, 8, seatTop, [0.15, 1.0]); // phones
     add(4, 6, bin, [0.35, 1.2]); // bags from the popped bins
-    add(5, 3, seatTop, [0.25, 1.1]); // blankets
+    add(5, 2, front, [0.25, 1.1]); // blankets
     const geos = KINDS.map((k) => k.geo());
     const mats = KINDS.map((k) => new THREE.MeshStandardMaterial({ color: k.color, roughness: 0.7, side: THREE.DoubleSide }));
     return { flyers, geos, mats };
