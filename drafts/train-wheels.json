@@ -18,19 +18,19 @@
   "style": "soft"
  },
  "hook": [
-  "It left the track,",
-  "yet [nothing broke]"
+  "Only one thing",
+  "is wrong: its [wheels]"
  ],
  "lines": [
   {
    "id": "hook",
-   "say": "This train just went straight off the track, yet nothing on it is broken.",
-   "shot": "Whole event in frame from a fixed low camera: an empty test train comes at us, the rails curve away, the train doesn't. Wheels drop into the ballast, stones fly, it ploughs into the field and stops leaning. Nobody on board, no fire. Motion baked from a rigid-body simulation.",
+   "say": "This train just went straight off the track. The only thing wrong? Its wheels.",
+   "shot": "Whole event in frame from a fixed low camera: an empty test train comes at us, the rails curve away, the train doesn't. Wheels drop into the ballast, stones fly, it ploughs into the field and stops leaning. Nobody on board, no fire. Motion baked from a rigid-body simulation. On 'Its wheels', the camera is already down at the plain wheel lying in the stones.",
    "captions": false
   },
   {
    "id": "disaster",
-   "say": "The only thing wrong is its wheels. They're straight, like tin cans.",
+   "say": "They're brand new. They're just shaped like tin cans.",
    "emph": [
     "tin",
     "cans"
