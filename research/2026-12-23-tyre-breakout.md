@@ -35,3 +35,11 @@ Both pass the same checker (event-chain, hook 3.6 s, disaster at 4.1 s, ~34 s, 3
 | Title | a statement of the event | a question that can be answered without watching |
 
 Caveat: the door clip was only 6 h old when compared, and the tyre clip itself took 2-3 days on TikTok. Judge at 72 h.
+
+## Added 23 Dec 01:42: the owner's four
+Over 5K views on Meta (owner): tyre birthday, engines-out glide, windscreen dots, lightning; he also feels they are most "him".
+Common thread: a contradiction in line 1 (peeled apart / almost new tread; lost both engines / still flying; hit by lightning /
+everyone fine; on every car / nobody knows why), a familiar car or plane, a clever hidden engineering answer, a calm voice.
+Only one of the four gives a check to do and two are reassuring, so "something to do" is a plus, not a must. The tyre
+clip's extra: the danger is the viewer's own and the check is on their own car. The plane door's line 1 has no "yet".
+Windscreen dots had the weakest YouTube hold (43 %) but did well on Meta: YouTube retention does not predict Meta.

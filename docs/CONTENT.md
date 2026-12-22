@@ -3,16 +3,14 @@
 Same concept as before: "Wait Wut?!", a friend sharing a surprising true story with a friend. What changed on
 15 Dec is the scope and the kinds of idea.
 
-## Tone: relatable and useful (owner, 23 Dec 2026; wins over the lines below)
-Owner on why the tyre clip took off: "people can relate and it actually provides some useful fact that they can use in
-daily life. I want our content to be in that tone."
-- **Relatable:** about something the viewer drives, rides or sits in. Say "your car", show normal roads and places.
-- **Useful:** they leave with one thing they can check, do or avoid in daily life. Can't finish "After this, you can ___"
-  in a few plain words? Then it isn't ready to pitch.
-- **Still a surprise:** useful alone isn't enough. Open on something going wrong or a trusted belief failing, never as a
-  how-to. (Our fuel-arrow clip was useful but calm: 1,372 views on YouTube.)
-- "Would someone send this to a friend?" stays, now meaning "because that friend needs to know it".
-- Topic gate and beats: GUIDEBOOK section 26. Pure curiosity ideas (scale, records, physics) need a daily-life angle.
+## Tone and character (owner, 23 Dec 2026; wins over the lines below)
+**The four clips that are "what am I the most":** tyre birthday, engines-out glide, windscreen dots, lightning. All passed 5K
+on Meta; the tyre clip is the best, so its structure, style and storytelling lead (GUIDEBOOK section 26).
+- A car and plane fan calmly telling a friend how something clever works. Not a road-safety advert, not a lecture.
+- **Relatable and useful** (owner: "people can relate and it actually provides some useful fact that they can use in daily
+  life"): a familiar vehicle, and the viewer leaves with a check to do or finally knowing why.
+- **Line 1 holds a contradiction:** "X, yet Y". Useful alone isn't enough; never open as a how-to.
+- Scale, records and trivia need the same contradiction and a clever reason, or they don't fit.
 
 ## Scope: transportation only
 Everything people actually use to get around: cars, planes, trains, buses, bicycles, scooters (kick and

@@ -567,11 +567,21 @@ The tyre clip is our first breakout (about 68K Meta, 22.7K TikTok; YouTube staye
 with the plane door: `research/2026-12-23-tyre-breakout.md`. Section 23's skeleton stays; the plane door used the same
 skeleton and started slowly, so **what fills the beats matters more**. Reference script: `jobs/tyre-birthday.json`.
 
-**Topic gate (all four, before a script is written; tell the owner if one fails):**
-1. **Mine:** most viewers own it, sit in it or use it weekly.
-2. **A trusted belief is wrong:** they think they're safe or doing it right, and they aren't.
-3. **Hidden in plain sight:** a mark, code, part or trick they can go and find on their own vehicle.
-4. **Something to do:** one check or action after watching, in one sentence.
+**The owner's four (23 Dec): tyre, engines-out glide, windscreen dots, lightning** are "what am I the most", and all four passed
+5K views on Meta. The tyre clip did best, so its structure, content style and storytelling lead; the other three show the range.
+
+**Topic gate (replaces the first version of 23 Dec, which would have rejected three of these four):**
+1. **Familiar:** a car, plane or other vehicle people drive, ride or sit in.
+2. **A contradiction in line 1, "X, yet Y":** almost new tread, yet it peeled apart / both engines lost, yet still flying /
+   hit by lightning, yet everyone's fine / on every car, yet nobody knows why.
+3. **Clever engineering is the answer:** something hidden that a car or plane nerd would love to explain.
+4. **They leave with something:** best = a check they can do (tyre code); also good = knowing why they're fine (lightning).
+Danger is optional: it can be strange or surprising. Not every clip is a safety warning.
+
+**Storytelling, as in the tyre script:** a friend explaining calmly; short plain sentences, one idea each; each line answers the
+last and opens the next; one everyday comparison (old rubber band, rolling down a hill); the technical word only when they
+need it (DOT); no lecturing, no hype, no forced jokes. The beats bend to the topic: with no check to teach, `read` shows the
+clever part working up close.
 
 **Beats (about 33 s, 9 lines, 3-4 s each):**
 | Share of clip | id | Job | Tyre line |

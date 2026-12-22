@@ -12,6 +12,10 @@ plus the transcript study `research/2026-12-17-script-study.md`. Only the topic 
 **Why it works:** viewers stay while something is going wrong and they can't yet see how it ends. Every line must
 either show danger or show a fix that creates the next danger. The answer is the LAST fix, never the second line.
 
+## First: the owner's voice (23 Dec, GUIDEBOOK section 26; wins where this file disagrees)
+Read `jobs/tyre-birthday.json` before writing: its structure and storytelling lead. Line 1 holds a contradiction ("X, yet Y").
+The event may be strange rather than dangerous. A calm friend, plain short sentences, one everyday comparison, no hype.
+
 ## Step 0: the topic test (before writing anything)
 Write one sentence: "On frame 1 we SEE ___ happening to the real ___." If the blank isn't strange, dangerous or
 seemingly impossible, find the angle where it is (a failure, the moment before disaster, the thing doing something

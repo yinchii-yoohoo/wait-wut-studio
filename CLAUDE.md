@@ -64,9 +64,10 @@ VISIBLE consequence) -> 5 `payoff` (the real answer = calm version of frame 1, l
 Unposted scripts were deleted 19 Dec; start fresh. Evidence: `research/2026-12-18-viral-structure.md`.
 
 ## THE TYRE PATTERN from 23 Dec 2026 (owner: "follow that structure clearly"): GUIDEBOOK section 26
-First breakout (tyre birthday: ~68K Meta, 22.7K TikTok). Same skeleton as section 23, plus a topic gate: it's MINE, a trusted
-belief is wrong, something hidden I can find on my own vehicle, one thing to do. Then teach the check, and a second
-twist at ~80 %. Reference script `jobs/tyre-birthday.json`; breakdown `research/2026-12-23-tyre-breakout.md`.
+The owner's four clips that feel most like him, all over 5K on Meta: tyre (best, ~68K), engines-out glide, windscreen dots,
+lightning. The tyre clip's structure, style and storytelling lead. Topic gate: a familiar vehicle, a contradiction in line 1
+("X, yet Y"), clever engineering as the answer, the viewer leaves with something. Danger is optional; calm friend, no hype.
+Reference script `jobs/tyre-birthday.json`; breakdown `research/2026-12-23-tyre-breakout.md`.
 
 ## VISUALS from 17 Dec 2026: GUIDEBOOK section 21 (a full world in every frame)
 Owner rejected the empty-sky glide v1. Every frame needs an environment (ground/sea + sky with clouds or haze), depth,
