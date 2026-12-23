@@ -22,13 +22,13 @@ def cabin():
     g = [box('seat', (.02, .395), (.30, .402), .1, .13, .68), box('seat', (.30, .402), (.62, .428), .1, .13, .68), '<geom class="seat" type="capsule" size="0.05" fromto="0.655 0.375 0.18 0.655 0.375 0.63"/>',
          box('seat', (-.145, .97), (.02, .66), .1, .10, .68), box('seat', (.02, .66), (.085, .44), .1, .10, .68), box('seat', (-.185, 1.21), (-.205, 1.0), .06, .28, .50),
          box('hard', (.755, .86), (.75, 1.055), .2, .5, .74), box('hard', (.755, .86), (.75, 1.055), .2, -.7, .24), box('hard', (.80, .86), (.80, 1.06), .2, .24, .5), box('hard', (.79, .76), (.755, .86), .2, -.7, .24), box('hard', (.79, .76), (.755, .86), .2, .5, .74), box('hard', (1.05, .62), (.79, .76), .2, .15, .74), box('hard', (1.075, .24), (1.06, .66), .1, .1, .76),
-         box('floor', (.3, .24), (1.1, .24), .1, .1, .76), box('hard', (-.3, .60), (1.1, .60), .3, -.15, .145),
-         f'<geom class="hard" type="box" size="1 .6 .02" pos="0.3 0.7 0.745"/>']
+         box('floor', (.3, .24), (1.1, .24), .1, .1, .76), box('hard', (-.3, .60), (1.1, .60), .3, -.15, .145), box('hard', (-.32, .665), (.22, .655), .2, -.15, .15),
+         '<geom class="hard" type="box" size="1 .13 .05" pos="0.3 0.60 0.688"/>', '<geom class="hard" type="box" size="1 .6 .05" pos="0.3 0.7 0.745"/>', '<geom class="hard" type="box" size="1 .03 .3" pos="0.1 1.40 0.86" euler=".5 0 0"/>', '<geom class="hard" type="box" size=".09 .3 .05" pos="-.17 1.2 .70" euler="-.12 0 0"/>']
     a, b = (0.545, 1.365), (1.09, 1.09)
     # windscreen: solid ABOVE the line b(front, low) -> a(rear, high)
-    L = math.hypot(b[0] - a[0], b[1] - a[1]); u = np.array([b[0] - a[0], b[1] - a[1]]) / L; n = np.array([-u[1], u[0]]); c = (np.array(a) + b) / 2 + n * .025
+    L = math.hypot(b[0] - a[0], b[1] - a[1]); u = np.array([b[0] - a[0], b[1] - a[1]]) / L; n = np.array([-u[1], u[0]]); c = (np.array(a) + b) / 2 + n * .010
     g.append(f'<geom class="hard" name="glass" type="box" size="{L/2+.04:.4f} .025 .72" pos="{c[0]:.4f} {c[1]:.4f} 0" quat="{qz(math.atan2(u[1], u[0]))}"/>')
-    g.append('<geom class="hard" type="box" size=".5 .02 .7" pos="0.05 1.465 0" quat="%s"/>' % qz(-.09))
+    g.append('<geom class="hard" type="box" size=".5 .02 .7" pos="0.05 1.436 0" quat="%s"/>' % qz(-.09))
     C, up, nrm = np.array([.575, .955, .38]), np.array([.367, .930, 0]), np.array([-.930, .367, 0]); r = .163; zz = np.array([0, 0, 1.])
     P = [C + r * (math.cos(t) * zz + math.sin(t) * up) for t in np.arange(20) * 2 * math.pi / 20]
     for i in range(20): g.append(f'<geom class="rim" type="capsule" size="0.0135" fromto="{fmt(P[i])} {fmt(P[(i+1)%20])}"/>')
@@ -39,9 +39,9 @@ def ease(u): u = min(max(u, 0), 1); return u * u * (3 - 2 * u)
 def pull(t):      # 0 the belt at rest, 1 locked: a quick run, a dead stop, then tugs that go nowhere
     if t < TLOCK: return (max(0, (t + .10) / (TLOCK + .10))) ** 2.1
     q = t - TLOCK; tug = lambda a, k: -k * math.sin((q - a) / .5 * math.pi) ** 2 if 0 < q - a < .5 else 0; return 1 + .012 * math.exp(-q * 12) * math.cos(q * 50) + tug(.55, .11) + tug(1.12, .10) + tug(1.9, .1)
-def belt_at(t): k = pull(t); a, b = np.array([.215, .905, .565]), np.array([.285, .845, .30]); return a + (b - a) * k + np.array([.025, .0, 0]) * math.sin(math.pi * min(k, 1))
+def belt_at(t): k = pull(t); a, b = np.array([.215, .905, .565]), np.array([.330, .870, .31]); return a + (b - a) * k + np.array([.025, .0, 0]) * math.sin(math.pi * min(k, 1))
 def grip(t):      # the fist's frame: the belt crosses it along x (thumb up, towards the ring on the pillar)
-    c = belt_at(t); f = c - np.array([.27, .63, .02]); f /= np.linalg.norm(f); th = np.array([-.12, 1.13, .655]) - c; th /= np.linalg.norm(th); th = th + np.array([.1, .9, 0]); th -= f * (th @ f); th /= np.linalg.norm(th); y = -f; R = np.stack([th, y, np.cross(th, y)], 1); return c - R @ np.array([0, -.088, .027]), R
+    c = belt_at(t); f = c - np.array([.29, .68, .02]); f /= np.linalg.norm(f); th = np.array([-.12, 1.13, .655]) - c; th /= np.linalg.norm(th); th = th + np.array([.1, .9, 0]); th -= f * (th @ f); th /= np.linalg.norm(th); y = -f; R = np.stack([th, y, np.cross(th, y)], 1); return c - R @ np.array([0, -.088, .027]), R
 def dummy():
     T = {}  # world frames of every part at the start
     Rp = rot(REC * .55); Rb = rot(REC * .8); Rc = rot(REC)
@@ -55,8 +55,8 @@ def dummy():
         # the palm rests on the outside of the rim at "9 and 3"
         hd = np.array([.80, .60, -z * .02]); hd /= np.linalg.norm(hd); palm = W + z * zz * (.163 + .0135 + .0175) + up * .035; wrist = palm - hd * .068
         if YANK and s == 'L': hd = np.array([-.18, .30, .93]); hd /= np.linalg.norm(hd); wrist = grip(-9.)[0]
-        if YANK and s == 'R': hd = np.array([.93, -.30, -.12]); hd /= np.linalg.norm(hd); wrist = np.array([.315, .665, .545])
-        D = wrist - S; dl = np.linalg.norm(D); l1, l2 = .275, .25; dl2 = min(dl, l1 + l2 - .004); e = D / dl; ca = (l1 * l1 + dl2 * dl2 - l2 * l2) / (2 * l1 * dl2); pole = np.array([.35, -1, -.5]) if YANK and s == 'L' else np.array([-.6, -.6, z * .5]) if YANK else np.array([-.25, -1, z * .45]); pole -= e * (pole @ e); pole /= np.linalg.norm(pole)
+        if YANK and s == 'R': hd = np.array([.95, -.22, .05]); hd /= np.linalg.norm(hd); wrist = np.array([.325, .690, .505])
+        D = wrist - S; dl = np.linalg.norm(D); l1, l2 = .275, .25; dl2 = min(dl, l1 + l2 - .004); e = D / dl; ca = (l1 * l1 + dl2 * dl2 - l2 * l2) / (2 * l1 * dl2); pole = np.array([.35, -1, -.5]) if YANK and s == 'L' else np.array([-.5, -.8, -.28]) if YANK else np.array([-.25, -1, z * .45]); pole -= e * (pole @ e); pole /= np.linalg.norm(pole)
         E = S + e * l1 * ca + pole * l1 * math.sqrt(1 - ca * ca)
         def frame(d, fwd): y = -d / np.linalg.norm(d); x = fwd - y * (fwd @ y); x /= np.linalg.norm(x); return np.stack([x, y, np.cross(x, y)], 1)
         fw = wrist - E; ax = np.cross(E - S, fw); ax /= np.linalg.norm(ax)      # elbow hinge = local z
@@ -87,13 +87,13 @@ head = body('head', 'neck2', ball('occ', 60, 2, .22), geom('ellipsoid', '.100 .0
 neck = head
 for i in (2, 1, 0): neck = body(f'neck{i}', f'neck{i-1}' if i else 'chest', ball(f'n{i}', 150, 5, .2), geom('cylinder', '.04 .009', .45, 'euler="90 0 0" contype="0" conaffinity="0"'), neck)
 sites = '<site name="b1" pos=".045 .335 .095"/><site name="b2" pos=".125 .2 .0"/><site name="b3" pos=".10 .06 -.09"/>'
-chest = body('chest', 'belly', ball('spine2', 520, 22, .5), geom('ellipsoid', '.116 .175 .150', 15, 'pos=".008 .175 0"') + geom('capsule', '.07', 3, 'fromto="0 .265 -.09 0 .265 .09"') + sites, neck + arm('L', -1) + arm('R', 1))
+chest = body('chest', 'belly', ball('spine2', 520, 22, .5), geom('ellipsoid', '.116 .175 .150', 15, 'pos=".008 .175 0"') + geom('capsule', '.07', 3, 'fromto="0 .265 -.09 0 .265 .09"') + geom('capsule', '.104', .5, 'fromto=".008 .045 -.035 .008 .045 .035"') + geom('capsule', '.112', .5, 'fromto=".006 .13 -.04 .006 .13 .04"') + sites, neck + arm('L', -1) + arm('R', 1))
 belly = body('belly', 'pelvis', ball('spine1', 520, 22, .5), geom('ellipsoid', '.10 .085 .135', 4, 'pos=".01 -.02 0"'), chest)
 pel = body('pelvis', None, '<freejoint/>', geom('ellipsoid', '.125 .104 .176', 19, 'pos="-.02 .01 0"') + geom('sphere', '.085', 3, 'pos=".02 -.02 .085"') + geom('sphere', '.085', 3, 'pos=".02 -.02 -.085"') + '<site name="l1" pos=".075 .075 .15"/><site name="l2" pos=".12 .07 0"/><site name="l3" pos=".075 .075 -.15"/>', belly + leg('L', -1) + leg('R', 1))
 W, up, zz = np.array([.575, .955, .38]), np.array([.367, .930, 0]), np.array([0, 0, 1.])
 grips = '<weld name="gL" body1="hand_L" body2="target" solref="0.012 1"/><connect name="gR" body1="hand_R" body2="thigh_R" anchor="0 -.07 0" solref="0.03 1"/>' if YANK else ''.join(f'<connect name="g{s}" body1="hand_{s}" anchor="0 -.068 0" solref="0.02 1"/>' for s in 'LR')
 xml = f'''<mujoco><compiler angle="radian" autolimits="true"/><option timestep="{DT}" gravity="0 -9.81 0" integrator="implicitfast" cone="elliptic"/><size memory="60M"/>
-<default><default class="arm"><geom contype="5" conaffinity="10" friction="0.4 .01 .001" solref="0.006 1" condim="4"/></default><default class="body"><geom contype="1" conaffinity="6" friction="0.6 .01 .001" solref="0.006 1" condim="4"/></default><default class="seat"><geom contype="2" conaffinity="1" friction="0.7 .01 .001" solref="0.03 1.1" solimp=".5 .95 .04"/></default><default class="hard"><geom contype="2" conaffinity="1" friction=".5 .01 .001" solref="0.006 1.1"/></default><default class="floor"><geom contype="2" conaffinity="1" friction="1 .01 .001"/></default><default class="rim"><geom contype="2" conaffinity="1" friction=".6 .01 .001" solref="0.012 1.2"/></default></default>
+<default><default class="arm"><geom contype="5" conaffinity="10" friction="0.4 .01 .001" solref="0.006 1" condim="4"/></default><default class="body"><geom contype="1" conaffinity="6" friction="0.6 .01 .001" solref="0.006 1" condim="4"/></default><default class="seat"><geom contype="2" conaffinity="1" friction="0.7 .01 .001" solref="0.03 1.1" solimp=".5 .95 .04"/></default><default class="hard"><geom contype="2" conaffinity="1" friction=".5 .01 .001" solref="0.006 1.1"/></default><default class="floor"><geom contype="2" conaffinity="1" friction="1 .01 .001"/></default><default class="rim"><geom contype="2" conaffinity="1" friction=".6 .01 .001" solref="0.006 1.2" solimp=".95 .99 .004"/></default></default>
 <worldbody>{cabin()}<geom name="bag" type="ellipsoid" size=".002 .002 .002" pos="0 -1 0" quat="{qz(.42)}" contype="8" conaffinity="0" friction=".3 .01 .001" solref=".02 1.2" solimp=".3 .9 .05"/><site name="dr" pos="{fmt(DR)}"/><site name="an" pos="{fmt(AN)}"/><site name="bu" pos="{fmt(BU)}"/>{'<body name="target" mocap="true" pos="%s" quat="%s"/>' % (fmt(T['hand_L'][0]), fmt(quat(T['hand_L'][1]))) if YANK else ''}{pel}</worldbody>
 <equality>{grips}</equality>
 <tendon><spatial name="shoulder"><site site="dr"/><site site="b1"/><site site="b2"/><site site="b3"/><site site="bu"/></spatial><spatial name="lap"><site site="an"/><site site="l1"/><site site="l2"/><site site="l3"/><site site="bu"/></spatial></tendon>
