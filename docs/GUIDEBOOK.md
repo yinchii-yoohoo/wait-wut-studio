@@ -552,6 +552,9 @@ Added 23 Dec from the train-wheels clip (owner: "sound effect will be really imp
 27. **What one shot says fails may never look fine in a later shot** (owner, 23 Dec: "it should skid and then go off the track, but it
     remains on the track"). A straight wheel can't take a bend in any shot; if something new holds it (a lip), the line says so first.
     Then read each line right after the one before it: if it doesn't answer or break the last line, it skips, so rewrite it.
+28. **If the owner has to ask what a word means, viewers scroll past** (owner, 23 Dec, on "tiny explosive charge": "if I have no idea, will
+    others get it?"). Say what the thing DOES, or tie it to something everyone knows ("like the one that fires your airbag"); show the part,
+    don't name it. A comparison that needs its own explanation (coffee sloshing) is worse than none.
 
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's
