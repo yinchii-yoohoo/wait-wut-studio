@@ -1,4 +1,4 @@
-# train-wheels · post package (v3, version 2 of the video, 42.4 s; for Thu 24 Dec, 19:30–21:00)
+# train-wheels · post package (v3, final file train-wheels-final2.mp4, 23 Dec, 42.4 s; frame check passed; for Thu 24 Dec, 19:30–21:00)
 
 **Hook sentence:** This Train Went Straight Off the Track. Only Its Wheels Were Wrong 😳
 
