@@ -53,7 +53,7 @@ const CANT = Math.atan(SHOW.slope);
 const Damper: React.FC<{ dx: number }> = ({ dx }) => { // yaw shock absorber, body bracket at x = -0.62, bogie bracket at x = 0.42 + dx
   const o = useMemo(() => ({ y: new THREE.MeshPhysicalMaterial({ color: "#F2B21B", roughness: 0.35, clearcoat: 0.6 }), rod: new THREE.MeshStandardMaterial({ color: "#E3E6E9", metalness: 1, roughness: 0.12 }), dk: new THREE.MeshStandardMaterial({ color: "#2B2E33", roughness: 0.6, metalness: 0.4 }) }), []);
   const a = -0.62, b = 0.5 + dx, z = 1.27, y = 0.2;
-  const cyl = (x0: number, x1: number, r: number, m: THREE.Material) => <mesh position={[(x0 + x1) / 2, y, z]} rotation={[0, 0, Math.PI / 2]} material={m} castShadow receiveShadow><cylinderGeometry args={[r, r, x1 - x0, 36]} /></mesh>;
+  const cyl = (x0: number, x1: number, r: number, m: THREE.Material) => <mesh position={[(x0 + x1) / 2, y, z]} rotation={[0, 0, Math.PI / 2]} material={m} castShadow><cylinderGeometry args={[r, r, x1 - x0, 36]} /></mesh>;
   return (<group>
     {cyl(a + 0.05, a + 0.6, 0.07, o.y)}{cyl(a + 0.02, a + 0.06, 0.05, o.dk)}{cyl(a + 0.6, a + 0.63, 0.055, o.dk)}{cyl(a + 0.6, b, 0.026, o.rod)}
     {[a, b].map((x) => <mesh key={x === a ? 0 : 1} position={[x, y, z]} rotation={[Math.PI / 2, 0, 0]} material={o.dk} castShadow><cylinderGeometry args={[0.06, 0.06, 0.12, 24]} /></mesh>)}

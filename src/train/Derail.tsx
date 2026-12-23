@@ -11,6 +11,8 @@ type Q = number[]; // x y z qw qx qy qz (simulation axes)
 const FR = DATA.frames as Q[][];
 const NAMES = DATA.names as string[];
 const V0 = DATA.kmh / 3.6;
+// the simulation writes its first frame before it has placed anything (all zeros): rebuild it from the second one
+FR[0] = FR[1].map((q) => { const p = [...q]; p[0] -= V0 / DATA.fps; return p; });
 /** before the simulation starts the train is simply rolling along the straight */
 const before = (t: number): Q[] => FR[0].map((q, i) => { const p = [...q]; p[0] += V0 * t; if (/w\d$/.test(NAMES[i])) { const a = (V0 * t) / 0.43 / 2; p[3] = Math.cos(a); p[4] = 0; p[5] = Math.sin(a); p[6] = 0; } return p; });
 const at = (t: number): Q[] => {
