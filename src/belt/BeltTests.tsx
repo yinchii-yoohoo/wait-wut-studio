@@ -31,7 +31,7 @@ const HIDE = /passenger/;
 export const BeltTests: React.FC = () => {
   const f = useCurrentFrame(), t = f / 30, B0 = TESTS.hand, C0 = B0 + TESTS.free, part = t < B0 ? 0 : t < C0 ? 1 : 2, u = part === 0 ? t : part === 1 ? t - B0 : t - C0;
   let eye: THREE.Vector3, tg: THREE.Vector3, fov: number, node: React.ReactNode;
-  if (part === 0) { const z = sm(u, 0, 3.4), q = Math.max(0, u - LOCKED), j = q > 0 ? 0.005 * Math.exp(-q * 8) * Math.sin(q * 75) : 0; eye = V(0.98 - 0.05 * z, 1.17 + j, -0.4 + 0.02 * z); tg = V(0.02, 0.945 + j, 0.32); fov = 48 - 2 * z; node = <><Sedan hide={/passenger|windshield$|side-mirror|Wiper/} wheels={false} /><Fittings /><Yank q={u} eye={eye} /></>; }
+  if (part === 0) { const z = sm(u, 0, 3.4), q = Math.max(0, u - LOCKED), j = q > 0 ? 0.005 * Math.exp(-q * 8) * Math.sin(q * 75) : 0; eye = V(0.98 - 0.05 * z, 1.17 + j, -0.4 + 0.02 * z); tg = V(0.06, 0.945 + j, 0.375); fov = 49 - 2 * z; node = <><Sedan hide={/passenger|windshield$|side-mirror|Wiper/} wheels={false} /><Fittings /><Yank q={u} eye={eye} /></>; }
   else { const take: Take = part === 1 ? "free" : "locked", q = part === 1 ? -0.012 + 0.132 * (u / TESTS.free) ** 0.92 : -0.012 + 0.2 * (u / TESTS.locked) ** 0.95, z = sm(u, 0, 2.4), sh = q > 0 ? 0.01 * Math.exp(-q * 16) : 0, j = sh * Math.sin(q * 420); eye = V(0.36 + 0.05 * z, 1.13 + j, -0.62); tg = V(0.36 + (part === 1 ? 0.12 : 0.03) * z, 0.97 + j, 0.42); fov = 66;
     node = <><Sedan hide={HIDE} wheels={false} crush={crushAt(q)} /><Fittings /><BeltOn take={take} q={q} eye={eye} />{part === 1 ? <GlassStar at={V(0.52, 1.371, 0.38)} k={sm(q, 0.0765, 0.086)} /> : <ClothBag q={q} />}<Wall x={2.45 - crushAt(q)} z={0} /><CrashFx q={q} x={2.45 - crushAt(q)} z={0} t={t} /></>; }
   void V0;

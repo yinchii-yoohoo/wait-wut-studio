@@ -27,7 +27,7 @@ x = hp + x @ hR.T; v = np.zeros_like(x); keep = []
 def push(x, c, R, rad, m=1.0):        # out of an ellipsoid
     q = (x - c) @ R / rad; r = np.linalg.norm(q, axis=-1); ins = r < 1; f = np.where(ins, 1 / np.maximum(r, 1e-6), 1)[..., None]; return c + (q * f * rad) @ R.T, ins
 def planes(x):                        # headrest + seat back front face, windscreen, roof
-    y, z = x[..., 1], x[..., 2]; back = np.interp(y, [.45, .65, .8, .95, .975], [.075, .02, -.05, -.142, -.6]); rest = np.where((np.abs(z - .39) < .105) & (y > .985) & (y < 1.222), -.186, -9); fr = np.where((y < .975) & (z > .11) & (z < .67), back, rest); x[..., 0] = np.maximum(x[..., 0], np.where(x[..., 0] < fr - .06, x[..., 0], fr))
+    # (the headrest is left out on purpose: hair caught between it and the head sprang up; the overlap is hidden behind the head)
     s = np.interp(x[..., 0], [-.4, .3, .5, .6, .72, .83, .92, 1.02, 1.11], [1.45, 1.40, 1.37, 1.335, 1.285, 1.235, 1.19, 1.14, 1.09]); x[..., 1] = np.minimum(x[..., 1], s); return x
 BAG = D.get('bag') if 'locked' in src else None; BR = mat([math.cos(.21), 0, 0, math.sin(.21)])
 def bagstop(q, nv, t):     # hair that meets the airbag stays on it
