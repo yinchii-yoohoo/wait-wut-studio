@@ -1,4 +1,4 @@
-# train-wheels · post package (v3, version 3 rendering 23 Dec (new lip and bend section, 44.9 s); for Thu 24 Dec, 19:30–21:00)
+# train-wheels · post package (v3, final file train-wheels-final3.mp4, 23 Dec, 45 s; frame check passed; for Thu 24 Dec, 19:30–21:00)
 
 **Hook sentence:** This Train Went Straight Off the Track. Only Its Wheels Were Wrong 😳
 
