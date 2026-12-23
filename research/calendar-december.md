@@ -43,8 +43,8 @@ the script: the owner decides and fine-tunes every script in the video chat. Ful
 
 | Date | Video | Transport | Idea line | Status |
 |---|---|---|---|---|
-| Thu 24 Dec | Train wheels are cones | Trains | This train just went straight off the track. The only thing wrong? Its wheels | script v3 approved 23 Dec; crash test approved 23 Dec 10:13; version 1 liked ("Good!") with 3 small fixes 23 Dec 12:59; version 3 sent 15:45 (lip and bend section redone), waiting for his OK; package `packages/train-wheels.md` |
-| Sat 26 Dec | The seatbelt lock | Cars | Your seatbelt lets you lean forward, yet locks in a crash | picked; script to do; Volvo reel and dummy reusable |
+| Thu 24 Dec | Train wheels are cones | Trains | This train just went straight off the track. The only thing wrong? Its wheels | script v3 approved 23 Dec; crash test approved 23 Dec 10:13; version 1 liked ("Good!") with 3 small fixes 23 Dec 12:59; APPROVED 23 Dec 15:40 (`train-wheels-final3.mp4`), posting Thu 24 Dec; package `packages/train-wheels.md` |
+| Sat 26 Dec | The seatbelt lock | Cars | Your seatbelt lets you lean forward, yet locks in a crash | script v1 sent 23 Dec, waiting for his OK (`drafts/seatbelt-lock.json`) |
 | Mon 28 Dec | Plane tyres go flat on purpose | Aviation | These plane tyres went flat, yet nothing is broken | picked; script to do; wheel close-up to build |
 | Wed 30 Dec | The train door | Trains | Her hand was in the door, yet the train drove off | picked; script to do |
 | Fri 1 Jan | ABS brakes | Cars | He's braking hard, yet the car keeps letting go | picked; script to do |
