@@ -25,6 +25,8 @@ import { WorldTest } from "./glide/WorldTest";
 import { GameBoyTest } from "./gameboy/GameBoyTest";
 import { GameBoyFacts } from "./gameboy/GameBoyFacts";
 import { TyreBirthday } from "./tyre/TyreBirthday";
+import { SeatbeltLockClip } from "./belt/SeatbeltLock";
+import seatbeltTimeline from "./belt/default-timeline.json";
 import { SetTest } from "./belt/SetTest";
 import { ReelTest } from "./belt/ReelTest";
 import { DriverTest } from "./tyre/DriverTest";
@@ -141,6 +143,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="GlideTest" component={GlideTest} durationInFrames={4} fps={30} width={1080} height={1920} />
       <Composition id="WorldTest" component={WorldTest} durationInFrames={5} fps={30} width={1080} height={1920} />
       <Composition id="GameBoyFacts" component={GameBoyFacts} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: gameboyTimeline as Timeline, music: null, sfx: null, voice: null, style: "v2" }} />
+      <Composition id="SeatbeltLock" component={SeatbeltLockClip} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: seatbeltTimeline as Timeline, music: null, sfx: null, voice: null, style: "v3" }} />
       <Composition id="TrainWheels" component={TrainWheelsClip} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: trainWheelsTimeline as Timeline, music: null, sfx: null, voice: null, style: "v3" }} />
       <Composition id="PlaneDoor" component={PlaneDoorClip} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: planeDoorTimeline as Timeline, music: null, sfx: null, voice: null, style: "v3" }} />
       <Composition id="TyreBirthday" component={TyreBirthday} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: tyreTimeline as Timeline, music: null, sfx: null, voice: null, style: "v2" }} />

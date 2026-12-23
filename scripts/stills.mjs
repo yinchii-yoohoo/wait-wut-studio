@@ -11,7 +11,7 @@ const serveUrl = await bundle({ entryPoint: "src/index.ts" });
 const composition = await selectComposition({ serveUrl, id: comp, inputProps, browserExecutable: chrome, chromiumOptions: { gl: "swangle" }, timeoutInMilliseconds: 180000 });
 for (const f of list.split(",").map(Number)) {
   const output = `${outdir}/${comp}-${f}.png`;
-  await renderStill({ serveUrl, composition, frame: f, output, inputProps, browserExecutable: chrome, chromiumOptions: { gl: "swangle" }, timeoutInMilliseconds: 180000 });
+  await renderStill({ serveUrl, composition, frame: f, output, inputProps, scale: Number(process.env.SCALE ?? 1), browserExecutable: chrome, chromiumOptions: { gl: "swangle" }, timeoutInMilliseconds: 180000 });
   console.log(output);
 }
 // each run makes a ~230 MB webpack bundle in /tmp; delete it so repeated checks don't fill the disk

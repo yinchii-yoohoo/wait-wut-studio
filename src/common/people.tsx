@@ -175,7 +175,15 @@ export const Person: React.FC<{
   skin?: number;
   /** change clothes: mesh name (letters and digits only) -> a plain colour, or null to take it off */
   wear?: Record<string, string | null>;
-}> = ({ who, t, acts, position, facing = 0, height, visible = true, reach, skin = 1, wear }) => {
+  /** lean the upper body forwards (radians), shared over the spine */
+  bend?: number;
+  /** swing the shins forward (radians): feet into a car's footwell instead of through its floor */
+  shins?: number;
+  /** change the figure once after loading (e.g. puff a shirt up into a jacket) */
+  tailor?: (scene: THREE.Object3D) => void;
+  /** draw something fitted to the posed body (a belt): gets the posed points of the wanted bones, in the space of `position` */
+  overlay?: (points: (bones: RegExp, meshes?: RegExp) => THREE.Vector3[]) => React.ReactNode;
+}> = ({ who, t, acts, position, facing = 0, height, visible = true, reach, skin = 1, wear, bend = 0, shins = 0, tailor, overlay }) => {
   const rig = useCharacter(who);
   const anims = useClips();
   const clips = useMemo(() => fitClips(anims.clips, anims.hipRest, rig.hipRest, anims.rest, rig.rest), [anims, rig]);
@@ -235,13 +243,39 @@ export const Person: React.FC<{
         m.needsUpdate = true;
       }
     });
+  useMemo(() => tailor?.(rig.scene), [rig]); // eslint-disable-line
+  if (bend) {
+    const par = rig.scene.parent; rig.scene.parent = null; rig.scene.updateMatrixWorld(true);
+    for (const n of ["Spine", "Spine1", "Spine2"]) {
+      const b = rig.scene.getObjectByName(n); if (!b) continue;
+      const wq = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), bend / 3).multiply(b.getWorldQuaternion(new THREE.Quaternion())), pq = b.parent!.getWorldQuaternion(new THREE.Quaternion());
+      b.quaternion.copy(pq.invert().multiply(wq)); b.updateMatrixWorld(true);
+    }
+    rig.scene.parent = par;
+  }
+  if (shins) {
+    const par = rig.scene.parent; rig.scene.parent = null; rig.scene.updateMatrixWorld(true);
+    for (const n of ["LeftLeg", "RightLeg"]) { const b = rig.scene.getObjectByName(n); if (!b) continue; const wq = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -shins).multiply(b.getWorldQuaternion(new THREE.Quaternion())), pq = b.parent!.getWorldQuaternion(new THREE.Quaternion()); b.quaternion.copy(pq.invert().multiply(wq)); b.updateMatrixWorld(true); }
+    rig.scene.parent = par;
+  }
   if (reach) applyReach(rig.scene, reach, position ?? [0, 0, 0], facing, k, rig.foot);
+  const points = (bones: RegExp, meshes?: RegExp) => {
+    const par = rig.scene.parent, out: THREE.Vector3[] = [], v = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(...(position ?? [0, 0, 0])); rig.scene.parent = null; rig.scene.updateMatrixWorld(true);
+    rig.scene.traverse((o) => {
+      const m = o as THREE.SkinnedMesh; if (!m.isSkinnedMesh || !m.visible || (meshes && !meshes.test(m.name))) return;
+      const ok = m.skeleton.bones.map((b) => bones.test(b.name)), si = m.geometry.attributes.skinIndex, sw = m.geometry.attributes.skinWeight;
+      for (let i = 0; i < si.count; i++) { let w = 0; for (let j = 0; j < 4; j++) if (ok[si.getComponent(i, j)]) w += sw.getComponent(i, j); if (w < 0.5) continue; m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld); v.y -= rig.foot; out.push(v.clone().multiplyScalar(k).applyAxisAngle(Y, facing).add(P)); }
+    });
+    rig.scene.parent = par; return out;
+  };
+  const extra = overlay?.(points);
   return (
+    <>{extra}
     <group position={position} rotation={[0, facing, 0]} scale={k} visible={visible}>
       <group position={[0, -rig.foot, 0]}>
         <primitive object={rig.scene} />
       </group>
-    </group>
+    </group></>
   );
 };
 

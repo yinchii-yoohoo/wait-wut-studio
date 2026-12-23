@@ -41,7 +41,7 @@ export const RailWorld: React.FC<{ t: number; sunAt: THREE.Vector3; sunSize?: nu
 );
 
 /** trees made of leaf cards (soft light, see-through edges), well back on both sides */
-const leafTex = () => {
+export const leafTex = () => {
   const n = 256, c = document.createElement("canvas"); c.width = c.height = n;
   const g = c.getContext("2d")!, r = mulberry(4);
   for (let i = 0; i < 70; i++) {
@@ -52,7 +52,7 @@ const leafTex = () => {
   }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 };
-const treeGeo = (seed: number) => {
+export const treeGeo = (seed: number) => {
   const r = mulberry(seed), pos: number[] = [], nor: number[] = [], uv: number[] = [], col: number[] = [];
   const blobs = new Array(11).fill(0).map((_, i) => { const a = r() * 6.28, q = i ? 0.1 + r() * 0.24 : 0; return new THREE.Vector4(Math.cos(a) * q, 0.42 + r() * 0.42, Math.sin(a) * q, 0.13 + r() * 0.1); });
   const c0 = new THREE.Vector3(0, 0.58, 0), n = new THREE.Vector3(), u = new THREE.Vector3(), v = new THREE.Vector3(), p = new THREE.Vector3();

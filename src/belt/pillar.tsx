@@ -21,15 +21,15 @@ export const PillarBay: React.FC<{ paint?: string; channel?: boolean }> = ({ pai
     const wire = (pts: number[][]) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(p[0], p[1], p[2]))), 60, 1.5, 12);
     const m = (p: THREE.MeshPhysicalMaterialParameters) => new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, ...p });
     return {
-      trim: e(trim, 5, 1.6, 62), skin: e(skin, 1.4, 0.4, -92), inner: e(inner, 1.6, 0.6, -60), foam: new RoundedBoxGeometry(26, 70, 14, 4, 5),
+      trim: e(trim, 2.4, 0.6, 62), skin: e(skin, 1.4, 0.4, -92), inner: e(inner, 1.6, 0.6, -60), foam: new RoundedBoxGeometry(26, 70, 14, 4, 5),
       w: [wire([[-34, -58, -36], [-46, -72, -26], [-52, -52, 4], [-50, 10, 10], [-52, 70, 0], [-48, 160, -10]]), wire([[-32, -60, -34], [-43, -76, -20], [-48, -54, 8], [-46, 12, 14], [-48, 72, 4], [-44, 160, -6]])],
-      tr: m({ color: "#2A2C30", roughness: 0.78, bumpMap: grain(), bumpScale: 1.2 }), pt: m({ color: paint, metalness: 0.35, roughness: 0.42, clearcoat: 0.7, clearcoatRoughness: 0.15 }), fo: m({ color: "#33363A", roughness: 1 }), wy: m({ color: "#F0C000", roughness: 0.45 }), wk: m({ color: "#1A1B1D", roughness: 0.5 }),
+      tr: m({ color: "#2A2C30", roughness: 0.78, bumpMap: grain(), bumpScale: 1.2 }), pt: m({ color: paint, metalness: 0.35, roughness: 0.42, clearcoat: 0.7, clearcoatRoughness: 0.15 }), pr: m({ color: "#8D949A", metalness: 0.55, roughness: 0.5 }), fo: m({ color: "#33363A", roughness: 1 }), wy: m({ color: "#F0C000", roughness: 0.45 }), wk: m({ color: "#1A1B1D", roughness: 0.5 }),
       bolt: new THREE.CylinderGeometry(9, 9, 6, 6), washer: new THREE.CylinderGeometry(12, 12, 1.6, 40), zn: m({ color: "#C9B77A", metalness: 1, roughness: 0.35 }),
     };
   }, [paint]);
   return (<group>
-    <mesh geometry={o.trim} material={o.tr} castShadow receiveShadow /><mesh geometry={o.skin} material={o.pt} receiveShadow /><mesh geometry={o.inner} material={o.pt} castShadow receiveShadow />
-    {channel ? <group><mesh position={[-74, 60, -15]} rotation={[0, Math.PI / 2, 0]} material={o.pt} receiveShadow><planeGeometry args={[160, 1160]} /></mesh></group> : null}
+    <mesh geometry={o.trim} material={o.pt} castShadow receiveShadow /><mesh geometry={o.skin} material={o.tr} receiveShadow /><mesh geometry={o.inner} material={o.pr} castShadow receiveShadow />
+    {channel ? <group><mesh position={[-74, 60, -15]} rotation={[0, Math.PI / 2, 0]} material={o.pr} receiveShadow><planeGeometry args={[160, 1160]} /></mesh></group> : null}
     <mesh geometry={o.w[0]} material={o.wy} castShadow /><mesh geometry={o.w[1]} material={o.wk} castShadow />
     <group position={[-34, 53, 0]} rotation={[0, 0, Math.PI / 2]}><mesh geometry={o.bolt} material={o.zn} castShadow /><mesh geometry={o.washer} material={o.zn} position={[0, 3, 0]} /></group>
   </group>);

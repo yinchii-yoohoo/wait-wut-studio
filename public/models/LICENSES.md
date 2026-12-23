@@ -27,3 +27,8 @@ CC0 needs no credit; kept in the repo (not fetched at render time) so renders ne
 - `sedan-car.glb`: exported from `Sedan Car.blend` on the owner's Mac (wheels and tyres removed; ours go on in code), textures resized to 2048 px WebP. Original: "Generic Sedan Car" by MMCWorks, CC BY 4.0 (Fab). Credit in the post description: "Generic Sedan Car by MMCWorks (CC BY 4.0)".
 - `public/textures/concrete_floor_03_*_2k.jpg`: "Concrete Floor 03" by Poly Haven, CC0. https://polyhaven.com/a/concrete_floor_03
 - `public/textures/grass_ground_*_2k.jpg`: "Grass Ground" by Poly Haven, CC0. https://polyhaven.com/a/grass_ground
+
+## Seatbelt lock (23 Dec 2026)
+- `sedan-interior.glb`: seats, wheel, door cards and pillars of "Generic Sedan Car" by MMCWorks (CC BY 4.0), smoothed in Blender. Same credit line as the sedan.
+- `characters/kate-jacket.glb`: own work (blender/kate_jacket.py), fitted to the Mixamo character Kate; keep the repo private.
+- The belt reel (`src/belt/reel.tsx`): own work in code, layout from makers' patents.
