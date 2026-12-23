@@ -6,3 +6,5 @@
 - {'fact': 'Hunting: grows above a critical speed, flanges strike alternate rails, can lead to derailment, accepted as a speed limit until the 1950s; springs or dampers now restrain it (The Contact Patch)', 'url': 'https://the-contact-patch.com/book/rail/r0418-hunting'}
 - {'fact': 'Sharp curves (under about 1000 m) do bring the flange into contact (The Contact Patch)', 'url': 'https://the-contact-patch.com/book/rail/r0415-curving'}
 - {'fact': 'High-speed trains are equipped with yaw dampers to prevent hunting (Politecnico di Milano / KONI)', 'url': 'https://re.public.polimi.it/retrieve/7c3b294e-387f-42a5-8088-71cd862913b4/WCCM_articolo.pdf'}
+- {'fact': 'Flange climb: the flange of a wheel climbs the outer rail of a curve and derails; depends on friction, flange angle, sideways and vertical force (UK Rail Accident Investigation Branch, Doncaster, 2019)', 'url': 'https://assets.publishing.service.gov.uk/media/5cbecd7be5274a4598558066/D042019_190418_Doncaster.pdf'}
+- {'fact': 'Flange climb derailment depends on wheel flange angle, friction and angle of attack (US National Academies, TCRP)', 'url': 'https://www.nap.edu/read/13841/chapter/9'}
