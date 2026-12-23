@@ -136,7 +136,7 @@ def add_text(picture, props_file, out):
          "--gl=swangle", *flags])
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", picture, "-i", layer, "-filter_complex",
          "[0:v][1:v]overlay=format=yuv420:eof_action=pass,format=yuv420p[v]", "-map", "[v]", "-map", "1:a?",
-         "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-r", "30", "-c:a", "pcm_s16le", out])
+         "-c:v", "libx264", "-crf", "18", "-maxrate", "14M", "-bufsize", "28M", "-preset", "medium", "-r", "30", "-c:a", "pcm_s16le", out])  # capped: grass and gravel once made a 143 MB file, over GitHub's 100 MB limit (23 Dec)
 
 
 def finish(raw):
@@ -210,7 +210,11 @@ if stage == "finish":
     video = f"out/{jid}-video.mp4"
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"out/{jid}-parts.txt", "-c", "copy", video])
     if LAYERS:
-        shutil.copy(video, f"renders/{jid}-picture.mp4")
+        if os.path.getsize(video) < 90e6:
+            shutil.copy(video, f"renders/{jid}-picture.mp4")
+        else:
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-c:v", "libx264", "-crf", "18", "-maxrate", "17M", "-bufsize", "34M",
+                 "-preset", "medium", "-an", f"renders/{jid}-picture.mp4"])
         shutil.copy(props_path, f"renders/{jid}-props.json")
         add_text(video, props_path, f"out/{jid}-raw.mov")
         finish(f"out/{jid}-raw.mov")
