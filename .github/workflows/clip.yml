@@ -9,7 +9,7 @@ on:
       name: { description: "File name", required: true }
       frames: { description: "Total frames", required: true }
       piece: { description: "Frames per piece", default: "15" }
-      scale: { description: "Scale of 1080x1920", default: "0.6667" }
+      scale: { description: "Scale of 1080x1920", default: "0.75" }
 permissions:
   contents: write
 jobs:
