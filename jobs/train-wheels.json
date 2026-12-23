@@ -124,12 +124,7 @@
  ],
  "notes": "Safe wording: the lip is MOSTLY a backup (on tight bends it touches and squeals). Cups must be taped rim to rim (wide ends meet), never bases together. Trams and some trains have other wheels: 'most trains' in the caption if asked. v2 (owner, 23 Dec: stronger hook, train leaves the track, real physics): show an empty TEST train, never a real accident; the plain wheels have NO lip (with a lip they would grind along, not surely derail). Never say 'round wheels': cones are round too.",
  "sfx": {
-  "hits": [
-   {
-    "beat": "hook",
-    "offset": 0.3,
-    "kind": "impact"
-   }
-  ]
+  "script": "music/train_sfx.py",
+  "credits": "public/sfx/train/CREDITS.md"
  }
 }

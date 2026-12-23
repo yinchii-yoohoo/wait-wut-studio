@@ -103,6 +103,11 @@ def prep():
         run([sys.executable, "music/compose.py", "--sfx", "--hits", ",".join(hits),
              "--seconds", str(seconds), "--out", f"public/{sfx}"])
 
+    # a clip can have its own sound design (23 Dec, train-wheels): the script writes the whole sfx track and may shape the music
+    if job.get("sfx", {}).get("script"):
+        run([sys.executable, job["sfx"]["script"], timeline_path, f"public/{sfx}", "--music", f"public/{music}"])
+        hits = hits or [0]
+
     props = {
         "timeline": timeline,
         "music": music,
