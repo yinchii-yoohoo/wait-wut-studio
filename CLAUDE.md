@@ -33,7 +33,7 @@ the newest dated owner decision wins; fix the other file.
    frames on parallel machines, muted) -> `finish` (join, Remotion audio-only mix, loudness, cover,
    publish). The car model is heavy (~5 s/frame on CI), so one machine can't finish in 2 h.
    Re-run by hand: `gh workflow run render.yml -f job=jobs/<id>.json`. Failed-job logs: `ci-logs` branch.
-   v3 jobs render as a clean picture + a text layer (22 Dec): text-only changes use `scripts/retext.py`, about 6 min, no 3D
+   v3 jobs render as a clean picture + a text layer (22 Dec): text-only changes use `scripts/retext.py`, about 6 min, no 3D; new sound or a few pieces: workflow "Finish again", GUIDEBOOK 24.20-23
    (GUIDEBOOK 24.16-18).
 3. `scripts/run_job.py` does the work: `voice/tts.py` (Kokoro AI voice) ->
    `music/compose.py` (original music + SFX made in code) -> Remotion render ->

@@ -531,6 +531,18 @@ Added 22 Dec after the owner watched the plane-door video ("almost perfect"):
     2023. Before a render, look at the pronunciation of every line with a number, name or unit
     (`python3 scripts/say_check.py jobs/<id>.json`); a line's `"speak"` key changes only what is said.
 
+Added 23 Dec from the train-wheels clip (owner: "sound effect will be really important"):
+20. **A clip can have its own sound script** (job `"sfx": {"script": "music/<id>_sfx.py"}`, example `music/train_sfx.py`): the script gets
+    the word timings and writes the whole effects track. Tie sounds to the picture (the crash bangs come from the physics run) and use
+    recordings, not synthetic noise, for anything that rolls or grinds. Sources stay CC0 (`public/sfx/train/CREDITS.md`).
+21. **Check the mix by numbers, since it can't be heard here:** voice at least about 10 dB above the effects in the speech band
+    (450-5200 Hz) on every line; no steady whistle in the spectrogram; loudness done with one fixed gain and a limiter (one-pass
+    `loudnorm` made the crash no louder than the quiet shots); nothing over full scale before the limiter.
+22. **Fix a few seconds without a full render:** workflow "Finish again" (`refinish.yml`): inputs job, run id of the earlier render, and the
+    pieces to redo (piece = frame / 54). Empty `parts` = new sound or text only, about 6 min. The voice timing must be unchanged.
+23. **Look at the last second as closely as the first:** the train stood sunk in the ground in the run-up to the loop, which no storyboard
+    still had shown. Contact sheets at 4 frames per second, not only one per half second.
+
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's
 brain from registering a drop in quality." "Maintain the 3D animated style consistently throughout instead of shifting
