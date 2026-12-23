@@ -35,7 +35,7 @@ const beats = (tl: Timeline): B => {
 const segments = (b: B): Seg<Shot>[] => ORDER.map((w) => ({ w, a: w === "hook" ? -1 : b[w], tr: TRN[w] }));
 
 // ---------- worlds ----------
-const World: React.FC<{ at?: THREE.Vector3; size?: number; cabin?: number; road?: boolean; children?: React.ReactNode }> = ({ at = V(0, 0, 0), size = 5, cabin = 0, road, children }) => {
+export const World: React.FC<{ at?: THREE.Vector3; size?: number; cabin?: number; road?: boolean; children?: React.ReactNode }> = ({ at = V(0, 0, 0), size = 5, cabin = 0, road, children }) => {
   const info = useHdri("cumulus"), yaw = 0.5 - (info.sunU - 0.5) * Math.PI * 2, sun = hdriSunDir(info, yaw), atmo = { ...ATMO_DEFAULT, seaY: -m2u(50), sun, horizon: "#DCE8F2", haze: "#C9D9E6", rho: 3.2e-4, scaleH: m2u(1200) };
   const tg = useMemo(() => new THREE.Object3D(), []); tg.position.copy(at); const sp = at.clone().addScaledVector(V(0.35, 0.62, 0.7).normalize(), 40);
   return (<><PhotoSky atmo={atmo} name="cumulus" yaw={yaw} env={0.95} exposure={0.95} />{cabin ? <CabinEnv level={cabin} yaw={-Math.PI / 2} /> : null}

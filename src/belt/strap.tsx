@@ -21,8 +21,9 @@ export const tight = (A: THREE.Vector3, B: THREE.Vector3, guide: THREE.Vector3, 
 let shared: { map: THREE.Texture; bump: THREE.Texture } | null = null;
 export const useBeltMat = (along: number) => useMemo(() => { shared ??= webbingMaps(); const m = shared.map.clone(), b = shared.bump.clone(); [m, b].forEach((t) => { t.repeat.set(1, along / 0.024); t.needsUpdate = true; }); return new THREE.MeshPhysicalMaterial({ map: m, bumpMap: b, bumpScale: 1.2, roughness: 0.75, sheen: 0.5, sheenRoughness: 0.5, sheenColor: new THREE.Color("#8FA0B5"), side: THREE.DoubleSide }); }, []); // eslint-disable-line
 /** `pay` moves the weave along the belt (metres) */
-export const Strap: React.FC<{ a: THREE.Vector3; b: THREE.Vector3; guide: THREE.Vector3; body?: THREE.Vector3[]; slack?: number; pay?: number; width?: number }> = ({ a, b, guide, body = [], slack = 0, pay = 0, width = 0.047 }) => {
+export const Strap: React.FC<{ a: THREE.Vector3; b: THREE.Vector3; guide: THREE.Vector3; body?: THREE.Vector3[]; slack?: number; pay?: number; width?: number; /** the belt bunches up where a fist holds it: at its start / its end */ pinchA?: boolean; pinchB?: boolean }> = ({ a, b, guide, body = [], slack = 0, pay = 0, width = 0.047, pinchA, pinchB }) => {
   const mat = useBeltMat(1), w = width / 2, rows = [-w, -w / 2, 0, w / 2, w].map((o) => tight(a, b, guide, body, o, slack));
+  if (pinchA || pinchB) { const T = rows[2][0].distanceTo(rows[2][N]); rows.forEach((r, k) => { if (k !== 2) r.forEach((p, i) => { const u = i / N, d = Math.min(pinchA ? u : 9, pinchB ? 1 - u : 9) * T, w1 = 0.3 + 0.7 * THREE.MathUtils.smoothstep(d, 0.012, 0.085); p.lerp(rows[2][i], 1 - w1); }); }); }
   const pos: number[] = [], uv: number[] = [], ix: number[] = []; let L = 0;
   for (let i = 0; i <= N; i++) { if (i) L += rows[2][i].distanceTo(rows[2][i - 1]); rows.forEach((r, k) => { pos.push(r[i].x, r[i].y, r[i].z); uv.push(k / 4, L - pay); }); }
   for (let i = 0; i < N; i++) for (let k = 0; k < 4; k++) { const o = i * 5 + k; ix.push(o, o + 5, o + 1, o + 1, o + 5, o + 6); }

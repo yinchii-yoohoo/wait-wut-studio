@@ -1,0 +1,49 @@
+name: Moving test
+
+# A short silent moving test of any composition, rendered in pieces on several machines and joined.
+# Result: renders branch, tests/<name>.mp4
+on:
+  workflow_dispatch:
+    inputs:
+      comp: { description: "Composition id", required: true }
+      name: { description: "File name", required: true }
+      frames: { description: "Total frames", required: true }
+      piece: { description: "Frames per piece", default: "15" }
+      scale: { description: "Scale of 1080x1920", default: "0.6667" }
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.p.outputs.m }}
+    steps:
+      - id: p
+        run: python3 -c "import json;n=int('${{ inputs.frames }}');k=int('${{ inputs.piece }}');print('m='+json.dumps({'include':[{'i':'%03d'%(a//k),'f':'%d-%d'%(a,min(n,a+k)-1)} for a in range(0,n,k)]}))" >> "$GITHUB_OUTPUT"
+  piece:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: npx remotion render ${{ inputs.comp }} out/p-${{ matrix.i }}.mp4 --frames=${{ matrix.f }} --scale=${{ inputs.scale }} --muted --gl=swangle --crf=16 --concurrency=1 --timeout=240000 --license-key=free-license
+      - uses: actions/upload-artifact@v4
+        with: { name: "p-${{ matrix.i }}", path: "out/p-*.mp4", retention-days: 2 }
+  join:
+    needs: piece
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: renders, fetch-depth: 1 }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "p-*", path: /tmp/p, merge-multiple: true }
+      - run: |
+          (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) > /dev/null
+          for f in /tmp/p/*.mp4; do echo "file '$f'"; done | sort > /tmp/l.txt; mkdir -p tests
+          ffmpeg -y -loglevel error -f concat -safe 0 -i /tmp/l.txt -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p -r 30 "tests/${{ inputs.name }}.mp4"
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git add tests && git commit -qm "test: ${{ inputs.name }}" && git pull -q --rebase && git push -q
