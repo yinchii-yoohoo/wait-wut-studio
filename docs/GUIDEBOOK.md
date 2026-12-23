@@ -549,6 +549,9 @@ Added 23 Dec from the train-wheels clip (owner: "sound effect will be really imp
     everyone?"). Not only "like X": "like tin cans: straight sides, so they only roll straight", and the picture shows it happening.
 26. **No "test train" or similar signs on a vehicle** (owner, 23 Dec: viewers can see it is 3D). The caption says "simulation" when a clip
     opens on a crash.
+27. **What one shot says fails may never look fine in a later shot** (owner, 23 Dec: "it should skid and then go off the track, but it
+    remains on the track"). A straight wheel can't take a bend in any shot; if something new holds it (a lip), the line says so first.
+    Then read each line right after the one before it: if it doesn't answer or break the last line, it skips, so rewrite it.
 
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's
