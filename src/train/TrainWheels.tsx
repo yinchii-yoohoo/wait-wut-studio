@@ -1,6 +1,6 @@
 // "Train wheels are cones" (train-wheels, 24 Dec 2026). Event chain + tyre pattern (GUIDEBOOK 23, 26), look v3.
-// hook/disaster: simulated crash on plain wheels -> two tin cans; constraint: the lip hangs clear of the rail; problem1: on a tight
-// bend the plain outer wheel grinds; fix1: the wheel grows its slope -> two paper cups steer themselves; read: the axle slides out,
+// hook/disaster: simulated crash on plain wheels -> two tin cans; constraint: the plain wheel grows a lip; problem1/2: on a tight
+// bend the lip grinds, then climbs over the rail and the wheels come off (a straight wheel must never look fine on a bend); fix1: the wheel grows its slope -> two paper cups steer themselves; read: the axle slides out,
 // fat part / thin part; fix2: it turns itself; problem3: wobble; payoff: the shock absorber, then plain wheels again -> frame 1.
 // The cups follow cone kinematics; the slope on the explain wheel is drawn about 3.5 times steeper (labelled on screen).
 import React, { useMemo } from "react";
@@ -13,10 +13,10 @@ import { CutScene, Seg } from "../common/cuts";
 import { U } from "../common/world";
 import { bodyPos, DerailFx, DerailTrain } from "./Derail";
 import { crashCam, CRASH_BLADES, Outdoors, RailWorld, Trees } from "./DerailTest";
-import { DemoTrack, mkTrack, Sparks, Trail } from "./demo";
+import { Chips, DemoTrack, mkTrack, RAILHALF, runOff, Sparks, Trail } from "./demo";
 import { BogieFrame, CarBody, CZ } from "./train";
 import { YW } from "./track";
-import { CUPS, CupTable, mix, PLAIN, radius, REAL, SHOW, T as TR0, TinCans, toy, WheelSet, WheelSpec } from "./wheels";
+import { CUPS, CupTable, LIP, mix, PLAIN, radius, REAL, SHOW, T as TR0, TinCans, toy, WheelSet, WheelSpec } from "./wheels";
 
 const S = 1 / U;
 const V3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
@@ -24,27 +24,27 @@ const sm = THREE.MathUtils.smoothstep;
 const lerp = THREE.MathUtils.lerp;
 const cam = (p: THREE.Vector3, g: THREE.Vector3, fov: number): Pose => ({ pos: p.clone().multiplyScalar(S), target: g.clone().multiplyScalar(S), fov });
 
-type Shot = "crash" | "cans" | "roll" | "lip" | "outer" | "cone" | "cups" | "slide" | "fat" | "thin" | "turn" | "wobble" | "sway" | "damper" | "swap" | "loop";
-type B = Record<Shot, number> & { end: number; drop: number; tin: number; lipW: number; mostly: number; further: number; share: number; secretly: number; slides: number; more: number; wob: number; too: number; swapW: number };
+type Shot = "crash" | "cans" | "roll" | "lip" | "outer" | "climb" | "cone" | "cups" | "slide" | "fat" | "thin" | "turn" | "wobble" | "sway" | "damper" | "swap" | "loop";
+type B = Record<Shot, number> & { end: number; drop: number; tin: number; lipW: number; climbW: number; further: number; share: number; secretly: number; slides: number; more: number; wob: number; too: number; swapW: number };
 const word = (tl: Timeline, id: string, w: string, fb: number) => { const h = tl.lines.find((x) => x.id === id)?.words?.find((x) => x.text.toLowerCase().replace(/[^a-z]/g, "").startsWith(w)); return h ? h.start : fb; };
 const beats = (tl: Timeline): B => {
   const o = (id: string) => beatOf(tl, id), g = 0.12;
   const cups = word(tl, "fix1", "like", o("fix1") + 2.4) - 0.08, fat = word(tl, "read", "one", o("read") + 2.4) - 0.06, thin = word(tl, "read", "the", 0), oth = tl.lines.find((x) => x.id === "read")?.words?.filter((w) => w.text === "the").pop()?.start ?? thin;
   const swap = word(tl, "payoff", "but", o("payoff") + 2.5) - 0.08;
-  return { crash: 0, cans: o("disaster") - g, roll: word(tl, "disaster", "so", o("disaster") + 3.6) - 0.06, drop: (tl.lines.find((x) => x.id === "disaster")?.words?.slice(-1)[0]?.start ?? o("constraint") - 0.6) + 0.12, lip: o("constraint") - g, outer: o("problem1") - g, cone: o("fix1") - g, cups, slide: o("read") - g, fat, thin: oth - 0.06, turn: o("fix2") - g, wobble: o("problem3") - g, sway: word(tl, "problem3", "make", o("problem3") + 2.2) - 0.05, damper: o("payoff") - g, swap, loop: word(tl, "payoff", "tin", swap + 1.4) - 0.25, end: tl.seconds,
-    tin: word(tl, "disaster", "tin", o("disaster") + 2), lipW: word(tl, "constraint", "lip", o("constraint") + 0.8), mostly: word(tl, "constraint", "mostly", o("constraint") + 1.7), further: word(tl, "problem1", "further", o("problem1") + 2.1), share: word(tl, "problem1", "share", o("problem1") + 3.4), secretly: word(tl, "fix1", "secretly", o("fix1") + 1.3), slides: word(tl, "read", "slides", o("read") + 1.2), more: word(tl, "fix2", "more", o("fix2") + 1.5), wob: word(tl, "problem3", "wobble", o("problem3") + 2.6), too: word(tl, "payoff", "too", o("payoff") + 2.1), swapW: word(tl, "payoff", "swap", swap + 0.2) };
+  return { crash: 0, cans: o("disaster") - g, roll: word(tl, "disaster", "so", o("disaster") + 3.6) - 0.06, drop: (tl.lines.find((x) => x.id === "disaster")?.words?.slice(-1)[0]?.start ?? o("constraint") - 0.6) + 0.12, lip: o("constraint") - g, outer: o("problem1") - g, climb: o("problem2") - g, cone: o("fix1") - g, cups, slide: o("read") - g, fat, thin: oth - 0.06, turn: o("fix2") - g, wobble: o("problem3") - g, sway: word(tl, "problem3", "make", o("problem3") + 2.2) - 0.05, damper: o("payoff") - g, swap, loop: word(tl, "payoff", "tin", swap + 1.4) - 0.25, end: tl.seconds,
+    tin: word(tl, "disaster", "tin", o("disaster") + 2), lipW: word(tl, "constraint", "lip", o("constraint") + 0.8), climbW: word(tl, "problem2", "climb", o("problem2") + 1.7), further: word(tl, "problem1", "further", o("problem1") + 2.1), share: word(tl, "problem1", "share", o("problem1") + 3.4), secretly: word(tl, "fix1", "secretly", o("fix1") + 1.3), slides: word(tl, "read", "slides", o("read") + 1.2), more: word(tl, "fix2", "more", o("fix2") + 1.5), wob: word(tl, "problem3", "wobble", o("problem3") + 2.6), too: word(tl, "payoff", "too", o("payoff") + 2.1), swapW: word(tl, "payoff", "swap", swap + 0.2) };
 };
-const ORDER: Shot[] = ["crash", "cans", "roll", "lip", "outer", "cone", "cups", "slide", "fat", "thin", "turn", "wobble", "sway", "damper", "swap", "loop"];
-const TRN: Record<Shot, Seg<Shot>["tr"]> = { crash: "none", cans: "cut", roll: "cut", lip: "whipL", outer: "whipR", cone: "cut", cups: "cut", slide: "whipL", fat: "cut", thin: "cut", turn: "whipL", wobble: "whipR", sway: "cut", damper: "whipL", swap: "cut", loop: "cut" };
+const ORDER: Shot[] = ["crash", "cans", "roll", "lip", "outer", "climb", "cone", "cups", "slide", "fat", "thin", "turn", "wobble", "sway", "damper", "swap", "loop"];
+const TRN: Record<Shot, Seg<Shot>["tr"]> = { crash: "none", cans: "cut", roll: "cut", lip: "whipL", outer: "whipR", climb: "cut", cone: "whipL", cups: "cut", slide: "whipL", fat: "cut", thin: "cut", turn: "whipL", wobble: "whipR", sway: "cut", damper: "whipL", swap: "cut", loop: "cut" };
 const segments = (b: B): Seg<Shot>[] => ORDER.map((w) => ({ w, a: w === "crash" ? -1 : b[w], tr: TRN[w] }));
 
 export const T_CRASH = 0.5; // simulation time on frame 1
 // ---------- explain bends ----------
 const TIGHT = mkTrack(10, -140, 26), BEND = mkTrack(20, -140, 40);
 /** a wheelset on a track: distance s, sideways slip y (+ = outwards), nose turned by psi */
-const OnTrack: React.FC<{ trk: typeof BEND; s: number; y?: number; psi?: number; spec: WheelSpec; fresh?: boolean; rings?: { kl: number; kr: number } }> = ({ trk, s, y = 0, psi = 0, spec, fresh, rings }) => {
+const OnTrack: React.FC<{ trk: typeof BEND; s: number; y?: number; psi?: number; spec: WheelSpec; fresh?: boolean; paint?: number; rings?: { kl: number; kr: number } }> = ({ trk, s, y = 0, psi = 0, spec, fresh, rings, paint }) => {
   const rr = radius(spec, -y), rl = radius(spec, y), p = trk.sd(s, y, (rr + rl) / 2);
-  return (<group position={p} rotation={[0, trk.head(s) - psi, 0]}><group rotation={[-Math.atan2(rr - rl, 2 * YW), 0, 0]}><WheelSet spec={spec} fresh={fresh} angle={s / TR0} rings={rings ? { r: -y, l: y, ...rings } : undefined} /></group></group>);
+  return (<group position={p} rotation={[0, trk.head(s) - psi, 0]}><group rotation={[-Math.atan2(rr - rl, 2 * YW), 0, 0]}><WheelSet spec={spec} fresh={fresh} paint={paint} angle={s / TR0} rings={rings ? { r: -y, l: y, ...rings } : undefined} /></group></group>);
 };
 const DELTA = (TR0 * YW) / (BEND.R * SHOW.slope); // the slip at which both wheels roll freely on this bend
 const CANT = Math.atan(SHOW.slope);
@@ -97,16 +97,28 @@ const shots = (b: B, seconds: number): Record<Shot, Env> => {
   const DROP_X = Math.sqrt(2 * BEND.R * 0.226), rollX = (t: number) => { const q = t - b.drop; return DROP_X + (q < 0 ? 3.1 * q : 3.1 * q - 1.1 * q * q); };
   const rollY = (t: number) => { const q = t - b.drop, f = 0.187; if (q <= 0) return 0; if (q < f) return -4.9 * q * q; const k = q - f; return -0.172 + Math.abs(Math.sin(k * 15)) * 0.035 * Math.exp(-k * 7); };
   const rollPose = (t: number) => { const x = rollX(Math.min(t, b.drop + 0.6)), u = sm(t, b.roll, b.lip); return cam(V3(x - 4.6 + 0.5 * u, 2.0, 1.7), V3(x + 1.0, 0.1, -0.35), 47); };
-  // --- the lip
-  const lipS = (t: number) => -60 + (t - b.lip) * 1.5;
-  const lipPose = (t: number) => { const s = lipS(t), u = sm(t, b.lip, b.outer); return cam(V3(s + 2.3, 0.15, 0.655 + 0.02 * u), V3(s + 0.1, 0.075, 0.715), 15.5 - 2 * u); };
-  // --- the tight bend on plain wheels
-  const outS = (t: number) => -1.6 + Math.max(0, t - b.outer) * 2.15;
-  const grind = (t: number) => sm(outS(t), 0.6, 4);
-  const outPsi = (t: number) => 0.0 + 0.1 * grind(t), outY = (t: number) => 0.012 * grind(t);
-  const outPose = (t: number) => { const s = outS(t), u = sm(t, b.outer, b.cone), c = TIGHT.sd(s, 0), f = TIGHT.sd(Math.max(0, s * 0.62), 0); return cam(TIGHT.sd(lerp(3.6, 11.4, u), lerp(4.4, 4.2, u), lerp(2.0, 3.5, u)), V3(lerp(c.x, f.x, 0.45), 0.1, lerp(c.z, f.z, 0.45)), 46); };
-  const outerPt = (t: number) => TIGHT.sd(outS(t) + 0.02, YW + outY(t), 0.012);
+  // --- "you could add a lip"
+  const lipS = (t: number) => -60 + (t - b.lip) * 0.6;
+  const lipGrow = (t: number) => { const u = THREE.MathUtils.clamp((t - b.lipW + 0.12) / 0.42, 0, 1); return u * u * (3 - 2 * u); };
+  const lipPose = (t: number) => { const s = lipS(t), u = sm(t, b.lip, b.outer); return cam(V3(s + 2.9 - 0.3 * u, 0.42, 0.02), V3(s + 0.12, 0.19, 0.6), 27 - 2 * u); };
+  // --- the tight bend on straight wheels with a lip: it grinds, then climbs over
+  const OFF = runOff(TIGHT.R, -1.6, 2.15, b.climbW - 0.12 - b.outer, b.cone - b.outer + 1.2), off = (t: number) => OFF.at(Math.max(0, t - b.outer));
+  const landT = b.outer + OFF.land, outS = (t: number) => off(t).s, hitT = b.outer + (1.6 + Math.sqrt(2 * TIGHT.R * 0.026)) / 2.15;
+  const offNode = (t: number) => {
+    const o = off(t), p = TIGHT.sd(o.s, o.y, TR0 + (o.hO + o.hI) / 2);
+    const bump = t > landT ? 0.012 * Math.abs(Math.sin((o.s * Math.PI) / 0.65)) : 0;
+    return <group position={[p.x, p.y + bump, p.z]} rotation={[0, TIGHT.head(o.s) - o.psi, 0]}><group rotation={[-Math.atan2(o.hO - o.hI, 2 * YW), 0, 0]}><WheelSet spec={LIP} fresh angle={o.roll} paint={1} /></group></group>;
+  };
+  const dig = (side: number) => (t: number) => { const o = off(t); return TIGHT.sd(o.s + 0.1, side * YW + o.y, -0.15); };
+  const onRail = (t: number) => Math.min(outS(t), outS(landT - 0.2));
+  const outPose = (t: number) => { const s = outS(t), u = sm(t, b.outer, b.climb + 0.15), c = TIGHT.sd(s, 0), f = TIGHT.sd(Math.max(0, s * 0.62), 0); return cam(TIGHT.sd(lerp(3.6, 11.4, u), lerp(4.4, 4.2, u), lerp(2.0, 3.5, u)), V3(lerp(c.x, f.x, 0.3), 0.1, lerp(c.z, f.z, 0.3)), 48); };
+  const climbPose = (t: number) => {
+    const o = off(t), u = sm(t, b.climbW - 0.15, landT), k = t > landT ? 0.02 * Math.exp(-(t - landT) * 7) * Math.sin((t - landT) * 70) : 0, w = sm(t, landT - 0.12, landT + 0.55), side = YW + o.y * 0.55, L = (a: number, z: number, c: number) => lerp(lerp(a, z, u), c, w);
+    const p = TIGHT.sd(o.s + L(1.75, 2.1, 4.1), L(0.12, 0.05, 0.75), L(0.3, 0.42, 1.05)); return cam(p.add(V3(0, k, 0)), TIGHT.sd(o.s + 0.12, L(side - 0.06, side - 0.1, 0.48), L(0.1, 0.12, 0.18) + k), L(32, 36, 42));
+  };
+  const outerPt = (t: number) => TIGHT.sd(outS(t) + 0.06, YW - RAILHALF, -0.006);
   const outerDir = (t: number) => { const a = TIGHT.head(outS(t)); return V3(Math.cos(a), 0, -Math.sin(a)); };
+  const tight = (t: number, pose: (t: number) => Pose, sun: number, thin = 0.008) => { const s = outS(t); return canvas(pose, <Outdoors sunAt={TIGHT.sd(s, 0)} sunSize={sun}><Trees /><DemoTrack trk={TIGHT} t={t} near={[-20, 24]} /><Trail trk={TIGHT} side={1} a={0} b={onRail(t)} color="#FF4F28" /><Trail trk={TIGHT} side={-1} a={0} b={onRail(t)} color="#2F9BFF" />{offNode(t)}<Sparks t={t} from={hitT} to={landT - 0.12} src={outerPt} dir={outerDir} rate={520} width={thin} />{t > landT - 0.1 ? [1, -1].map((sd) => <Chips key={sd} t={t} from={landT} to={b.cone + 0.6} src={dig(sd)} dir={outerDir} seed={sd + 11} />) : null}</Outdoors>); };
   // --- the wheel grows its slope
   const coneS = (t: number) => -14 + (t - b.cone) * 0.5;
   const grow = (t: number) => { const u = THREE.MathUtils.clamp((t - b.secretly + 0.05) / 0.5, 0, 1); return u * u * (3 - 2 * u); };
@@ -146,17 +158,18 @@ const shots = (b: B, seconds: number): Record<Shot, Env> => {
   const swaS = (t: number) => -14 + (t - b.swap) * 0.5;
   const back = (t: number) => { const u = THREE.MathUtils.clamp((t - b.swapW - 0.2) / 0.5, 0, 1); return 1 - u * u * (3 - 2 * u); };
   const swaPose = (t: number) => cam(V3(swaS(t) + 5.15, 0.72, 0), V3(swaS(t), 0.4, 0), 37);
-  const straight = (t: number, pose: (t: number) => Pose, s: number, spec: WheelSpec, cant: number) => canvas(pose, <Outdoors sunAt={BEND.sd(s, 0)} sunSize={4}><Trees /><DemoTrack trk={BEND} cant={cant} t={t} near={[-18, 6]} blades={11000} /><OnTrack trk={BEND} s={s} spec={spec} fresh /></Outdoors>);
+  const straight = (t: number, pose: (t: number) => Pose, s: number, spec: WheelSpec, cant: number, paint = 0) => canvas(pose, <Outdoors sunAt={BEND.sd(s, 0)} sunSize={4}><Trees /><DemoTrack trk={BEND} cant={cant} t={t} near={[-18, 6]} blades={11000} /><OnTrack trk={BEND} s={s} spec={spec} fresh paint={paint} /></Outdoors>);
   const line = (t: number, pose: (t: number) => Pose, x: number, sun: number, near: [number, number], kids: React.ReactNode, blades?: { s: [number, number]; d: [number, number]; n: number }[], z = 0) => canvas(pose, <RailWorld t={-5} crush={false} sunAt={V3(x, z ? -1 : 0, z)} sunSize={sun} near={near} blades={blades ?? [{ s: [near[0], near[1]], d: [-16, -3.2], n: 16000 }, { s: [near[0], near[1]], d: [3.2, 12], n: 9000 }]}><Trees />{kids}</RailWorld>);
   const spark = (t: number, S0: (t: number) => number, h: Hunt, from: number, to: number) => (<>{[1, -1].map((sd) => <Sparks key={sd} t={t} from={from} to={to} rate={300} width={0.003} carry={17} seed={sd + 5} floor={-0.17} src={(q) => V3(S0(q) - 7 - 1.25, 0.0, sd * 0.715 + 0)} dir={(q) => V3(1, 0, 0).multiplyScalar(sd * h(q, 0).y > 0.02 ? 1 : 0.02)} />)}</>);
   return {
     crash: { pose: (t) => crashPose(T_CRASH + t), node: (t) => crash((q) => crashPose(T_CRASH + q), T_CRASH + t) },
     cans: { pose: canPose, node: (t) => { const s = canS(t), can = t >= b.tin - 0.1; return line(t, canPose, s, 4, [-72, -44], <group position={[s, TR0, 0]}>{can ? <group scale={1 + 0.05 * Math.exp(-(t - b.tin + 0.1) * 9) * Math.cos((t - b.tin) * 30)}><TinCans angle={s / TR0 + 0.4} /></group> : <WheelSet spec={PLAIN} fresh angle={s / TR0} />}</group>); } },
     roll: { pose: rollPose, node: (t) => { const x = rollX(t); return canvas(rollPose, <Outdoors sunAt={V3(x, 0, 0)} sunSize={6}><Trees /><DemoTrack trk={BEND} t={t} near={[-10, 24]} /><group position={[x, TR0 + 0.012 + rollY(t), 0]} rotation={[0.05 * Math.sin(Math.max(0, t - b.drop) * 17) * Math.exp(-Math.max(0, t - b.drop) * 5), 0, 0]}><TinCans angle={x / TR0} /></group></Outdoors>); } },
-    lip: { pose: lipPose, node: (t) => line(t, lipPose, lipS(t), 3, [-70, -46], <group position={[lipS(t), 0, 0]}><group position={[-1.25, 0.55, 0]}><BogieFrame /></group>{[0, -2.5].map((x) => <group key={x} position={[x, TR0, 0]}><WheelSet spec={REAL} angle={lipS(t) / TR0} /></group>)}</group>),
-      labels: [{ text: "the lip", at: (t) => V3(lipS(t) + 0.1, 0.012, YW - 0.072).multiplyScalar(S), from: b.lipW - 0.1, to: b.outer - 0.1, size: 78, side: "right", accent: true }, { text: "not touching", at: (t) => V3(lipS(t) + 0.12, -0.016, YW - 0.052).multiplyScalar(S), from: b.mostly - 0.1, to: b.outer - 0.1, size: 78, side: "left" }] },
-    outer: { pose: outPose, node: (t) => { const s = outS(t); return canvas(outPose, <Outdoors sunAt={TIGHT.sd(s, 0)} sunSize={7}><Trees /><DemoTrack trk={TIGHT} t={t} near={[-20, 22]} /><Trail trk={TIGHT} side={1} a={0} b={s} color="#FF4F28" /><Trail trk={TIGHT} side={-1} a={0} b={s} color="#2F9BFF" /><OnTrack trk={TIGHT} s={s} y={outY(t)} psi={outPsi(t)} spec={PLAIN} fresh /><Sparks t={t} from={b.outer + 1.1} to={b.cone + 0.2} src={outerPt} dir={outerDir} rate={520} /></Outdoors>); } },
-    cone: { pose: conePose, node: (t) => straight(t, conePose, coneS(t), mix(PLAIN, SHOW, grow(t)), CANT * grow(t)), labels: [{ text: "slope drawn steeper", at: (t) => V3(coneS(t) + 0.35, 0.16, YW + 0.03).multiplyScalar(S), from: b.secretly + 0.35, to: b.cups - 0.02, size: 64, side: "right" }] },
+    lip: { pose: lipPose, node: (t) => line(t, lipPose, lipS(t), 3, [-70, -46], <group position={[lipS(t), TR0, 0]}><WheelSet spec={mix(PLAIN, LIP, lipGrow(t))} fresh angle={lipS(t) / TR0} paint={lipGrow(t)} /></group>),
+      labels: [{ text: "the lip", at: (t) => V3(lipS(t) + 0.12, 0.0, YW - 0.098).multiplyScalar(S), from: b.lipW + 0.15, to: b.outer - 0.05, size: 92, side: "right", accent: true }] },
+    outer: { pose: outPose, node: (t) => tight(t, outPose, 7) },
+    climb: { pose: climbPose, node: (t) => tight(t, climbPose, 4, 0.0032) },
+    cone: { pose: conePose, node: (t) => straight(t, conePose, coneS(t), mix(LIP, SHOW, grow(t)), CANT * grow(t), 1 - grow(t)), labels: [{ text: "slope drawn steeper", at: (t) => V3(coneS(t) + 0.35, 0.16, YW + 0.03).multiplyScalar(S), from: b.secretly + 0.35, to: b.cups - 0.02, size: 64, side: "right" }] },
     cups: { pose: cupPose, node: (t) => line(t, cupPose, TABLE.x, 1.6, [-52, -28], <group position={TABLE}><CupTable t={cupT(t)} /></group>, [{ s: [-64, -16], d: [3.2, 7.6], n: 15000 }, { s: [-60, -20], d: [-14, -3.2], n: 9000 }], TABLE.z) },
     slide: { pose: slPose, node: (t) => bend(t, slPose, slS(t), slY(t), { kl: sm(t, b.slides - 0.2, b.slides + 0.3), kr: sm(t, b.slides - 0.2, b.slides + 0.3) }, 99) },
     fat: { pose: fatPose, node: (t) => bend(t, fatPose, slS(t), DELTA, { kl: 1, kr: 1 }, 99, 3), labels: [{ text: "fat part", at: (t) => BEND.sd(slS(t) + 0.3, YW + 0.0, 0.12).multiplyScalar(S), from: b.fat + 0.4, to: b.thin - 0.02, size: 70, accent: true }] },

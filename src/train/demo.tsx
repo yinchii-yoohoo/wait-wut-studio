@@ -90,3 +90,41 @@ export const Sparks: React.FC<{ t: number; from: number; to: number; rate?: numb
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
   return <mesh geometry={g} frustumCulled={false}><meshBasicMaterial vertexColors side={THREE.DoubleSide} toneMapped={false} transparent blending={THREE.AdditiveBlending} depthWrite={false} /></mesh>;
 };
+
+/** a straight wheel with a lip, forced round a bend: the lip meets the outer rail, grinds, climbs onto it at `tc`, and the
+ *  wheelset runs off over the outside. Worked out in steps: y = how far it has moved outwards, hO / hI = height of the outer and
+ *  inner wheel's tread above the rail, psi = nose pointing outwards. (gap = lip to rail, 0.045 = height of the lip) */
+export type Off = { s: number; y: number; psi: number; hO: number; hI: number; roll: number };
+export const LIPGAP = 0.026, RAILHALF = 0.036, REST = -0.118;
+export const runOff = (R: number, s0: number, v: number, tc: number, dur: number) => {
+  const dt = 1 / 480, out: Off[] = []; let s = s0, y = 0, psi = 0, hO = 0, hI = 0, vO = 0, vI = 0, roll = 0, sp = v, dO = false, dI = false, land = -1;
+  const drop = (h: number, u: number): [number, number] => { u -= 9.81 * dt; h += u * dt; return h < REST ? [REST, -u * 0.22] : [h, u]; };
+  for (let i = 0; i * dt < dur; i++) {
+    const t = i * dt; out.push({ s, y, psi, hO, hI, roll });
+    const ds = sp * dt; s += ds; roll += ds / 0.43;
+    if (s > 0) {
+      if (t < tc) { y = Math.min(LIPGAP, y + psi * ds); psi = Math.min(0.1, psi + ds / R); } // held by the lip, nose pointing outwards
+      else { const climbing = hO < 0.0449 && !dO; if (climbing) { y += 0.13 * dt; } else { psi += ds / R; y += psi * ds; } }
+    }
+    if (t >= tc) {
+      if (!dO) { const u = Math.min(1, (t - tc) / 0.3); hO = 0.045 * u * u * (3 - 2 * u); if (y - 0.094 > RAILHALF) dO = true; } else [hO, vO] = drop(hO, vO);
+      if (!dI) { if (y - 0.0675 > RAILHALF) dI = true; } else [hI, vI] = drop(hI, vI);
+      if (hO <= REST + 1e-4 && land < 0) land = t;
+    }
+    if (land >= 0) sp = Math.max(0.25, sp - 1.5 * dt); // ploughing through the stones
+  }
+  return { path: out, land, at: (t: number) => out[Math.max(0, Math.min(out.length - 1, Math.round(t / dt)))] };
+};
+/** stones thrown up when a wheel drops into the bed and ploughs on: `src(t)` = where it is digging */
+export const Chips: React.FC<{ t: number; from: number; to: number; src: (t: number) => THREE.Vector3; dir: (t: number) => THREE.Vector3; seed?: number; n?: number }> = ({ t, from, to, src, dir, seed = 9, n = 90 }) => {
+  const o = useMemo(() => { const m = new THREE.InstancedMesh(ROCKS[seed % 3], stoneMat(), n); m.castShadow = true; m.frustumCulled = false; const c = new THREE.Color(), r = mulberry(seed); for (let i = 0; i < n; i++) m.setColorAt(i, c.set(STONES[Math.floor(r() * STONES.length)])); return m; }, []); // eslint-disable-line
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+  for (let i = 0; i < n; i++) {
+    const r = mulberry(seed * 777 + i), t0 = from + (to - from) * Math.pow(r(), 2.6), a = t - t0, size = 0.014 + r() * 0.022;
+    if (a < 0) { o.setMatrixAt(i, m.makeScale(0, 0, 0)); continue; }
+    const k = 1 - 0.6 * ((t0 - from) / (to - from)), d = dir(t0), v = d.clone().multiplyScalar(0.6 + r() * 1.6).add(new THREE.Vector3((r() - 0.5) * 2.2, 1.0 + r() * 1.9, (r() - 0.5) * 2.2)).multiplyScalar(k), p0 = src(t0).add(new THREE.Vector3((r() - 0.5) * 0.12, 0, (r() - 0.5) * 0.12));
+    const fall = (v.y + Math.sqrt(v.y * v.y + 2 * 9.81 * Math.max(0.001, p0.y + 0.185))) / 9.81, u = Math.min(a, fall), p = p0.addScaledVector(v, u); p.y -= 4.9 * u * u;
+    o.setMatrixAt(i, m.compose(p, q.setFromEuler(e.set(r() * 6 + u * 9, r() * 6 + u * 7, r() * 6)), new THREE.Vector3(size, size, size)));
+  }
+  o.instanceMatrix.needsUpdate = true; return <primitive object={o} />;
+};

@@ -1,5 +1,5 @@
 {
- "seconds": 42.35,
+ "seconds": 44.94,
  "lines": [
   {
    "id": "hook",
@@ -178,9 +178,9 @@
   },
   {
    "id": "constraint",
-   "say": "Real ones have a lip, but that's mostly a backup.",
+   "say": "You could add a lip, to hold them on.",
    "start": 9.797,
-   "end": 12.549,
+   "end": 11.61,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -188,62 +188,57 @@
    ],
    "words": [
     {
-     "text": "Real",
+     "text": "You",
      "start": 9.797,
-     "end": 10.036
+     "end": 9.957
     },
     {
-     "text": "ones",
-     "start": 10.036,
-     "end": 10.276
+     "text": "could",
+     "start": 9.957,
+     "end": 10.224
     },
     {
-     "text": "have",
-     "start": 10.276,
-     "end": 10.515
+     "text": "add",
+     "start": 10.224,
+     "end": 10.384
     },
     {
      "text": "a",
-     "start": 10.515,
-     "end": 10.635
+     "start": 10.384,
+     "end": 10.49
     },
     {
      "text": "lip,",
-     "start": 10.635,
-     "end": 10.993
+     "start": 10.49,
+     "end": 10.81
     },
     {
-     "text": "but",
-     "start": 10.993,
-     "end": 11.173
+     "text": "to",
+     "start": 10.81,
+     "end": 10.917
     },
     {
-     "text": "that's",
-     "start": 11.173,
-     "end": 11.532
+     "text": "hold",
+     "start": 10.917,
+     "end": 11.13
     },
     {
-     "text": "mostly",
-     "start": 11.532,
-     "end": 11.891
+     "text": "them",
+     "start": 11.13,
+     "end": 11.344
     },
     {
-     "text": "a",
-     "start": 11.891,
-     "end": 12.011
-    },
-    {
-     "text": "backup.",
-     "start": 12.011,
-     "end": 12.549
+     "text": "on.",
+     "start": 11.344,
+     "end": 11.61
     }
    ]
   },
   {
    "id": "problem1",
    "say": "But on a bend, the outside wheel has further to go, and both share one axle.",
-   "start": 12.849,
-   "end": 17.372,
+   "start": 11.91,
+   "end": 16.433,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -252,91 +247,167 @@
    "words": [
     {
      "text": "But",
-     "start": 12.849,
-     "end": 13.048
+     "start": 11.91,
+     "end": 12.11
     },
     {
      "text": "on",
-     "start": 13.048,
-     "end": 13.182
+     "start": 12.11,
+     "end": 12.243
     },
     {
      "text": "a",
-     "start": 13.182,
-     "end": 13.315
+     "start": 12.243,
+     "end": 12.376
     },
     {
      "text": "bend,",
-     "start": 13.315,
-     "end": 13.78
+     "start": 12.376,
+     "end": 12.841
     },
     {
      "text": "the",
-     "start": 13.78,
-     "end": 13.98
+     "start": 12.841,
+     "end": 13.041
     },
     {
      "text": "outside",
-     "start": 13.98,
-     "end": 14.445
+     "start": 13.041,
+     "end": 13.507
     },
     {
      "text": "wheel",
-     "start": 14.445,
-     "end": 14.778
+     "start": 13.507,
+     "end": 13.839
     },
     {
      "text": "has",
-     "start": 14.778,
-     "end": 14.977
+     "start": 13.839,
+     "end": 14.039
     },
     {
      "text": "further",
-     "start": 14.977,
-     "end": 15.443
+     "start": 14.039,
+     "end": 14.504
     },
     {
      "text": "to",
-     "start": 15.443,
-     "end": 15.576
+     "start": 14.504,
+     "end": 14.637
     },
     {
      "text": "go,",
-     "start": 15.576,
-     "end": 15.908
+     "start": 14.637,
+     "end": 14.97
     },
     {
      "text": "and",
-     "start": 15.908,
-     "end": 16.108
+     "start": 14.97,
+     "end": 15.169
     },
     {
      "text": "both",
-     "start": 16.108,
-     "end": 16.374
+     "start": 15.169,
+     "end": 15.435
     },
     {
      "text": "share",
-     "start": 16.374,
-     "end": 16.707
+     "start": 15.435,
+     "end": 15.768
     },
     {
      "text": "one",
-     "start": 16.707,
-     "end": 16.906
+     "start": 15.768,
+     "end": 15.967
     },
     {
      "text": "axle.",
-     "start": 16.906,
-     "end": 17.372
+     "start": 15.967,
+     "end": 16.433
+    }
+   ]
+  },
+  {
+   "id": "problem2",
+   "say": "One has to skid. And the lip can climb right over the rail.",
+   "start": 16.733,
+   "end": 19.954,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "One",
+     "start": 16.733,
+     "end": 16.922
+    },
+    {
+     "text": "has",
+     "start": 16.922,
+     "end": 17.112
+    },
+    {
+     "text": "to",
+     "start": 17.112,
+     "end": 17.238
+    },
+    {
+     "text": "skid.",
+     "start": 17.238,
+     "end": 17.68
+    },
+    {
+     "text": "And",
+     "start": 17.68,
+     "end": 17.87
+    },
+    {
+     "text": "the",
+     "start": 17.87,
+     "end": 18.059
+    },
+    {
+     "text": "lip",
+     "start": 18.059,
+     "end": 18.249
+    },
+    {
+     "text": "can",
+     "start": 18.249,
+     "end": 18.438
+    },
+    {
+     "text": "climb",
+     "start": 18.438,
+     "end": 18.754
+    },
+    {
+     "text": "right",
+     "start": 18.754,
+     "end": 19.07
+    },
+    {
+     "text": "over",
+     "start": 19.07,
+     "end": 19.323
+    },
+    {
+     "text": "the",
+     "start": 19.323,
+     "end": 19.512
+    },
+    {
+     "text": "rail.",
+     "start": 19.512,
+     "end": 19.954
     }
    ]
   },
   {
    "id": "fix1",
    "say": "So real train wheels are secretly cones, like two paper cups taped together.",
-   "start": 17.672,
-   "end": 22.237,
+   "start": 20.254,
+   "end": 24.82,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -345,76 +416,76 @@
    "words": [
     {
      "text": "So",
-     "start": 17.672,
-     "end": 17.806
+     "start": 20.254,
+     "end": 20.389
     },
     {
      "text": "real",
-     "start": 17.806,
-     "end": 18.074
+     "start": 20.389,
+     "end": 20.657
     },
     {
      "text": "train",
-     "start": 18.074,
-     "end": 18.41
+     "start": 20.657,
+     "end": 20.993
     },
     {
      "text": "wheels",
-     "start": 18.41,
-     "end": 18.813
+     "start": 20.993,
+     "end": 21.396
     },
     {
      "text": "are",
-     "start": 18.813,
-     "end": 19.014
+     "start": 21.396,
+     "end": 21.597
     },
     {
      "text": "secretly",
-     "start": 19.014,
-     "end": 19.551
+     "start": 21.597,
+     "end": 22.134
     },
     {
      "text": "cones,",
-     "start": 19.551,
-     "end": 20.089
+     "start": 22.134,
+     "end": 22.671
     },
     {
      "text": "like",
-     "start": 20.089,
-     "end": 20.357
+     "start": 22.671,
+     "end": 22.94
     },
     {
      "text": "two",
-     "start": 20.357,
-     "end": 20.559
+     "start": 22.94,
+     "end": 23.141
     },
     {
      "text": "paper",
-     "start": 20.559,
-     "end": 20.894
+     "start": 23.141,
+     "end": 23.477
     },
     {
      "text": "cups",
-     "start": 20.894,
-     "end": 21.163
+     "start": 23.477,
+     "end": 23.745
     },
     {
      "text": "taped",
-     "start": 21.163,
-     "end": 21.498
+     "start": 23.745,
+     "end": 24.081
     },
     {
      "text": "together.",
-     "start": 21.498,
-     "end": 22.237
+     "start": 24.081,
+     "end": 24.82
     }
    ]
   },
   {
    "id": "read",
    "say": "On a bend, the axle slides outwards. One wheel rides its fat part, the other its thin part.",
-   "start": 22.537,
-   "end": 28.254,
+   "start": 25.12,
+   "end": 30.837,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -424,101 +495,101 @@
    "words": [
     {
      "text": "On",
-     "start": 22.537,
-     "end": 22.675
+     "start": 25.12,
+     "end": 25.257
     },
     {
      "text": "a",
-     "start": 22.675,
-     "end": 22.812
+     "start": 25.257,
+     "end": 25.395
     },
     {
      "text": "bend,",
-     "start": 22.812,
-     "end": 23.295
+     "start": 25.395,
+     "end": 25.877
     },
     {
      "text": "the",
-     "start": 23.295,
-     "end": 23.501
+     "start": 25.877,
+     "end": 26.084
     },
     {
      "text": "axle",
-     "start": 23.501,
-     "end": 23.777
+     "start": 26.084,
+     "end": 26.359
     },
     {
      "text": "slides",
-     "start": 23.777,
-     "end": 24.19
+     "start": 26.359,
+     "end": 26.773
     },
     {
      "text": "outwards.",
-     "start": 24.19,
-     "end": 24.948
+     "start": 26.773,
+     "end": 27.531
     },
     {
      "text": "One",
-     "start": 24.948,
-     "end": 25.155
+     "start": 27.531,
+     "end": 27.737
     },
     {
      "text": "wheel",
-     "start": 25.155,
-     "end": 25.499
+     "start": 27.737,
+     "end": 28.082
     },
     {
      "text": "rides",
-     "start": 25.499,
-     "end": 25.843
+     "start": 28.082,
+     "end": 28.426
     },
     {
      "text": "its",
-     "start": 25.843,
-     "end": 26.05
+     "start": 28.426,
+     "end": 28.633
     },
     {
      "text": "fat",
-     "start": 26.05,
-     "end": 26.257
+     "start": 28.633,
+     "end": 28.839
     },
     {
      "text": "part,",
-     "start": 26.257,
-     "end": 26.739
+     "start": 28.839,
+     "end": 29.321
     },
     {
      "text": "the",
-     "start": 26.739,
-     "end": 26.945
+     "start": 29.321,
+     "end": 29.528
     },
     {
      "text": "other",
-     "start": 26.945,
-     "end": 27.29
+     "start": 29.528,
+     "end": 29.873
     },
     {
      "text": "its",
-     "start": 27.29,
-     "end": 27.497
+     "start": 29.873,
+     "end": 30.079
     },
     {
      "text": "thin",
-     "start": 27.497,
-     "end": 27.772
+     "start": 30.079,
+     "end": 30.355
     },
     {
      "text": "part.",
-     "start": 27.772,
-     "end": 28.254
+     "start": 30.355,
+     "end": 30.837
     }
    ]
   },
   {
    "id": "fix2",
    "say": "So the outside wheel covers more ground, and the axle turns itself.",
-   "start": 28.554,
-   "end": 32.586,
+   "start": 31.137,
+   "end": 35.169,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -527,71 +598,71 @@
    "words": [
     {
      "text": "So",
-     "start": 28.554,
-     "end": 28.689
+     "start": 31.137,
+     "end": 31.271
     },
     {
      "text": "the",
-     "start": 28.689,
-     "end": 28.89
+     "start": 31.271,
+     "end": 31.473
     },
     {
      "text": "outside",
-     "start": 28.89,
-     "end": 29.361
+     "start": 31.473,
+     "end": 31.943
     },
     {
      "text": "wheel",
-     "start": 29.361,
-     "end": 29.697
+     "start": 31.943,
+     "end": 32.279
     },
     {
      "text": "covers",
-     "start": 29.697,
-     "end": 30.1
+     "start": 32.279,
+     "end": 32.683
     },
     {
      "text": "more",
-     "start": 30.1,
-     "end": 30.369
+     "start": 32.683,
+     "end": 32.951
     },
     {
      "text": "ground,",
-     "start": 30.369,
-     "end": 30.973
+     "start": 32.951,
+     "end": 33.556
     },
     {
      "text": "and",
-     "start": 30.973,
-     "end": 31.175
+     "start": 33.556,
+     "end": 33.758
     },
     {
      "text": "the",
-     "start": 31.175,
-     "end": 31.377
+     "start": 33.758,
+     "end": 33.959
     },
     {
      "text": "axle",
-     "start": 31.377,
-     "end": 31.645
+     "start": 33.959,
+     "end": 34.228
     },
     {
      "text": "turns",
-     "start": 31.645,
-     "end": 31.981
+     "start": 34.228,
+     "end": 34.564
     },
     {
      "text": "itself.",
-     "start": 31.981,
-     "end": 32.586
+     "start": 34.564,
+     "end": 35.169
     }
    ]
   },
   {
    "id": "problem3",
    "say": "But go too fast, and those same cones make it wobble side to side.",
-   "start": 32.886,
-   "end": 36.876,
+   "start": 35.469,
+   "end": 39.458,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -600,81 +671,81 @@
    "words": [
     {
      "text": "But",
-     "start": 32.886,
-     "end": 33.096
+     "start": 35.469,
+     "end": 35.679
     },
     {
      "text": "go",
-     "start": 33.096,
-     "end": 33.236
+     "start": 35.679,
+     "end": 35.819
     },
     {
      "text": "too",
-     "start": 33.236,
-     "end": 33.446
+     "start": 35.819,
+     "end": 36.029
     },
     {
      "text": "fast,",
-     "start": 33.446,
-     "end": 33.936
+     "start": 36.029,
+     "end": 36.519
     },
     {
      "text": "and",
-     "start": 33.936,
-     "end": 34.146
+     "start": 36.519,
+     "end": 36.729
     },
     {
      "text": "those",
-     "start": 34.146,
-     "end": 34.496
+     "start": 36.729,
+     "end": 37.079
     },
     {
      "text": "same",
-     "start": 34.496,
-     "end": 34.776
+     "start": 37.079,
+     "end": 37.359
     },
     {
      "text": "cones",
-     "start": 34.776,
-     "end": 35.126
+     "start": 37.359,
+     "end": 37.709
     },
     {
      "text": "make",
-     "start": 35.126,
-     "end": 35.406
+     "start": 37.709,
+     "end": 37.988
     },
     {
      "text": "it",
-     "start": 35.406,
-     "end": 35.546
+     "start": 37.988,
+     "end": 38.128
     },
     {
      "text": "wobble",
-     "start": 35.546,
-     "end": 35.966
+     "start": 38.128,
+     "end": 38.548
     },
     {
      "text": "side",
-     "start": 35.966,
-     "end": 36.246
+     "start": 38.548,
+     "end": 38.828
     },
     {
      "text": "to",
-     "start": 36.246,
-     "end": 36.386
+     "start": 38.828,
+     "end": 38.968
     },
     {
      "text": "side.",
-     "start": 36.386,
-     "end": 36.876
+     "start": 38.968,
+     "end": 39.458
     }
    ]
   },
   {
    "id": "payoff",
    "say": "So fast trains wear shock absorbers too. But swap those cones for tin cans, and\u2026",
-   "start": 37.176,
-   "end": 42.253,
+   "start": 39.758,
+   "end": 44.836,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -684,78 +755,78 @@
    "words": [
     {
      "text": "So",
-     "start": 37.176,
-     "end": 37.317
+     "start": 39.758,
+     "end": 39.899
     },
     {
      "text": "fast",
-     "start": 37.317,
-     "end": 37.599
+     "start": 39.899,
+     "end": 40.181
     },
     {
      "text": "trains",
-     "start": 37.599,
-     "end": 38.022
+     "start": 40.181,
+     "end": 40.604
     },
     {
      "text": "wear",
-     "start": 38.022,
-     "end": 38.304
+     "start": 40.604,
+     "end": 40.887
     },
     {
      "text": "shock",
-     "start": 38.304,
-     "end": 38.656
+     "start": 40.887,
+     "end": 41.239
     },
     {
      "text": "absorbers",
-     "start": 38.656,
-     "end": 39.291
+     "start": 41.239,
+     "end": 41.874
     },
     {
      "text": "too.",
-     "start": 39.291,
-     "end": 39.714
+     "start": 41.874,
+     "end": 42.297
     },
     {
      "text": "But",
-     "start": 39.714,
-     "end": 39.926
+     "start": 42.297,
+     "end": 42.508
     },
     {
      "text": "swap",
-     "start": 39.926,
-     "end": 40.208
+     "start": 42.508,
+     "end": 42.791
     },
     {
      "text": "those",
-     "start": 40.208,
-     "end": 40.56
+     "start": 42.791,
+     "end": 43.143
     },
     {
      "text": "cones",
-     "start": 40.56,
-     "end": 40.913
+     "start": 43.143,
+     "end": 43.496
     },
     {
      "text": "for",
-     "start": 40.913,
-     "end": 41.125
+     "start": 43.496,
+     "end": 43.707
     },
     {
      "text": "tin",
-     "start": 41.125,
-     "end": 41.336
+     "start": 43.707,
+     "end": 43.919
     },
     {
      "text": "cans,",
-     "start": 41.336,
-     "end": 41.83
+     "start": 43.919,
+     "end": 44.412
     },
     {
      "text": "and\u2026",
-     "start": 41.83,
-     "end": 42.253
+     "start": 44.412,
+     "end": 44.836
     }
    ]
   }

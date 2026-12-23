@@ -11,6 +11,8 @@ export const REAL: WheelSpec = { slope: 1 / 16, inn: 0.052, out: 0.075, flange: 
 /** the same wheel with the slope drawn about 3.5 times steeper, so it can be seen on a phone */
 export const SHOW: WheelSpec = { slope: 0.22, inn: 0.1, out: 0.105, flange: 0.05 };
 export const PLAIN: WheelSpec = { slope: 0, inn: 0.0675, out: 0.0675, flange: 0 };
+/** straight sides plus a lip on the inside edge: the "obvious fix" */
+export const LIP: WheelSpec = { slope: 0, inn: 0.062, out: 0.0675, flange: 0.045 };
 export const mix = (a: WheelSpec, b: WheelSpec, u: number): WheelSpec => ({ slope: a.slope + (b.slope - a.slope) * u, inn: a.inn + (b.inn - a.inn) * u, out: a.out + (b.out - a.out) * u, flange: a.flange + (b.flange - a.flange) * u });
 /** wheel radius at axial position a (+ = outward) */
 export const radius = (w: WheelSpec, a: number) => T - w.slope * a;
@@ -32,7 +34,7 @@ export const useSteel = () => useMemo(() => ({
   newFace: new THREE.MeshStandardMaterial({ color: "#59636E", metalness: 0.75, roughness: 0.38, side: THREE.DoubleSide }),
 }), []);
 /** one wheelset; `rings`: painted bands at the place where each wheel touches the rail [axial left, axial right], 0..1 strength */
-export const WheelSet: React.FC<{ spec: WheelSpec; angle?: number; fresh?: boolean; rings?: { l: number; r: number; kl: number; kr: number } }> = ({ spec, angle = 0, fresh, rings }) => {
+export const WheelSet: React.FC<{ spec: WheelSpec; angle?: number; fresh?: boolean; rings?: { l: number; r: number; kl: number; kr: number }; paint?: number }> = ({ spec, angle = 0, fresh, rings, paint = 0 }) => {
   const m = useSteel(), face = fresh ? m.newFace : m.face;
   const key = `${spec.slope.toFixed(4)},${spec.inn.toFixed(4)},${spec.out.toFixed(4)},${spec.flange.toFixed(4)}`;
   const g = useMemo(() => {
@@ -43,6 +45,8 @@ export const WheelSet: React.FC<{ spec: WheelSpec; angle?: number; fresh?: boole
       back: lathe([[-i - 0.02, 0], [-i - 0.02, 0.13], [-i + 0.02, 0.15], [-i + 0.04, 0.24], [-i + 0.03, rO - 0.075], [-i, rO - 0.05], [-i, rI]]),
     };
   }, [key]); // eslint-disable-line
+  // yellow paint on the lip only, so the eye can follow it
+  const lipPaint = useMemo(() => { if (spec.flange < 0.004) return null; const a0 = -spec.inn, b = 0.032, p: [number, number][] = [[a0 - b - 0.0015, T - 0.03]]; for (let i = 0; i <= 12; i++) { const u = (i / 12) * Math.PI; p.push([a0 - b / 2 - (b / 2 + 0.0015) * Math.cos(u), radius(spec, a0) + spec.flange * (0.55 + 0.45 * Math.sin(u)) + 0.0015]); } p.push([a0 + 0.0055, T + spec.flange * 0.22]); p.sort((x, y) => x[0] - y[0]); return lathe(p, 120); }, [key]); // eslint-disable-line
   const ring = (a: number, k: number, col: string) => {
     if (k <= 0.001) return null;
     const w = 0.016, c = [-w, -w * 0.5, 0, w * 0.5, w].map((q) => [a + q, radius(spec, a + q) + 0.002] as [number, number]);
@@ -58,6 +62,7 @@ export const WheelSet: React.FC<{ spec: WheelSpec; angle?: number; fresh?: boole
           <mesh geometry={g.back} material={face} castShadow receiveShadow />
           <mesh position={[0, 0, spec.out + 0.05]} rotation={[Math.PI / 2, 0, 0]} material={m.tread} castShadow><cylinderGeometry args={[0.075, 0.075, 0.12, 32]} /></mesh>
           {[0, 1, 2, 3].map((k) => <mesh key={k} position={[Math.cos(k * 1.571) * 0.3, Math.sin(k * 1.571) * 0.3, spec.out - 0.045]} rotation={[Math.PI / 2, 0, 0]} material={m.tread}><cylinderGeometry args={[0.024, 0.024, 0.02, 18]} /></mesh>)}
+          {paint > 0.01 && lipPaint ? <mesh geometry={lipPaint} receiveShadow><meshPhysicalMaterial color="#FFB800" roughness={0.42} clearcoat={0.5} transparent={paint < 0.99} opacity={paint} side={THREE.DoubleSide} /></mesh> : null}
           {rings ? (s > 0 ? ring(rings.r, rings.kr, "#FF4F28") : ring(rings.l, rings.kl, "#2F9BFF")) : null}
         </group>
       ))}

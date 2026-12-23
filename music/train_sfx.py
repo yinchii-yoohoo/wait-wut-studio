@@ -19,7 +19,7 @@ def word(i, w, last=False):
     return h[-1] if last else h[0]
 st = lambda i: L[i]["start"] - 0.12
 # ---- the shots, as in TrainWheels.tsx
-b = dict(cans=st("disaster"), roll=word("disaster", "so") - 0.06, lip=st("constraint"), outer=st("problem1"), cone=st("fix1"), cups=word("fix1", "like") - 0.08, slide=st("read"),
+b = dict(cans=st("disaster"), roll=word("disaster", "so") - 0.06, lip=st("constraint"), outer=st("problem1"), climb=st("problem2"), cone=st("fix1"), cups=word("fix1", "like") - 0.08, slide=st("read"),
          fat=word("read", "one") - 0.06, thin=[x["start"] for x in L["read"]["words"] if x["text"] == "the"][-1] - 0.06, turn=st("fix2"), wobble=st("problem3"),
          sway=word("problem3", "make") - 0.05, damper=st("payoff"), swap=word("payoff", "but") - 0.08, loop=word("payoff", "tin") - 0.25)
 rng = np.random.default_rng(24)
@@ -151,11 +151,12 @@ for d, g in ((0.0, 1.0), (0.21, 0.55), (0.42, 0.3)):
     hit("soft-heavy-0", ln + d, 0.3 * g, 0.8)
 for t in np.arange(ln + 0.08, b["lip"] - 0.05, 0.65 / 3.0): hit(f"tin-medium-{int(t * 7) % 5}", t, 0.16, 0.85, 0.2)
 # ---------- 3. the lip ----------
-whoosh(b["lip"], 0.2); air(b["lip"], b["outer"]); rolling(b["lip"], b["outer"], 1.5, 0.9)
-hit("metal-light-1", word("constraint", "lip") - 0.02, 0.2, 0.8, 0.3); hit("metal-light-3", word("constraint", "mostly"), 0.1, 1.2, -0.2)
+whoosh(b["lip"], 0.2); air(b["lip"], b["outer"]); rolling(b["lip"], b["outer"], 0.6, 0.7)
+lw = word("constraint", "lip"); LATER = lambda: (shing(lw - 0.12, 0.5, True, 0.16), hit("metal-medium-2", lw + 0.3, 0.3, 0.8, 0.2), hit("metal-light-1", lw + 0.3, 0.16, 0.8, 0.3))   # the lip slides out and clicks home
 # ---------- 4. grinding round the tight bend ----------
-t0, t1 = b["outer"], b["cone"]; whoosh(t0, 0.22, pan0=0.6, pan1=-0.6); air(t0, t1); rolling(t0, t1, 2.2, 0.95)
-gs = t0 + 1.0; n = int((t1 - gs) * SR); k = np.arange(n) / SR; u = np.clip(k / 1.3, 0, 1)
+t0, t1 = b["outer"], b["cone"]; whoosh(t0, 0.22, pan0=0.6, pan1=-0.6); air(t0, b["cone"]); rolling(t0, word("problem2", "climb") + 0.55, 2.2, 0.95)
+TC = word("problem2", "climb") - 0.12; LAND = TC + 0.718   # the lip starts to climb; the wheels hit the stones (runOff in demo.tsx)
+gs = t0 + 1.08; t1 = LAND - 0.12; n = int((t1 - gs) * SR); k = np.arange(n) / SR; u = np.clip(k / 1.3, 0, 1)
 sput = np.interp(k, np.arange(0, k[-1] + 0.02, 0.012), 0.35 + 0.65 * rng.random(len(np.arange(0, k[-1] + 0.02, 0.012))))
 put(fade(norm(bp(noise(n), 2600, 9500) * sput * u, 0.07), 0.05, 0.03), gs, 0.32, -0.35)                 # sparks
 put(fade(norm(bp(noise(n), 420, 1500) * (0.6 + 0.4 * sput) * u, 0.06), 0.05, 0.03), gs, 0.42, -0.3)       # steel dragging
@@ -163,12 +164,21 @@ s = norm(S("squeal")[int(3.1 * SR):int(4.8 * SR)]); s = np.concatenate([fade(pit
 put(fade(s[:n], 0.02, 0.04) * u[: len(s[:n])], gs, 0.24, -0.4)
 for _ in range(70):
     t = gs + 0.4 + rng.random() * (t1 - gs - 0.5); m = int(0.012 * SR); put(fade(hp(noise(m), 4000) * np.exp(-np.arange(m) / m * 5), 0.0003, 0.003), t, 0.05 * rng.random(), -0.5 + 0.3 * rng.random())
+# the lip climbs: a rising scrape, a breath of near silence at the top, then both wheels drop into the stones and plough on
+n = int(0.42 * SR); u = np.linspace(0, 1, n); put(fade(norm(bp(noise(n), 700, 3800) * (0.3 + 0.7 * u) * (0.7 + 0.3 * np.sin(2 * np.pi * 38 * u))), 0.03, 0.05), TC, 0.17, -0.1)
+hit("metal-medium-4", TC + 0.3, 0.2, 0.7, -0.1)
+for d, g, p in ((-0.06, 0.6, 0.35), (0.0, 1.0, -0.3), (0.24, 0.35, 0.1)):
+    j = int(abs(d) * 50) % 5; hit(f"metal-heavy-{j}", LAND + d, 0.55 * g, 0.55, p); hit(f"plate-heavy-{j}", LAND + d, 0.34 * g, 0.62, p); hit(f"soft-heavy-{j}", LAND + d, 0.42 * g, 0.65, p)
+thump(LAND, 0.6, 78, 36, 0.45); g2 = b["cone"] - LAND + 0.15
+for _ in range(210):
+    t = LAND + g2 * rng.random() ** 1.7; m = int((0.03 + 0.08 * rng.random()) * SR); q0 = rng.integers(0, len(g1) - 2 * m); q = fade(pitch(g1[q0:q0 + 2 * m], 0.7 + 0.6 * rng.random())[:m], 0.002, 0.02); put(q / (np.abs(q).max() + 0.02), t, 0.11 * (0.3 + 0.7 * rng.random()) ** 2 * (1 - 0.6 * (t - LAND) / g2), rng.random() * 1.2 - 0.6)
+rolling(LAND, b["cone"], 1.0, 0.5)
 # ---------- 5. the wheel grows its slope; paper cups ----------
 def shing(t, dur=0.62, up=True, g=0.2):
     n = int(dur * SR); k = np.arange(n) / SR; u = k / dur; x = np.zeros(n); q = u if up else 1 - u
     for f in (520, 787, 1213, 1931, 2760): x += np.sin(2 * np.pi * np.cumsum(f * (0.8 + 0.4 * q)) / SR) * f ** -0.35
     x = norm(x * np.sin(np.pi * np.clip(u * 0.62, 0, 1)) ** 2) + 0.5 * norm(bp(noise(n), 2500, 8000) * u ** 2); put(fade(x, 0.02, 0.05), t, g * 0.42)
-sec = word("fix1", "secretly"); air(b["cone"], b["cups"]); rolling(b["cone"], b["cups"], 0.6, 0.6); shing(sec - 0.05); hit("metal-heavy-2", sec + 0.5, 0.34, 0.75); hit("metal-light-0", sec + 0.5, 0.14, 0.7); thump(sec + 0.5, 0.16, 90, 60, 0.25)
+LATER(); sec = word("fix1", "secretly"); air(b["cone"], b["cups"]); rolling(b["cone"], b["cups"], 0.6, 0.6); shing(sec - 0.05); hit("metal-heavy-2", sec + 0.5, 0.34, 0.75); hit("metal-light-0", sec + 0.5, 0.14, 0.7); thump(sec + 0.5, 0.16, 90, 60, 0.25)
 t0, t1 = b["cups"], b["slide"]; air(t0, t1, 0.06); n = int((t1 - t0) * SR); k = np.arange(n) / SR
 put(fade(norm(bp(noise(n), 260, 1500) * (0.65 + 0.35 * np.sin(2 * np.pi * 0.386 / (2 * np.pi * 0.0385) * k)), 0.05), 0.04, 0.06), t0, 0.62, 0.1)   # hollow paper rolling on sticks
 hit("wood-light-1", t0 + 0.02, 0.3, 0.8); hit("soft-heavy-1", t0 + 0.02, 0.1, 1.6)

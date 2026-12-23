@@ -39,11 +39,11 @@
   },
   {
    "id": "constraint",
-   "say": "Real ones have a lip, but that's mostly a backup.",
+   "say": "You could add a lip, to hold them on.",
    "emph": [
     "backup"
    ],
-   "shot": "Same bend, same speed, a real wheel: a gap of daylight between the lip and the rail."
+   "shot": "The plain wheel rolls on the rails; on 'lip' a rim grows on its inside edge and hugs the rail."
   },
   {
    "id": "problem1",
@@ -51,7 +51,12 @@
    "emph": [
     "further"
    ],
-   "shot": "One wheelset alone on the curved track: the outer rail is visibly longer; the outer wheel skids and squeals, sparks."
+   "shot": "The straight wheel WITH a lip on a tight bend: the outer rail (orange) is visibly longer than the inner (blue); the lip grinds along the rail, sparks."
+  },
+  {
+   "id": "problem2",
+   "say": "One has to skid. And the lip can climb right over the rail.",
+   "shot": "Close on the outer wheel: sparks, then the lip rides up onto the rail, over the top, and the wheels thump down into the stones."
   },
   {
    "id": "fix1",
@@ -120,9 +125,17 @@
   {
    "fact": "High-speed trains are equipped with yaw dampers to prevent hunting (Politecnico di Milano / KONI)",
    "url": "https://re.public.polimi.it/retrieve/7c3b294e-387f-42a5-8088-71cd862913b4/WCCM_articolo.pdf"
+  },
+  {
+   "fact": "Flange climb: the flange of a wheel climbs the outer rail of a curve and derails; depends on friction, flange angle, sideways and vertical force (UK Rail Accident Investigation Branch, Doncaster, 2019)",
+   "url": "https://assets.publishing.service.gov.uk/media/5cbecd7be5274a4598558066/D042019_190418_Doncaster.pdf"
+  },
+  {
+   "fact": "Flange climb derailment depends on wheel flange angle, friction and angle of attack (US National Academies, TCRP)",
+   "url": "https://www.nap.edu/read/13841/chapter/9"
   }
  ],
- "notes": "Safe wording: the lip is MOSTLY a backup (on tight bends it touches and squeals). Cups must be taped rim to rim (wide ends meet), never bases together. Trams and some trains have other wheels: 'most trains' in the caption if asked. v2 (owner, 23 Dec: stronger hook, train leaves the track, real physics): show an empty TEST train, never a real accident; the plain wheels have NO lip (with a lip they would grind along, not surely derail). Never say 'round wheels': cones are round too.",
+ "notes": "Lip: 'can climb' (needs a sharp bend, friction, sideways force), never 'will'. Cups must be taped rim to rim (wide ends meet), never bases together. Trams and some trains have other wheels: 'most trains' in the caption if asked. v2 (owner, 23 Dec: stronger hook, train leaves the track, real physics): show an empty TEST train, never a real accident; the plain wheels have NO lip (with a lip they would grind along, not surely derail). Never say 'round wheels': cones are round too. v3 (owner, 23 Dec 14:00): cans fall off -> add a lip -> bend makes one wheel skid and the lip climbs over -> cones. A straight wheel WITHOUT a lip must never be shown staying on a bend.",
  "sfx": {
   "script": "music/train_sfx.py",
   "credits": "public/sfx/train/CREDITS.md"
