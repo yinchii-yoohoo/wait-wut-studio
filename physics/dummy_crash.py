@@ -38,7 +38,7 @@ def cabin():
 def ease(u): u = min(max(u, 0), 1); return u * u * (3 - 2 * u)
 def pull(t):      # 0 the belt at rest, 1 locked: a quick run, a dead stop, then tugs that go nowhere
     if t < TLOCK: return (max(0, (t + .10) / (TLOCK + .10))) ** 2.1
-    q = t - TLOCK; tug = lambda a, k: -k * math.sin((q - a) / .5 * math.pi) ** 2 if 0 < q - a < .5 else 0; return 1 + .012 * math.exp(-q * 12) * math.cos(q * 50) + tug(.55, .11) + tug(1.12, .10) + tug(1.9, .1)
+    q = t - TLOCK; tug = lambda a, k: -k * math.sin((q - a) / .5 * math.pi) ** 2 if 0 < q - a < .5 else 0; return 1 + .012 * math.exp(-q * 12) * math.cos(q * 50) + tug(.42, .30) + tug(.98, .30) + tug(1.62, .26)
 def belt_at(t): k = pull(t); a, b = np.array([.215, .905, .565]), np.array([.330, .870, .31]); return a + (b - a) * k + np.array([.025, .0, 0]) * math.sin(math.pi * min(k, 1))
 def grip(t):      # the fist's frame: the belt crosses it along x (thumb up, towards the ring on the pillar)
     c = belt_at(t); f = c - np.array([.29, .68, .02]); f /= np.linalg.norm(f); th = np.array([-.12, 1.13, .655]) - c; th /= np.linalg.norm(th); th = th + np.array([.1, .9, 0]); th -= f * (th @ f); th /= np.linalg.norm(th); y = -f; R = np.stack([th, y, np.cross(th, y)], 1); return c - R @ np.array([0, -.088, .027]), R
@@ -125,6 +125,10 @@ for i in range(steps):
     if YANK:
         gp, gR = grip(t); w_ = ease((t + SETTLE) / .5); d.mocap_pos[0] = gp * w_ + T['hand_L'][0] * (1 - w_); d.mocap_quat[0] = quat(gR); d.xfrc_applied[:] = 0; k = pull(t); on = ease((t + SETTLE) / 1.); d.xfrc_applied[m.body('head').id, 3:] = [0, -6.5 * on * (1 - .35 * min(k, 1)), 0]; q = t - TLOCK
         d.xfrc_applied[m.body('chest').id, :3] = [on * 25 + 55 * math.sin(math.pi * min(max(t / TLOCK, 0), 1)), 0, -70 * min(k, 1) * (1 if q < 0 else math.exp(-q * 6)) * on]
+        for a in (.42, .98, 1.62):       # every tug: it eases off, throws its weight into it, and the belt stops it dead again
+            r = q - a
+            if .16 < r < .5: d.xfrc_applied[m.body('chest').id, :3] += np.array([70, 0, -150]) * math.sin((r - .16) / .34 * math.pi)
+            if .5 <= r < .9: d.xfrc_applied[m.body('chest').id, :3] += np.array([-90, 0, 190]) * math.exp(-(r - .5) * 14)
         if q > 0: j = 260 * math.exp(-q * 16); d.xfrc_applied[m.body('chest').id, :3] += [-j * .5, 0, j]
     if not YANK and t > .028 and d.eq_active[0]: d.eq_active[:] = 0      # the hands let go
     if not YANK and t >= -DT and L0 is None: L0 = d.ten_length.copy() + (0. if LOCK else 0.); 
