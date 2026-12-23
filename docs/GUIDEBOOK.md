@@ -542,6 +542,13 @@ Added 23 Dec from the train-wheels clip (owner: "sound effect will be really imp
     pieces to redo (piece = frame / 54). Empty `parts` = new sound or text only, about 6 min. The voice timing must be unchanged.
 23. **Look at the last second as closely as the first:** the train stood sunk in the ground in the run-up to the loop, which no storyboard
     still had shown. Contact sheets at 4 frames per second, not only one per half second.
+24. **The text on frame 1 is what the voice is saying** (owner, 23 Dec: "it doesn't align with the speech"). The hook title quotes the
+    hook line and changes with it (`titles` prop of `Explainer`: one part per sentence, `lineAt` for a line that waits for its word).
+    Never a separate slogan over the spoken hook.
+25. **A comparison says what the likeness is and why it matters** (owner, 23 Dec, on "shaped like tin cans": "will this metaphor work for
+    everyone?"). Not only "like X": "like tin cans: straight sides, so they only roll straight", and the picture shows it happening.
+26. **No "test train" or similar signs on a vehicle** (owner, 23 Dec: viewers can see it is 3D). The caption says "simulation" when a clip
+    opens on a crash.
 
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's

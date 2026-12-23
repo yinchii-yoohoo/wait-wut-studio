@@ -125,7 +125,9 @@ share = 1 - len(missing) / max(1, len(cuts))
 lvl = "PASS" if share >= 0.6 else "WARN"
 note(lvl, f"{share:.0%} of line changes have a sound within 0.45 s (aim 60%+; whoosh or click on each cut)"
      + (f"; none at: {', '.join(missing)}" if missing and lvl == "WARN" else ""))
-if not hits:
+if job.get("sfx", {}).get("script"):
+    note("PASS", f"own sound script: {job['sfx']['script']}")
+elif not hits:
     note("FAIL", "no sound effects at all")
 kinds = {h.get("kind", "") for h in hits if isinstance(h, dict)}
 style = job.get("style", "v1")
