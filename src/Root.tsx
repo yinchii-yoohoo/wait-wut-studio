@@ -25,6 +25,8 @@ import { WorldTest } from "./glide/WorldTest";
 import { GameBoyTest } from "./gameboy/GameBoyTest";
 import { GameBoyFacts } from "./gameboy/GameBoyFacts";
 import { TyreBirthday } from "./tyre/TyreBirthday";
+import { SetTest } from "./belt/SetTest";
+import { ReelTest } from "./belt/ReelTest";
 import { DriverTest } from "./tyre/DriverTest";
 import { DerailTest } from "./train/DerailTest";
 import { TrainWheelsClip } from "./train/TrainWheels";
@@ -273,6 +275,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="AirplaneTest" component={AirplaneTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="VictorianTest" component={VictorianTest} durationInFrames={64} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="DoorTest" component={DoorTest} durationInFrames={60} fps={30} width={1080} height={1920} />
+      <Composition id="ReelTest" component={ReelTest} durationInFrames={8} fps={30} width={1080} height={1920} />
+      <Composition id="BeltSet" component={SetTest} durationInFrames={9} fps={30} width={1080} height={1920} />
       <Composition id="DriverTest" component={DriverTest} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="HatchbackTest" component={HatchbackTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="StyleTest" component={StyleTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ look: "light" as "light" | "holo" }} />
