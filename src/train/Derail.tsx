@@ -10,7 +10,15 @@ import { groundAt, groundXZ, mulberry, ROCKS, toSD } from "./track";
 type Q = number[]; // x y z qw qx qy qz (simulation axes)
 const FR = DATA.frames as Q[][];
 const NAMES = DATA.names as string[];
-const at = (t: number) => FR[Math.max(0, Math.min(FR.length - 1, Math.round(t * DATA.fps)))];
+const V0 = DATA.kmh / 3.6;
+/** before the simulation starts the train is simply rolling along the straight */
+const before = (t: number): Q[] => FR[0].map((q, i) => { const p = [...q]; p[0] += V0 * t; if (/w\d$/.test(NAMES[i])) { const a = (V0 * t) / 0.43 / 2; p[3] = Math.cos(a); p[4] = 0; p[5] = Math.sin(a); p[6] = 0; } return p; });
+const at = (t: number): Q[] => {
+  if (t < 0) return before(t);
+  const u = Math.min(FR.length - 1.001, t * DATA.fps), i = Math.floor(u), f = u - i;
+  if (f < 0.01) return FR[i];
+  return FR[i].map((a, k) => { const b = FR[i + 1][k]; const s = a[3] * b[3] + a[4] * b[4] + a[5] * b[5] + a[6] * b[6] < 0 ? -1 : 1; const o = a.map((v, n) => v + ((n > 2 ? s : 1) * b[n] - v) * f); const L = Math.hypot(o[3], o[4], o[5], o[6]); for (let n = 3; n < 7; n++) o[n] /= L; return o; });
+};
 export const CARS = NAMES.filter((n) => n.startsWith("car")).length;
 export const bodyPos = (name: string, t: number) => { const q = at(t)[NAMES.indexOf(name)]; return new THREE.Vector3(q[0], q[2], -q[1]); };
 const Body: React.FC<{ q: Q; children: React.ReactNode }> = ({ q, children }) => (

@@ -1,0 +1,728 @@
+{
+ "seconds": 39.89,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "This train just went straight off the track. The only thing wrong? Its wheels.",
+   "start": 0.2,
+   "end": 4.131,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "This",
+     "start": 0.2,
+     "end": 0.421
+    },
+    {
+     "text": "train",
+     "start": 0.421,
+     "end": 0.698
+    },
+    {
+     "text": "just",
+     "start": 0.698,
+     "end": 0.92
+    },
+    {
+     "text": "went",
+     "start": 0.92,
+     "end": 1.141
+    },
+    {
+     "text": "straight",
+     "start": 1.141,
+     "end": 1.584
+    },
+    {
+     "text": "off",
+     "start": 1.584,
+     "end": 1.75
+    },
+    {
+     "text": "the",
+     "start": 1.75,
+     "end": 1.917
+    },
+    {
+     "text": "track.",
+     "start": 1.917,
+     "end": 2.359
+    },
+    {
+     "text": "The",
+     "start": 2.359,
+     "end": 2.526
+    },
+    {
+     "text": "only",
+     "start": 2.526,
+     "end": 2.747
+    },
+    {
+     "text": "thing",
+     "start": 2.747,
+     "end": 3.024
+    },
+    {
+     "text": "wrong?",
+     "start": 3.024,
+     "end": 3.467
+    },
+    {
+     "text": "Its",
+     "start": 3.467,
+     "end": 3.633
+    },
+    {
+     "text": "wheels.",
+     "start": 3.633,
+     "end": 4.131
+    }
+   ]
+  },
+  {
+   "id": "disaster",
+   "say": "They're brand new. They're just shaped like tin cans.",
+   "start": 4.431,
+   "end": 7.037,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "tin",
+    "cans"
+   ],
+   "words": [
+    {
+     "text": "They're",
+     "start": 4.431,
+     "end": 4.804
+    },
+    {
+     "text": "brand",
+     "start": 4.804,
+     "end": 5.07
+    },
+    {
+     "text": "new.",
+     "start": 5.07,
+     "end": 5.389
+    },
+    {
+     "text": "They're",
+     "start": 5.389,
+     "end": 5.761
+    },
+    {
+     "text": "just",
+     "start": 5.761,
+     "end": 5.974
+    },
+    {
+     "text": "shaped",
+     "start": 5.974,
+     "end": 6.293
+    },
+    {
+     "text": "like",
+     "start": 6.293,
+     "end": 6.505
+    },
+    {
+     "text": "tin",
+     "start": 6.505,
+     "end": 6.665
+    },
+    {
+     "text": "cans.",
+     "start": 6.665,
+     "end": 7.037
+    }
+   ]
+  },
+  {
+   "id": "constraint",
+   "say": "Real ones have a lip, but that's mostly a backup.",
+   "start": 7.337,
+   "end": 10.089,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "backup"
+   ],
+   "words": [
+    {
+     "text": "Real",
+     "start": 7.337,
+     "end": 7.576
+    },
+    {
+     "text": "ones",
+     "start": 7.576,
+     "end": 7.816
+    },
+    {
+     "text": "have",
+     "start": 7.816,
+     "end": 8.055
+    },
+    {
+     "text": "a",
+     "start": 8.055,
+     "end": 8.175
+    },
+    {
+     "text": "lip,",
+     "start": 8.175,
+     "end": 8.534
+    },
+    {
+     "text": "but",
+     "start": 8.534,
+     "end": 8.713
+    },
+    {
+     "text": "that's",
+     "start": 8.713,
+     "end": 9.072
+    },
+    {
+     "text": "mostly",
+     "start": 9.072,
+     "end": 9.431
+    },
+    {
+     "text": "a",
+     "start": 9.431,
+     "end": 9.551
+    },
+    {
+     "text": "backup.",
+     "start": 9.551,
+     "end": 10.089
+    }
+   ]
+  },
+  {
+   "id": "problem1",
+   "say": "But on a bend, the outside wheel has further to go, and both share one axle.",
+   "start": 10.389,
+   "end": 14.912,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "further"
+   ],
+   "words": [
+    {
+     "text": "But",
+     "start": 10.389,
+     "end": 10.589
+    },
+    {
+     "text": "on",
+     "start": 10.589,
+     "end": 10.722
+    },
+    {
+     "text": "a",
+     "start": 10.722,
+     "end": 10.855
+    },
+    {
+     "text": "bend,",
+     "start": 10.855,
+     "end": 11.32
+    },
+    {
+     "text": "the",
+     "start": 11.32,
+     "end": 11.52
+    },
+    {
+     "text": "outside",
+     "start": 11.52,
+     "end": 11.985
+    },
+    {
+     "text": "wheel",
+     "start": 11.985,
+     "end": 12.318
+    },
+    {
+     "text": "has",
+     "start": 12.318,
+     "end": 12.517
+    },
+    {
+     "text": "further",
+     "start": 12.517,
+     "end": 12.983
+    },
+    {
+     "text": "to",
+     "start": 12.983,
+     "end": 13.116
+    },
+    {
+     "text": "go,",
+     "start": 13.116,
+     "end": 13.449
+    },
+    {
+     "text": "and",
+     "start": 13.449,
+     "end": 13.648
+    },
+    {
+     "text": "both",
+     "start": 13.648,
+     "end": 13.914
+    },
+    {
+     "text": "share",
+     "start": 13.914,
+     "end": 14.247
+    },
+    {
+     "text": "one",
+     "start": 14.247,
+     "end": 14.446
+    },
+    {
+     "text": "axle.",
+     "start": 14.446,
+     "end": 14.912
+    }
+   ]
+  },
+  {
+   "id": "fix1",
+   "say": "So real train wheels are secretly cones, like two paper cups taped together.",
+   "start": 15.212,
+   "end": 19.777,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "cones"
+   ],
+   "words": [
+    {
+     "text": "So",
+     "start": 15.212,
+     "end": 15.346
+    },
+    {
+     "text": "real",
+     "start": 15.346,
+     "end": 15.615
+    },
+    {
+     "text": "train",
+     "start": 15.615,
+     "end": 15.95
+    },
+    {
+     "text": "wheels",
+     "start": 15.95,
+     "end": 16.353
+    },
+    {
+     "text": "are",
+     "start": 16.353,
+     "end": 16.555
+    },
+    {
+     "text": "secretly",
+     "start": 16.555,
+     "end": 17.092
+    },
+    {
+     "text": "cones,",
+     "start": 17.092,
+     "end": 17.629
+    },
+    {
+     "text": "like",
+     "start": 17.629,
+     "end": 17.897
+    },
+    {
+     "text": "two",
+     "start": 17.897,
+     "end": 18.099
+    },
+    {
+     "text": "paper",
+     "start": 18.099,
+     "end": 18.434
+    },
+    {
+     "text": "cups",
+     "start": 18.434,
+     "end": 18.703
+    },
+    {
+     "text": "taped",
+     "start": 18.703,
+     "end": 19.039
+    },
+    {
+     "text": "together.",
+     "start": 19.039,
+     "end": 19.777
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "say": "On a bend, the axle slides outwards. One wheel rides its fat part, the other its thin part.",
+   "start": 20.077,
+   "end": 25.794,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "fat",
+    "thin"
+   ],
+   "words": [
+    {
+     "text": "On",
+     "start": 20.077,
+     "end": 20.215
+    },
+    {
+     "text": "a",
+     "start": 20.215,
+     "end": 20.353
+    },
+    {
+     "text": "bend,",
+     "start": 20.353,
+     "end": 20.835
+    },
+    {
+     "text": "the",
+     "start": 20.835,
+     "end": 21.041
+    },
+    {
+     "text": "axle",
+     "start": 21.041,
+     "end": 21.317
+    },
+    {
+     "text": "slides",
+     "start": 21.317,
+     "end": 21.73
+    },
+    {
+     "text": "outwards.",
+     "start": 21.73,
+     "end": 22.488
+    },
+    {
+     "text": "One",
+     "start": 22.488,
+     "end": 22.695
+    },
+    {
+     "text": "wheel",
+     "start": 22.695,
+     "end": 23.039
+    },
+    {
+     "text": "rides",
+     "start": 23.039,
+     "end": 23.384
+    },
+    {
+     "text": "its",
+     "start": 23.384,
+     "end": 23.59
+    },
+    {
+     "text": "fat",
+     "start": 23.59,
+     "end": 23.797
+    },
+    {
+     "text": "part,",
+     "start": 23.797,
+     "end": 24.279
+    },
+    {
+     "text": "the",
+     "start": 24.279,
+     "end": 24.486
+    },
+    {
+     "text": "other",
+     "start": 24.486,
+     "end": 24.83
+    },
+    {
+     "text": "its",
+     "start": 24.83,
+     "end": 25.037
+    },
+    {
+     "text": "thin",
+     "start": 25.037,
+     "end": 25.312
+    },
+    {
+     "text": "part.",
+     "start": 25.312,
+     "end": 25.794
+    }
+   ]
+  },
+  {
+   "id": "fix2",
+   "say": "So the outside wheel covers more ground, and the axle turns itself.",
+   "start": 26.094,
+   "end": 30.126,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "itself"
+   ],
+   "words": [
+    {
+     "text": "So",
+     "start": 26.094,
+     "end": 26.229
+    },
+    {
+     "text": "the",
+     "start": 26.229,
+     "end": 26.43
+    },
+    {
+     "text": "outside",
+     "start": 26.43,
+     "end": 26.901
+    },
+    {
+     "text": "wheel",
+     "start": 26.901,
+     "end": 27.237
+    },
+    {
+     "text": "covers",
+     "start": 27.237,
+     "end": 27.64
+    },
+    {
+     "text": "more",
+     "start": 27.64,
+     "end": 27.909
+    },
+    {
+     "text": "ground,",
+     "start": 27.909,
+     "end": 28.514
+    },
+    {
+     "text": "and",
+     "start": 28.514,
+     "end": 28.715
+    },
+    {
+     "text": "the",
+     "start": 28.715,
+     "end": 28.917
+    },
+    {
+     "text": "axle",
+     "start": 28.917,
+     "end": 29.186
+    },
+    {
+     "text": "turns",
+     "start": 29.186,
+     "end": 29.522
+    },
+    {
+     "text": "itself.",
+     "start": 29.522,
+     "end": 30.126
+    }
+   ]
+  },
+  {
+   "id": "problem3",
+   "say": "But go too fast, and those same cones make it wobble side to side.",
+   "start": 30.426,
+   "end": 34.416,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "wobble"
+   ],
+   "words": [
+    {
+     "text": "But",
+     "start": 30.426,
+     "end": 30.636
+    },
+    {
+     "text": "go",
+     "start": 30.636,
+     "end": 30.776
+    },
+    {
+     "text": "too",
+     "start": 30.776,
+     "end": 30.986
+    },
+    {
+     "text": "fast,",
+     "start": 30.986,
+     "end": 31.476
+    },
+    {
+     "text": "and",
+     "start": 31.476,
+     "end": 31.686
+    },
+    {
+     "text": "those",
+     "start": 31.686,
+     "end": 32.036
+    },
+    {
+     "text": "same",
+     "start": 32.036,
+     "end": 32.316
+    },
+    {
+     "text": "cones",
+     "start": 32.316,
+     "end": 32.666
+    },
+    {
+     "text": "make",
+     "start": 32.666,
+     "end": 32.946
+    },
+    {
+     "text": "it",
+     "start": 32.946,
+     "end": 33.086
+    },
+    {
+     "text": "wobble",
+     "start": 33.086,
+     "end": 33.506
+    },
+    {
+     "text": "side",
+     "start": 33.506,
+     "end": 33.786
+    },
+    {
+     "text": "to",
+     "start": 33.786,
+     "end": 33.926
+    },
+    {
+     "text": "side.",
+     "start": 33.926,
+     "end": 34.416
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "So fast trains wear shock absorbers too. But swap those cones for tin cans, and\u2026",
+   "start": 34.716,
+   "end": 39.793,
+   "pos": "top",
+   "captions": true,
+   "emph": [
+    "tin",
+    "cans"
+   ],
+   "words": [
+    {
+     "text": "So",
+     "start": 34.716,
+     "end": 34.857
+    },
+    {
+     "text": "fast",
+     "start": 34.857,
+     "end": 35.139
+    },
+    {
+     "text": "trains",
+     "start": 35.139,
+     "end": 35.562
+    },
+    {
+     "text": "wear",
+     "start": 35.562,
+     "end": 35.844
+    },
+    {
+     "text": "shock",
+     "start": 35.844,
+     "end": 36.197
+    },
+    {
+     "text": "absorbers",
+     "start": 36.197,
+     "end": 36.831
+    },
+    {
+     "text": "too.",
+     "start": 36.831,
+     "end": 37.254
+    },
+    {
+     "text": "But",
+     "start": 37.254,
+     "end": 37.466
+    },
+    {
+     "text": "swap",
+     "start": 37.466,
+     "end": 37.748
+    },
+    {
+     "text": "those",
+     "start": 37.748,
+     "end": 38.101
+    },
+    {
+     "text": "cones",
+     "start": 38.101,
+     "end": 38.453
+    },
+    {
+     "text": "for",
+     "start": 38.453,
+     "end": 38.665
+    },
+    {
+     "text": "tin",
+     "start": 38.665,
+     "end": 38.876
+    },
+    {
+     "text": "cans,",
+     "start": 38.876,
+     "end": 39.37
+    },
+    {
+     "text": "and\u2026",
+     "start": 39.37,
+     "end": 39.793
+    }
+   ]
+  }
+ ]
+}

@@ -1,11 +1,11 @@
 """Train on plain cylindrical wheels (no lip, no cone) meets a bend: rigid-body simulation (MuJoCo), baked to JSON for Remotion.
 SI units. Sim axes: x forward, y left, z up, rail top = 0. The track is straight for x<0 and bends LEFT (radius R) for x>0.
-usage: python3 physics/derail.py out.json [--kmh 80] [--R 250] [--cars 3] [--sec 6]"""
+usage: python3 physics/derail.py out.json [--kmh 82] [--R 250] [--cars 5] [--sec 6.6]"""
 import json, math, sys
 import numpy as np, mujoco
 
 arg = lambda k, d: type(d)(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
-KMH, R, CARS, SEC = arg("--kmh", 80.0), arg("--R", 250.0), arg("--cars", 3), arg("--sec", 6.0)
+KMH, R, CARS, SEC = arg("--kmh", 82.0), arg("--R", 250.0), arg("--cars", 5), arg("--sec", 6.6)
 X0 = arg("--x0", -4.0)          # where the first axle starts (m before the bend)
 ROLL = arg("--roll", 0.12)      # rolling-resistance arm of a wheel ploughing through stones/earth (m)
 V = KMH / 3.6
@@ -32,12 +32,12 @@ def ground(x, y):                # terrain height (rail top = 0)
 
 RAILS = []
 def build():
-    x0, x1, y0, y1, st = -90.0, 170.0, -45.0, 75.0, 0.25
+    x0, x1, y0, y1, st = -130.0, 170.0, -45.0, 75.0, 0.25
     nc, nr = int((x1 - x0) / st) + 1, int((y1 - y0) / st) + 1
     xs, ys = np.linspace(x0, x1, nc), np.linspace(y0, y1, nr)
     hz = ground(*np.meshgrid(xs, ys)); lo, hi = hz.min(), hz.max()
     g = []
-    s = -80.0
+    s = -120.0
     while s < 130:
         for side in (-1, 1):
             a = track(s + 0.5); off = side * YW

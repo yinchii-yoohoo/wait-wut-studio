@@ -48,7 +48,7 @@ const tex = (n: number, draw: (g: CanvasRenderingContext2D) => void, srgb = true
   t.anisotropy = 16;
   return t;
 };
-const STONES = ["#8D8780", "#A19A91", "#77726C", "#B1AAA0", "#6A655F", "#958C80", "#827C78"];
+export const STONES = ["#8D8780", "#A19A91", "#77726C", "#B1AAA0", "#6A655F", "#958C80", "#827C78"];
 const ballastTex = () => tex(1024, (g) => {
   const r = mulberry(5);
   g.fillStyle = "#55514C"; g.fillRect(0, 0, 1024, 1024);
@@ -95,7 +95,7 @@ const TIP = (() => {
   for (const [s, side, t] of DATA.tipped as [number, number, number][]) if (side === -1) m.set(Math.round(s * 2) / 2, t);
   return m;
 })();
-const S0 = -80, S1 = 260, DS = 0.5;
+const S0 = -200, S1 = 260, DS = 0.5;
 const tipAt = (() => {
   const n = Math.round((S1 - S0) / DS) + 1;
   const arr = new Array(n).fill(Infinity);
@@ -198,7 +198,7 @@ export const Ballast: React.FC<{ near?: [number, number]; density?: number }> = 
     const g = ribbon(S0, S1, 1, [-3.35, -2.75, -2.3, -1.75, 0, 1.75, 2.3, 2.75, 3.35], 0, 1.6);
     const n = Math.round((near[1] - near[0]) * 6.7 * density), r = mulberry(11);
     const mm = stoneMat();
-    const inst = ROCKS.map((rk) => new THREE.InstancedMesh(rk, mm, Math.ceil(n / 3)));
+    const inst = ROCKS.map((rk) => new THREE.InstancedMesh(rk, mm, Math.floor(n / 3)));
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), col = new THREE.Color();
     for (let i = 0; i < Math.floor(n / 3) * 3; i++) {
       const s = near[0] + r() * (near[1] - near[0]);
@@ -220,16 +220,14 @@ export const Ballast: React.FC<{ near?: [number, number]; density?: number }> = 
   return (<><mesh geometry={o.g} material={o.mat} receiveShadow />{o.inst.map((x, i) => <primitive key={i} object={x} />)}</>);
 };
 
-const GRASS = ["#5E7B33", "#6E8C3D", "#4C6A2A", "#7F9A4B", "#8E9F55", "#57732F"];
+export const GRASS = ["#5E7B33", "#6E8C3D", "#4C6A2A", "#7F9A4B", "#8E9F55", "#57732F"];
 const grassTex = () => tex(1024, (g) => {
   const r = mulberry(9);
   g.fillStyle = "#58742F"; g.fillRect(0, 0, 1024, 1024);
   for (let i = 0; i < 90000; i++) { g.strokeStyle = GRASS[Math.floor(r() * GRASS.length)]; g.globalAlpha = 0.55; g.lineWidth = 1 + r(); const x = r() * 1024, y = r() * 1024, a = r() * 6.28, l = 4 + r() * 10; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
   g.globalAlpha = 1;
 });
-/** grass banks either side plus real blades near the camera; `crush` flattens them once the train has gone over (seconds) */
-export const Banks: React.FC<{ t: number; crush?: (x: number, z: number) => number; blades?: { s: [number, number]; d: [number, number]; n: number }[] }> = ({ t, crush, blades = [] }) => {
-  const o = useMemo(() => {
+export const grassMat = () => {
     const map = grassTex();
     const mat = new THREE.MeshStandardMaterial({ map, roughness: 1 });
     // large-scale colour variation so the tile never shows
@@ -243,9 +241,9 @@ float n2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h
 float nn = n2(vWp.xz*0.09)*0.5 + n2(vWp.xz*0.31)*0.3 + n2(vWp.xz*1.3)*0.2;
 diffuseColor.rgb *= mix(vec3(0.78,0.82,0.72), vec3(1.22,1.14,1.02), nn);`);
     };
-    const out = [3.2, 3.4, 4.4, 5.6, 7.5, 9, 12, 16, 22, 30, 45, 70, 110, 170];
-    const right = ribbon(S0, S1, 1.5, out, 0.1, 2.6);
-    const left = ribbon(S0, S1, 1.5, out.map((d) => -d).reverse(), 0.1, 2.6);
+    return mat;
+};
+export const tuftGeo = () => {
     // blades: a clump of 7 bent triangles
     const parts: THREE.BufferGeometry[] = [];
     const rr = mulberry(21);
@@ -260,7 +258,17 @@ diffuseColor.rgb *= mix(vec3(0.78,0.82,0.72), vec3(1.22,1.14,1.02), nn);`);
       g.setAttribute("color", new THREE.Float32BufferAttribute(c, 3));
       parts.push(g);
     }
-    const tuft = mergeGeometries(parts)!;
+    return mergeGeometries(parts)!;
+};
+export const ballastMat = () => { const map = ballastTex(); return new THREE.MeshStandardMaterial({ map, bumpMap: map, bumpScale: 3, roughness: 1 }); };
+/** grass banks either side plus real blades near the camera; `crush` flattens them once the train has gone over (seconds) */
+export const Banks: React.FC<{ t: number; crush?: (x: number, z: number) => number; blades?: { s: [number, number]; d: [number, number]; n: number }[] }> = ({ t, crush, blades = [] }) => {
+  const o = useMemo(() => {
+    const mat = grassMat();
+    const out = [3.2, 3.4, 4.4, 5.6, 7.5, 9, 12, 16, 22, 30, 45, 70, 110, 170];
+    const right = ribbon(S0, S1, 1.5, out, 0.1, 2.6);
+    const left = ribbon(S0, S1, 1.5, out.map((d) => -d).reverse(), 0.1, 2.6);
+    const tuft = tuftGeo();
     const bm = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.9 });
     const list: { x: number; z: number; y: number; k: number; r: number; c: number }[] = [];
     const r = mulberry(31);

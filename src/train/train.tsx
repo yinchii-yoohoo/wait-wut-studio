@@ -94,7 +94,17 @@ float n1(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h
   // black visor wrapping round the cab, side cab window included
   float vis = box(vec2(x, y), vec2(11.0, 2.62), vec2(3.55, 0.86), 0.34);
   float vm = aa(vis);
+  // a gangway door in the middle of the front with its own window: the front of a train, not of a bus
+  float front = step(8.2, x);
+  float door = box(vec2(z,y), vec2(0.,2.10), vec2(0.43,0.90), 0.06);
+  float mid = front * aa(az - 0.52);
+  vm *= 1. - mid * step(y, 3.02);
   c = mix(c, glass, vm); ro = mix(ro, 0.04, vm);
+  c = mix(c, orange * 0.92, front * aa(door)); ro = mix(ro, 0.34, front * aa(door));
+  float dw = box(vec2(z,y), vec2(0.,2.55), vec2(0.27,0.30), 0.07);
+  c = mix(c, glass, front * aa(dw)); ro = mix(ro, 0.05, front * aa(dw));
+  c = mix(c, vec3(0.02), front * max(line(door, 0.016), line(dw, 0.014)));
+  c = mix(c, vec3(0.02), front * line(az - 0.52, 0.02) * step(1.2,y) * step(y,3.02));
   // frame between the windscreen and the visor
   float ws = max(box(vec2(z,y), vec2(0.,2.62), vec2(1.12,0.72), 0.2), 8.2 - x);
   c = mix(c, vec3(0.03,0.032,0.036), line(ws, 0.012)*vm);
@@ -102,7 +112,10 @@ float n1(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h
   float lamp = max(box(vec2(az, y - (az-0.9)*0.22), vec2(0.93, 1.60), vec2(0.23, 0.05), 0.045), 8.2 - x);
   float house = max(box(vec2(az, y - (az-0.9)*0.22), vec2(0.93, 1.60), vec2(0.30, 0.105), 0.07), 8.2 - x);
   c = mix(c, vec3(0.01), aa(house)); ro = mix(ro, 0.1, aa(house));
-  gLamp = aa(lamp);
+  // third lamp, high in the middle
+  float top = max(length(vec2(z, y - 3.40)) - 0.085, 8.0 - x), topH = max(length(vec2(z, y - 3.40)) - 0.13, 8.0 - x);
+  c = mix(c, vec3(0.01), aa(topH));
+  gLamp = max(aa(lamp), aa(top));
   // dark bumper
   float bump = max(y - 1.16, 8.6 - x);
   c = mix(c, vec3(0.03), aa(bump)); ro = mix(ro, 0.6, aa(bump));` : ""}
