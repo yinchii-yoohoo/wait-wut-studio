@@ -1,0 +1,135 @@
+{
+ "id": "train-wheels",
+ "composition": "TrainWheels",
+ "style": "v3",
+ "structure": "event-chain",
+ "ending": "payoff",
+ "tail": 0.1,
+ "voice": "af_heart+af_bella:0.35",
+ "speed": 1.05,
+ "delivery": "expressive",
+ "gap": 0.3,
+ "music": {
+  "seed": 120,
+  "drop": {
+   "beat": "constraint"
+  },
+  "volume": 0.35,
+  "style": "soft"
+ },
+ "hook": [
+  "Only one thing",
+  "is wrong: its [wheels]"
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "say": "This train just went straight off the track. The only thing wrong? Its wheels.",
+   "shot": "Whole event in frame from a fixed low camera: an empty test train comes at us, the rails curve away, the train doesn't. Wheels drop into the ballast, stones fly, it ploughs into the field and stops leaning. Nobody on board, no fire. Motion baked from a rigid-body simulation. On 'Its wheels', the camera is already down at the plain wheel lying in the stones.",
+   "captions": false
+  },
+  {
+   "id": "disaster",
+   "say": "They're brand new. They're just shaped like tin cans.",
+   "emph": [
+    "tin",
+    "cans"
+   ],
+   "shot": "Close-up on the stopped wheelset in the stones: plain straight cylinders, no lip; quick cut to a tin can rolling dead straight past a curve drawn on a table."
+  },
+  {
+   "id": "constraint",
+   "say": "Real ones have a lip, but that's mostly a backup.",
+   "emph": [
+    "backup"
+   ],
+   "shot": "Same bend, same speed, a real wheel: a gap of daylight between the lip and the rail."
+  },
+  {
+   "id": "problem1",
+   "say": "But on a bend, the outside wheel has further to go, and both share one axle.",
+   "emph": [
+    "further"
+   ],
+   "shot": "One wheelset alone on the curved track: the outer rail is visibly longer; the outer wheel skids and squeals, sparks."
+  },
+  {
+   "id": "fix1",
+   "say": "So real train wheels are secretly cones, like two paper cups taped together.",
+   "emph": [
+    "cones"
+   ],
+   "shot": "The wheelset turns side-on, the slope catches the light; cut to hands rolling two taped cups along two rails, off-centre, and they steer themselves back."
+  },
+  {
+   "id": "read",
+   "say": "On a bend, the axle slides outwards. One wheel rides its fat part, the other its thin part.",
+   "emph": [
+    "fat",
+    "thin"
+   ],
+   "shot": "Head-on close-up: the axle shifts sideways, the shiny contact mark climbs to the fat part on one wheel and to the thin part on the other."
+  },
+  {
+   "id": "fix2",
+   "say": "So the outside wheel covers more ground, and the axle turns itself.",
+   "emph": [
+    "itself"
+   ],
+   "shot": "Low follow shot: the wheelset swings round the bend cleanly, no sparks, no skid."
+  },
+  {
+   "id": "problem3",
+   "say": "But go too fast, and those same cones make it wobble side to side.",
+   "emph": [
+    "wobble"
+   ],
+   "shot": "Straight track, speed rising: the wheels snake left and right, faster and harder, banging the rails; coffee cup shaking on a table inside."
+  },
+  {
+   "id": "payoff",
+   "say": "So fast trains wear shock absorbers too. But swap those cones for tin cans, and…",
+   "emph": [
+    "tin",
+    "cans"
+   ],
+   "shot": "The damper stills the wobble, the train takes the bend smoothly; then the wheels change to plain cylinders as it reaches the same bend, same camera as frame 1."
+  }
+ ],
+ "sources": [
+  {
+   "fact": "Conical wheels: outer wheel rolls on a larger radius on a curve, both wheels turn together on one axle, wheelset takes up a radial position (KTH Royal Institute of Technology)",
+   "url": "https://www.kth.se/polopoly_fs/1.179873.1600688251!/Menu/general/column-content/attachment/IAVSD%2009%20Track%20friendly%20bogie%20final.pdf"
+  },
+  {
+   "fact": "Solid axle, cylindrical wheels always slip in a curve, cone taper 1:20 (about 6 mm across the tread), flanges guide and 'can only do so much'; hunting can derail a train (Practical Engineering)",
+   "url": "https://practical.engineering/blog/2023/10/3/why-are-rails-shaped-like-that"
+  },
+  {
+   "fact": "Paper cup test: cups taped rim to rim stay on the track and steer back; bases together derail (Scientific American)",
+   "url": "https://scientificamerican.com/article/train-wheel-science"
+  },
+  {
+   "fact": "Hunting: grows above a critical speed, flanges strike alternate rails, can lead to derailment, accepted as a speed limit until the 1950s; springs or dampers now restrain it (The Contact Patch)",
+   "url": "https://the-contact-patch.com/book/rail/r0418-hunting"
+  },
+  {
+   "fact": "Sharp curves (under about 1000 m) do bring the flange into contact (The Contact Patch)",
+   "url": "https://the-contact-patch.com/book/rail/r0415-curving"
+  },
+  {
+   "fact": "High-speed trains are equipped with yaw dampers to prevent hunting (Politecnico di Milano / KONI)",
+   "url": "https://re.public.polimi.it/retrieve/7c3b294e-387f-42a5-8088-71cd862913b4/WCCM_articolo.pdf"
+  }
+ ],
+ "notes": "Safe wording: the lip is MOSTLY a backup (on tight bends it touches and squeals). Cups must be taped rim to rim (wide ends meet), never bases together. Trams and some trains have other wheels: 'most trains' in the caption if asked. v2 (owner, 23 Dec: stronger hook, train leaves the track, real physics): show an empty TEST train, never a real accident; the plain wheels have NO lip (with a lip they would grind along, not surely derail). Never say 'round wheels': cones are round too.",
+ "sfx": {
+  "hits": [
+   {
+    "beat": "hook",
+    "offset": 0.3,
+    "kind": "impact"
+   }
+  ]
+ }
+}
