@@ -9,6 +9,7 @@ from scipy.io import wavfile
 from scipy.signal import butter, sosfiltfilt, sosfilt, fftconvolve
 
 SR = 44100
+HOOK_GAIN = float(sys.argv[sys.argv.index("--hook") + 1]) if "--hook" in sys.argv else 1.4
 D = "public/sfx/train/"
 tl = json.load(open(sys.argv[1])); END = tl["seconds"]; N = int(np.ceil(END * SR))
 L = {l["id"]: l for l in tl["lines"]}
@@ -179,7 +180,7 @@ whoosh(b["turn"], 0.22); air(b["turn"], b["wobble"]); rolling(b["turn"], b["wobb
 w0, sw, d0, sp = b["wobble"], b["sway"], b["damper"], b["swap"]; whoosh(w0, 0.28, pan0=0.6, pan1=-0.6)
 bed(S("bed-joints"), w0, sp, [(w0, 0.2), (w0 + 0.15, 0.8), (d0, 1.0), (d0 + 0.3, 0.9), (word("payoff", "too"), 0.45), (sp - 0.05, 0.4), (sp, 0)], 1.0, 0, 1.12)
 bed(S("bed-between-cars"), w0, sp, [(w0, 0.2), (w0 + 0.15, 0.8), (d0, 1), (sp - 0.05, 0.6), (sp, 0)], 0.8)
-bed(S("bed-clanks"), w0, d0 + 0.8, [(w0, 0.1), (word("problem3", "fast"), 0.5), (d0, 1), (d0 + 0.8, 0)], 0.75, 0, 1.0, 0.4)
+bed(S("bed-clanks"), w0, d0 + 0.8, [(w0, 0.1), (word("problem3", "fast"), 0.5), (d0, 1), (d0 + 0.8, 0)], 0.55, 0, 1.0, 0.4)
 F_ = 2.5 * 2 * np.pi; ss = lambda a, z, t: (lambda q: q * q * (3 - 2 * q))(np.clip((t - a) / (z - a), 0, 1)); too = word("payoff", "too")
 for q in range(-5, 400):
     for ph, a, z in ((1.1, w0 + 0.1, sw), (0.0, sw, d0), (1.1, d0, sp)):
@@ -189,7 +190,7 @@ for q in range(-5, 400):
         if k_ < 0.06: continue
         side = 1 if q % 2 == 0 else -1; j = q % 5
         hit(f"metal-heavy-{j}", t, 0.62 * k_, 0.58, 0.65 * side); hit(f"plate-heavy-{j}", t, 0.36 * k_, 0.7, 0.65 * side); thump(t, 0.24 * k_, 85, 48, 0.18, 0.3 * side)
-bed(S("pass-by"), sw, d0, [(sw, 0.25), (d0 - 0.05, 1.1), (d0, 0)], 1.1); gr2 = fade(pitch(gr, 0.7)[: int(1.7 * SR)], 0.2, 0.2); put(gr2, sw, 0.08)
+bed(S("pass-by"), sw, d0, [(sw, 0.25), (d0 - 0.05, 1.1), (d0, 0)], 0.75); gr2 = fade(pitch(gr, 0.7)[: int(1.7 * SR)], 0.2, 0.2); put(gr2, sw, 0.08)
 # ---------- 9. the shock absorber calms it; then plain wheels again ----------
 whoosh(d0, 0.24)
 for q in range(4):
@@ -203,10 +204,10 @@ for l in tl["lines"]:
     for w, nx in zip(l["words"], l["words"][1:] + [None]):
         a, z = int((w["start"] - 0.05) * SR), int(((nx["start"] if nx else l["end"]) + 0.05) * SR); v[max(0, a):min(N, z)] = 1
 v = np.clip(sosfiltfilt(butter(1, 7 / (SR / 2), output="sos"), v), 0, 1)[:, None]
-mid = sosfiltfilt(butter(2, [700 / (SR / 2), 4200 / (SR / 2)], "band", output="sos"), out, axis=0)
+mid = sosfiltfilt(butter(2, [450 / (SR / 2), 5200 / (SR / 2)], "band", output="sos"), out, axis=0)
 hook = np.interp(np.arange(N) / SR, [0, CUT, CUT + 0.2, END], [1, 1, 0, 0])[:, None]
-out = (out - mid * v * (0.6 * hook + 0.4 * (1 - hook))) * (1 - v * (0.08 * hook + 0.22 * (1 - hook)))
-out *= 1.0 * (1.15 * hook + 1.0 * (1 - hook)); out = np.tanh(out / 0.82) * 0.82
+out = (out - mid * v * (0.6 * hook + 0.72 * (1 - hook))) * (1 - v * (0.08 * hook + 0.22 * (1 - hook)))
+out *= HOOK_GAIN * hook + 1.12 * (1 - hook); out = np.tanh(out / 0.82) * 0.82
 wavfile.write(sys.argv[2], SR, (np.clip(out, -1, 1) * 32767).astype(np.int16))
 if "--music" in sys.argv:                                             # the crash plays almost alone; the music comes in after it
     p = sys.argv[sys.argv.index("--music") + 1]; sr, m = wavfile.read(p); t = np.arange(len(m)) / sr

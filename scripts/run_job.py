@@ -107,6 +107,11 @@ def prep():
     if job.get("sfx", {}).get("script"):
         run([sys.executable, job["sfx"]["script"], timeline_path, f"public/{sfx}", "--music", f"public/{music}"])
         hits = hits or [0]
+        # headroom: voice + crash together pass full scale and would clip in the mix; `finish` brings the level back
+        for w in (voice, music, sfx):
+            if os.path.exists(f"public/{w}"):
+                run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"public/{w}", "-af", "volume=0.6", "public/audio/_tmp.wav"])
+                os.replace("public/audio/_tmp.wav", f"public/{w}")
 
     props = {
         "timeline": timeline,
@@ -143,7 +148,14 @@ def finish(raw):
     # loudness for social platforms (about -14 LUFS, peaks under -1.5 dB)
     final = f"renders/{jid}.mp4"
     post = job.get("postSfx", [])
-    if not post:
+    if job.get("sfx", {}).get("script"):
+        # keep the dynamics (23 Dec): one fixed gain to -14 LUFS and a peak limiter. `loudnorm` in one pass rides the level and
+        # made a train crash no louder than the quiet shots.
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-i", raw, "-af", "ebur128=framelog=quiet", "-f", "null", "-"], capture_output=True, text=True).stderr
+        lufs = float(next(l for l in reversed(r.splitlines()) if l.strip().startswith("I:")).split()[1])
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-c:v", "copy", "-af",
+             f"volume={-14 - lufs:.2f}dB,aresample=192000,alimiter=limit=0.8:attack=1:release=60:level=0,aresample=48000", "-c:a", "aac", "-b:a", "256k", final])
+    elif not post:
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-c:v", "copy",
              "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", final])
     else:
