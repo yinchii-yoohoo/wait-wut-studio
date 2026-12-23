@@ -18,8 +18,8 @@
   "style": "soft"
  },
  "hook": [
-  "Only one thing",
-  "is wrong: its [wheels]"
+  "This train just went",
+  "straight off the [track]"
  ],
  "lines": [
   {
@@ -30,12 +30,12 @@
   },
   {
    "id": "disaster",
-   "say": "They're brand new. They're just shaped like tin cans.",
+   "say": "They're brand new. But they're shaped like tin cans: straight sides, so they only roll straight.",
    "emph": [
     "tin",
     "cans"
    ],
-   "shot": "Close-up on the stopped wheelset in the stones: plain straight cylinders, no lip; quick cut to a tin can rolling dead straight past a curve drawn on a table."
+   "shot": "A new plain wheelset on the rails; on 'tin cans' the wheels turn into two tin cans; on 'so they only roll straight' the cans roll straight on while the rails bend away, and drop off."
   },
   {
    "id": "constraint",

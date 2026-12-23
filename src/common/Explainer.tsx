@@ -66,7 +66,7 @@ const Marked: React.FC<{ text: string }> = ({ text }) => (
   </>
 );
 
-export const HookTitle: React.FC<{ t: number; until: number; lines: string[]; top?: number; size?: number }> = ({ t, until, lines, top = SAFE.top, size: sizeIn }) => {
+export const HookTitle: React.FC<{ t: number; until: number; lines: string[]; top?: number; size?: number; lineAt?: number[] }> = ({ t, until, lines, top = SAFE.top, size: sizeIn, lineAt }) => {
   const { fps } = useVideoConfig();
   const look = useLook();
   // readable on frame 1 (guidebook section 14): the pop is already most of the way in at frame 0
@@ -76,7 +76,7 @@ export const HookTitle: React.FC<{ t: number; until: number; lines: string[]; to
   const v3 = look.name === "v3";
   const size = sizeIn ?? (v3 ? titleSize(lines) : Math.max(64, Math.min(86, Math.floor(1700 / Math.max(longest, 1)))));
   const out = 1 - prog(t, until - 0.2, until + 0.05);
-  if (t > until + 0.05) return null;
+  if (t < 0 || t > until + 0.05) return null;
   return (
     <AbsoluteFill style={{ alignItems: "center", paddingTop: top }}>
       <div
@@ -96,7 +96,7 @@ export const HookTitle: React.FC<{ t: number; until: number; lines: string[]; to
         }}
       >
         {lines.map((l, i) => (
-          <div key={i}>
+          <div key={i} style={lineAt ? { opacity: prog(t, lineAt[i] - 0.05, lineAt[i] + 0.12) } : undefined}>
             <Marked text={l} />
           </div>
         ))}
@@ -285,6 +285,8 @@ export const Explainer: React.FC<
     scene: React.ReactNode;
     pose: (t: number) => Pose;
     hook: string[];
+    /** hook title in parts that follow the voice (owner, 23 Dec: the text on frame 1 must be what is being said); `lineAt` = when each line shows */
+    titles?: { from: number; to: number; lines: string[]; lineAt?: number[] }[];
     question: [string, string];
     labels?: PinnedLabel[];
     extras?: (t: number) => React.ReactNode;
@@ -300,11 +302,13 @@ const ExplainerBody: React.FC<
     scene: React.ReactNode;
     pose: (t: number) => Pose;
     hook: string[];
+    /** hook title in parts that follow the voice (owner, 23 Dec: the text on frame 1 must be what is being said); `lineAt` = when each line shows */
+    titles?: { from: number; to: number; lines: string[]; lineAt?: number[] }[];
     question: [string, string];
     labels?: PinnedLabel[];
     extras?: (t: number) => React.ReactNode;
   }
-> = ({ timeline, music, musicVolume = 0.35, sfx, voice, scene, pose, hook, question, labels = [], extras }) => {
+> = ({ timeline, music, musicVolume = 0.35, sfx, voice, scene, pose, hook, titles, question, labels = [], extras }) => {
   const [handle] = useState(() => delayRender("fonts"));
   useEffect(() => {
     fontsLoaded.then(() => continueRender(handle));
@@ -329,7 +333,7 @@ const ExplainerBody: React.FC<
         <LabelView key={i} t={t} pose={p} l={l} />
       ))}
       {extras ? extras(t) : null}
-      <HookTitle t={t} until={second} lines={hook} />
+      {titles ? titles.map((x, i) => <HookTitle key={i} t={t - x.from} until={x.to - x.from} lines={x.lines} lineAt={x.lineAt?.map((q) => q - x.from)} />) : <HookTitle t={t} until={second} lines={hook} />}
       <Sting
         t={t}
         at={beatOf(timeline, "sting")}

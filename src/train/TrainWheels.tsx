@@ -24,18 +24,18 @@ const sm = THREE.MathUtils.smoothstep;
 const lerp = THREE.MathUtils.lerp;
 const cam = (p: THREE.Vector3, g: THREE.Vector3, fov: number): Pose => ({ pos: p.clone().multiplyScalar(S), target: g.clone().multiplyScalar(S), fov });
 
-type Shot = "crash" | "cans" | "lip" | "outer" | "cone" | "cups" | "slide" | "fat" | "thin" | "turn" | "wobble" | "sway" | "damper" | "swap" | "loop";
-type B = Record<Shot, number> & { end: number; tin: number; lipW: number; mostly: number; further: number; share: number; secretly: number; slides: number; more: number; wob: number; too: number; swapW: number };
+type Shot = "crash" | "cans" | "roll" | "lip" | "outer" | "cone" | "cups" | "slide" | "fat" | "thin" | "turn" | "wobble" | "sway" | "damper" | "swap" | "loop";
+type B = Record<Shot, number> & { end: number; drop: number; tin: number; lipW: number; mostly: number; further: number; share: number; secretly: number; slides: number; more: number; wob: number; too: number; swapW: number };
 const word = (tl: Timeline, id: string, w: string, fb: number) => { const h = tl.lines.find((x) => x.id === id)?.words?.find((x) => x.text.toLowerCase().replace(/[^a-z]/g, "").startsWith(w)); return h ? h.start : fb; };
 const beats = (tl: Timeline): B => {
   const o = (id: string) => beatOf(tl, id), g = 0.12;
   const cups = word(tl, "fix1", "like", o("fix1") + 2.4) - 0.08, fat = word(tl, "read", "one", o("read") + 2.4) - 0.06, thin = word(tl, "read", "the", 0), oth = tl.lines.find((x) => x.id === "read")?.words?.filter((w) => w.text === "the").pop()?.start ?? thin;
   const swap = word(tl, "payoff", "but", o("payoff") + 2.5) - 0.08;
-  return { crash: 0, cans: o("disaster") - g, lip: o("constraint") - g, outer: o("problem1") - g, cone: o("fix1") - g, cups, slide: o("read") - g, fat, thin: oth - 0.06, turn: o("fix2") - g, wobble: o("problem3") - g, sway: word(tl, "problem3", "make", o("problem3") + 2.2) - 0.05, damper: o("payoff") - g, swap, loop: word(tl, "payoff", "tin", swap + 1.4) - 0.25, end: tl.seconds,
+  return { crash: 0, cans: o("disaster") - g, roll: word(tl, "disaster", "so", o("disaster") + 3.6) - 0.06, drop: (tl.lines.find((x) => x.id === "disaster")?.words?.slice(-1)[0]?.start ?? o("constraint") - 0.6) + 0.12, lip: o("constraint") - g, outer: o("problem1") - g, cone: o("fix1") - g, cups, slide: o("read") - g, fat, thin: oth - 0.06, turn: o("fix2") - g, wobble: o("problem3") - g, sway: word(tl, "problem3", "make", o("problem3") + 2.2) - 0.05, damper: o("payoff") - g, swap, loop: word(tl, "payoff", "tin", swap + 1.4) - 0.25, end: tl.seconds,
     tin: word(tl, "disaster", "tin", o("disaster") + 2), lipW: word(tl, "constraint", "lip", o("constraint") + 0.8), mostly: word(tl, "constraint", "mostly", o("constraint") + 1.7), further: word(tl, "problem1", "further", o("problem1") + 2.1), share: word(tl, "problem1", "share", o("problem1") + 3.4), secretly: word(tl, "fix1", "secretly", o("fix1") + 1.3), slides: word(tl, "read", "slides", o("read") + 1.2), more: word(tl, "fix2", "more", o("fix2") + 1.5), wob: word(tl, "problem3", "wobble", o("problem3") + 2.6), too: word(tl, "payoff", "too", o("payoff") + 2.1), swapW: word(tl, "payoff", "swap", swap + 0.2) };
 };
-const ORDER: Shot[] = ["crash", "cans", "lip", "outer", "cone", "cups", "slide", "fat", "thin", "turn", "wobble", "sway", "damper", "swap", "loop"];
-const TRN: Record<Shot, Seg<Shot>["tr"]> = { crash: "none", cans: "cut", lip: "whipL", outer: "whipR", cone: "cut", cups: "cut", slide: "whipL", fat: "cut", thin: "cut", turn: "whipL", wobble: "whipR", sway: "cut", damper: "whipL", swap: "cut", loop: "cut" };
+const ORDER: Shot[] = ["crash", "cans", "roll", "lip", "outer", "cone", "cups", "slide", "fat", "thin", "turn", "wobble", "sway", "damper", "swap", "loop"];
+const TRN: Record<Shot, Seg<Shot>["tr"]> = { crash: "none", cans: "cut", roll: "cut", lip: "whipL", outer: "whipR", cone: "cut", cups: "cut", slide: "whipL", fat: "cut", thin: "cut", turn: "whipL", wobble: "whipR", sway: "cut", damper: "whipL", swap: "cut", loop: "cut" };
 const segments = (b: B): Seg<Shot>[] => ORDER.map((w) => ({ w, a: w === "crash" ? -1 : b[w], tr: TRN[w] }));
 
 export const T_CRASH = 0.5; // simulation time on frame 1
@@ -92,7 +92,11 @@ const shots = (b: B, seconds: number): Record<Shot, Env> => {
   const crash = (pose: (t: number) => Pose, T: number) => { const c = bodyPos("car0", T); return canvas(pose, <RailWorld t={T} sunAt={V3(c.x + 2, 0, c.z + 3)} near={[-50, 112]} blades={CRASH_BLADES}><Trees /><DerailTrain t={T} /><DerailFx t={T} /></RailWorld>); };
   // --- tin cans: a brand-new plain wheelset rolling towards us on the straight
   const canS = (t: number) => -60 + (t - b.cans) * 0.62;
-  const canPose = (t: number) => { const s = canS(t), u = sm(t, b.cans, b.lip); return cam(V3(s + 4.5 - 0.5 * u, 0.95, 2.6 - 0.2 * u), V3(s, 0.42, 0.03), 41 - 3 * u); };
+  const canPose = (t: number) => { const s = canS(t), u = sm(t, b.cans, b.roll); return cam(V3(s + 4.5 - 0.5 * u, 0.95, 2.6 - 0.2 * u), V3(s, 0.42, 0.03), 41 - 3 * u); };
+  // --- the cans only roll straight: the rails bend away under them and they drop off
+  const DROP_X = Math.sqrt(2 * BEND.R * 0.226), rollX = (t: number) => { const q = t - b.drop; return DROP_X + (q < 0 ? 3.1 * q : 3.1 * q - 1.1 * q * q); };
+  const rollY = (t: number) => { const q = t - b.drop, f = 0.187; if (q <= 0) return 0; if (q < f) return -4.9 * q * q; const k = q - f; return -0.172 + Math.abs(Math.sin(k * 15)) * 0.035 * Math.exp(-k * 7); };
+  const rollPose = (t: number) => { const x = rollX(Math.min(t, b.drop + 0.6)), u = sm(t, b.roll, b.lip); return cam(V3(x - 4.6 + 0.5 * u, 2.0, 1.7), V3(x + 1.0, 0.1, -0.35), 47); };
   // --- the lip
   const lipS = (t: number) => -60 + (t - b.lip) * 1.5;
   const lipPose = (t: number) => { const s = lipS(t), u = sm(t, b.lip, b.outer); return cam(V3(s + 2.3, 0.15, 0.655 + 0.02 * u), V3(s + 0.1, 0.075, 0.715), 15.5 - 2 * u); };
@@ -148,6 +152,7 @@ const shots = (b: B, seconds: number): Record<Shot, Env> => {
   return {
     crash: { pose: (t) => crashPose(T_CRASH + t), node: (t) => crash((q) => crashPose(T_CRASH + q), T_CRASH + t) },
     cans: { pose: canPose, node: (t) => { const s = canS(t), can = t >= b.tin - 0.1; return line(t, canPose, s, 4, [-72, -44], <group position={[s, TR0, 0]}>{can ? <group scale={1 + 0.05 * Math.exp(-(t - b.tin + 0.1) * 9) * Math.cos((t - b.tin) * 30)}><TinCans angle={s / TR0 + 0.4} /></group> : <WheelSet spec={PLAIN} fresh angle={s / TR0} />}</group>); } },
+    roll: { pose: rollPose, node: (t) => { const x = rollX(t); return canvas(rollPose, <Outdoors sunAt={V3(x, 0, 0)} sunSize={6}><Trees /><DemoTrack trk={BEND} t={t} near={[-10, 24]} /><group position={[x, TR0 + 0.012 + rollY(t), 0]} rotation={[0.05 * Math.sin(Math.max(0, t - b.drop) * 17) * Math.exp(-Math.max(0, t - b.drop) * 5), 0, 0]}><TinCans angle={x / TR0} /></group></Outdoors>); } },
     lip: { pose: lipPose, node: (t) => line(t, lipPose, lipS(t), 3, [-70, -46], <group position={[lipS(t), 0, 0]}><group position={[-1.25, 0.55, 0]}><BogieFrame /></group>{[0, -2.5].map((x) => <group key={x} position={[x, TR0, 0]}><WheelSet spec={REAL} angle={lipS(t) / TR0} /></group>)}</group>),
       labels: [{ text: "the lip", at: (t) => V3(lipS(t) + 0.1, 0.012, YW - 0.072).multiplyScalar(S), from: b.lipW - 0.1, to: b.outer - 0.1, size: 78, side: "right", accent: true }, { text: "not touching", at: (t) => V3(lipS(t) + 0.12, -0.016, YW - 0.052).multiplyScalar(S), from: b.mostly - 0.1, to: b.outer - 0.1, size: 78, side: "left" }] },
     outer: { pose: outPose, node: (t) => { const s = outS(t); return canvas(outPose, <Outdoors sunAt={TIGHT.sd(s, 0)} sunSize={7}><Trees /><DemoTrack trk={TIGHT} t={t} near={[-20, 22]} /><Trail trk={TIGHT} side={1} a={0} b={s} color="#FF4F28" /><Trail trk={TIGHT} side={-1} a={0} b={s} color="#2F9BFF" /><OnTrack trk={TIGHT} s={s} y={outY(t)} psi={outPsi(t)} spec={PLAIN} fresh /><Sparks t={t} from={b.outer + 1.1} to={b.cone + 0.2} src={outerPt} dir={outerDir} rate={520} /></Outdoors>); } },
@@ -167,11 +172,12 @@ const shots = (b: B, seconds: number): Record<Shot, Env> => {
 
 export const TrainWheelsClip: React.FC<ExplainerProps> = (props) => {
   const tl = props.timeline, { fps } = useVideoConfig(), t = useCurrentFrame() / fps;
-  const { b, sh, segs } = useMemo(() => { const q = beats(tl); return { b: q, sh: shots(q, tl.seconds), segs: segments(q) }; }, [tl]);
+  const { sh, segs } = useMemo(() => { const q = beats(tl); return { sh: shots(q, tl.seconds), segs: segments(q) }; }, [tl]);
   const shotOf = (q: number) => { let w: Shot = "crash"; for (const x of segs) if (q >= x.a) w = x.w; return w; };
-  void b;
+  const its = word(tl, "hook", "its", 3.4), only = tl.lines[0].words?.filter((w) => w.text === "The")[0]?.start ?? 2.36, hookEnd = tl.lines[1].start;
+  const titles = [{ from: 0, to: only, lines: ["This train just went", "straight off the [track]"] }, { from: only - 0.02, to: hookEnd, lines: ["The only thing wrong?", "Its [wheels]"], lineAt: [only - 0.02, its] }];
   return (
     <Explainer {...props} scene={<CutScene t={t} segs={segs} render={(w) => sh[w].node(t)} bg="#BFD3E2" />} pose={(q) => sh[shotOf(q)].pose(q)}
-      hook={["Only one thing", "is wrong: its [wheels]"]} question={["", ""]} labels={sh[shotOf(t)].labels ?? []} />
+      hook={["This train just went", "straight off the [track]"]} titles={titles} question={["", ""]} labels={sh[shotOf(t)].labels ?? []} />
   );
 };

@@ -19,7 +19,7 @@ def word(i, w, last=False):
     return h[-1] if last else h[0]
 st = lambda i: L[i]["start"] - 0.12
 # ---- the shots, as in TrainWheels.tsx
-b = dict(cans=st("disaster"), lip=st("constraint"), outer=st("problem1"), cone=st("fix1"), cups=word("fix1", "like") - 0.08, slide=st("read"),
+b = dict(cans=st("disaster"), roll=word("disaster", "so") - 0.06, lip=st("constraint"), outer=st("problem1"), cone=st("fix1"), cups=word("fix1", "like") - 0.08, slide=st("read"),
          fat=word("read", "one") - 0.06, thin=[x["start"] for x in L["read"]["words"] if x["text"] == "the"][-1] - 0.06, turn=st("fix2"), wobble=st("problem3"),
          sway=word("problem3", "make") - 0.05, damper=st("payoff"), swap=word("payoff", "but") - 0.08, loop=word("payoff", "tin") - 0.25)
 rng = np.random.default_rng(24)
@@ -142,7 +142,14 @@ air(b["cans"], b["lip"]); rolling(b["cans"], tin, 0.7, 0.75); hit("metal-medium-
 c1 = norm(S("can-1")[int(0.76 * SR):int(1.5 * SR)]); c2 = norm(S("can-2")[int(0.8 * SR):int(1.12 * SR)])
 put(fade(c2, 0.001, 0.05), tin - 0.02, 0.34, -0.2); put(fade(c1, 0.001, 0.2), tin + 0.02, 0.26, 0.2)
 for d, j, p in ((0.0, 0, -0.4), (0.09, 2, 0.4), (0.21, 3, -0.2), (0.36, 1, 0.3)): hit(f"tin-medium-{j}", tin + d, 0.34 * (1 - d * 1.6), 0.9 + 0.08 * j, p)
-nn = int((b["lip"] - tin) * SR); kk2 = np.arange(nn) / SR; tr = bp(noise(nn), 1700, 5200) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 3.1 * kk2))) ; put(fade(norm(tr, 0.035), 0.05, 0.08), tin, 0.5)   # ribs rattling along the rail
+nn = int((b["roll"] - tin) * SR); kk2 = np.arange(nn) / SR; tr = bp(noise(nn), 1700, 5200) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 3.1 * kk2))) ; put(fade(norm(tr, 0.035), 0.05, 0.08), tin, 0.5)   # ribs rattling along the rail
+# the cans roll straight on, the rails bend away, they drop onto the sleepers and rattle on
+dr = L["disaster"]["words"][-1]["start"] + 0.12; ln = dr + 0.187; nn = int((ln - b["roll"]) * SR); kk2 = np.arange(nn) / SR
+tr = bp(noise(nn), 1500, 5000) * (0.4 + 0.6 * np.abs(np.sin(2 * np.pi * 4.4 * kk2))); put(fade(norm(tr, 0.05), 0.03, 0.03), b["roll"], 0.55); rolling(b["roll"], ln, 3.1, 0.7)
+for d, g in ((0.0, 1.0), (0.21, 0.55), (0.42, 0.3)):
+    for j, p in ((0, -0.4), (3, 0.4)): hit(f"tin-medium-{j}", ln + d, 0.5 * g, 0.72 + 0.05 * j, p); hit(f"plate-heavy-{j}", ln + d, 0.3 * g, 0.95, p)
+    hit("soft-heavy-0", ln + d, 0.3 * g, 0.8)
+for t in np.arange(ln + 0.08, b["lip"] - 0.05, 0.65 / 3.0): hit(f"tin-medium-{int(t * 7) % 5}", t, 0.16, 0.85, 0.2)
 # ---------- 3. the lip ----------
 whoosh(b["lip"], 0.2); air(b["lip"], b["outer"]); rolling(b["lip"], b["outer"], 1.5, 0.9)
 hit("metal-light-1", word("constraint", "lip") - 0.02, 0.2, 0.8, 0.3); hit("metal-light-3", word("constraint", "mostly"), 0.1, 1.2, -0.2)

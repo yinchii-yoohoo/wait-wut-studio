@@ -132,20 +132,6 @@ float n1(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h
   return m;
 };
 
-const led = () => {
-  const c = document.createElement("canvas"); c.width = 512; c.height = 96;
-  const g = c.getContext("2d")!; g.fillStyle = "#050505"; g.fillRect(0, 0, 512, 96);
-  g.font = "700 66px Inter, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#FFB000"; g.fillText("TEST TRAIN", 256, 50);
-  // dot matrix
-  g.fillStyle = "rgba(0,0,0,0.55)"; for (let i = 0; i < 512; i += 5) g.fillRect(i, 0, 1.6, 96); for (let j = 0; j < 96; j += 5) g.fillRect(0, j, 512, 1.6);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t;
-};
-const sideText = () => {
-  const c = document.createElement("canvas"); c.width = 1024; c.height = 128;
-  const g = c.getContext("2d")!; g.clearRect(0, 0, 1024, 128); g.font = "700 92px Inter, Arial, sans-serif"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = "#0E1530"; g.fillText("TEST TRAIN  01", 20, 68);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t;
-};
-
 const NOSE_G = { a: null as THREE.BufferGeometry | null, b: null as THREE.BufferGeometry | null };
 export const CarBody: React.FC<{ nose?: boolean; tail?: boolean }> = ({ nose = false, tail = false }) => {
   const o = useMemo(() => {
@@ -155,8 +141,6 @@ export const CarBody: React.FC<{ nose?: boolean; tail?: boolean }> = ({ nose = f
       dark: new THREE.MeshStandardMaterial({ color: "#2B2E33", roughness: 0.65, metalness: 0.4 }),
       grey: new THREE.MeshStandardMaterial({ color: "#565B61", roughness: 0.65, metalness: 0.3 }),
       rubber: new THREE.MeshStandardMaterial({ color: "#17181A", roughness: 0.95 }),
-      led: new THREE.MeshBasicMaterial({ map: led(), toneMapped: false }),
-      txt: new THREE.MeshStandardMaterial({ map: sideText(), transparent: true, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2 }),
       box: roundedBoxGeometry(1, 1, 1, 0.03, 2),
       roof: new THREE.MeshStandardMaterial({ color: "#7E858C", roughness: 0.7, metalness: 0.2 }),
       unit: (() => { const g = roundedBoxGeometry(3.2, 0.24, 1.7, 0.1, 4); const q = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < q.count; i++) if (q.getY(i) > 0) { q.setX(i, q.getX(i) * 0.93); q.setZ(i, q.getZ(i) * 0.84); } g.computeVertexNormals(); return g; })(),
@@ -187,14 +171,8 @@ export const CarBody: React.FC<{ nose?: boolean; tail?: boolean }> = ({ nose = f
           {B([10.3, Y(0.86), 0], [0.22, 0.42, 0.42], o.grey)}
           {B([9.2, Y(0.8), 0], [0.4, 0.3, 1.9])}{B([9.25, Y(0.5), 0.75], [0.05, 0.42, 0.16])}{B([9.25, Y(0.5), -0.75], [0.05, 0.42, 0.16])}
           <mesh position={[noseX(0, 3.08, 0.5) + 0.03, Y(3.08), 0]} rotation={[0, Math.PI / 2, 0]}><group /></mesh>
-          <group position={[noseX(0, 3.1, 0.5) + 0.02, Y(3.1), 0]} rotation={[0, Math.PI / 2, 0]}>
-            <mesh rotation={[-0.83, 0, 0]} material={o.led}><planeGeometry args={[1.15, 0.22]} /></mesh>
-          </group>
         </>
       )}
-      {[1, -1].map((s) => (
-        <mesh key={s} position={[0.0, Y(1.72), s * 1.414]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} material={o.txt}><planeGeometry args={[2.4, 0.3]} /></mesh>
-      ))}
     </group>
   );
 };
