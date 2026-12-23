@@ -40,7 +40,7 @@ const segments = (b: B): Seg<Shot>[] => ORDER.map((w) => ({ w, a: w === "crash" 
 
 export const T_CRASH = 0.5; // simulation time on frame 1
 // ---------- explain bends ----------
-const TIGHT = mkTrack(10, -16, 26), BEND = mkTrack(20, -26, 40);
+const TIGHT = mkTrack(10, -140, 26), BEND = mkTrack(20, -140, 40);
 /** a wheelset on a track: distance s, sideways slip y (+ = outwards), nose turned by psi */
 const OnTrack: React.FC<{ trk: typeof BEND; s: number; y?: number; psi?: number; spec: WheelSpec; fresh?: boolean; rings?: { kl: number; kr: number } }> = ({ trk, s, y = 0, psi = 0, spec, fresh, rings }) => {
   const rr = radius(spec, -y), rl = radius(spec, y), p = trk.sd(s, y, (rr + rl) / 2);
@@ -150,7 +150,7 @@ const shots = (b: B, seconds: number): Record<Shot, Env> => {
     cans: { pose: canPose, node: (t) => { const s = canS(t), can = t >= b.tin - 0.1; return line(t, canPose, s, 4, [-72, -44], <group position={[s, TR0, 0]}>{can ? <group scale={1 + 0.05 * Math.exp(-(t - b.tin + 0.1) * 9) * Math.cos((t - b.tin) * 30)}><TinCans angle={s / TR0 + 0.4} /></group> : <WheelSet spec={PLAIN} fresh angle={s / TR0} />}</group>); } },
     lip: { pose: lipPose, node: (t) => line(t, lipPose, lipS(t), 3, [-70, -46], <group position={[lipS(t), 0, 0]}><group position={[-1.25, 0.55, 0]}><BogieFrame /></group>{[0, -2.5].map((x) => <group key={x} position={[x, TR0, 0]}><WheelSet spec={REAL} angle={lipS(t) / TR0} /></group>)}</group>),
       labels: [{ text: "the lip", at: (t) => V3(lipS(t) + 0.1, 0.012, YW - 0.072).multiplyScalar(S), from: b.lipW - 0.1, to: b.outer - 0.1, size: 78, side: "right", accent: true }, { text: "not touching", at: (t) => V3(lipS(t) + 0.12, -0.016, YW - 0.052).multiplyScalar(S), from: b.mostly - 0.1, to: b.outer - 0.1, size: 78, side: "left" }] },
-    outer: { pose: outPose, node: (t) => { const s = outS(t); return canvas(outPose, <Outdoors sunAt={TIGHT.sd(s, 0)} sunSize={7}><Trees /><DemoTrack trk={TIGHT} t={t} near={[-12, 22]} /><Trail trk={TIGHT} side={1} a={0} b={s} color="#FF4F28" /><Trail trk={TIGHT} side={-1} a={0} b={s} color="#2F9BFF" /><OnTrack trk={TIGHT} s={s} y={outY(t)} psi={outPsi(t)} spec={PLAIN} fresh /><Sparks t={t} from={b.outer + 1.1} to={b.cone + 0.2} src={outerPt} dir={outerDir} rate={520} /></Outdoors>); } },
+    outer: { pose: outPose, node: (t) => { const s = outS(t); return canvas(outPose, <Outdoors sunAt={TIGHT.sd(s, 0)} sunSize={7}><Trees /><DemoTrack trk={TIGHT} t={t} near={[-20, 22]} /><Trail trk={TIGHT} side={1} a={0} b={s} color="#FF4F28" /><Trail trk={TIGHT} side={-1} a={0} b={s} color="#2F9BFF" /><OnTrack trk={TIGHT} s={s} y={outY(t)} psi={outPsi(t)} spec={PLAIN} fresh /><Sparks t={t} from={b.outer + 1.1} to={b.cone + 0.2} src={outerPt} dir={outerDir} rate={520} /></Outdoors>); } },
     cone: { pose: conePose, node: (t) => straight(t, conePose, coneS(t), mix(PLAIN, SHOW, grow(t)), CANT * grow(t)), labels: [{ text: "slope drawn steeper", at: (t) => V3(coneS(t) + 0.35, 0.16, YW + 0.03).multiplyScalar(S), from: b.secretly + 0.35, to: b.cups - 0.02, size: 64, side: "right" }] },
     cups: { pose: cupPose, node: (t) => line(t, cupPose, TABLE.x, 1.6, [-52, -28], <group position={TABLE}><CupTable t={cupT(t)} /></group>, [{ s: [-64, -16], d: [3.2, 7.6], n: 15000 }, { s: [-60, -20], d: [-14, -3.2], n: 9000 }], TABLE.z) },
     slide: { pose: slPose, node: (t) => bend(t, slPose, slS(t), slY(t), { kl: sm(t, b.slides - 0.2, b.slides + 0.3), kr: sm(t, b.slides - 0.2, b.slides + 0.3) }, 99) },
