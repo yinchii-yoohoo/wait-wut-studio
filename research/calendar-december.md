@@ -34,6 +34,7 @@ Shuffle (owner, 18 Dec): no aviation two days in a row; car clip on Sat 19 (tyre
 | Thu 17 Dec | Both engines stop: the plane glides | Aviation (`packages/engines-out-glide.md`; 1,116 YouTube views after ~1.5 days) |
 | Sun 20 Dec | Your tyres have a birthday | Cars (`packages/tyre-birthday.md`; first clip in the GUIDEBOOK section 23 story structure) |
 | Tue 22 Dec | Can you open a plane door in flight? | Aviation (`packages/plane-door.md`; posted 19:13) |
+| Thu 24 Dec | Train wheels are cones | Trains (`packages/train-wheels.md`) |
 
 ## Coming up (owner picked these five, 23 Dec)
 
@@ -43,7 +44,6 @@ the script: the owner decides and fine-tunes every script in the video chat. Ful
 
 | Date | Video | Transport | Idea line | Status |
 |---|---|---|---|---|
-| Thu 24 Dec | Train wheels are cones | Trains | This train just went straight off the track. The only thing wrong? Its wheels | script v3 approved 23 Dec; crash test approved 23 Dec 10:13; version 1 liked ("Good!") with 3 small fixes 23 Dec 12:59; APPROVED 23 Dec 15:40 (`train-wheels-final3.mp4`), posting Thu 24 Dec; package `packages/train-wheels.md` |
 | Sat 26 Dec | The seatbelt lock | Cars | Your seatbelt lets you lean forward, yet locks in a crash | script v2 passed 23 Dec 16:12; dummy with pink wig approved 24 Dec; storyboard APPROVED 24 Dec 11:31; finished video sent 24 Dec (`seatbelt-lock-final.mp4`), waiting for his OK to post; package `packages/seatbelt-lock.md` |
 | Mon 28 Dec | Plane tyres go flat on purpose | Aviation | These plane tyres went flat, yet nothing is broken | picked; script to do; wheel close-up to build |
 | Wed 30 Dec | The train door | Trains | Her hand was in the door, yet the train drove off | picked; script to do |
