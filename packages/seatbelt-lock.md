@@ -1,4 +1,4 @@
-# seatbelt-lock · post package (46 s; for Sat 26 Dec, 19:30–21:00)
+# seatbelt-lock · post package (final file seatbelt-lock-final.mp4, 24 Dec, 46 s; frame check passed; for Sat 26 Dec, 19:30–21:00)
 
 **Hook sentence:** This Seatbelt Just Locked Solid, and the Car Isn't Even Moving 😳
 
