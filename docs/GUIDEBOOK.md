@@ -567,6 +567,15 @@ Added 23 Dec from the train-wheels clip (owner: "sound effect will be really imp
     camera's far limit). The frame scan doesn't see it; search each frame for the page's navy (14,21,48) in outdoor shots.
 32. **White captions over shiny metal or cream need the dark halo:** `brightLines={["<line id>"]}` on `Explainer`, and look at them at full size.
 
+33. **Machines must survive an expert's look** (owner, 25 Dec: "very similar to the real thing so that captain or engineer watch it and
+    won't comment that it is fake"). Before modelling a real part: find a training manual, a maker's patent or an accident report that says
+    where it sits, how many there are and how it is fixed, and at least one real photo. Then count: bolts, pistons, grooves, discs. Example:
+    the plane wheel's first version had 7 pistons (real: 14), 5 tread grooves (real: 4) and loose round plugs (real: hexagon, threads, seal).
+    Cut open the REAL model in the scene, not a loose block, so the part is seen where it lives. Add wear (brake dust): nothing is that clean.
+34. **Not only the vehicle** (owner, 25 Dec: "most of the scene is airplane... the airport environment is so lonely"). At least a third of the
+    shots show something else that belongs to the line: a passenger's view, a real car for "your car's", a candle for "like wax", a board in
+    the gate. Every outdoor place has life far behind it: lit buildings, parked vehicles, lamps, something moving (`src/planetyre/airfield.tsx`).
+
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's
 brain from registering a drop in quality." "Maintain the 3D animated style consistently throughout instead of shifting

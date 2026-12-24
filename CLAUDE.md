@@ -56,6 +56,10 @@ Run `python3 scripts/qa_scan.py out/final/<id>.mp4` (every frame: any flash = FA
 (one frame per 0.5 s) as a viewer before anything goes to the owner; storyboards get the same check. Never send
 something I would not post myself.
 
+## REAL PARTS, LIVING PLACES from 25 Dec 2026 (owner): GUIDEBOOK 24.33-34
+Real machine parts are built from a manual/patent/photo and must survive an engineer's look; a third of the shots show something other than
+the vehicle; every outdoor place has life in the distance (lit terminal kit: `src/planetyre/airfield.tsx`; airliner wheel: `src/planetyre/wheel.tsx`).
+
 ## STORY STRUCTURE from 19 Dec 2026 (owner): GUIDEBOOK section 23 wins over every older story rule
 Every new single-topic clip: 1 `hook` (the strange/dangerous event happening on screen) -> 2 `disaster` (show what
 should have happened; never the answer) -> 3 `constraint` -> 4 chain of `fixN` and `problemN` (owner, 24 Dec: "so"/"but" at most once each, vary the joins; each problem a
