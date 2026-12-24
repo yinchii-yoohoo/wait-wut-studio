@@ -5,10 +5,8 @@ import { useLoader } from "@react-three/fiber";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { staticFile } from "remotion";
-import { Act, Person, Reach } from "../common/people";
 import { SEDAN } from "../common/sedan3d";
 import { Tyre3D } from "../common/tyre3d";
-import { Strap } from "./strap";
 
 export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 export const DRING = V(-0.12, 1.13, 0.655), ANCHOR = V(-0.16, 0.36, 0.665), BUCKLE = V(0.1, 0.56, 0.155), SCREEN = V(0.79, 1.0, 0.0);
