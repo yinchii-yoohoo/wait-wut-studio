@@ -32,7 +32,11 @@ export const SkidSmoke: React.FC<{ t: number; t0: number; v: number; x: number; 
 
 // ---------- the burst ----------
 /** a broken lump of forged metal: uneven, with real thickness */
-const chunk = (L: number, sd: number) => { const g = new THREE.IcosahedronGeometry(L * 0.62, 1), p = g.attributes.position as THREE.BufferAttribute, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = 0.62 + 0.75 * r01(Math.round(v.x * 4e4) * 1.7 + Math.round(v.y * 4e4) * 3.1 + Math.round(v.z * 4e4) * 0.7 + sd * 13); p.setXYZ(i, v.x * k * (1.2 + 0.7 * r01(sd * 5)), v.y * k, v.z * k * (0.38 + 0.4 * r01(sd * 9))); } g.computeVertexNormals(); return g; };
+const chunk = (L: number, sd: number) => {
+  // a torn plate: jagged outline, bent, a finger thick
+  const n = 7 + (sd % 4), s = new THREE.Shape(); for (let i = 0; i < n; i++) { const a = (i / n) * 6.283, r = L * (0.45 + 0.75 * r01(sd * 7 + i * 3)) , x = Math.cos(a) * r * (1.1 + 0.5 * r01(sd)), y = Math.sin(a) * r * 0.7; if (i) s.lineTo(x, y); else s.moveTo(x, y); }
+  const g = new THREE.ExtrudeGeometry(s, { depth: L * (0.10 + 0.10 * r01(sd * 5)), bevelEnabled: true, bevelThickness: L * 0.03, bevelSize: L * 0.03, bevelSegments: 1, steps: 1 }), p = g.attributes.position as THREE.BufferAttribute, k = (0.5 + 1.1 * r01(sd * 11)) / L, tw = (r01(sd * 13) - 0.5) * 1.2 / L;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); p.setZ(i, z + k * x * x * 0.5 + tw * x * y * 0.6); } g.computeVertexNormals(); return g; };
 /** the inside of a torn piece reads as raw, solid metal (or rubber), not as an empty shell */
 const solid = (m: THREE.MeshStandardMaterial, raw: string) => { const c = new THREE.Color(raw); m.customProgramCacheKey = () => `torn-${raw}`; m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>\n if (!gl_FrontFacing) diffuseColor.rgb = vec3(${c.r.toFixed(3)}, ${c.g.toFixed(3)}, ${c.b.toFixed(3)});`).replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n if (!gl_FrontFacing) normal = normalize(normalize(vViewPosition) + 0.35 * normal);"); }; return m; };
 type Frag = { g: THREE.BufferGeometry; c: THREE.Vector3; v: THREE.Vector3; w: THREE.Vector3; r: number; m: "alloy" | "rubber" };

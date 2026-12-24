@@ -37,7 +37,7 @@
     {
       "id": "constraint",
       "say": "Minutes earlier, it had to cancel its take-off, at almost three hundred kilometres an hour.",
-      "shot": "Rewind: the jet thundering down the runway, camera at wheel height, then the nose dips hard as the brakes bite."
+      "shot": "Out of the cabin window: wing, runway and terminal rushing past. Then outside: the panels on the wings stand up, the tyres smoke. Then the wheel, inches above the runway."
     },
     {
       "id": "fix1",
@@ -52,22 +52,22 @@
     {
       "id": "read",
       "say": "And those tyres are pumped six times harder than your car's.",
-      "shot": "The tyre from the side, straining: the wheel rim creaks, a car tyre next to it for scale."
+      "shot": "A real car parked next to the plane's wheel, two identical gauges: one needle stops at 35, the other swings to 200."
     },
     {
       "id": "fix2",
       "say": "That's why each wheel hides little plugs, with a metal core that melts like wax. The air hisses out, and the tyre sinks gently.",
-      "shot": "Push in on the wheel: a finger-size plug, cut open; the shiny core softens and sags. Then the core blows out, a thin jet of air, and the tyre settles on its rim."
+      "shot": "Push in on a hexagon plug between the wheel's bolts; the wheel cut open right through it: threads, metal core, tyre above, brake beside it. A candle's wax runs. The core slides out as a silver drop, pops, a sharp jet of air; the tyre sits down on its rim."
     },
     {
       "id": "problem2",
       "say": "Of course, nobody's flying anywhere on flat tyres.",
-      "shot": "Wide: the jet stranded on the runway, sitting low on its rims, steam drifting off the wheels, stair truck arriving."
+      "shot": "From behind the flat tyres: the tow truck strains on its bar, a fire truck rolls up with its lights on."
     },
     {
       "id": "payoff",
       "say": "Next time your plane sits waiting, its brakes may just be cooling. Because after a stop like this one…",
-      "shot": "Calm: a jet parked, heat shimmer over the wheels, a hand-held fan of air; camera drops to frame 1's framing: the brakes still glow."
+      "shot": "In the gate lounge: the board flips from Boarding to Delayed, the plane waits outside with warm brakes. Then the jet rolls to a stop: frame 1."
     }
   ],
   "sources": [
@@ -77,6 +77,10 @@
     "Heat keeps arriving after the stop: US Navy training manual (peak may come 15-20 min after stopping) https://navyaviation.tpub.com/14014/css/14014_348.htm ; Gulfstream manual via https://code7700.com/hot_brakes_wheel_fires.htm (plugs 2-30 min after braking)",
     "200 psi against about 35 psi: https://www.aviationpros.com/engines-components/aircraft-airframe-accessories/article/12029645/how-does-tire-pressure-maintenance-impact-aircraft-safety ; Goodyear via https://www.aol.com/news/why-plane-tires-dont-explode-180000572.html",
     "Plug = small cylinder, drilled, filled with a low-melting metal like solder; 3-4 per wheel: UK AAIB G-EMBL https://assets.publishing.service.gov.uk/media/5422f2a640f0b613420003bd/dft_avsafety_pdf_030889.pdf ; NTSB DCA25LA275",
-    "Waiting for the brakes and checking the plugs before the next take-off: Boeing 737 FCOM brake cooling schedule https://manualshive.com/en/manual/gol/737-8/2239148?page=509 ; https://aerospaceglobalnews.com/news/how-pilots-manage-hot-brakes"
-  ]
+    "Waiting for the brakes and checking the plugs before the next take-off: Boeing 737 FCOM brake cooling schedule https://manualshive.com/en/manual/gol/737-8/2239148?page=509 ; https://aerospaceglobalnews.com/news/how-pilots-manage-hot-brakes",
+    "Wheel and plug as built (25 Dec, so that engineers accept it): A320 main wheels have two sets of fuse plugs, inside the keys and on the wheel web, one inflating valve, drive keys: FL Technics ATA 32 notes https://www.scribd.com/document/867515201/ ; three plugs screwed into the inside of the rim, overpressure valve outside, 'soft metal core in a hollow bolt': https://aerosavvy.com/aircraft-wheels/ and https://aerosavvy.com/wheel-brake-shop/ ; threaded, hex-headed carrier fitted from outside, O-ring, core held by a taper and blown out when it melts: Goodrich patent US4628953; two sets of seven brake pistons and four rotors: Lufthansa Technical Training ATA 32; look of the gear: photo by Vivan755, https://commons.wikimedia.org/wiki/File:A320-main-landing-gear.jpg (reference only, not in the video)"
+  ],
+  "sfx": {
+    "script": "music/planetyre_sfx.py"
+  }
 }
