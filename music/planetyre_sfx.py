@@ -146,7 +146,8 @@ v = np.clip(sosfiltfilt(butter(1, 7 / (SR / 2), output="sos"), v), 0, 1)[:, None
 mid = sosfiltfilt(butter(2, [450 / (SR / 2), 5200 / (SR / 2)], "band", output="sos"), out, axis=0)
 T = np.arange(N) / SR; win = lambda a, z, r=0.02: np.clip((T - a) / r, 0, 1) * np.clip((z - T) / 0.06, 0, 1)
 duck = 0.66 - 0.40 * np.maximum(win(B + 0.12, B + 0.5), win(P - 0.02, P + 0.14)) # the bang lands after its word; the pop is the point of its line
-out = (out - mid * v * duck[:, None]) * (1 - v * 0.16); out = np.tanh(out * 1.25 / 0.82) * 0.82
+out = (out - mid * v * duck[:, None]) * (1 - v * 0.16); lift = np.interp(T, [0, b["burst"], b["burst"] + 0.1, b["stack"], b["stack"] + 0.2, b["thermal"], b["thermal"] + 0.2, b["gauges"], b["gauges"] + 0.2, b["find"], b["find"] + 0.2, b["gate"], b["gate"] + 0.2, END], [1.7, 1.7, 1.15, 1.12, 1.4, 1.4, 1.8, 1.8, 1.45, 1.45, 1.55, 1.5, 1.8, 1.7]) # louder where the voice has room (measured 25 Dec)
+out = np.tanh(out * lift[:, None] * 1.25 / 0.82) * 0.82
 wavfile.write(sys.argv[2], SR, (np.clip(out, -1, 1) * 32767).astype(np.int16))
 if "--music" in sys.argv:                                             # the music steps back for the hiss, the bang and the silence after the stop
     p = sys.argv[sys.argv.index("--music") + 1]; sr, m = wavfile.read(p); t = np.arange(len(m)) / sr
