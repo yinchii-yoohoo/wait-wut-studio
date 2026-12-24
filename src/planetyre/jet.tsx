@@ -16,10 +16,10 @@ export const Jet: React.FC<JetProps> = ({ h = [LOADED, LOADED, LOADED, LOADED], 
   const root = useMemo(() => new THREE.Matrix4(), []); const e = new THREE.Euler(roll, 0, pitch, "XYZ");
   const m = useMemo(() => new THREE.Matrix4(), []); m.compose(new THREE.Vector3(at[0], at[1], at[2]), new THREE.Quaternion(), new THREE.Vector3(1, 1, 1)); root.makeScale(S, S, S).multiply(m);
   return (<group position={at}>
-    <group position={[GEAR.x, y, 0]} rotation={e}><group position={[-GEAR.x, 0, 0]}><A320neo gear {...c} hide={["Static-Elements", "MLGWheels", ...(c.hide ?? [])]} /></group></group>
+    <group position={[GEAR.x, y, 0]} rotation={e}><group position={[-GEAR.x, 0, 0]}><A320neo gear rat={0} {...c} hide={["Static-Elements", "MLGWheels", ...(c.hide ?? [])]} /></group></group>
     {WHEELS.map(([s, o], i) => { if (only && !only.includes(i)) return null; const H = s < 0 ? L : R, z = s * (GEAR.z + o * GEAR.d), flip = s * o < 0; const M = new THREE.Matrix4().multiplyMatrices(root, new THREE.Matrix4().makeTranslation(GEAR.x, H, z).multiply(new THREE.Matrix4().makeRotationY(flip ? Math.PI : 0)));
       return <group key={i} position={[GEAR.x, H, z]} rotation={[0, flip ? Math.PI : 0, 0]}><PlaneWheel {...wheels} {...each?.[i]} h={Math.min(H, TYRE_R)} spin={flip ? spin : -spin} discs={each?.[i]?.discs ?? discs} matrix={M} /></group>; })}
-    {WHEELS.map(([s, o], i) => <Contact key={`c${i}`} at={[GEAR.x, 0.006, s * (GEAR.z + o * GEAR.d)]} flat={LOADED - (s < 0 ? L : R)} />)}
+    {WHEELS.map(([s, o], i) => (only && !only.includes(i)) ? null : <Contact key={`c${i}`} at={[GEAR.x, 0.006, s * (GEAR.z + o * GEAR.d)]} flat={LOADED - (s < 0 ? L : R)} />)}
     {glow > 0.01 && [-1, 1].map((s) => <pointLight key={s} position={[GEAR.x, 0.62, s * GEAR.z]} color="#FF7330" intensity={1.5 * glow} distance={2.6} decay={2} />)}
   </group>);
 };
