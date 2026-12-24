@@ -58,7 +58,7 @@ something I would not post myself.
 
 ## STORY STRUCTURE from 19 Dec 2026 (owner): GUIDEBOOK section 23 wins over every older story rule
 Every new single-topic clip: 1 `hook` (the strange/dangerous event happening on screen) -> 2 `disaster` (show what
-should have happened; never the answer) -> 3 `constraint` -> 4 chain of `fixN` ("So…") and `problemN` ("But…", each a
+should have happened; never the answer) -> 3 `constraint` -> 4 chain of `fixN` and `problemN` (owner, 24 Dec: "so"/"but" at most once each, vary the joins; each problem a
 VISIBLE consequence) -> 5 `payoff` (the real answer = calm version of frame 1, last line runs into line 1). One sentence
 = one 2-3 s shot, events not diagrams, one mechanism, 25-48 s, numbers optional. Job `"structure": "event-chain"`.
 Unposted scripts were deleted 19 Dec; start fresh. Evidence: `research/2026-12-18-viral-structure.md`.

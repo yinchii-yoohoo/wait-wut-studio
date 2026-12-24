@@ -16,6 +16,9 @@ either show danger or show a fix that creates the next danger. The answer is the
 Read `jobs/tyre-birthday.json` before writing: its structure and storytelling lead. Line 1 holds a contradiction ("X, yet Y").
 The event may be strange rather than dangerous. A calm friend, plain short sentences, one everyday comparison, no hype.
 
+**Repeated words (owner, 24 Dec: "there is a lot of so and but"):** "so" and "but" at most once each per script, no two lines starting
+with the same word. Join with the thing itself ("Even after it stops…", "That's why…", "Of course…") or nothing at all.
+
 ## Step 0: the topic test (before writing anything)
 Write one sentence: "On frame 1 we SEE ___ happening to the real ___." If the blank isn't strange, dangerous or
 seemingly impossible, find the angle where it is (a failure, the moment before disaster, the thing doing something
@@ -32,8 +35,8 @@ design we have today. Keep ONE mechanism. Each "what goes wrong" must be somethi
 | `hook` | 0-3 s | "This [thing] just [did X]…", describing what's on screen. 6-14 words. No year, name, brand, "why", "did you know". |
 | `disaster` | 3-7 s | What should have happened, shown: "If it hadn't, …" / "Normally this would …". Builds danger. Never the answer, never "but it's fine". |
 | `constraint` | 7-12 s | Why the obvious fix doesn't work. One line. |
-| `fix1` | | starts "So …": the first fix, shown working |
-| `problem1` | | starts "But …": what that fix breaks, shown happening |
+| `fix1` | | the first fix, shown working (join it naturally; not "So …" every time) |
+| `problem1` | | what that fix breaks, shown happening (vary the joining word) |
 | `fix2`, `problem2`, (`fix3`, `problem3`) | | 2-4 problems in total; a chain may start with a problem (`problem1` then `fix1`) |
 | `payoff` | last ~5 s | The final fix = the real answer, shown as the calm version of frame 1 (same framing). Optional before/after contrast. Ends open so it runs into line 1 ("…even though", "…and let the train"). |
 

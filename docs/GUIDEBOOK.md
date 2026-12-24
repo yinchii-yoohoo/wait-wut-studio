@@ -459,7 +459,7 @@ real object? If not, find that angle or pick another topic.
 | 1 `hook` | 0-3 s | The strange or dangerous event HAPPENING to the real object, already in motion | "This [thing] just [did X]…", describing exactly what we see. 6-14 words. |
 | 2 `disaster` | 3-7 s | The disaster that should have happened, shown as an event (a crash, a drop, a fall, a burst) | "If it hadn't, …" / "Normally, this would…" Never the answer, never a calming line. |
 | 3 `constraint` | 7-12 s | Why the obvious fix doesn't work, shown | One line. |
-| 4 the chain: `fix1`, `problem1`, `fix2`, `problem2`, (`fix3`, `problem3`) | 12 s to the last ~6 s | Each fix shown working; each new problem shown as a VISIBLE consequence (something fails, flips, comes loose; a person reacts) | Fix lines start "So…", problem lines start "But…". 2-4 problems. |
+| 4 the chain: `fix1`, `problem1`, `fix2`, `problem2`, (`fix3`, `problem3`) | 12 s to the last ~6 s | Each fix shown working; each new problem shown as a VISIBLE consequence (something fails, flips, comes loose; a person reacts) | The lines still turn on each other, **with "so" and "but" at most once each** (owner, 24 Dec) and no two lines starting with the same word. 2-4 problems. |
 | 5 `payoff` | last ~5 s | The final fix = the real answer, shown as the calm version of frame 1, same framing | Optional before/after contrast ("For 100 years, everyone…"). The last line runs grammatically into line 1 so the clip loops (end open or on "…"). The follow button shows here (`"ending": "payoff"`). |
 
 Rules for every beat:
@@ -471,7 +471,7 @@ Rules for every beat:
 - **Numbers are optional, 0-2,** and only when the picture shows them. No history card; a name or a year only as the
   before/after contrast in beat 5.
 - Job keys: `"structure": "event-chain"`, `"ending": "payoff"`, `"style": "v2"`, voice C, soft music. No `sting`, no `cta`.
-  `python scripts/check_pacing.py drafts/<id>.json --real` checks the beat order, the But/So openings, shot length,
+  `python scripts/check_pacing.py drafts/<id>.json --real` checks the beat order, repeated words, shot length,
   length and the open ending. No FAIL allowed.
 - The storyboard sheet shows one still per line, so the owner can check that every problem is something you SEE.
 

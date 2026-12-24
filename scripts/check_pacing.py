@@ -156,7 +156,7 @@ else:
 turns = sum(len(re.findall(r"\b(but|so)\b", l["say"].lower())) for l in story)
 talk = sum(l["end"] - l["start"] for l in story) or 1
 every = talk / max(1, turns)
-note("PASS" if turns >= 3 and every <= 7 else "WARN",
+if job.get("structure") != "event-chain": note("PASS" if turns >= 3 and every <= 7 else "WARN",
      f"{turns} problem-fix turns (\"but\"/\"so\"), one every {every:.0f} s of talking (aim: 3+, one every 4-6 s)")
 stakes = r"\b(would|could|otherwise|without|if it|if you|if they|or else|instead)\b"
 early = [l for l in story if l["start"] <= 7.0]
@@ -194,10 +194,12 @@ if job.get("structure") == "event-chain":
     chain = [l for l in voiced if l["id"].startswith(("fix", "problem"))]
     probs = [l for l in chain if l["id"].startswith("problem")]
     note("PASS" if 2 <= len(probs) <= 4 else "WARN", f"{len(probs)} new problems in the chain (aim 2-4, each one a visible event)")
-    bad = [l["id"] for l in chain if l["id"].startswith("problem") and not re.match(r"\s*(but|now|then|except)\b", l["say"].lower())]
-    note("PASS" if not bad else "WARN", "every problem line opens with \"But…\"" + (f"; check: {', '.join(bad)}" if bad else ""))
-    badf = [l["id"] for l in chain if l["id"].startswith("fix") and not re.match(r"\s*(so|that's why|which is why)\b", l["say"].lower())]
-    note("PASS" if not badf else "WARN", "every fix line opens with \"So…\"" + (f"; check: {', '.join(badf)}" if badf else ""))
+    # owner, 24 Dec: "there is a lot of so and but, use repeated words less". The chain must still turn, with varied words.
+    text = " ".join(l["say"].lower() for l in lines)
+    for w in ("so", "but"):
+        n = len(re.findall(rf"\b{w}\b", text)); note("PASS" if n <= 1 else "WARN", f'"{w}" used {n}x (owner, 24 Dec: at most once; vary how lines join)')
+    first = [re.findall(r"[a-z']+", l["say"].lower())[:1] for l in lines]; rep = sorted({f[0] for f in first if f and first.count(f) > 1})
+    note("PASS" if not rep else "WARN", "every line starts with a different word" + (f"; repeated: {', '.join(rep)}" if rep else ""))
     longshots = [l["id"] for l in voiced if l["end"] - l["start"] > 4.0]
     note("PASS" if not longshots else "WARN", "every line fits one shot of 4 s or less" + (f"; split: {', '.join(longshots)}" if longshots else ""))
     note("PASS" if 25 <= tl["seconds"] <= 48 else "WARN", f"length {tl['seconds']:.1f} s (aim 25-48 s, one mechanism)")

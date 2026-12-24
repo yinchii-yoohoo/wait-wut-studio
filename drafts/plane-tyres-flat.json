@@ -21,7 +21,7 @@
     "This plane just let its own",
     "tyres go [flat], on purpose"
   ],
-  "notes": "Draft 1, 25 Dec. Give no melting temperature. 'Almost 300 km/h' = decision speed around 160 kt. Denver: the NTSB does NOT say what heated the plugs, so never say it was the brakes. No airline name. Nobody shown hurt.",
+  "notes": "Script approved 24 Dec 23:11 with Denver cut out (owner: people can't really relate to it). problem2 is now a short bridge into the ending. Give no melting temperature. 'Almost 300 km/h' = decision speed around 160 kt. No airline name. Nobody shown hurt. 24 Dec 23:12 owner: too many 'so' and 'but', repeat words less: rewritten with none.",
   "lines": [
     {
       "id": "hook",
@@ -41,12 +41,12 @@
     },
     {
       "id": "fix1",
-      "say": "So the brakes ate all that speed, and got so hot they glowed.",
+      "say": "The brakes swallowed all that speed, until they glowed orange.",
       "shot": "Inside the wheel: the stack of brake discs clamps, goes dark red, orange, yellow."
     },
     {
       "id": "problem1",
-      "say": "But that heat keeps creeping into the wheels, long after the plane stops.",
+      "say": "Even after it stops, the heat keeps creeping into the wheels.",
       "shot": "Plane now still and silent. The glow spreads outward from the discs into the wheel metal, towards the tyre."
     },
     {
@@ -56,17 +56,17 @@
     },
     {
       "id": "fix2",
-      "say": "So each wheel hides little plugs, with a metal core that melts like wax. The air hisses out, and the tyre sinks gently.",
+      "say": "That's why each wheel hides little plugs, with a metal core that melts like wax. The air hisses out, and the tyre sinks gently.",
       "shot": "Push in on the wheel: a finger-size plug, cut open; the shiny core softens and sags. Then the core blows out, a thin jet of air, and the tyre settles on its rim."
     },
     {
       "id": "problem2",
-      "say": "But in Denver, in 2025, they melted during a take-off. Everyone got out.",
-      "shot": "A plain white jet at speed: the left tyres go, it leans left, rubber flying, slides to a stop on the centre line; slides out, people walking away."
+      "say": "Of course, nobody's flying anywhere on flat tyres.",
+      "shot": "Wide: the jet stranded on the runway, sitting low on its rims, steam drifting off the wheels, stair truck arriving."
     },
     {
       "id": "payoff",
-      "say": "So if your plane sits waiting, its brakes may still be cooling. Because after a stop like this one…",
+      "say": "Next time your plane sits waiting, its brakes may just be cooling. Because after a stop like this one…",
       "shot": "Calm: a jet parked, heat shimmer over the wheels, a hand-held fan of air; camera drops to frame 1's framing: the brakes still glow."
     }
   ],
@@ -77,7 +77,6 @@
     "Heat keeps arriving after the stop: US Navy training manual (peak may come 15-20 min after stopping) https://navyaviation.tpub.com/14014/css/14014_348.htm ; Gulfstream manual via https://code7700.com/hot_brakes_wheel_fires.htm (plugs 2-30 min after braking)",
     "200 psi against about 35 psi: https://www.aviationpros.com/engines-components/aircraft-airframe-accessories/article/12029645/how-does-tire-pressure-maintenance-impact-aircraft-safety ; Goodyear via https://www.aol.com/news/why-plane-tires-dont-explode-180000572.html",
     "Plug = small cylinder, drilled, filled with a low-melting metal like solder; 3-4 per wheel: UK AAIB G-EMBL https://assets.publishing.service.gov.uk/media/5422f2a640f0b613420003bd/dft_avsafety_pdf_030889.pdf ; NTSB DCA25LA275",
-    "Denver, 26 July 2025: plugs melted, tyres lost pressure on the take-off roll at about 90-100 kt, tilted left, stopped near the centreline, evacuated by slide, no injuries listed: NTSB DCA25LA275 https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/200663/pdf",
     "Waiting for the brakes and checking the plugs before the next take-off: Boeing 737 FCOM brake cooling schedule https://manualshive.com/en/manual/gol/737-8/2239148?page=509 ; https://aerospaceglobalnews.com/news/how-pilots-manage-hot-brakes"
   ]
 }
