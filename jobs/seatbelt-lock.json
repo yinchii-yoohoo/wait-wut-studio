@@ -118,5 +118,9 @@
       "fact": "Load limiters are intended to reduce belt-induced injuries such as rib fractures by letting the torso move forward above a set belt load (IIHS)",
       "url": "https://www.iihs.org/research-areas/bibliography/ref/1868"
     }
-  ]
+  ],
+  "sfx": {
+    "script": "music/seatbelt_sfx.py",
+    "credits": "public/sfx/train/CREDITS.md"
+  }
 }
