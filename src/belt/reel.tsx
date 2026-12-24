@@ -16,7 +16,8 @@ export type ReelPose = {
   /** radius of the belt roll */ roll?: number;
   /** 0..1 fade the reel and belt roll so the bar inside shows */ ghost?: number;
   /** leave the lock-side cover on */ cover?: boolean;
-  /** take the spring can off, to see the tightener */ openBack?: boolean;
+  /** take the spring can and far plate off, to see the tightener: hot gas pushes yellow balls round, they turn the wheel, the belt winds in */ openBack?: boolean;
+  /** the belt above the reel hangs loose (0..1) */ loose?: number;
   /** belt pulled past a fixed point, mm (moves the weave) */ pay?: number;
 };
 export const REEL = { ring0: 26, ring1: 30.5, disc: 22.5, ballAt: new THREE.Vector3(0, -44.6, 33), hookPivot: 16.2, nTeeth: 24, nDisc: 40 };
@@ -67,7 +68,7 @@ const ratchet = (n: number, r0: number, r1: number, dir: 1 | -1) => { // outer t
 export const TUBE = new THREE.CatmullRomCurve3([[-30, -44], [-41, -30], [-43, -8], [-41, 14], [-30, 30], [-12, 34], [6, 27], [15.5, 12], [16.5, 0], [13, -14], [6, -24]].map(([x, y]) => new THREE.Vector3(x, y, 0)), false, "catmullrom", 0.5);
 const COILS = 7;
 
-export const Reel: React.FC<ReelPose> = ({ a = 0, hook = 0, ball = 0, twist = 0, fire = 0, flash = 0, roll = 23, ghost = 0, cover = false, pay = 0, openBack = false }) => {
+export const Reel: React.FC<ReelPose> = ({ a = 0, hook = 0, ball = 0, twist = 0, fire = 0, flash = 0, roll = 23, ghost = 0, cover = false, pay = 0, openBack = false, loose = 0 }) => {
   const m = useReelMats();
   const g = useMemo(() => {
     // side plates of the steel frame, with a big hole for the reel
@@ -102,6 +103,7 @@ export const Reel: React.FC<ReelPose> = ({ a = 0, hook = 0, ball = 0, twist = 0,
     return {
       plate1: ext(side(), 2.2, 0.35, 25.6), plate2: ext(side(), 2.2, 0.35, -27.8), back: backG, ring: ext(ring, 5, 0.4, 34), disc: ext(disc, 3, 0.25, 30), hub: lathe([[0, 33], [6.4, 33], [6.4, 36.2], [5.6, 37], [3.2, 37], [3.2, 35.4], [0, 35.4]]), wt: ext(wt, 4.4, 0.5, 33.4), hook: ext(hk, 4, 0.45, 34.4), tail: ext(tail, 1.8, 0.2, 38.2),
       flange: lathe([[13, 22.4], [25.6, 22.4], [26.4, 23.2], [26.4, 24.4], [25.6, 25.2], [6, 25.2], [6, 22.4], [13, 22.4]]), core: lathe([[13.5, -22.4], [13.5, 22.4], [6.6, 22.4], [6.6, -22.4], [13.5, -22.4]]),
+      spoke: (() => { const b = new RoundedBoxGeometry(12, 3.4, 2.2, 2, 0.6); b.translate(18, 0, 0); return b; })(), rim: lathe([[23.6, -25], [25.6, -25], [25.6, -22.6], [23.6, -22.6], [23.6, -25]], 90), stitch: new RoundedBoxGeometry(0.5, 1.5, 33, 2, 0.2),
       ribs: new Array(8).fill(0).map((_, i) => { const b = new RoundedBoxGeometry(11, 1.6, 1.4, 2, 0.4); b.translate(19, 0, 25.7); b.rotateZ((i / 8) * TAU); return b; }),
       ball: new THREE.SphereGeometry(5.5, 48, 32), sballs: new THREE.SphereGeometry(4.2, 32, 20), bowl, lever: ext(lever, 4, 0.4, -2), cradle: new RoundedBoxGeometry(27, 6, 15, 4, 1.4), post: new RoundedBoxGeometry(3, 20, 13, 3, 0.8), pin: cyl(1.25, 16, -8),
       spring, can: ext(canS, 13, 0.8, -57), canBack: cyl(29.6, 1.4, -46), gear: ext(gear, 8, 0.3, -4), tube: tubeG, charge: lathe([[0, -14], [6.4, -14], [7, -13], [7, 9], [5.4, 11], [5.4, 15], [0, 15]], 40), plug: new RoundedBoxGeometry(9, 12, 9, 3, 1.4),
@@ -121,11 +123,11 @@ export const Reel: React.FC<ReelPose> = ({ a = 0, hook = 0, ball = 0, twist = 0,
     const wall = lathe(pts, 90), out = new THREE.CylinderGeometry(roll, roll, 43, 120, 1, true); out.rotateX(Math.PI / 2); return { wall, out };
   }, [roll]);
   const strap = useMemo(() => { // leaves the roll at the front, up through the guide
-    const c = new THREE.CatmullRomCurve3([[roll * Math.cos(-0.5), roll * Math.sin(-0.5)], [roll + 0.6, 0], [roll + 0.7, 14], [Math.min(27, roll + 1.4), 34], [27, 50], [27, 72], [27, 190]].map(([x, y]) => new THREE.Vector3(x, y, 0))), N = 80, p: number[] = [], uv: number[] = [], ix: number[] = []; let L = 0, q0 = c.getPoint(0);
+    const c = new THREE.CatmullRomCurve3([[roll * Math.cos(-0.5), roll * Math.sin(-0.5)], [roll + 0.6, 0], [roll + 0.7, 14], [Math.min(27, roll + 1.4), 34], [27, 50], [27, 58], ...(loose > 0 ? new Array(9).fill(0).map((_, i) => [27 + loose * 9 * Math.sin((i + 1) * 1.25) * Math.min(1, (i + 1) / 2), 66 + i * 15] as [number, number]) : [[27, 72] as [number, number]]), [27, 210]].map(([x, y]) => new THREE.Vector3(x, y, 0))), N = loose > 0 ? 140 : 80, p: number[] = [], uv: number[] = [], ix: number[] = []; let L = 0, q0 = c.getPoint(0);
     for (let i = 0; i <= N; i++) { const q = c.getPoint(i / N); L += q.distanceTo(q0); q0 = q; const tg = c.getTangent(i / N), nx = tg.y, ny = -tg.x; [[-21.5, 0.6], [21.5, 0.6], [21.5, -0.6], [-21.5, -0.6]].forEach(([z, o], j) => { p.push(q.x + nx * o, q.y + ny * o, z); uv.push(j === 1 || j === 2 ? 1 : 0, L / 24); }); }
     for (let i = 0; i < N; i++) for (let j = 0; j < 4; j++) { const o = i * 4 + j, k = i * 4 + ((j + 1) % 4); ix.push(o, k, o + 4, k, k + 4, o + 4); }
     const g2 = new THREE.BufferGeometry(); g2.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g2.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g2.setIndex(ix); g2.computeVertexNormals(); return g2;
-  }, [roll]);
+  }, [roll, loose]);
   const mv = useMemo(() => { const t = m.web.map.clone(), b = m.web.bump.clone(), u = m.belt.clone(), k = m.belt.clone(); u.map = t; u.bumpMap = b; const rm = m.web.map.clone(), rb = m.web.bump.clone(); [rm, rb].forEach((x) => { x.rotation = Math.PI / 2; x.repeat.set(1, 6); x.needsUpdate = true; }); k.map = rm; k.bumpMap = rb; return { t, b, strap: u, roll: k }; }, []); // eslint-disable-line
   mv.t.offset.y = -pay / 24; mv.b.offset.y = -pay / 24; mv.t.needsUpdate = mv.b.needsUpdate = true;
   const gh = useMemo(() => { const a1 = m.alu.clone(), w1 = m.belt.clone(); [a1, w1].forEach((x) => { x.transparent = true; x.depthWrite = false; }); w1.map = null; w1.color.set("#5C6B80"); const s1 = w1.clone(), p1 = m.zinc.clone(); p1.transparent = true; p1.depthWrite = false; return { a1, w1, s1, p1 }; }, []); // eslint-disable-line
@@ -135,12 +137,12 @@ export const Reel: React.FC<ReelPose> = ({ a = 0, hook = 0, ball = 0, twist = 0,
   const nb = 13;
   return (
     <group>
-      {M(g.plate1, m.zinc)}{M(g.plate2, m.zinc)}{M(g.back, m.zinc)}{M(g.guide, m.black, { position: [27, 50, 0] })}
+      {M(g.plate1, m.zinc)}{openBack ? null : M(g.plate2, m.zinc)}{M(g.back, m.zinc)}{M(g.guide, m.black, { position: [27, 50, 0] })}
       {[[-24, 30], [24, 30]].map(([x, y], i) => <group key={i} position={[x + (i ? 1.5 : -1.5), y - 2, 39]}>{M(g.screw, m.dark)}{M(g.hex, m.black)}</group>)}
       {M(g.ring, m.steel)}
       {/* the reel and everything that turns with it */}
       <group rotation={[0, 0, a]}>
-        {M(g.flange, alu)}{M(g.flange, alu, { rotation: [Math.PI, 0, 0] })}{M(g.core, alu)}{g.ribs.map((q, i) => M(q, alu, undefined, i))}
+        {M(g.flange, alu)}{openBack ? [0, 1, 2, 3, 4].map((i) => <group key={i} rotation={[0, 0, (i / 5) * TAU]}>{M(g.spoke, m.steel, { position: [0, 0, -23.6] })}</group>) : M(g.flange, alu, { rotation: [Math.PI, 0, 0] })}{M(g.core, alu)}{g.ribs.map((q, i) => M(q, alu, undefined, i))}
         {M(rollG.wall, wm)}{M(rollG.wall, wm, { rotation: [Math.PI, 0, 0] })}{M(rollG.out, wr)}
         {M(g.disc, m.white)}{M(g.hub, m.dark)}
         <group rotation={[0, 0, -lag]}>{M(g.wt, m.steel)}</group>
@@ -158,10 +160,14 @@ export const Reel: React.FC<ReelPose> = ({ a = 0, hook = 0, ball = 0, twist = 0,
       <group position={[0, 0, -36]}>
         {M(g.tube, m.steel)}<group rotation={[0, 0, a]}>{M(g.gear, m.dark)}</group>
         <group position={[-26, -50, 0]} rotation={[0, 0, 0.62]}><group rotation={[-Math.PI / 2, 0, 0]}>{M(g.charge, m.zinc)}</group>{M(g.plug, m.wireY, { position: [0, -18, 0] })}</group>
-        {new Array(nb).fill(0).map((_, i) => { const u = 0.075 + i * 0.0485 + fire * 0.3; if (u > 0.985) return null; const p = TUBE.getPointAt(u); return M(g.sballs, m.alu, { position: [p.x, p.y, 0] }, i); })}
+        {openBack ? (() => { const L = TUBE.getLength(), gap = 8.82 / L, u0 = 0.085 + (fire * 118) / L, end = 0.985, hot: React.ReactNode[] = [];
+          for (let k = 0; k < 40; k++) { const u = 0.03 + k * 0.0125; if (u > u0 - 0.02 || fire <= 0) break; const p = TUBE.getPointAt(u), f = 1 - (u0 - u) * 0.6; hot.push(<sprite key={`h${k}`} position={[p.x, p.y, -3]} scale={13}><spriteMaterial map={GLOW()} color={k % 2 ? "#FF7A1E" : "#FFC24A"} opacity={Math.max(0.12, f) * 0.75 * Math.min(1, fire * 12)} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></sprite>); }
+          return <>{new Array(17).fill(0).map((_, i) => { const u = u0 + i * gap; if (u > end) return null; const p = TUBE.getPointAt(u); return M(g.sballs, m.yellow, { position: [p.x, p.y, 0] }, i); })}{hot}</>; })()
+          : new Array(nb).fill(0).map((_, i) => { const u = 0.075 + i * 0.0485 + fire * 0.3; if (u > 0.985) return null; const p = TUBE.getPointAt(u); return M(g.sballs, m.alu, { position: [p.x, p.y, 0] }, i); })}
         {flash > 0.01 ? <group position={[-29, -45, 0]}><pointLight color="#FFB25A" intensity={flash * 0.0035} distance={0.2} decay={2} />{[[70, 0.9, "#FF9A3C"], [38, 1, "#FFD38A"], [18, 1, "#FFFFFF"]].map(([r, o, c], i) => <sprite key={i} position={[0, 0, -9]} scale={(r as number) * (0.7 + 0.3 * flash)}><spriteMaterial map={GLOW()} color={c as string} opacity={(o as number) * flash} blending={THREE.AdditiveBlending} depthWrite={false} depthTest={false} toneMapped={false} /></sprite>)}</group> : null}
       </group>
       {openBack ? null : <>{M(g.canBack, m.black)}{M(g.can, m.black)}</>}{openBack ? null : M(g.spring, m.steel, { position: [0, 0, -56], rotation: [0, 0, a * 0.25] })}
+      {openBack ? new Array(9).fill(0).map((_, k) => { const y = 60 + ((((k * 16 + pay) % 144) + 144) % 144), n = (y - 66) / 15, x = 27 + (loose > 0 ? loose * 9 * Math.sin((Math.max(-0.6, n) + 1) * 1.25) * Math.min(1, Math.max(0, (n + 1) / 2)) : 0); return M(g.stitch, m.wireY, { position: [x + 0.8, y, 0] }, `s${k}`); }) : null}
       <mesh geometry={strap} material={ghost > 0.01 ? gh.s1 : mv.strap} castShadow={ghost < 0.01} receiveShadow />
     </group>
   );

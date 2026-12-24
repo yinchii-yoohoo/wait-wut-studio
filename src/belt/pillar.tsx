@@ -9,7 +9,7 @@ const grain = () => { // moulded plastic grain
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(0.022, 0.022); return t;
 };
 const rr = (o: THREE.Shape | THREE.Path, x0: number, y0: number, x1: number, y1: number, r: number) => { o.moveTo(x0 + r, y0); o.lineTo(x1 - r, y0); o.absarc(x1 - r, y0 + r, r, -Math.PI / 2, 0, false); o.lineTo(x1, y1 - r); o.absarc(x1 - r, y1 - r, r, 0, Math.PI / 2, false); o.lineTo(x0 + r, y1); o.absarc(x0 + r, y1 - r, r, Math.PI / 2, Math.PI, false); o.lineTo(x0, y0 + r); o.absarc(x0 + r, y0 + r, r, Math.PI, Math.PI * 1.5, false); return o; };
-export const PillarBay: React.FC<{ paint?: string; channel?: boolean }> = ({ paint = "#8E98A3", channel }) => {
+export const PillarBay: React.FC<{ paint?: string; channel?: boolean; /** without the outer panel, for a camera inside the pillar */ open?: boolean }> = ({ paint = "#8E98A3", channel, open }) => {
   const o = useMemo(() => {
     const e = (s: THREE.Shape, d: number, b: number, z: number) => { const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 4, curveSegments: 24 }); g.translate(0, 0, z + b); return g; };
     // trim panel with a neat window cut in it
@@ -28,7 +28,7 @@ export const PillarBay: React.FC<{ paint?: string; channel?: boolean }> = ({ pai
     };
   }, [paint]);
   return (<group>
-    <mesh geometry={o.trim} material={o.pt} castShadow receiveShadow /><mesh geometry={o.skin} material={o.tr} receiveShadow /><mesh geometry={o.inner} material={o.pr} castShadow receiveShadow />
+    {open ? null : <mesh geometry={o.trim} material={o.pt} castShadow receiveShadow />}<mesh geometry={o.skin} material={o.tr} receiveShadow /><mesh geometry={o.inner} material={o.pr} castShadow receiveShadow />
     {channel ? <group><mesh position={[-74, 60, -15]} rotation={[0, Math.PI / 2, 0]} material={o.pr} receiveShadow><planeGeometry args={[160, 1160]} /></mesh></group> : null}
     <mesh geometry={o.w[0]} material={o.wy} castShadow /><mesh geometry={o.w[1]} material={o.wk} castShadow />
     <group position={[-34, 53, 0]} rotation={[0, 0, Math.PI / 2]}><mesh geometry={o.bolt} material={o.zn} castShadow /><mesh geometry={o.washer} material={o.zn} position={[0, 3, 0]} /></group>
