@@ -62,11 +62,13 @@ const bare = (s: string) => s.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, 
 
 /** v3 caption: exactly the hook title's style (one text style in the whole video, owner 22 Dec 2026), words fading in as
  *  they are said. The open "…" of a looping last line is for the voice only and is never shown. */
-const TitlePage: React.FC<{ line: Line; page: Word[]; t: number; size: number }> = ({ line, page, t, size }) => {
+/** over shiny metal or other near-white pictures: the same letters with a denser dark halo, so white still reads (24 Dec) */
+const HALO = "0 0 3px rgba(10,14,30,0.95), 0 0 9px rgba(10,14,30,0.9), 0 0 20px rgba(10,14,30,0.85), 0 0 34px rgba(10,14,30,0.8), 0 0 60px rgba(10,14,30,0.7)";
+const TitlePage: React.FC<{ line: Line; page: Word[]; t: number; size: number; bright?: boolean }> = ({ line, page, t, size, bright }) => {
   const look = useLook();
   const emph = line.emph.flatMap((e) => e.split(" ")).map(bare);
   return (
-    <div style={{ position: "absolute", top: POS_Y[line.pos], left: 1080 - SAFE.right, width: 2 * SAFE.right - 1080, ...titleStyle(look, size), textWrap: "balance" }}>
+    <div style={{ position: "absolute", top: POS_Y[line.pos], left: 1080 - SAFE.right, width: 2 * SAFE.right - 1080, ...titleStyle(look, size), ...(bright ? { textShadow: HALO } : null), textWrap: "balance" }}>
       {page.map((w, i) => {
         const k = Math.min(1, Math.max(0, (t - (w.start - 0.05)) / 0.12));
         return (
@@ -131,7 +133,7 @@ const CaptionPage: React.FC<{ line: Line; page: Word[]; t: number }> = ({ line, 
   );
 };
 
-export const Captions: React.FC<{ timeline: Timeline; size?: number }> = ({ timeline, size }) => {
+export const Captions: React.FC<{ timeline: Timeline; size?: number; bright?: string[] }> = ({ timeline, size, bright }) => {
   const look = useLook();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -143,7 +145,7 @@ export const Captions: React.FC<{ timeline: Timeline; size?: number }> = ({ time
   for (const p of pages) if (t >= p[0].start - 0.05) page = p;
   return (
     <AbsoluteFill>
-      {look.name === "v3" ? <TitlePage line={line} page={page} t={t} size={size ?? look.captionSize} /> : <CaptionPage line={line} page={page} t={t} />}
+      {look.name === "v3" ? <TitlePage line={line} page={page} t={t} size={size ?? look.captionSize} bright={bright?.includes(line.id)} /> : <CaptionPage line={line} page={page} t={t} />}
     </AbsoluteFill>
   );
 };

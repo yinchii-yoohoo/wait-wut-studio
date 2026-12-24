@@ -127,5 +127,5 @@ export const SeatbeltLockClip: React.FC<ExplainerProps> = (props) => {
   const shotOf = (q: number) => { let w: Shot = "hook"; for (const x of segs) if (q >= x.a) w = x.w; return w; };
   const and = word(tl, "hook", "and", 1.6);
   const titles = [{ from: 0, to: and, lines: ["This seatbelt just", "[locked] solid"] }, { from: and - 0.02, to: tl.lines[1].start, lines: ["and the car isn't", "even [moving]"] }];
-  return <Explainer {...props} scene={<CutScene t={t} segs={segs} render={(w) => sh[w].node(t)} bg="#BFD3E2" />} pose={(q) => sh[shotOf(q)].pose(q)} hook={["This seatbelt just", "[locked] solid"]} titles={titles} question={["", ""]} labels={[]} />;
+  return <Explainer {...props} scene={<CutScene t={t} segs={segs} render={(w) => sh[w].node(t)} bg="#BFD3E2" />} pose={(q) => sh[shotOf(q)].pose(q)} hook={["This seatbelt just", "[locked] solid"]} titles={titles} question={["", ""]} labels={[]} brightLines={["read", "fix2", "fix4"]} />;
 };

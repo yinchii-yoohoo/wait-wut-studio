@@ -289,6 +289,7 @@ export const Explainer: React.FC<
     titles?: { from: number; to: number; lines: string[]; lineAt?: number[] }[];
     question: [string, string];
     labels?: PinnedLabel[];
+    brightLines?: string[];
     extras?: (t: number) => React.ReactNode;
   }
 > = (props) => (
@@ -306,9 +307,11 @@ const ExplainerBody: React.FC<
     titles?: { from: number; to: number; lines: string[]; lineAt?: number[] }[];
     question: [string, string];
     labels?: PinnedLabel[];
+    /** ids of lines spoken over near-white pictures (shiny metal): denser dark halo round the captions */
+    brightLines?: string[];
     extras?: (t: number) => React.ReactNode;
   }
-> = ({ timeline, music, musicVolume = 0.35, sfx, voice, scene, pose, hook, titles, question, labels = [], extras }) => {
+> = ({ timeline, music, musicVolume = 0.35, sfx, voice, scene, pose, hook, titles, question, labels = [], brightLines, extras }) => {
   const [handle] = useState(() => delayRender("fonts"));
   useEffect(() => {
     fontsLoaded.then(() => continueRender(handle));
@@ -340,7 +343,7 @@ const ExplainerBody: React.FC<
         silent={stingLine?.silent}
         dur={stingLine ? stingLine.end - stingLine.start : undefined}
       />
-      <Captions timeline={timeline} size={titleSize(hook)} />
+      <Captions timeline={timeline} size={titleSize(hook)} bright={brightLines} />
       {ctaLine ? (
         <FollowOverlay
           t={t}

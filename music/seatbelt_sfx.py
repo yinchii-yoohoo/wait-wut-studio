@@ -137,7 +137,7 @@ put(fade(pitch(bm, 0.55)[: int(2.4 * SR)], 0.004, 1.2), H2, 0.4); thump(H2, 0.8,
 for d, g in ((0.0, .6), (0.35, .35), (0.8, .3), (1.3, .22), (1.75, .16)): hit(f"plate-heavy-{int(d * 5) % 5}", H2 + d, 0.5 * g, 0.4, 0.2); hit(f"metal-heavy-{int(d * 3) % 5}", H2 + d, 0.5 * g, 0.38, -0.1)
 hollow(b["ball"], b["loose"], 0.11); STOP, ROLL, LK = word("fix2", "stops"), word("fix2", "rolls") - 0.08, word("fix2", "locks")
 hit("soft-heavy-2", STOP, 0.5, 0.6); thump(STOP, 0.4, 70, 38, 0.4)
-n = int(0.32 * SR); k = np.arange(n) / SR; u = k / k[-1]; put(fade(norm(bp(noise(n), 380, 2600) * (0.7 + 0.3 * np.sin(2 * np.pi * np.cumsum(14 + 40 * u) / SR)) * np.sin(np.pi * u) ** 0.6, 0.08), 0.01, 0.02), ROLL, 0.55, 0.1); hit("metal-medium-3", ROLL + 0.27, 0.36, 1.15, 0.1); hit("metal-light-1", ROLL + 0.2, 0.2, 0.9)
+n = int(0.32 * SR); k = np.arange(n) / SR; u = k / k[-1]; put(fade(norm(bp(noise(n), 380, 2600) * (0.7 + 0.3 * np.sin(2 * np.pi * np.cumsum(14 + 40 * u) / SR)) * np.sin(np.pi * u) ** 0.6, 0.08), 0.01, 0.02), ROLL, 0.85, 0.1); hit("metal-medium-3", ROLL + 0.27, 0.55, 1.15, 0.1); hit("metal-light-1", ROLL + 0.2, 0.2, 0.9)
 clunk(LK, 0.95, 0.0, 1.0)
 # ---------- 7. loose over a jacket ----------
 whoosh(b["loose"], 0.2, pan0=0.6, pan1=-0.6); cabin(b["loose"], b["bang"], 0.06)
@@ -174,7 +174,11 @@ for l in tl["lines"]:
         a, z = int((w["start"] - 0.05) * SR), int(((nx["start"] if nx else l["end"]) + 0.05) * SR); v[max(0, a):min(N, z)] = 1
 v = np.clip(sosfiltfilt(butter(1, 7 / (SR / 2), output="sos"), v), 0, 1)[:, None]
 mid = sosfiltfilt(butter(2, [450 / (SR / 2), 5200 / (SR / 2)], "band", output="sos"), out, axis=0)
-out = (out - mid * v * 0.62) * (1 - v * 0.14); out = np.tanh(out * 1.25 / 0.82) * 0.82
+# the bang and the snap land on their own words: the hit comes through, then the effects step back so the word is heard; the
+# ball's clunk is the point of its line, so there the effects keep their bite
+T = np.arange(N) / SR; win = lambda a, z, r=0.02: np.clip((T - a) / r, 0, 1) * np.clip((z - T) / 0.06, 0, 1)
+duck = 0.62 + 0.24 * np.maximum(win(B + 0.05, B + 0.5), win(SN - 0.02, SN + 0.42)) - 0.45 * np.maximum(win(LK - 0.03, LK + 0.09), win(ROLL - 0.05, ROLL + 0.34))
+out = (out - mid * v * duck[:, None]) * (1 - v * 0.14); out = np.tanh(out * 1.25 / 0.82) * 0.82
 wavfile.write(sys.argv[2], SR, (np.clip(out, -1, 1) * 32767).astype(np.int16))
 if "--music" in sys.argv:                                             # the music steps back for the crash and the bang
     p = sys.argv[sys.argv.index("--music") + 1]; sr, m = wavfile.read(p); t = np.arange(len(m)) / sr

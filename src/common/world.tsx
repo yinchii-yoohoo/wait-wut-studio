@@ -232,6 +232,8 @@ export const PhotoSky: React.FC<{ atmo: Atmo; name: SkyName; yaw: number; exposu
       new THREE.ShaderMaterial({
         uniforms: { ...atmoUniforms(), uMap: { value: info.tex }, uYaw: { value: 0 }, uExp: { value: 1 }, uDeep: { value: 0 }, uProc: { value: 0 } },
         vertexShader: HEAD_V + `varying vec3 vDir; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vDir = normalize(w.xyz - cameraPosition); gl_Position = projectionMatrix * viewMatrix * w;
+  // the dome sits at the far plane: rounding put single triangles behind it, a dark hole in the sky for one frame (24 Dec)
+  gl_Position.z = min(gl_Position.z, gl_Position.w * 0.99999);
 #include <logdepthbuf_vertex>
 }`,
         fragmentShader: HEAD_F + ATMO_GLSL + `uniform sampler2D uMap; uniform float uYaw; uniform float uExp; uniform float uDeep; uniform float uProc; varying vec3 vDir;

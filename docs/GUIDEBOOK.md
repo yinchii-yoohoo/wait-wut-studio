@@ -563,6 +563,9 @@ Added 23 Dec from the train-wheels clip (owner: "sound effect will be really imp
 30. **Every shot shows its subject from its first frame** (24 Dec, seatbelt): the crash shot opened on an empty road for a second before the
     car came in. Start the camera on the subject and move with it. And **what the voice asks for happens on that word**: "one quick yank" needs
     a yank, also in the last shot.
+31. **A dark shape in the sky for one frame is a hole in the sky dome,** not a random glitch (fixed 24 Dec in `PhotoSky`: the dome sat at the
+    camera's far limit). The frame scan doesn't see it; search each frame for the page's navy (14,21,48) in outdoor shots.
+32. **White captions over shiny metal or cream need the dark halo:** `brightLines={["<line id>"]}` on `Explainer`, and look at them at full size.
 
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's
