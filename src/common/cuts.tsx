@@ -97,13 +97,13 @@ export const trStyle = (tr: Tr, side: "in" | "out", t: number, a: number): Layer
     return { opacity: 1, dx: dir[0] * off * span, dy: dir[1] * off * span, scale: 1, filter: blurId(axis, blur), visible: true };
   }
   if (tr === "push") {
-    // fly through: the old shot rushes past us, the new one settles in from a little further back
+    // fly through: the old shot rushes past us, the new one settles in from slightly too close (24 Dec: from further back its edges showed as pale lines)
     if (side === "out") {
       const k = prog(u, 0, 0.7, Easing.in(Easing.quad));
       return { opacity: 1 - prog(u, 0.35, 0.75, lin), dx: 0, dy: 0, scale: 1 + 2.6 * k, filter: k > 0.05 ? `blur(${(18 * k).toFixed(1)}px)` : undefined, visible: true };
     }
     const k = eOut(prog(u, 0.4, 1, lin));
-    return { opacity: prog(u, 0.4, 0.75, lin), dx: 0, dy: 0, scale: 0.8 + 0.2 * k, filter: k < 0.9 ? `blur(${(8 * (1 - k)).toFixed(1)}px)` : undefined, visible: true };
+    return { opacity: prog(u, 0.4, 0.75, lin), dx: 0, dy: 0, scale: 1.14 - 0.14 * k, filter: k < 0.9 ? `blur(${(8 * (1 - k)).toFixed(1)}px)` : undefined, visible: true };
   }
   // glitch: a hard swap at the middle with a sideways jitter and a colour kick on both sides
   const jit = Math.sin(Math.floor(t * 60) * 12.9898) * 46 * Math.sin(Math.PI * u);

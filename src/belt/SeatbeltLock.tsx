@@ -47,7 +47,7 @@ export const World: React.FC<{ at?: THREE.Vector3; size?: number; cabin?: number
     <group scale={S}><primitive object={tg} /><directionalLight position={sp.toArray()} target={tg} intensity={2.8} color="#FFF1DC" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-size} shadow-camera-right={size} shadow-camera-top={size} shadow-camera-bottom={-size} shadow-camera-near={1} shadow-camera-far={90} shadow-bias={-0.0003} shadow-normalBias={0.01} />
       <Field blades={road ? ROAD_BLADES : PARK_BLADES} /><Road curve={LANE} length={500} barrier={false} />{children}</group></>);
 };
-const ROAD_BLADES: [number, number, number, number, number][] = [[-8, 26, -20, -5.5, 26000], [-30, 50, -40, -20, 9000], [6, 21, 5.6, 11.5, 17000]], PARK_BLADES: [number, number, number, number, number][] = [[-8, 10, 5.6, 16, 16000], [-20, 26, 16, 34, 7000], [2, 24, -12, -5.6, 6000]];
+const ROAD_BLADES: [number, number, number, number, number][] = [[-14, 26, -20, -5.5, 30000], [-30, 50, -40, -20, 9000], [-12, 21, 5.6, 11.5, 36000]], PARK_BLADES: [number, number, number, number, number][] = [[-8, 10, 5.6, 16, 16000], [-20, 26, 16, 34, 7000], [2, 24, -12, -5.6, 6000]];
 const LANE = new THREE.LineCurve3(V(-250, 0, 0), V(250, 0, 0));
 const canvas = (pose: (t: number) => Pose, kids: React.ReactNode, near = 0.01) => <SceneCanvas pose={pose} shadows env={0} near={near} far={4e5} logDepth>{kids}</SceneCanvas>;
 const MM = 0.001 * S, mmV = (x: number, y: number, z: number) => V(x, y, z).multiplyScalar(0.001);
@@ -60,20 +60,21 @@ type Env = { pose: (t: number) => Pose; node: (t: number) => React.ReactNode };
 const shots = (tl: Timeline, b: B, seconds: number): Record<Shot, Env> => {
   // ---- the yank. q = 0 is the moment the reel locks: 0.5 s into the clip, and again (second tug) on the word "locked".
   // The last shot runs the seconds before it, so the end of the clip flows straight into frame 1.
-  const LOCK0 = 0.5, hookPose = (t: number) => { const j = [0, 0.7, 1.72, 2.52].reduce((v, h) => { const q = t - LOCK0 - h; return v + (q > 0 ? 0.0055 * Math.exp(-q * 8) * Math.sin(q * 75) : 0); }, 0), u = sm(t, -0.5, b.crash), f = sm(t, 0.2, 0.8); return cam(V(1.0 - 0.05 * u, 1.27 + j, -0.2 + 0.02 * u), V(0.05, 1.035 + j, 0.39 - 0.085 * f), 52 - 2 * u); };
+  const LOCK0 = 0.5, hookPose = (t: number) => { const j = [-1.97, 0, 0.72, 1.72, 2.52].reduce((v, h) => { const q = t - LOCK0 - h; return v + (q > 0 ? 0.0055 * Math.exp(-q * 8) * Math.sin(q * 75) : 0); }, 0), u = sm(t, -0.5, b.crash), f = sm(t, 0.2, 0.8); return cam(V(1.0 - 0.05 * u, 1.27 + j, -0.2 + 0.02 * u), V(0.05, 1.035 + j, 0.39 - 0.085 * f), 52 - 2 * u); };
   const inCar = (pose: (t: number) => Pose, kids: React.ReactNode, hide = HIDE_CABIN, crush = 0) => canvas(pose, <World cabin={0.95} at={V(0.2, 0.8, 0.3)} size={3}><Sedan hide={hide} crush={crush} wheels={false} /><Fittings />{kids}</World>);
   const car = (p: Pose) => p.pos.clone().multiplyScalar(U), hookNode = (t: number, pose: (t: number) => Pose, at = t) => inCar(pose, <Yank q={t - LOCK0} eye={car(pose(at))} />, FRONT);
   // ---- the crash, side on, whole event in frame
   const V0 = 15, NOSE = 2.45, crushAt = (q: number) => (q < 0 ? 0 : 0.62 * (1 - Math.exp(-q / 0.041))), carX = (q: number) => WALLX - NOSE + (q < 0 ? V0 * q : crushAt(q) - 0.3 * sm(q, 0.18, 0.95));
-  const slowQ = (t: number) => (t - b.nose - 0.7) * 0.022;
+  const slowQ = (t: number) => (t - b.nose - 0.6) * 0.026;
   const inWreck = (p: Pose, q: number) => car(p).sub(V(carX(q), 0, 1.9)), crashNode = (pose: (t: number) => Pose, q: number, occ: React.ReactNode, t: number) => canvas(pose, <World road at={V(WALLX - 2, 0, 1.8)} size={6}><Wall x={WALLX} z={1.9} /><group position={[carX(q), 0, 1.9]} rotation={[0, 0, -0.035 * sm(q, 0, 0.12) * (1 - sm(q, 0.2, 0.6))]}><Sedan crush={crushAt(q)} roll={(carX(q) / SEDAN.wheelR)} />{occ}<Fittings /></group><CrashFx q={q} x={WALLX} z={1.9} t={t} /></World>, 0.02);
-  const crashPose = (t: number) => { const q = t - b.hit, j = q > 0 ? 0.05 * Math.exp(-q * 6) : 0, u = sm(t, b.crash, b.throw); return cam(V(WALLX - 0.4 - 0.7 * u, 1.7 + j * Math.sin(q * 90), 15.6 - 3.2 * u), V(WALLX - 1.35 - 0.2 * u, 1.25 + j * Math.sin(q * 70 + 1), 1.9), 44); };
+  // the camera drives along with the car and stops at the wall, so the car is in the picture from the first frame of the shot
+  const crashPose = (t: number) => { const q = t - b.hit, j = q > 0 ? 0.05 * Math.exp(-q * 6) : 0, u = sm(t, b.crash, b.throw), A = (WALLX - NOSE + V0 * Math.min(q, 0.3)) + 0.7, B2 = WALLX - 1.4, x = -Math.log(Math.exp(-A / 0.45) + Math.exp(-B2 / 0.45)) * 0.45; return cam(V(x + 0.5 - 0.3 * u, 1.7 + j * Math.sin(q * 90), 15.6 - 3.2 * u), V(x, 1.25 + j * Math.sin(q * 70 + 1), 1.9), 44); };
   // through the windscreen, in slow motion: the reel just spins, the head reaches the glass on "windscreen"
   const screenW = word(tl, "disaster", "windscreen", 2.5) + 0.12, throwQ = (t: number) => 0.0765 + (t < screenW ? (t - screenW) * 0.055 : (t - screenW) * 0.032);
   const throwPose = (t: number) => { const u = sm(t, b.throw, b.radio), q = t - screenW, j = 0.004 * Math.sin(t * 60) + (q > 0 ? 0.012 * Math.exp(-q * 9) * Math.sin(q * 80) : 0); return cam(V(1.6 - 0.1 * u, 1.5 + j, -0.12), V(0.36 + 0.1 * u, 1.12 + j, 0.36), 37); };
   // ---- the radio
   const radQ = (t: number) => 0.3 + (t - b.radio) * 0.8;
-  const radioPose = (t: number) => { const u = sm(t, b.radio, b.pillar); return cam(V(-0.06 + 0.03 * u, 1.3, -0.66 + 0.02 * u), V(0.52, 0.9, 0.1), 66 - 5 * u); };
+  const radioPose = (t: number) => { const u = sm(t, b.radio, b.pillar), v = sm(t, b.radio + 1.05, b.pillar - 0.35); return cam(mix(V(-0.06 + 0.03 * u, 1.3, -0.66 + 0.02 * u), V(0.2, 1.27, -0.4), v), mix(V(0.52, 0.9, 0.1), V(0.66, 0.97, 0.075), v), 66 - 3 * u - 14 * v); }; // moves in on the gap between the fingers and the screen
   // ---- to the pillar
   const pilPose = (t: number) => { const u = sm(t, b.pillar - 0.1, b.reel + 0.2); return cam(mix(V(1.5, 1.35, 4.4), V(0.12, 0.62, 1.75), u), mix(V(0.0, 0.8, 0.5), V(-0.13, 0.52, 0.72), u), 40); };
   const reelPose = (t: number) => { const u = sm(t, b.reel, b.gentle); return cam(mix(mmV(150, 90, 360), mmV(105, 50, 262), u), mmV(0, 2, 8), 34); };
@@ -86,10 +87,10 @@ const shots = (tl: Timeline, b: B, seconds: number): Record<Shot, Env> => {
   const nosePose = (t: number) => { const u = sm(t, b.nose, b.ball); return cam(V(WALLX - 0.2 - 0.5 * u, 1.45, 10.4 - 1.5 * u), V(WALLX - 0.95 - 0.05 * u, 0.95, 1.9), 40); };
   // ---- the ball
   const bk = (t: number) => { const q = clamp((t - b.rolls + 0.08) / 0.3, 0, 1); return q * q * (3 - 2 * q); };
-  const ballPose = (t: number) => { const u = sm(t, b.ball, b.loose), q = t - b.stops, j = q > 0 ? 1.2 * Math.exp(-q * 6) * Math.sin(q * 70) : 0; return cam(mix(mmV(58, -4, 170), mmV(30, -18, 122), u).add(mmV(j, 0, 0)), mix(mmV(2, -24, 28), mmV(2, -35, 32), u).add(mmV(j, 0, 0)), 34); };
+  const ballPose = (t: number) => { const u = sm(t, b.ball, b.loose), q = t - b.stops, j = q > 0 ? 0.55 * Math.exp(-q * 6) * Math.sin(q * 45) : 0; return cam(mix(mmV(58, -4, 170), mmV(30, -18, 122), u).add(mmV(j, 0, 0)), mix(mmV(2, -24, 28), mmV(2, -35, 32), u).add(mmV(j, 0, 0)), 34); };
   // ---- the loose belt, the bang, the snap
   const slackAt = (t: number) => 0.055 * (1 - sm(t, b.snapsW - 0.02, b.snapsW + 0.09)) + (t > b.snapsW + 0.09 ? 0.004 * Math.exp(-(t - b.snapsW) * 9) * Math.sin(t * 70) : 0);
-  const loosePose = (t: number) => { const u = sm(t, b.loose, b.bang); return cam(V(0.74 - 0.04 * u, 1.2, -0.46 + 0.02 * u), V(0.13, 0.91, 0.38), 50 - 4 * u); };
+  const loosePose = (t: number) => { const u = sm(t, b.loose, b.bang); return cam(V(0.74 - 0.04 * u, 1.2, -0.46 + 0.02 * u), V(0.2, 0.91, 0.38), 51 - 3 * u); };
   // the tightener in slow motion: bang -> hot gas pushes the balls round -> they turn the wheel -> the loose belt is pulled down into the reel
   const fk = (t: number) => { const u = clamp((t - b.bangW - 0.04) / (b.snap + 0.1 - b.bangW), 0, 1); return 0.75 * u + 0.25 * (1 - (1 - u) ** 3); }, fireA = (t: number) => (-fk(t) * 118) / 15.4, flash = (t: number) => { const q = t - b.bangW; return q < 0 ? 0 : Math.min(1, q / 0.05) * Math.exp(-Math.max(0, q - 0.14) * 4.5); };
   const bangPose = (t: number) => { const u = sm(t, b.bangW + 0.12, b.bangW + 0.95), d = sm(t, b.bang, b.bangW + 0.1), e = sm(t, b.bangW + 0.9, b.snap), q = t - b.bangW, j = q > 0 ? 1.8 * Math.exp(-q * 7) * Math.sin(q * 80) : 0; return cam(mix(mix(mmV(28, -18, 150), mmV(22, -20, 138), d), mix(mmV(178, 52, 232), mmV(166, 50, 218), e), u).add(mmV(j, j, 0)), mix(mmV(-26, -36, 34), mmV(3, 22, 14), u), lerp(34, 40, u)); };

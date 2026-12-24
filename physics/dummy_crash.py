@@ -39,7 +39,10 @@ def cabin():
 def ease(u): u = min(max(u, 0), 1); return u * u * (3 - 2 * u)
 def pull(t):      # 0 the belt at rest, 1 locked. Before: a slow pull and back (the reel just turns), a wind-up; then the quick yank, a dead stop, tugs that go nowhere
     if LOOSE: return .5 - .5 * math.cos(2 * math.pi * (t - .3) / 1.3) if .3 < t < 2.9 else 0.
-    if t < -.62: return .80 * ease((t + 4.05) / 1.1) * (1 - ease((t + 2.75) / .95)) - .10 * ease((t + 1.45) / .6)
+    if t < -2.5: return .80 * ease((t + 4.05) / .72) * (1 - ease((t + 3.28) / .7)) - .08 * ease((t + 2.75) / .25)
+    if t < -1.97: u = (t + 2.5) / .53; return -.08 + 1.08 * u ** 2.0          # the quick yank of the test: it locks
+    if t < -1.45: q = t + 1.97; return 1 + .012 * math.exp(-q * 12) * math.cos(q * 50)
+    if t < -.62: return 1 - 1.10 * ease((t + 1.45) / .72)                      # and back, ready for the yank that opens the clip
     if t < 0: u = (t + .62) / .62; return -.10 + 1.10 * u ** 2.1
     r = 1 + .012 * math.exp(-t * 12) * math.cos(t * 50)
     for a, w in TUGS: r += -.30 * math.sin((t - a) / w * math.pi) ** 2 if 0 < t - a < w else 0
@@ -134,12 +137,13 @@ for i in range(steps):
     if LOOSE: d.xfrc_applied[m.body('head').id, 3:] = [0, 2.5 * on, -5.0 * on]      # it looks down at the belt
     if YANK:
         d.xfrc_applied[m.body('head').id, 3:] = [0, -6.5 * on * (1 - .35 * min(max(k, 0), 1)), 0]; c = d.xfrc_applied[m.body('chest').id]
-        c[:3] = [on * 25 + 55 * math.sin(math.pi * min(max((t + .62) / .62, 0), 1)), 0, -70 * min(max(k, 0), 1) * (.5 if t < -.62 else 1 if t < 0 else math.exp(-t * 6)) * on]
+        c[:3] = [on * 25 + 55 * math.sin(math.pi * min(max((t + .62) / .62, 0), 1)) + 55 * math.sin(math.pi * min(max((t + 2.5) / .53, 0), 1)), 0, -70 * min(max(k, 0), 1) * (.5 if t < -2.5 else 1 if t < -1.97 else math.exp(-(t + 1.97) * 6) if t < -.62 else 1 if t < 0 else math.exp(-t * 6)) * on]
         for a, w in TUGS:       # every tug: it eases off, throws its weight into it, and the belt stops it dead again
             r = t - a
             if .3 * w < r < w: c[:3] += np.array([70, 0, -150]) * math.sin((r / w - .3) / .7 * math.pi)
             if w <= r < w + .4: c[:3] += np.array([-90, 0, 190]) * math.exp(-(r - w) * 14)
-        if t > 0: j = 260 * math.exp(-t * 16); c[:3] += [-j * .5, 0, j]
+        for a in (-1.97, 0.):
+            if t > a: j = 260 * math.exp(-(t - a) * 16); c[:3] += [-j * .5, 0, j]
     if RADIO:                   # the belt is locked; it stretches its left arm for the screen, three times, and can't get there
         d.xfrc_applied[:] = 0; go = ease((t - .15) / .8); push = go * (.55 + .45 * abs(math.sin(max(0, t - .5) * 4.2))); hb = m.body('hand_L').id; tip = d.xpos[hb] + d.xmat[hb].reshape(3, 3) @ np.array([0, -.12, 0]); v = np.zeros(6); mujoco.mj_objectVelocity(m, d, mujoco.mjtObj.mjOBJ_BODY, hb, v, 0)
         if t > .1: d.eq_active[0] = 0

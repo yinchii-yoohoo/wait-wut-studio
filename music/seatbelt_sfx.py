@@ -132,7 +132,7 @@ hollow(b["reel"], b["nose"], 0.11); spin(b["yank"], Y0 := word("read", "swings")
 Y = word("read", "swings") - 0.12; JAM = Y + 0.16
 webbing(Y - 0.02, JAM, lambda u: u, 0.55, 1.0, 0.1); hit("metal-medium-2", Y + 0.05, 0.22, 1.3, 0.1); clunk(JAM, 1.05, 0.0, 0.95); twang(JAM + 0.01, 0.2, 0.0)
 # ---------- 6. the nose folds in slow motion; the ball rolls ----------
-whoosh(b["nose"], 0.25); H2 = b["nose"] + 0.7; n = int((H2 - b["nose"]) * SR); u = np.linspace(0, 1, n); put(fade(norm(lp(noise(n), 200, 3) * u, 0.09), 0.04, 0.01), b["nose"], 0.7)
+whoosh(b["nose"], 0.25); H2 = b["nose"] + 0.6; n = int((H2 - b["nose"]) * SR); u = np.linspace(0, 1, n); put(fade(norm(lp(noise(n), 200, 3) * u, 0.09), 0.04, 0.01), b["nose"], 0.7)
 put(fade(pitch(bm, 0.55)[: int(2.4 * SR)], 0.004, 1.2), H2, 0.4); thump(H2, 0.8, 60, 26, 1.0); put(fade(pitch(gr, 0.5)[: int((b["ball"] - H2) * SR)], 0.05, 0.4), H2 + 0.05, 0.2)
 for d, g in ((0.0, .6), (0.35, .35), (0.8, .3), (1.3, .22), (1.75, .16)): hit(f"plate-heavy-{int(d * 5) % 5}", H2 + d, 0.5 * g, 0.4, 0.2); hit(f"metal-heavy-{int(d * 3) % 5}", H2 + d, 0.5 * g, 0.38, -0.1)
 hollow(b["ball"], b["loose"], 0.11); STOP, ROLL, LK = word("fix2", "stops"), word("fix2", "rolls") - 0.08, word("fix2", "locks")
@@ -164,8 +164,8 @@ cabin(b["soft"], b["test"], 0.05); n = int(1.3 * SR); k = np.arange(n) / SR; u =
 hit("soft-heavy-1", b["soft"] + 0.42, 0.55, 0.55, -0.2); rustle(b["soft"] + 0.3, 0.8, 0.2, 0.1); thump(b["soft"] + 0.42, 0.3, 58, 36, 0.4)
 # ---------- 12. test yours: slow, slow... and the yank that starts the clip again ----------
 whoosh(b["test"], 0.2, pan0=0.6, pan1=-0.6); cabin(b["test"], END, 0.06); Q = END + LOCK
-webbing(Q - 4.0, Q - 2.95, lambda u: 0.3 * np.sin(np.pi * u) ** 0.7, 0.34, 0.5); webbing(Q - 2.75, Q - 1.8, lambda u: 0.26 * np.sin(np.pi * u) ** 0.7, 0.26, 0.4)
-ticks([Q - 4.0 + 0.09 * i for i in range(11)], 0.045, 1.5); hit("soft-heavy-2", Q - 1.0, 0.12, 1.3)
+webbing(Q - 4.02, Q - 3.33, lambda u: 0.32 * np.sin(np.pi * u) ** 0.7, 0.42, 0.5); webbing(Q - 3.25, Q - 2.58, lambda u: 0.28 * np.sin(np.pi * u) ** 0.7, 0.32, 0.4); ticks([Q - 4.0 + 0.08 * i for i in range(9)], 0.09, 1.5)
+webbing(Q - 2.5, Q - 1.97, lambda u: u ** 1.1, 0.75); clunk(Q - 1.97, 0.95, -0.15); twang(Q - 1.966, 0.3); webbing(Q - 1.42, Q - 0.75, lambda u: 0.4 * np.sin(np.pi * u) ** 0.8, 0.34, 0.5); hit("soft-heavy-2", Q - 0.74, 0.14, 1.3)
 
 # ---------- mix: make room for the voice ----------
 v = np.zeros(N)
