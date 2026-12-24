@@ -95,3 +95,6 @@ flat, train door, ABS. Not picked: oxygen masks. Rejected the same night: lamina
 phantom tail lights, helmet date, brake fluid, power bank on planes. Offered, then withdrawn under the new rule as too much like
 road-safety adverts: reclined seat, bottle under the brake, car door and motorbike, escalator brushes, static at the petrol pump,
 hazard lights in rain. Lesson: the idea must be clear in one sentence, and the answer must be clever engineering, not advice.
+
+**24 Dec 2026, picks for 3 and 5 Jan:** picked runway grooves and the headrest. Offered, not picked: crushed car front (crumple zone),
+rails stretched before they're laid. Backups mentioned: airbag vent holes, differential.

@@ -11,6 +11,9 @@ on Meta; the tyre clip is the best, so its structure, style and storytelling lea
   life"): a familiar vehicle, and the viewer leaves with a check to do or finally knowing why.
 - **Line 1 holds a contradiction:** "X, yet Y". Useful alone isn't enough; never open as a how-to.
 - Scale, records and trivia need the same contradiction and a clever reason, or they don't fit.
+- **Same mood, fresh ideas (owner, 24 Dec):** "we keep the mood and tone for the content but we don't need to reuse everything so be
+  creative." The voice, the story structure and the quality rules stay. The opening event, setting, camera, comparison and way of
+  explaining should be new for each clip; reuse a model or the dummy only when it suits the story. Scripts still follow GUIDEBOOK 23, 24 and 26.
 
 ## Scope: transportation only
 Everything people actually use to get around: cars, planes, trains, buses, bicycles, scooters (kick and

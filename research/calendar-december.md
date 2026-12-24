@@ -1,4 +1,4 @@
-# Wait Wut?! posting calendar · 7 Dec 2026 – 1 Jan 2027 (revised 23 Dec: new pipeline to 1 Jan)
+# Wait Wut?! posting calendar · 7 Dec 2026 – 1 Jan 2027 (revised 23 Dec: pipeline to 5 Jan)
 
 Source of truth for every chat. The project doc `claude/content-calendar.md` is a copy for reading on the phone:
 change this file first, then the copy, in the same turn.
@@ -48,6 +48,8 @@ the script: the owner decides and fine-tunes every script in the video chat. Ful
 | Mon 28 Dec | Plane tyres go flat on purpose | Aviation | These plane tyres went flat, yet nothing is broken | script draft 1 sent 24 Dec (`drafts/plane-tyres-flat.json`), waiting for his OK; wheel close-up to build |
 | Wed 30 Dec | The train door | Trains | Her hand was in the door, yet the train drove off | picked; script to do |
 | Fri 1 Jan | ABS brakes | Cars | He's braking hard, yet the car keeps letting go | picked; script to do |
+| Sun 3 Jan | Runway grooves | Aviation | This runway is soaking wet, yet the plane doesn't slide | picked 24 Dec; script to do; A320neo ready, grooves to build |
+| Tue 5 Jan | The headrest | Cars | It's called a headrest, yet it isn't for resting | picked 24 Dec; script to do |
 
 ### Notes for the scripts
 - **Train wheels:** facts in `research/2026-12-12-scan.md` #5. The cone shape steers; the flange is the backstop (never "the flange steers").
@@ -61,6 +63,12 @@ the script: the owner decides and fine-tunes every script in the video chat. Ful
   class 710 doors reopen for an object at least 30 mm thick; RSSB T1102: 58% of passengers think train doors reopen like lift doors.
   UK figures, so name the place. Nobody shown hurt.
 - **ABS:** facts in `research/2026-12-19-scan.md` #4. "Up to about 15 times a second, depending on the system".
+- **Runway grooves:** facts in `research/2026-12-19-scan.md` #1. "Most big runways", not all. Grooves help the water escape; deep standing
+  water can still beat them, so never "can't slide".
+- **Headrest:** hit from behind, the seat pushes the body forward and the head lags behind; the headrest is there to catch it (cars.com 2014,
+  citing NHTSA/IIHS). IIHS itself says it "is not meant for resting your head". Height: IIHS/NHTSA guidance to be checked at the source.
+  Tell it as how it catches the head, not as a safety advert. Say "helps", never "prevents whiplash".
+- **All new clips (owner, 24 Dec): keep the mood and tone, but don't reuse everything; be creative.** See `docs/CONTENT.md`, "Tone and character".
 
 ## Cut (owner, 20 Dec)
 Everything else in the old pipeline is cut. Not made unless the owner picks it again: Game Boy 5 facts (rejected
