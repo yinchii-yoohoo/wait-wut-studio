@@ -560,6 +560,9 @@ Added 23 Dec from the train-wheels clip (owner: "sound effect will be really imp
     (approved 24 Dec): `src/belt/driver.tsx`, moved only by simulation (`physics/run_all.sh`), then `physics/check_through.py`
     measures every part against the car (nothing deeper than about 1 cm). New movement: a short moving test
     (`.github/workflows/clip.yml`) goes to the owner before a full render.
+30. **Every shot shows its subject from its first frame** (24 Dec, seatbelt): the crash shot opened on an empty road for a second before the
+    car came in. Start the camera on the subject and move with it. And **what the voice asks for happens on that word**: "one quick yank" needs
+    a yank, also in the last shot.
 
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's
