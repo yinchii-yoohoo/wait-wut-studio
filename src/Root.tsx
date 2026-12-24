@@ -1,3 +1,6 @@
+import { PlaneTyresFlatClip } from "./planetyre/PlaneTyresFlat";
+import planeTyresTimeline from "./planetyre/default-timeline.json";
+import { JetTest, TyreTest } from "./planetyre/TyreTest";
 import { Composition, Still } from "remotion";
 import { PlaneWindowCover } from "./plane2/Cover";
 import { FuelArrowCover } from "./fuel2/Cover";
@@ -144,6 +147,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="GlideTest" component={GlideTest} durationInFrames={4} fps={30} width={1080} height={1920} />
       <Composition id="WorldTest" component={WorldTest} durationInFrames={5} fps={30} width={1080} height={1920} />
       <Composition id="GameBoyFacts" component={GameBoyFacts} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: gameboyTimeline as Timeline, music: null, sfx: null, voice: null, style: "v2" }} />
+      <Composition id="PlaneTyresFlat" component={PlaneTyresFlatClip} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: planeTyresTimeline as Timeline, music: null, sfx: null, voice: null, style: "v3" }} />
       <Composition id="SeatbeltLock" component={SeatbeltLockClip} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: seatbeltTimeline as Timeline, music: null, sfx: null, voice: null, style: "v3" }} />
       <Composition id="TrainWheels" component={TrainWheelsClip} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: trainWheelsTimeline as Timeline, music: null, sfx: null, voice: null, style: "v3" }} />
       <Composition id="PlaneDoor" component={PlaneDoorClip} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: planeDoorTimeline as Timeline, music: null, sfx: null, voice: null, style: "v3" }} />
@@ -283,6 +287,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="BeltSet" component={SetTest} durationInFrames={9} fps={30} width={1080} height={1920} />
       <Composition id="DummyTest" component={DummyTest} durationInFrames={30} fps={30} width={1080} height={1920} />
       <Composition id="DriverTest" component={DriverTest} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
+      <Composition id="PlaneJetTest" component={JetTest} durationInFrames={12} fps={30} width={1080} height={1920} />
+      <Composition id="PlaneTyreTest" component={TyreTest} durationInFrames={12} fps={30} width={1080} height={1920} />
       <Composition id="HatchbackTest" component={HatchbackTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="StyleTest" component={StyleTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ look: "light" as "light" | "holo" }} />
       <Composition

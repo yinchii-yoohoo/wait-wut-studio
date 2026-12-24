@@ -71,6 +71,12 @@ const build = (scene: THREE.Object3D): Rig => {
       }
       // the skin is low-poly: smooth its shading so close-ups don't show flat facets (creases over 40 deg stay sharp)
       if (/Fuselage|Wing|Nacelle|Engine|Intake|Fairing|Hstab|Vstab|Tail|Stabil|Door/i.test(m.name)) m.geometry = creased(m.geometry);
+      // the paint file has a black ring round the nose cone (seen head-on it looked like a hole): repaint it white
+      if (/Fuselage(_\d+)?$/i.test(m.name) && !m.geometry.userData.nose) {
+        const g = m.geometry, uv = g.attributes.uv as THREE.BufferAttribute;
+        for (let i = 0; i < uv.count; i++) { const u = uv.getX(i), v = uv.getY(i); if (u < 0.0345 && ((v > 0.09 && v < 0.155) || (v > 0.265 && v < 0.34))) uv.setX(i, 0.0345); }
+        uv.needsUpdate = true; g.userData.nose = true;
+      }
       // the windscreen's texture is an alpha mask: you saw the sky straight through the cockpit. Dark, opaque glass.
       if (/Windsheild/i.test(m.name)) m.material = new THREE.MeshStandardMaterial({ name: "cockpit-glass", color: "#10161D", roughness: 0.12, metalness: 0.5, side: THREE.DoubleSide });
       // the skin is one surface: draw its inside too, so cut-away and cabin views never see through it
@@ -143,6 +149,7 @@ const build = (scene: THREE.Object3D): Rig => {
   hinge("elevatorL", "ElevatorL", (v) => -v.z);
   hinge("elevatorR", "ElevatorR", (v) => v.z);
   hinge("rudder", "A320-216Rudder", (v) => v.y);
+  for (const n of [1, 2, 3, 4, 5]) { hinge(`spoilerL${n}`, `SpoilerL${n}`, (v) => -v.z); hinge(`spoilerR${n}`, `SpoilerR${n}`, (v) => v.z); }
   const surf = new Set<THREE.Object3D>();
   for (const k of Object.keys(surfaces)) surfaces[k].g.traverse((o) => surf.add(o));
   const skin = meshes.filter((m) => !surf.has(m));
@@ -163,6 +170,7 @@ export type A320Controls = {
   aileron?: number; // radians; + = left aileron trailing edge up, right down (roll left)
   elevator?: number; // radians; + = trailing edges up (nose up)
   rudder?: number; // radians; + = trailing edge to the left
+  spoilers?: number; // radians; + = the panels on top of the wing stand up (braking)
   ghost?: number; // 0..1: x-ray view, the skin fades to a faint shell (control surfaces stay solid)
   surfaceTint?: string; // colour the control surfaces (e.g. when they're powered)
   hide?: string[]; // mesh-name keys to hide (e.g. ["DoorL1"] when a scene brings its own moving door)
@@ -170,7 +178,7 @@ export type A320Controls = {
   doorL1?: { pivot: [number, number, number]; position: [number, number, number]; rotation: [number, number, number] };
 };
 
-export const A320neo: React.FC<A320Controls & { onRig?: (r: Rig) => void }> = ({ fanSpin = 0, fanBlur = 0, rat = 1, ratSpin = 0, gear = false, ratAngle = 1.45, aileron = 0, elevator = 0, rudder = 0, ghost = 0, surfaceTint, hide, doorL1 }) => {
+export const A320neo: React.FC<A320Controls & { onRig?: (r: Rig) => void }> = ({ fanSpin = 0, fanBlur = 0, rat = 1, ratSpin = 0, gear = false, ratAngle = 1.45, aileron = 0, elevator = 0, rudder = 0, spoilers = 0, ghost = 0, surfaceTint, hide, doorL1 }) => {
   const { scene } = useLoader(GLTFLoader, URL);
   const rig = useMemo(() => build(scene), [scene]);
   const set = (k: string, a: number) => {
@@ -182,6 +190,7 @@ export const A320neo: React.FC<A320Controls & { onRig?: (r: Rig) => void }> = ({
   set("elevatorL", elevator);
   set("elevatorR", -elevator);
   set("rudder", rudder);
+  for (const n of [1, 2, 3, 4, 5]) { set(`spoilerL${n}`, spoilers); set(`spoilerR${n}`, -spoilers); }
   for (const m of rig.skin) {
     if (rig.blur.includes(m)) continue;
     for (const x of Array.isArray(m.material) ? m.material : [m.material]) {
