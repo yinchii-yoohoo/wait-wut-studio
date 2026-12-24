@@ -113,6 +113,21 @@ for sd, z in (('L', -1), ('R', 1)):
         d2 = np.sqrt(np.minimum(((p[..., 0] - np.clip(p[..., 0], -.045, .03)) ** 2 + p[..., 2] ** 2) - 0, 1e9)) - .043; e = (np.linalg.norm(np.stack([(p[..., 0] - .11) / .09, p[..., 2] / .049], -1), axis=-1) - 1) * .049; w = np.stack([su(.03, d2, e), np.abs(p[..., 1] + .075) - .010], -1) + .003
         return np.linalg.norm(np.maximum(w, 0), axis=-1) + np.minimum(w.max(-1), 0) - .003
 
+# ---- the winter jacket: a quilted shell over the same parts (each sleeve moves with its arm)
+puff = lambda y, w, a: a * np.abs(np.sin(np.pi * y / w)) ** .9
+@part('jk_chest', (-.23, -.17, -.29), (.24, .43, .29), .0036, 'jacket')
+def f(p):
+    x, y, z = p[..., 0], p[..., 1], np.abs(p[..., 2]); q = np.stack([x, y, z], -1); u = np.clip((y + .13) / .40, 0, 1)
+    hx = .110 + .016 * np.sin(np.pi * np.clip(u * .95, 0, 1)); hz = .150 + .026 * u ** 1.3
+    d = ((np.abs((x - .006) / hx) ** 2.5 + (z / hz) ** 2.5) ** (1 / 2.5) - 1) * .118; d = -su(.06, -d, -(y - .275)); d = su(.05, d, cap(q, (0, .262, 0), (0, .255, .165), .070, .064))
+    fr = (x > .02) & (np.abs(p[..., 2]) < .5); d = d - .016 - puff(y - .012, .078, .0095) * (1 - np.exp(-(p[..., 2] / .016) ** 2) * (x > 0))
+    d = np.maximum(d, -(y + .135)); col = np.maximum(cyl(p, (-.006, .345, 0), (0, 1, 0), .052, .083, .02), -cyl(p, (-.006, .37, 0), (0, 1, 0), .09, .060, .01)); d = su(.018, np.maximum(d, -cyl(p, (-.006, .38, 0), (0, 1, 0), .06, .062, .01)), col)
+    return groove(d, np.where((x > 0) & (y < .39), np.abs(p[..., 2]) - .008, 1), .0018, .0035)
+for sd, z in (('L', -1), ('R', 1)):
+    @part('jk_uarm_' + sd, (-.1, -.33, -.1), (.1, .09, .1), .0036, 'jacket')
+    def f(p, z=z): return cap(p, (0, .0, 0), (0, -.275, 0), .067, .058) - puff(p[..., 1] - .02, .078, .0075)
+    @part('jk_farm_' + sd, (-.09, -.26, -.09), (.09, .08, .09), .0032, 'jacket')
+    def f(p): return su(.012, cap(p, (0, .0, 0), (0, -.195, 0), .058, .045) - puff(p[..., 1] - .02, .074, .0065), cyl(p, (0, -.222, 0), (0, 1, 0), .016, .037, .006))
 def mesh(f, lo, hi, h, keep=KEEP):
     ax = [np.arange(a - 2 * h, b + 3 * h, h) for a, b in zip(lo, hi)]; g = np.stack(np.meshgrid(*ax, indexing='ij'), -1); d = f(g); v, t, _, _ = measure.marching_cubes(d, 0, spacing=(h, h, h)); v = v + V(*[a[0] for a in ax]); e = h * .4
     t = t if (np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]) * np.stack([f(v + e * V(*u)) - f(v - e * V(*u)) for u in np.eye(3)], -1)[t[:, 0]]).sum() > 0 else t[:, ::-1]
@@ -145,7 +160,7 @@ if __name__ == '__main__':
         if uv is not None: at['TEXCOORD_0'] = acc(uv, 'VEC2', 34962)
         out['meshes'].append({'name': name, 'primitives': [{'attributes': at, 'indices': acc(t.reshape(-1), 'SCALAR', 34963), 'material': mats[mat]}]}); out['nodes'].append({'name': name, 'mesh': len(out['meshes']) - 1}); out['scenes'][0]['nodes'].append(len(out['nodes']) - 1)
     tot = 0
-    for k, (f, lo, hi, h, m) in P.items(): v, n, t = mesh(f, lo, hi, h if m not in ('dark',) else h * .6, {'dark': .75}.get(m, {'head_skin': .6, 'chest': .2, 'pelvis': .5}.get(k, KEEP))); tot += len(t); add(k, v, n, t, m)
+    for k, (f, lo, hi, h, m) in P.items(): v, n, t = mesh(f, lo, hi, h if m not in ('dark',) else h * .6, {'dark': .75}.get(m, {'head_skin': .6, 'chest': .2, 'pelvis': .5, 'jk_chest': .7}.get(k, KEEP))); tot += len(t); add(k, v, n, t, m)
     for i, (k, at, nr, r) in enumerate(DECALS): v, n, t, uv = decal(P[k][0], at, nr, r); add(f'mark{i}__{k}', v, n, t, 'marker', uv)
     # the zip: a row of metal teeth laid on the jacket's front, and its puller
     F = P['chest'][0]; vs, ns, ts = [], [], []

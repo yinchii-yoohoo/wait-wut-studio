@@ -27,7 +27,6 @@ import { GameBoyFacts } from "./gameboy/GameBoyFacts";
 import { TyreBirthday } from "./tyre/TyreBirthday";
 import { SeatbeltLockClip } from "./belt/SeatbeltLock";
 import seatbeltTimeline from "./belt/default-timeline.json";
-import { BeltTests } from "./belt/BeltTests";
 import { DummyTest } from "./belt/DummyTest";
 import { SetTest } from "./belt/SetTest";
 import { ReelTest } from "./belt/ReelTest";
@@ -282,7 +281,6 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="DoorTest" component={DoorTest} durationInFrames={60} fps={30} width={1080} height={1920} />
       <Composition id="ReelTest" component={ReelTest} durationInFrames={8} fps={30} width={1080} height={1920} />
       <Composition id="BeltSet" component={SetTest} durationInFrames={9} fps={30} width={1080} height={1920} />
-      <Composition id="BeltTests" component={BeltTests} durationInFrames={270} fps={30} width={1080} height={1920} />
       <Composition id="DummyTest" component={DummyTest} durationInFrames={30} fps={30} width={1080} height={1920} />
       <Composition id="DriverTest" component={DriverTest} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="HatchbackTest" component={HatchbackTest} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />

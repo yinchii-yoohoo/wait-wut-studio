@@ -1,122 +1,122 @@
 {
- "id": "seatbelt-lock",
- "composition": "SeatbeltLock",
- "style": "v3",
- "structure": "event-chain",
- "ending": "payoff",
- "tail": 0.1,
- "voice": "af_heart+af_bella:0.35",
- "speed": 1.05,
- "delivery": "expressive",
- "gap": 0.3,
- "music": {
-  "seed": 126,
-  "drop": {
-   "beat": "constraint"
+  "id": "seatbelt-lock",
+  "composition": "SeatbeltLock",
+  "style": "v3",
+  "structure": "event-chain",
+  "ending": "payoff",
+  "tail": 0.1,
+  "voice": "af_heart+af_bella:0.35",
+  "speed": 1.05,
+  "delivery": "expressive",
+  "gap": 0.3,
+  "music": {
+    "seed": 126,
+    "drop": {
+      "beat": "constraint"
+    },
+    "volume": 0.35,
+    "style": "soft"
   },
-  "volume": 0.35,
-  "style": "soft"
- },
- "hook": [
-  "This seatbelt just",
-  "[locked] solid"
- ],
- "notes": "Owner, 23 Dec: full belt mechanism on the tyre structure; must explain why a fast pull locks it. Two separate sensors (weight that lags = yank; steel ball = car). Some belts, mostly older or US ones, sense only the car: never say every belt locks on a yank; caption: doesn't lock? get it checked. Nobody shown hurt. v2 (owner, 23 Dec 16:08): no coffee metaphor, no 'explosive charge', plain words; the twisting bar is shown, not named.",
- "lines": [
-  {
-   "id": "hook",
-   "say": "This seatbelt just locked solid, and the car isn't even moving.",
-   "shot": "Parked car, seen from the passenger side: a hand yanks the belt across, CLUNK, it stops dead and goes taut; a second impatient tug, still stuck.",
-   "captions": false
-  },
-  {
-   "id": "disaster",
-   "say": "Without that lock, a crash would throw you straight at the windscreen.",
-   "shot": "Imagined crash: the same car hits a barrier, whole event in frame; inside, the belt spools out freely and the driver's shoulder and arms fly forward; cut before any contact."
-  },
-  {
-   "id": "constraint",
-   "say": "But it can't stay locked. You couldn't even reach the radio.",
-   "shot": "The driver leans to the radio; the locked belt holds him, fingers stop just short of the knob."
-  },
-  {
-   "id": "fix1",
-   "say": "So inside the pillar, the belt winds on a reel that spins freely.",
-   "shot": "Camera goes through the pillar trim: the reel turns smoothly as the belt is pulled slowly, the spring winds it back."
-  },
-  {
-   "id": "read",
-   "say": "Pull it gently, and the reel just turns. Yank it, and a little hook swings out and jams it.",
-   "shot": "Inside the reel, two pulls side by side in time: a slow pull, everything turns together; then a yank, the hook swings out into the teeth: CLUNK."
-  },
-  {
-   "id": "problem1",
-   "say": "But in a crash, it has to lock before you fly forward.",
-   "shot": "Nose of the car starts to crumple at the barrier in slow motion; the driver has not moved yet."
-  },
-  {
-   "id": "fix2",
-   "say": "So there's a steel ball too. When the car stops, it rolls, and locks the reel.",
-   "shot": "Under the reel: a steel ball rolls forward out of its cup, lifts a lever, the lever catches the teeth."
-  },
-  {
-   "id": "problem2",
-   "say": "But a belt can sit loose, like over a thick jacket.",
-   "shot": "A hand slides easily under the belt over a puffy jacket: there is a gap."
-  },
-  {
-   "id": "fix3",
-   "say": "So a tiny bang, like the one that fires your airbag, snaps the belt tight.",
-   "shot": "The airbag starts to open in the wheel; in the pillar a flash inside the unit, the reel spins backwards, the loose belt snaps flat on the jacket."
-  },
-  {
-   "id": "problem3",
-   "say": "But now it's holding you so hard, it could crack your ribs.",
-   "shot": "Close on the belt biting into the jacket, the webbing stretched and creaking."
-  },
-  {
-   "id": "fix4",
-   "say": "So the reel lets a little belt back out, and you stop more softly.",
-   "shot": "See-through reel: the steel bar in its middle twists (shown, not said); the belt eases out, the body slows gently into the airbag."
-  },
-  {
-   "id": "payoff",
-   "say": "So test yours today. One quick yank, and if it's working…",
-   "shot": "Calm version of frame 1: same parked car, same angle, the hand takes the belt, and yanks. Loops into line 1."
-  }
- ],
- "sources": [
-  {
-   "fact": "Two separate locks: belt jerked out of the reel, and a change in the car's speed; workshop test = firm jerk, no lock means a new belt (VW Golf repair manual)",
-   "url": "https://www.vwgolf.org/checking_inertia_reel_locking_mechanism_-756.html"
-  },
-  {
-   "fact": "Same jerk test (SEAT Leon manual)",
-   "url": "https://www.seatia.com/secon-1222.html"
-  },
-  {
-   "fact": "Webbing sensor: an inertia disc lags behind the spool and works a pawl that locks it",
-   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6155513"
-  },
-  {
-   "fact": "Webbing sensor + vehicle sensor, generally a metal ball",
-   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5622327"
-  },
-  {
-   "fact": "US rule: must lock within 25 mm at 0.7 g; both sensors not required in one belt (FMVSS 209)",
-   "url": "https://www.law.cornell.edu/cfr/text/49/571.209"
-  },
-  {
-   "fact": "Pretensioners, typically pyrotechnic, remove slack; load limiters (torsion bar twists) let the belt yield to avoid chest injury (NHTSA 811835)",
-   "url": "https://crashstats.nhtsa.dot.gov/Api/Public/Publication/811835"
-  },
-  {
-   "fact": "Pretensioner and load limiter work once and must be replaced (Mazda manual)",
-   "url": "https://www.mazdausa.com/static/manuals/2022/cx-5/contents/03020400.html"
-  },
-  {
-   "fact": "Load limiters are intended to reduce belt-induced injuries such as rib fractures by letting the torso move forward above a set belt load (IIHS)",
-   "url": "https://www.iihs.org/research-areas/bibliography/ref/1868"
-  }
- ]
+  "hook": [
+    "This seatbelt just",
+    "[locked] solid"
+  ],
+  "notes": "Owner, 23 Dec: full belt mechanism on the tyre structure; must explain why a fast pull locks it. Two separate sensors (weight that lags = yank; steel ball = car). Some belts, mostly older or US ones, sense only the car: never say every belt locks on a yank; caption: doesn't lock? get it checked. Nobody shown hurt. v2 (owner, 23 Dec 16:08): no coffee metaphor, no 'explosive charge', plain words; the twisting bar is shown, not named.",
+  "lines": [
+    {
+      "id": "hook",
+      "say": "This seatbelt just locked solid, and the car isn't even moving.",
+      "shot": "Parked car, seen from the windscreen: the crash-test dummy in the pink wig yanks its own belt, it stops dead and goes taut; it tugs again, still stuck.",
+      "captions": false
+    },
+    {
+      "id": "disaster",
+      "say": "Without that lock, a crash would throw you straight at the windscreen.",
+      "shot": "The car hits a wall, whole event in frame; then through the windscreen in slow motion: the belt runs out freely, the wig flies forward, the head cracks the glass."
+    },
+    {
+      "id": "constraint",
+      "say": "But it can't stay locked. You couldn't even reach the radio.",
+      "shot": "The dummy stretches its arm for the screen; the locked belt holds it, a hand's width short."
+    },
+    {
+      "id": "fix1",
+      "say": "So inside the pillar, the belt winds on a reel that spins freely.",
+      "shot": "The car's side turns to glass: the belt runs down the pillar to the reel, which turns smoothly."
+    },
+    {
+      "id": "read",
+      "say": "Pull it gently, and the reel just turns. Yank it, and a little hook swings out and jams it.",
+      "shot": "Inside the reel, two pulls side by side in time: a slow pull, everything turns together; then a yank, the hook swings out into the teeth: CLUNK."
+    },
+    {
+      "id": "problem1",
+      "say": "But in a crash, it has to lock before you fly forward.",
+      "shot": "The car's nose starts to fold at the wall in slow motion; the dummy has barely moved yet."
+    },
+    {
+      "id": "fix2",
+      "say": "So there's a steel ball too. When the car stops, it rolls, and locks the reel.",
+      "shot": "Under the reel: a steel ball rolls forward out of its cup, lifts a lever, the lever catches the teeth."
+    },
+    {
+      "id": "problem2",
+      "say": "But a belt can sit loose, like over a thick jacket.",
+      "shot": "The dummy, now in a thick winter jacket, lifts the belt right off its chest: there is a gap."
+    },
+    {
+      "id": "fix3",
+      "say": "So a tiny bang, like the one that fires your airbag, snaps the belt tight.",
+      "shot": "In the reel a small charge pushes the steel balls round and winds the belt in; on the dummy the loose belt snaps flat on the jacket."
+    },
+    {
+      "id": "problem3",
+      "say": "But now it's holding you so hard, it could crack your ribs.",
+      "shot": "Close on the belt digging into the jacket; the jacket turns to glass and the dummy's steel ribs bend, red where the belt presses."
+    },
+    {
+      "id": "fix4",
+      "say": "So the reel lets a little belt back out, and you stop more softly.",
+      "shot": "See-through reel: the steel bar in its middle twists (shown, not said); the belt eases out, the dummy sinks into the airbag."
+    },
+    {
+      "id": "payoff",
+      "say": "So test yours today. One quick yank, and if it's working…",
+      "shot": "Same seat as frame 1: a slow pull, the belt moves freely, the hand winds back, and yanks. Runs straight into frame 1."
+    }
+  ],
+  "sources": [
+    {
+      "fact": "Two separate locks: belt jerked out of the reel, and a change in the car's speed; workshop test = firm jerk, no lock means a new belt (VW Golf repair manual)",
+      "url": "https://www.vwgolf.org/checking_inertia_reel_locking_mechanism_-756.html"
+    },
+    {
+      "fact": "Same jerk test (SEAT Leon manual)",
+      "url": "https://www.seatia.com/secon-1222.html"
+    },
+    {
+      "fact": "Webbing sensor: an inertia disc lags behind the spool and works a pawl that locks it",
+      "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6155513"
+    },
+    {
+      "fact": "Webbing sensor + vehicle sensor, generally a metal ball",
+      "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5622327"
+    },
+    {
+      "fact": "US rule: must lock within 25 mm at 0.7 g; both sensors not required in one belt (FMVSS 209)",
+      "url": "https://www.law.cornell.edu/cfr/text/49/571.209"
+    },
+    {
+      "fact": "Pretensioners, typically pyrotechnic, remove slack; load limiters (torsion bar twists) let the belt yield to avoid chest injury (NHTSA 811835)",
+      "url": "https://crashstats.nhtsa.dot.gov/Api/Public/Publication/811835"
+    },
+    {
+      "fact": "Pretensioner and load limiter work once and must be replaced (Mazda manual)",
+      "url": "https://www.mazdausa.com/static/manuals/2022/cx-5/contents/03020400.html"
+    },
+    {
+      "fact": "Load limiters are intended to reduce belt-induced injuries such as rib fractures by letting the torso move forward above a set belt load (IIHS)",
+      "url": "https://www.iihs.org/research-areas/bibliography/ref/1868"
+    }
+  ]
 }

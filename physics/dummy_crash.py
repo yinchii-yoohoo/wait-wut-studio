@@ -1,12 +1,13 @@
 """The crash-test dummy in the sedan's own cabin, hitting a wall: rigid-body simulation (MuJoCo), baked for Remotion.
 Same axes as the car: x nose, y up, z driver's side, METRES. Cabin colliders are fitted to the car model (rays, 23 Dec).
-usage: PYTHONPATH=/opt/np2 python3 physics/dummy_crash.py free|locked out.json"""
+usage: PYTHONPATH=/opt/np2 python3 physics/dummy_crash.py free|locked|yank|loose|radio out.json"""
 import json, math, sys
 import numpy as np, mujoco
-MODE, OUT = sys.argv[1], sys.argv[2]; LOCK = MODE == 'locked'; YANK = MODE == 'yank'
+MODE, OUT = sys.argv[1], sys.argv[2]; LOCK = MODE == 'locked'; YANK = MODE == 'yank'; LOOSE = MODE == 'loose'; RADIO = MODE == 'radio'; FIST = YANK or LOOSE; CALM = FIST or RADIO
 V0, STOP = 15.0, 0.62                    # m/s, how far the nose crushes
-DT, SAVE, SETTLE, SEC = (0.0002, 0.0125, 1.6, 3.6) if YANK else (0.0002, 0.002, 0.7, 0.42)
-TLOCK = 0.62      # yank: the moment the reel locks
+DT, SAVE, SETTLE, SEC = (0.0002, 0.0125, 5.6, 3.7) if YANK else (0.0002, 0.0125, 1.4, 3.6) if CALM else (0.0002, 0.002, 0.7, 0.42)
+TSAVE = -4.2 if YANK else 0. if CALM else -.02      # first saved moment
+TUGS = (.26, .46), (1.22, .50), (2.0, .52)          # yank: the reel locks at t = 0, then it tugs again (start, how long)
 d2 = math.degrees
 def rot(a): c, s = math.cos(a), math.sin(a); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
 fmt = lambda v: ' '.join(f'{x:.5f}' for x in v)
@@ -36,12 +37,19 @@ def cabin():
     g.append(f'<geom class="rim" type="capsule" size="0.045" fromto="0.63 0.93 0.38 0.95 0.80 0.38"/>')
     return ''.join(g)
 def ease(u): u = min(max(u, 0), 1); return u * u * (3 - 2 * u)
-def pull(t):      # 0 the belt at rest, 1 locked: a quick run, a dead stop, then tugs that go nowhere
-    if t < TLOCK: return (max(0, (t + .10) / (TLOCK + .10))) ** 2.1
-    q = t - TLOCK; tug = lambda a, k: -k * math.sin((q - a) / .5 * math.pi) ** 2 if 0 < q - a < .5 else 0; return 1 + .012 * math.exp(-q * 12) * math.cos(q * 50) + tug(.42, .30) + tug(.98, .30) + tug(1.62, .26)
-def belt_at(t): k = pull(t); a, b = np.array([.215, .905, .565]), np.array([.330, .870, .31]); return a + (b - a) * k + np.array([.025, .0, 0]) * math.sin(math.pi * min(k, 1))
+def pull(t):      # 0 the belt at rest, 1 locked. Before: a slow pull and back (the reel just turns), a wind-up; then the quick yank, a dead stop, tugs that go nowhere
+    if LOOSE: return .5 - .5 * math.cos(2 * math.pi * (t - .3) / 1.3) if .3 < t < 2.9 else 0.
+    if t < -.62: return .80 * ease((t + 4.05) / 1.1) * (1 - ease((t + 2.75) / .95)) - .10 * ease((t + 1.45) / .6)
+    if t < 0: u = (t + .62) / .62; return -.10 + 1.10 * u ** 2.1
+    r = 1 + .012 * math.exp(-t * 12) * math.cos(t * 50)
+    for a, w in TUGS: r += -.30 * math.sin((t - a) / w * math.pi) ** 2 if 0 < t - a < w else 0
+    return r
+def belt_at(t):
+    k = pull(t)
+    if LOOSE: return np.array([.300, .855, .375]) + np.array([.125, .020, -.02]) * k
+    a, b = np.array([.215, .905, .565]), np.array([.330, .870, .31]); return a + (b - a) * k + np.array([.025, .0, 0]) * math.sin(math.pi * min(max(k, 0), 1))
 def grip(t):      # the fist's frame: the belt crosses it along x (thumb up, towards the ring on the pillar)
-    c = belt_at(t); f = c - np.array([.29, .68, .02]); f /= np.linalg.norm(f); th = np.array([-.12, 1.13, .655]) - c; th /= np.linalg.norm(th); th = th + np.array([.1, .9, 0]); th -= f * (th @ f); th /= np.linalg.norm(th); y = -f; R = np.stack([th, y, np.cross(th, y)], 1); return c - R @ np.array([0, -.088, .027]), R
+    c = belt_at(t); f = c - np.array([.26, .70, -.02] if LOOSE else [.29, .68, .02]); f /= np.linalg.norm(f); th = np.array([-.12, 1.13, .655]) - c; th /= np.linalg.norm(th); th = th + (np.array([.2, .3, 0]) if LOOSE else np.array([.1, .9, 0])); th -= f * (th @ f); th /= np.linalg.norm(th); y = -f; R = np.stack([th, y, np.cross(th, y)], 1); return c - R @ np.array([0, -.088, .027]), R
 def dummy():
     T = {}  # world frames of every part at the start
     Rp = rot(REC * .55); Rb = rot(REC * .8); Rc = rot(REC)
@@ -54,21 +62,21 @@ def dummy():
         S = ch + Rc @ [-.002, .262, z * .205]; T['shoulder_' + s] = (S, Rc)
         # the palm rests on the outside of the rim at "9 and 3"
         hd = np.array([.80, .60, -z * .02]); hd /= np.linalg.norm(hd); palm = W + z * zz * (.163 + .0135 + .0175) + up * .035; wrist = palm - hd * .068
-        if YANK and s == 'L': hd = np.array([-.18, .30, .93]); hd /= np.linalg.norm(hd); wrist = grip(-9.)[0]
-        if YANK and s == 'R': hd = np.array([.95, -.22, .05]); hd /= np.linalg.norm(hd); wrist = np.array([.325, .690, .505])
-        D = wrist - S; dl = np.linalg.norm(D); l1, l2 = .275, .25; dl2 = min(dl, l1 + l2 - .004); e = D / dl; ca = (l1 * l1 + dl2 * dl2 - l2 * l2) / (2 * l1 * dl2); pole = np.array([.35, -1, -.5]) if YANK and s == 'L' else np.array([-.5, -.8, -.28]) if YANK else np.array([-.25, -1, z * .45]); pole -= e * (pole @ e); pole /= np.linalg.norm(pole)
+        if FIST and s == 'L': hd = np.array([-.18, .30, .93]); hd /= np.linalg.norm(hd); wrist = grip(-9.)[0]
+        if FIST and s == 'R': hd = np.array([.95, -.22, .05]); hd /= np.linalg.norm(hd); wrist = np.array([.325, .690, .505])
+        D = wrist - S; dl = np.linalg.norm(D); l1, l2 = .275, .25; dl2 = min(dl, l1 + l2 - .004); e = D / dl; ca = (l1 * l1 + dl2 * dl2 - l2 * l2) / (2 * l1 * dl2); pole = np.array([.35, -1, -.5]) if FIST and s == 'L' else np.array([-.5, -.8, -.28]) if FIST else np.array([-.25, -1, z * .45]); pole -= e * (pole @ e); pole /= np.linalg.norm(pole)
         E = S + e * l1 * ca + pole * l1 * math.sqrt(1 - ca * ca)
         def frame(d, fwd): y = -d / np.linalg.norm(d); x = fwd - y * (fwd @ y); x /= np.linalg.norm(x); return np.stack([x, y, np.cross(x, y)], 1)
         fw = wrist - E; ax = np.cross(E - S, fw); ax /= np.linalg.norm(ax)      # elbow hinge = local z
         def hinged(d, axis): y = -d / np.linalg.norm(d); return np.stack([np.cross(y, axis), y, axis], 1)
-        T['uarm_' + s] = (S, hinged(E - S, ax)); T['farm_' + s] = (E, hinged(fw, ax)); y = -hd; zax = (np.array([-1., 0, .2]) if s == 'L' else np.array([0, 1., 0])) if YANK else zz; zax = zax - y * (zax @ y); zax /= np.linalg.norm(zax); T['hand_' + s] = (wrist, np.stack([np.cross(y, zax), y, zax], 1))
+        T['uarm_' + s] = (S, hinged(E - S, ax)); T['farm_' + s] = (E, hinged(fw, ax)); y = -hd; zax = (np.array([-1., 0, .2]) if s == 'L' else np.array([0, 1., 0])) if FIST else zz; zax = zax - y * (zax @ y); zax /= np.linalg.norm(zax); T['hand_' + s] = (wrist, np.stack([np.cross(y, zax), y, zax], 1))
         SPR['elbow_' + s] = math.acos(np.clip((E - S) @ fw / l1 / np.linalg.norm(fw), -1, 1))
         H = HIP + Rp @ [.03, -.012, z * .092]; A = np.array([.885, .338, SEATZ + z * .135]); D = A - H; dl = np.linalg.norm(D); e = D / dl; l1, l2 = .41, .42; ca = (l1 * l1 + dl * dl - l2 * l2) / (2 * l1 * dl); pole = np.array([.2, 1, z * .12]); pole -= e * (pole @ e); pole /= np.linalg.norm(pole); K = H + e * l1 * ca + pole * l1 * math.sqrt(1 - ca * ca)
         ax = np.cross(A - K, K - H); ax /= np.linalg.norm(ax); ax = ax if ax[2] > 0 else -ax
         T['thigh_' + s] = (H, hinged(K - H, ax)); T['shin_' + s] = (K, hinged(A - K, ax)); T['shoe_' + s] = (A, rot(.17)); SPR['knee_' + s] = math.acos(np.clip((K - H) @ (A - K) / l1 / l2, -1, 1))
     return T
 T = dummy()
-if YANK: T['hand_L'] = grip(-9.)
+if FIST: T['hand_L'] = grip(-9.)
 def body(n, parent, joint, geoms, kids=''):
     p, R = T[n]; P, Q = T[parent] if parent else (np.zeros(3), np.eye(3)); return f'<body name="{n}" pos="{fmt(Q.T @ (p - P))}" quat="{fmt(quat(Q.T @ R))}">{joint}{geoms}{kids}</body>'
 ball = lambda n, k, c, r: f'<joint name="{n}" type="ball" solreflimit="0.002 1" solimplimit=".99 .9999 .005" armature="0.006" stiffness="{k}" damping="{c}" limited="true" range="0 {r}" />'
@@ -91,10 +99,10 @@ chest = body('chest', 'belly', ball('spine2', 520, 22, .5), geom('ellipsoid', '.
 belly = body('belly', 'pelvis', ball('spine1', 520, 22, .5), geom('ellipsoid', '.10 .085 .135', 4, 'pos=".01 -.02 0"'), chest)
 pel = body('pelvis', None, '<freejoint/>', geom('ellipsoid', '.125 .104 .176', 19, 'pos="-.02 .01 0"') + geom('sphere', '.085', 3, 'pos=".02 -.02 .085"') + geom('sphere', '.085', 3, 'pos=".02 -.02 -.085"') + '<site name="l1" pos=".075 .075 .15"/><site name="l2" pos=".12 .07 0"/><site name="l3" pos=".075 .075 -.15"/>', belly + leg('L', -1) + leg('R', 1))
 W, up, zz = np.array([.575, .955, .38]), np.array([.367, .930, 0]), np.array([0, 0, 1.])
-grips = '<weld name="gL" body1="hand_L" body2="target" solref="0.012 1"/><connect name="gR" body1="hand_R" body2="thigh_R" anchor="0 -.07 0" solref="0.03 1"/>' if YANK else ''.join(f'<connect name="g{s}" body1="hand_{s}" anchor="0 -.068 0" solref="0.02 1"/>' for s in 'LR')
+grips = '<weld name="gL" body1="hand_L" body2="target" solref="0.012 1"/><connect name="gR" body1="hand_R" body2="thigh_R" anchor="0 -.07 0" solref="0.03 1"/>' if FIST else ''.join(f'<connect name="g{s}" body1="hand_{s}" anchor="0 -.068 0" solref="0.02 1"/>' for s in 'LR')
 xml = f'''<mujoco><compiler angle="radian" autolimits="true"/><option timestep="{DT}" gravity="0 -9.81 0" integrator="implicitfast" cone="elliptic"/><size memory="60M"/>
 <default><default class="arm"><geom contype="5" conaffinity="10" friction="0.4 .01 .001" solref="0.006 1" condim="4"/></default><default class="body"><geom contype="1" conaffinity="6" friction="0.6 .01 .001" solref="0.006 1" condim="4"/></default><default class="seat"><geom contype="2" conaffinity="1" friction="0.7 .01 .001" solref="0.03 1.1" solimp=".5 .95 .04"/></default><default class="hard"><geom contype="2" conaffinity="1" friction=".5 .01 .001" solref="0.006 1.1"/></default><default class="floor"><geom contype="2" conaffinity="1" friction="1 .01 .001"/></default><default class="rim"><geom contype="2" conaffinity="1" friction=".6 .01 .001" solref="0.006 1.2" solimp=".95 .99 .004"/></default></default>
-<worldbody>{cabin()}<geom name="bag" type="ellipsoid" size=".002 .002 .002" pos="0 -1 0" quat="{qz(.42)}" contype="8" conaffinity="0" friction=".3 .01 .001" solref=".02 1.2" solimp=".3 .9 .05"/><site name="dr" pos="{fmt(DR)}"/><site name="an" pos="{fmt(AN)}"/><site name="bu" pos="{fmt(BU)}"/>{'<body name="target" mocap="true" pos="%s" quat="%s"/>' % (fmt(T['hand_L'][0]), fmt(quat(T['hand_L'][1]))) if YANK else ''}{pel}</worldbody>
+<worldbody>{cabin()}<geom name="bag" type="ellipsoid" size=".002 .002 .002" pos="0 -1 0" quat="{qz(.42)}" contype="8" conaffinity="0" friction=".3 .01 .001" solref=".02 1.2" solimp=".3 .9 .05"/><site name="dr" pos="{fmt(DR)}"/><site name="an" pos="{fmt(AN)}"/><site name="bu" pos="{fmt(BU)}"/>{'<body name="target" mocap="true" pos="%s" quat="%s"/>' % (fmt(T['hand_L'][0]), fmt(quat(T['hand_L'][1]))) if FIST else ''}{pel}</worldbody>
 <equality>{grips}</equality>
 <tendon><spatial name="shoulder"><site site="dr"/><site site="b1"/><site site="b2"/><site site="b3"/><site site="bu"/></spatial><spatial name="lap"><site site="an"/><site site="l1"/><site site="l2"/><site site="l3"/><site site="bu"/></spatial></tendon>
 <actuator><motor name="fs" tendon="shoulder" gear="-1"/><motor name="fl" tendon="lap" gear="-1"/></actuator>
@@ -121,20 +129,27 @@ def airbag(t):   # gas cushion: pushes back along its axis, leaks (so it doesn't
 glass = m.geom('glass').id; ev = {}; rows = []; belts = []; L0 = None; every = round(SAVE / DT)
 steps = round((SETTLE + SEC) / DT); yields = 0.
 for i in range(steps):
-    t = i * DT - SETTLE; m.opt.gravity[0] = 0 if YANK else pulse(t)
+    t = i * DT - SETTLE; m.opt.gravity[0] = 0 if CALM else pulse(t)
+    if FIST: gp, gR = grip(t); w_ = ease((t + SETTLE) / .5); d.mocap_pos[0] = gp * w_ + T['hand_L'][0] * (1 - w_); d.mocap_quat[0] = quat(gR); d.xfrc_applied[:] = 0; k = pull(t); on = ease((t + SETTLE) / 1.)
+    if LOOSE: d.xfrc_applied[m.body('head').id, 3:] = [0, 2.5 * on, -5.0 * on]      # it looks down at the belt
     if YANK:
-        gp, gR = grip(t); w_ = ease((t + SETTLE) / .5); d.mocap_pos[0] = gp * w_ + T['hand_L'][0] * (1 - w_); d.mocap_quat[0] = quat(gR); d.xfrc_applied[:] = 0; k = pull(t); on = ease((t + SETTLE) / 1.); d.xfrc_applied[m.body('head').id, 3:] = [0, -6.5 * on * (1 - .35 * min(k, 1)), 0]; q = t - TLOCK
-        d.xfrc_applied[m.body('chest').id, :3] = [on * 25 + 55 * math.sin(math.pi * min(max(t / TLOCK, 0), 1)), 0, -70 * min(k, 1) * (1 if q < 0 else math.exp(-q * 6)) * on]
-        for a in (.42, .98, 1.62):       # every tug: it eases off, throws its weight into it, and the belt stops it dead again
-            r = q - a
-            if .16 < r < .5: d.xfrc_applied[m.body('chest').id, :3] += np.array([70, 0, -150]) * math.sin((r - .16) / .34 * math.pi)
-            if .5 <= r < .9: d.xfrc_applied[m.body('chest').id, :3] += np.array([-90, 0, 190]) * math.exp(-(r - .5) * 14)
-        if q > 0: j = 260 * math.exp(-q * 16); d.xfrc_applied[m.body('chest').id, :3] += [-j * .5, 0, j]
-    if not YANK and t > .028 and d.eq_active[0]: d.eq_active[:] = 0      # the hands let go
-    if not YANK and t >= -DT and L0 is None: L0 = d.ten_length.copy() + (0. if LOCK else 0.); 
+        d.xfrc_applied[m.body('head').id, 3:] = [0, -6.5 * on * (1 - .35 * min(max(k, 0), 1)), 0]; c = d.xfrc_applied[m.body('chest').id]
+        c[:3] = [on * 25 + 55 * math.sin(math.pi * min(max((t + .62) / .62, 0), 1)), 0, -70 * min(max(k, 0), 1) * (.5 if t < -.62 else 1 if t < 0 else math.exp(-t * 6)) * on]
+        for a, w in TUGS:       # every tug: it eases off, throws its weight into it, and the belt stops it dead again
+            r = t - a
+            if .3 * w < r < w: c[:3] += np.array([70, 0, -150]) * math.sin((r / w - .3) / .7 * math.pi)
+            if w <= r < w + .4: c[:3] += np.array([-90, 0, 190]) * math.exp(-(r - w) * 14)
+        if t > 0: j = 260 * math.exp(-t * 16); c[:3] += [-j * .5, 0, j]
+    if RADIO:                   # the belt is locked; it stretches its left arm for the screen, three times, and can't get there
+        d.xfrc_applied[:] = 0; go = ease((t - .15) / .8); push = go * (.55 + .45 * abs(math.sin(max(0, t - .5) * 4.2))); hb = m.body('hand_L').id; tip = d.xpos[hb] + d.xmat[hb].reshape(3, 3) @ np.array([0, -.12, 0]); v = np.zeros(6); mujoco.mj_objectVelocity(m, d, mujoco.mjtObj.mjOBJ_BODY, hb, v, 0)
+        if t > .1: d.eq_active[0] = 0
+        e = np.array([.80, 1.02, .0 if t > .5 else -.12]) - tip; F = np.clip(np.linalg.norm(e) * 420, 0, 62) * e / np.linalg.norm(e) * go - 9 * v[3:]; P = d.xpos[hb] + d.xmat[hb].reshape(3, 3) @ np.array([0, -.06, 0]); d.xfrc_applied[hb, :3] = F + [0, 9 * go, 0]; d.xfrc_applied[hb, 3:] = np.cross(P - d.xipos[hb], F); d.xfrc_applied[m.body('farm_L').id, 1] = 14 * go; d.xfrc_applied[m.body('uarm_L').id, 1] = 12 * go
+        d.xfrc_applied[m.body('chest').id, :3] = [330 * push, 0, -60 * push]; d.xfrc_applied[m.body('head').id, 3:] = [0, 5.5 * go, -2 * push]
+    if not CALM and t > .028 and d.eq_active[0]: d.eq_active[:] = 0      # the hands let go
+    if not FIST and t >= -DT and L0 is None: L0 = d.ten_length.copy() - (np.array([.055, 0]) if RADIO else 0.)
     if L0 is not None:
-        if LOCK:
-            F = 26000 * (d.ten_length - L0) + 900 * d.ten_velocity; cap = np.array([4500., 9000.]); over = F > cap; L0 += np.where(over & (d.ten_velocity > 0), d.ten_velocity * DT, 0); d.ctrl[:] = np.clip(F, 0, cap)
+        if LOCK or RADIO:
+            F = (np.array([9000, 26000]) if RADIO else 26000) * (d.ten_length - L0) + 900 * d.ten_velocity; cap = np.array([4500., 9000.]); over = F > cap; L0 += np.where(over & (d.ten_velocity > 0), d.ten_velocity * DT, 0); d.ctrl[:] = np.clip(F, 0, cap)
         else: d.ctrl[:] = np.where(d.ten_velocity > 0, 12, 0)   # the reel just spins
     airbag(t); mujoco.mj_step(m, d)
     for c in d.contact:
@@ -143,11 +158,11 @@ for i in range(steps):
             if g >= m.geom('glass').id and m.geom_bodyid[g]:
                 o = (a - {g}).pop(); n = (m.body(m.geom_bodyid[g]).name, 'glass' if o == glass else m.geom_contype[o] == 2 and ('other%d' % o))
                 if t > 0 and n not in ev: ev[n] = (round(t, 4), c.pos.round(3).tolist())
-    if t >= (-DT / 2 if YANK else -.02) and i % every == 0: rows.append([[*d.xpos[b], *d.xquat[b]] for b in ids]); belts.append([*d.ten_length, *d.ctrl])
+    if t >= TSAVE - DT / 2 and i % every == 0: rows.append([[*d.xpos[b], *d.xquat[b]] for b in ids]); belts.append([*d.ten_length, *d.ctrl])
 def mujoco_rot(q): M = np.zeros(9); mujoco.mju_quat2Mat(M, q); return M.reshape(3, 3)
 R = np.array(rows); print('frames', R.shape, 'max |pos|', np.abs(R[..., :3]).max().round(2))
 for n in ('pelvis', 'chest', 'head'): k = NAMES.index(n); print(n, 'x', R[::15, k, 0].round(2), 'y', R[::15, k, 1].round(2))
 if LOCK:
     hx = R[:, NAMES.index('head')]; bend = [math.degrees(math.acos(np.clip((np.trace(mujoco_rot(a[3:]).T @ mujoco_rot(b[3:])) - 1) / 2, -1, 1))) for a, b in zip(R[:, NAMES.index('chest')], hx)]; print('neck bend deg max', round(max(bend))); print('deepest head', max((BR.T @ (h[:3] + mujoco_rot(h[3:]) @ np.array([.02, .125, 0]) - np.array([.425, .89, .38])))[0] for h in hx).round(3))
 print({f'{k[0]}>{k[1]}': v for k, v in ev.items() if k[1] == 'glass' or k[0] in ('head', 'chest', 'shin_L', 'shin_R')}); print('belt N max', np.array(belts)[:, 2:].max(0))
-json.dump({'t0': 0. if YANK else -.02, 'dt': SAVE, 'names': NAMES, **({'lock': TLOCK, 'hold': [np.round(belt_at(k * SAVE), 4).tolist() for k in range(len(R))], 'pull': [round(pull(k * SAVE), 4) for k in range(len(R))]} if YANK else {}), 'p': [[round(x, 4) for b in r for x in b] for r in R], 'belt': np.array(belts).round(3).tolist(), 'bag': [BAG0, BAG1], 'glass': next((v for k, v in ev.items() if k == ('head', 'glass')), None)}, open(OUT, 'w'), separators=(',', ':'))
+json.dump({'t0': TSAVE, 'dt': SAVE, 'names': NAMES, **({'hold': [np.round(belt_at(TSAVE + k * SAVE), 4).tolist() for k in range(len(R))], 'pull': [round(pull(TSAVE + k * SAVE), 4) for k in range(len(R))]} if FIST else {}), 'p': [[round(x, 4) for b in r for x in b] for r in R], 'belt': np.array(belts).round(3).tolist(), 'bag': [BAG0, BAG1], 'glass': next((v for k, v in ev.items() if k == ('head', 'glass')), None)}, open(OUT, 'w'), separators=(',', ':'))

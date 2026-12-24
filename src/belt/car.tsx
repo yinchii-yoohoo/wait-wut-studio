@@ -51,25 +51,6 @@ export const Sedan: React.FC<{ paint?: string; crush?: number; hide?: RegExp; ro
   </group>);
 };
 
-/** puts the quilted winter jacket (blender/kate_jacket.py, own work) on kate's own skeleton and takes the shirt off */
-const wearJacket = (jacket: THREE.Object3D, color = "#23406E") => (scene: THREE.Object3D) => {
-  const find = (r: THREE.Object3D, re: RegExp) => { let m: THREE.SkinnedMesh | null = null; r.traverse((o) => { if (!m && (o as THREE.SkinnedMesh).isSkinnedMesh && re.test(o.name)) m = o as THREE.SkinnedMesh; }); return m as THREE.SkinnedMesh | null; };
-  const body = find(scene, /body/i), shirt = find(scene, /shirt/i), src = find(jacket, /jacket/i); if (!body || !shirt || !src || scene.userData.jacket) return; scene.userData.jacket = true; shirt.visible = false;
-  const nm = (n: string) => n.replace(/^mixamorig\d*:?/, "").replace(/_\d+$/, ""), at = src.skeleton.bones.map((b) => Math.max(0, body.skeleton.bones.findIndex((q) => nm(q.name) === nm(b.name)))), g = src.geometry.clone(), si = g.attributes.skinIndex.clone(); for (let i = 0; i < si.count; i++) for (let k = 0; k < 4; k++) si.setComponent(i, k, at[si.getComponent(i, k)]); g.setAttribute("skinIndex", si);
-  const m = new THREE.SkinnedMesh(g, new THREE.MeshPhysicalMaterial({ color, roughness: 0.6, sheen: 0.35, sheenRoughness: 0.4, sheenColor: new THREE.Color("#86A6D8"), side: THREE.DoubleSide })); m.name = "ShirtJacket"; m.castShadow = m.receiveShadow = true; m.frustumCulled = false; body.parent!.add(m); m.position.copy(body.position); m.quaternion.copy(body.quaternion); m.scale.copy(body.scale); m.bind(body.skeleton, body.bindMatrix); m.bindMode = body.bindMode;
-};
-const TORSO = /Spine|Hips|LeftShoulder|RightShoulder/, LAP = /Hips|Spine$|UpLeg/;
-export type BeltState = { /** 0 = tongue in the hand, 1 = buckled */ on: boolean; hand?: THREE.Vector3; slack?: number; pay?: number; lapSlack?: number };
-export const Occupant: React.FC<{ t: number; x?: number; y?: number; bend?: number; reach?: Reach; belt?: BeltState; jacket?: boolean; acts?: Act[]; shirt?: string }> = ({ t, x = 0, y = 0, bend = 0, reach, belt, jacket, acts, shirt = "#3F6F7A" }) => {
-  const jk = useLoader(GLTFLoader, staticFile("models/characters/kate-jacket.glb")), tailor = useMemo(() => (jacket ? wearJacket(jk.scene) : undefined), [jacket, jk]);
-  return (<Person who="kate" t={t} acts={acts ?? [{ clip: "SittingIdle", from: -2 }]} position={[0.15 + x, 0.05 + y, SEDAN.seat.z]} facing={Math.PI / 2} height={1.7} bend={bend - 0.12} shins={0.95} reach={reach} tailor={tailor} wear={jacket ? undefined : { Ch21Shirt: shirt }}
-    overlay={(pts) => {
-      if (!belt) return null; const torso = pts(TORSO), lap = pts(LAP); const sh = torso.filter((p) => Math.abs(p.z - (SEDAN.seat.z + 0.1)) < 0.03).reduce((a, p) => (p.y > a.y ? p : a), V(0, 0, 0)); const guide = V(sh.x + 0.1, sh.y + 0.02, sh.z - 0.02);
-      const end = belt.on ? BUCKLE : belt.hand!, g2 = belt.on ? V(0.42, 0.72, 0.42) : V(0.5, 0.62, 0.62);
-      return (<><Strap a={DRING} b={end} guide={guide} body={torso} slack={belt.slack} pay={belt.pay} /><Strap a={end} b={ANCHOR} guide={g2} body={lap} slack={belt.lapSlack} /><Strap a={DRING} b={V(-0.103, 0.685, 0.72)} guide={V(0.3, 0.8, 0.69)} />
-        <Tongue at={end} dir={belt.on ? V(-0.12, -0.96, 0) : V(0.2, -0.5, -0.8)} /></>);
-    }} />);
-};
 export const Tongue: React.FC<{ at: THREE.Vector3; dir: THREE.Vector3 }> = ({ at, dir }) => {
   const o = useMemo(() => { const s = new THREE.Shape(); s.moveTo(-0.012, 0); s.lineTo(-0.011, -0.034); s.lineTo(0.011, -0.034); s.lineTo(0.012, 0); s.closePath(); const h = new THREE.Path(); h.moveTo(-0.006, -0.012); h.lineTo(0.006, -0.012); h.lineTo(0.006, -0.022); h.lineTo(-0.006, -0.022); h.closePath(); s.holes.push(h); return { grip: new RoundedBoxGeometry(0.062, 0.034, 0.013, 4, 0.005), plate: new THREE.ExtrudeGeometry(s, { depth: 0.002, bevelEnabled: true, bevelSize: 0.0004, bevelThickness: 0.0004 }), bl: new THREE.MeshPhysicalMaterial({ color: "#17191C", roughness: 0.45 }), st: new THREE.MeshPhysicalMaterial({ color: "#DADCDD", metalness: 1, roughness: 0.22 }) }; }, []);
   const q = new THREE.Quaternion().setFromUnitVectors(V(0, -1, 0), dir.clone().normalize());
@@ -79,11 +60,4 @@ export const Fittings: React.FC = () => { // buckle stalk by the console, belt r
   const o = useMemo(() => ({ body: new RoundedBoxGeometry(0.05, 0.085, 0.03, 4, 0.007), btn: new RoundedBoxGeometry(0.036, 0.008, 0.017, 3, 0.002), stalk: new RoundedBoxGeometry(0.024, 0.16, 0.012, 3, 0.004), ring: new RoundedBoxGeometry(0.075, 0.03, 0.016, 4, 0.007), cap: new RoundedBoxGeometry(0.052, 0.075, 0.02, 4, 0.009), bl: new THREE.MeshPhysicalMaterial({ color: "#17191C", roughness: 0.5 }), rd: new THREE.MeshPhysicalMaterial({ color: "#C81E1E", roughness: 0.35, clearcoat: 0.5 }) }), []);
   return (<group><group position={[BUCKLE.x - 0.012, BUCKLE.y - 0.062, BUCKLE.z]} rotation={[0, 0, -0.12]}><mesh geometry={o.body} material={o.bl} castShadow /><mesh geometry={o.btn} material={o.rd} position={[0, 0.043, 0]} /><mesh geometry={o.stalk} material={o.bl} position={[0, -0.1, 0]} castShadow /></group>
     <group position={[DRING.x, DRING.y, DRING.z]} rotation={[0, 0.1, 0]}><mesh geometry={o.ring} material={o.bl} position={[0, 0.012, 0.004]} castShadow /><mesh geometry={o.cap} material={o.bl} position={[0, 0.05, 0.018]} castShadow /></group></group>);
-};
-/** the airbag coming out of the wheel: k 0..1 */
-export const Airbag: React.FC<{ k: number }> = ({ k }) => {
-  const m = useMemo(() => new THREE.MeshPhysicalMaterial({ color: "#EDEBE4", roughness: 0.85, sheen: 0.4 }), []);
-  const g = useMemo(() => { const s = new THREE.SphereGeometry(1, 72, 48), p = s.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(y, z), r = Math.hypot(y, z), w = 1 + 0.018 * Math.sin(a * 22) * r ** 6, seam = 1 - 0.1 * Math.exp(-(((r - 0.55) / 0.035) ** 2)); p.setXYZ(i, x * seam * (1 - 0.16 * Math.exp(-((r / 0.16) ** 2))) * (1 + 0.03 * Math.sin(a * 11) * r), y * w, z * w); } s.computeVertexNormals(); return s; }, []);
-  if (k < 0.02) return null; const w = SEDAN.wheel;
-  return <group position={[w.x - 0.03 - 0.085 * k, w.y + 0.015, w.z]} rotation={[0, 0, 0.42]}><mesh geometry={g} material={m} scale={[0.115 * k, 0.29 * k, 0.29 * k]} castShadow receiveShadow /></group>;
 };

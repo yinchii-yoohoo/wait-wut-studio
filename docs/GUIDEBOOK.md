@@ -555,6 +555,11 @@ Added 23 Dec from the train-wheels clip (owner: "sound effect will be really imp
 28. **If the owner has to ask what a word means, viewers scroll past** (owner, 23 Dec, on "tiny explosive charge": "if I have no idea, will
     others get it?"). Say what the thing DOES, or tie it to something everyone knows ("like the one that fires your airbag"); show the part,
     don't name it. A comparison that needs its own explanation (coffee sloshing) is worse than none.
+29. **No hand-posed people touching things** (owner, 23-24 Dec: "the movement will look weird and not real"; the person went through
+    the wheel, the door and the airbag). When a body has to grip, reach, sit or crash, use the crash-test dummy with the pink wig
+    (approved 24 Dec): `src/belt/driver.tsx`, moved only by simulation (`physics/run_all.sh`), then `physics/check_through.py`
+    measures every part against the car (nothing deeper than about 1 cm). New movement: a short moving test
+    (`.github/workflows/clip.yml`) goes to the owner before a full render.
 
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's

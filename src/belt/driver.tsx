@@ -1,0 +1,28 @@
+// The driver of the clip: the crash-test dummy with its belt on, in every situation the script needs. METRES, car axes.
+import React, { useMemo } from "react";
+import * as THREE from "three";
+import { ANCHOR, BUCKLE, DRING, Tongue, V } from "./car";
+import { Strap } from "./strap";
+import { bodyAt, Dummy, Take, useRun } from "./dummy";
+const sm = THREE.MathUtils.smoothstep, clamp = THREE.MathUtils.clamp;
+const Rear: React.FC = () => <Strap a={DRING} b={V(-0.103, 0.685, 0.72)} guide={V(0.3, 0.8, 0.69)} />; // from the ring down into the pillar
+const fist = (h: { pos: THREE.Vector3; rot: THREE.Quaternion }) => V(0, -0.088, 0.027).applyQuaternion(h.rot).add(h.pos);
+/** the dummy pulls its own belt across and it locks: ring -> fist -> floor end, lying over the chest, lap and right arm */
+export const Yank: React.FC<{ q: number; eye: THREE.Vector3 }> = ({ q, eye }) => { const run = useRun("yank"), at = fist(bodyAt(run, "hand_L", q)), ch = bodyAt(run, "chest", q), i = clamp((q - run.t0) / run.dt, 0, run.pull!.length - 1.001), k = Math.floor(i), pl = run.pull![k] + (run.pull![k + 1] - run.pull![k]) * (i - k), g1 = V(0.2, 0.3, 0.12).applyQuaternion(ch.rot).add(ch.pos), g2 = V(0.4, 0.78, 0.56);
+  return <Dummy take="yank" q={q} eye={eye} overlay={(pts) => <><Strap a={DRING} b={at} guide={g1} body={pts(["chest", "uarm_R"])} pay={pl * 0.3} pinchB /><Strap a={at} b={ANCHOR} guide={g2} body={pts(["chest", "belly", "pelvis", "thigh_R*", "uarm_R", "farm_R"])} pay={pl * 0.3} pinchA slack={0.01 * (1 - sm(pl, 0.2, 0.8))} /><Rear /><Tongue at={at.clone().lerp(ANCHOR, 0.72).add(V(0.045, 0.01, 0))} dir={ANCHOR.clone().sub(at).normalize()} /></>} />; };
+/** belted up. slack = how far the belt stands off the body; deep = how far it digs into the jacket; pay = belt let out (metres) */
+export const Driver: React.FC<{ take: Take; q: number; eye: THREE.Vector3; jacket?: boolean; slack?: number; deep?: number; pay?: number; xray?: number; hot?: number }> = ({ take, q, eye, jacket, slack = 0, deep = 0, pay = 0, xray, hot }) => {
+  const run = useRun(take), ch = bodyAt(run, "chest", q), pv = bodyAt(run, "pelvis", q), g = V(0.17, 0.3, 0.09).applyQuaternion(ch.rot).add(ch.pos), g2 = V(0.2, 0.085, 0).applyQuaternion(pv.rot).add(pv.pos), hold = take === "loose" ? fist(bodyAt(run, "hand_L", q)) : null;
+  return <Dummy take={take} q={q} eye={eye} jacket={jacket} xray={xray} hot={hot} dent={jacket ? { a: DRING, b: BUCKLE, g, deep } : undefined} overlay={(pts) => { const torso = pts(jacket ? ["jk_chest", "belly"] : ["chest", "belly"]);
+    return <>{hold ? <><Strap a={DRING} b={hold} guide={g} body={torso} pay={pay} slack={slack} pinchB /><Strap a={hold} b={BUCKLE} guide={V(0.4, 0.7, 0.2)} body={torso} pay={pay} slack={slack * 0.5} pinchA /></> : <Strap a={DRING} b={BUCKLE} guide={g} body={torso} slack={slack} pay={pay} />}
+      <Strap a={BUCKLE} b={ANCHOR} guide={g2} body={pts([...(jacket ? ["jk_chest"] : []), "pelvis", "belly", "thigh_L", "thigh_R"])} slack={slack * 0.4} pay={pay * 0.3} /><Rear /><Tongue at={BUCKLE} dir={V(-0.12, -0.96, 0)} /></>; }} />; };
+/** the star the head leaves in the windscreen, drawn on the glass: `k` 0..1 how far it has spread */
+export const GlassStar: React.FC<{ at: THREE.Vector3; k: number }> = ({ at, k }) => {
+  const m = useMemo(() => { const N = 1024, c = document.createElement("canvas"); c.width = c.height = N; const g = c.getContext("2d")!; let s = 7; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647); g.lineCap = "round"; const arms = 23, P: [number, number][][] = [];
+    for (let i = 0; i < arms; i++) { let a = (i / arms) * Math.PI * 2 + (r() - 0.5) * 0.2; const L = N * (0.24 + 0.24 * r()), p: [number, number][] = [[N / 2, N / 2]]; for (let j = 1; j <= 14; j++) { a += (r() - 0.5) * 0.09; const d = (L * j) / 14; p.push([N / 2 + Math.cos(a) * d, N / 2 + Math.sin(a) * d]); } P.push(p); g.strokeStyle = "rgba(255,255,255,.95)"; for (let j = 1; j < p.length; j++) { g.lineWidth = 3.4 * (1 - j / 15) + 0.7; g.beginPath(); g.moveTo(...p[j - 1]); g.lineTo(...p[j]); g.stroke(); } }
+    for (const j of [1, 2, 3, 5, 7, 10]) for (let i = 0; i < arms; i++) { if (r() < 0.12 + j * 0.055) continue; const a = P[i][j], b = P[(i + 1) % arms][Math.min(14, j + (r() < 0.3 ? 1 : 0))]; g.lineWidth = 1.7; g.strokeStyle = "rgba(245,250,255,.85)"; g.beginPath(); g.moveTo(...a); g.quadraticCurveTo((a[0] + b[0]) / 2 + (r() - 0.5) * 14, (a[1] + b[1]) / 2 + (r() - 0.5) * 14, ...b); g.stroke(); if (j < 4 && r() < 0.6) { g.fillStyle = `rgba(255,255,255,${0.1 + 0.25 * r()})`; g.beginPath(); g.moveTo(...P[i][j - 1]); g.lineTo(...a); g.lineTo(...b); g.fill(); } }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return new THREE.MeshPhysicalMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide, roughness: 0.25, emissive: "#ffffff", emissiveMap: t, emissiveIntensity: 0.25 }); }, []);
+  // it lies on the glass and stops at its top edge (3 cm above the hit), as real glass cracks do
+  const top = 0.028, W = 0.62, g = useMemo(() => { const h = W / 2, q = new THREE.BufferGeometry(), v = 0.5 + top / W; q.setAttribute("position", new THREE.Float32BufferAttribute([-h, -h, 0, h, -h, 0, h, top, 0, -h, top, 0], 3)); q.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, v, 0, v], 2)); q.setIndex([0, 1, 2, 0, 2, 3]); q.computeVertexNormals(); return q; }, []);
+  if (k <= 0) return null; const rot = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, 1), V(-0.893, 0.45, 0), V(-0.45, -0.893, 0))); m.opacity = Math.min(1, k * 1.5); return <mesh position={at} quaternion={rot} material={m} geometry={g} />;
+};

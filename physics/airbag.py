@@ -27,7 +27,7 @@ CAPS = [('head', (.0, .150, 0), (.02, .150, 0), .098), ('head', (.045, .06, 0), 
 for s in 'LR': CAPS += [('uarm_' + s, (0, -.03, 0), (0, -.24, 0), .049), ('farm_' + s, (0, 0, 0), (0, -.10, 0), .043), ('farm_' + s, (0, -.1, 0), (0, -.235, 0), .035), ('hand_' + s, (0, -.03, 0), (.0, -.09, 0), .034), ('hand_' + s, (-.01, -.09, 0), (-.01, -.15, 0), .022), ('hand_' + s, (.015, -.09, 0), (.015, -.15, 0), .022), ('thigh_' + s, (0, -.05, 0), (0, -.36, 0), .076), ('shin_' + s, (0, 0, 0), (0, -.1, 0), .057)]
 F = len(P); S = np.zeros((F, len(CAPS), 7))
 for f in range(F):
-    for i, (n, p, q, r) in enumerate(CAPS): o = P[f, N.index(n)]; M = mat(o[3:] / np.linalg.norm(o[3:])); S[f, i] = [*(o[:3] + M @ p), *(o[:3] + M @ q), r + .004]
+    for i, (n, p, q, r) in enumerate(CAPS): o = P[f, N.index(n)]; M = mat(o[3:] / np.linalg.norm(o[3:])); S[f, i] = [*(o[:3] + M @ p), *(o[:3] + M @ q), r + .004 + (.034 if n[:4] in ('ches', 'uarm') else .024 if n[:4] == 'farm' else 0)]
 t = D['t0'] + np.arange(F) * D['dt']; k = np.clip((t - .012) / .026, 0, 1) ** .7
 with open('/tmp/bag.in', 'wb') as f: np.array([len(X), len(E), len(T), len(CAPS), F, 10], 'i4').tofile(f); np.array([D['dt']]).tofile(f); [np.ascontiguousarray(q).tofile(f) for q in (x0, hub, pin, E, L.astype(float), T, S, k.astype(float))]
 subprocess.run(['/tmp/airbag', '/tmp/bag.in', '/tmp/bag.out'], check=True); Y = np.fromfile('/tmp/bag.out', '<f4').reshape(F, -1, 3)

@@ -14,7 +14,7 @@ for j, th in enumerate(rows):
 roots = np.array(roots); G = len(roots); K = 13; th, a = roots.T
 nrm = np.stack([np.sin(th) * np.cos(a), np.cos(th), np.sin(th) * np.sin(a)], 1); R0 = C + nrm * RAD
 front = np.clip((np.cos(a) - .40) / .3, 0, 1); LEN = np.where(front > .5, .045 + .085 * (1.1 - th).clip(0), .27 - .055 * th + .03 * np.cos(3 * a)) ; seg = LEN / (K - 1)
-YK = 'yank' in src; steps_per = max(5, round(dt0 / .0006)); h = dt0 / steps_per; pre = int(1.2 / h)
+YK = any(k in src for k in ('yank', 'loose', 'radio')); JK = any(k in src for k in ('locked', 'loose')); CH = np.array([.095, .092, .235]) + (.034 if JK else 0); steps_per = max(5, round(dt0 / .0006)); h = dt0 / steps_per; pre = int(1.2 / h)
 idx = {n: N.index(n) for n in ('head', 'chest', 'neck1')}
 def pose(n, i):
     f = np.clip(i, 0, len(P) - 1.001); k = int(f); u = f - k; p = P[k, idx[n]] * (1 - u) + P[k + 1, idx[n]] * u; q = p[3:] / np.linalg.norm(p[3:]); return p[:3], mat(q)
@@ -47,7 +47,7 @@ for i in range(total + 1):
         for a0 in (1, 2):                       # red-black length constraints
             A, B = q[:, a0:K - 1:2], q[:, a0 + 1:K:2]; e = B - A; L = np.linalg.norm(e, axis=-1, keepdims=True); c = e * (1 - seg[:, None, None] / np.maximum(L, 1e-9)); wA = np.where(np.arange(a0, K - 1, 2) == 1, 0., .5)[None, :, None]; q[:, a0:K - 1:2] += c * wA; q[:, a0 + 1:K:2] -= c * (1 - wA)
         q[:, 2:K - 1] += .12 * ((q[:, 1:K - 2] + q[:, 3:K]) / 2 - q[:, 2:K - 1])        # a little bending stiffness
-        b = planes(q[:, 2:].copy()); b, i1 = push(b, hp + hR @ C, hR, RAD * 1.03); b, i2 = push(b, hp + hR @ np.array([.045, .06, 0]), hR, np.array([.075, .07, .066])); b, i3 = push(b, np_, nR, np.array([.052, .09, .052])); b, i4 = push(b, cp + cR @ np.array([0, .262, 0]), cR, np.array([.095, .092, .235])); q[:, 2:] = b
+        b = planes(q[:, 2:].copy()); b, i1 = push(b, hp + hR @ C, hR, RAD * 1.03); b, i2 = push(b, hp + hR @ np.array([.045, .06, 0]), hR, np.array([.075, .07, .066])); b, i3 = push(b, np_, nR, np.array([.052, .09, .052])); b, i4 = push(b, cp + cR @ np.array([0, .262, 0]), cR, CH); q[:, 2:] = b
     hitm = np.zeros((G, K), bool); hitm[:, 2:] = i1 | i2 | i3 | i4
     nv = (q - x) / h; nv[hitm] *= .97; nv = bagstop(q, nv, t); sp = np.linalg.norm(nv, axis=-1, keepdims=True); nv *= np.minimum(1, 22 / np.maximum(sp, 1e-6)); v = nv; x = q; hp_old = hp
     if i >= pre and (i - pre) % steps_per == 0: keep.append((x - hp) @ hR)          # stored in the head's own frame
