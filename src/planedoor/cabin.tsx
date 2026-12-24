@@ -308,6 +308,18 @@ const Sidewall: React.FC<{ s: -1 | 1; xa: number; xb: number; m: Mats; y0?: numb
 };
 
 /** window reveal + bright pane behind each window hole (the sky outside) */
+/** a real window surround for shots that look out: a moulding lofted from the wall itself, so it follows the curve with no gaps */
+const OpenWindow: React.FC<{ x: number; s: -1 | 1; m: Mats }> = ({ x, s, m }) => {
+  const geo = useMemo(() => {
+    // rings: size against the hole, distance into the cabin (metres)
+    const rings: [number, number][] = [[1.20, 0.0005], [1.17, 0.004], [1.06, 0.006], [1.0, 0.003], [0.965, -0.012], [0.93, -0.04], [0.90, -0.085]], A = 72, P: number[] = [], I: number[] = [];
+    for (const [k, d] of rings) for (let i = 0; i <= A; i++) { const a = (i / A) * Math.PI * 2, y = CAB.winY + Math.sin(a) * (CAB.winH / 2) * k, z = wallZ(y, s), ny = -(y - CAB.cy) / CAB.r, nz = -z / CAB.r; P.push(x + Math.cos(a) * (CAB.winW / 2) * k, y + ny * d, z + nz * d); }
+    for (let r = 0; r < rings.length - 1; r++) for (let i = 0; i < A; i++) { const a = r * (A + 1) + i, b = a + A + 1; I.push(a, a + 1, b, a + 1, b + 1, b); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); const n = g.attributes.normal as THREE.BufferAttribute; for (let r = 0; r < rings.length; r++) { const a = r * (A + 1), b = a + A, v = new THREE.Vector3(n.getX(a) + n.getX(b), n.getY(a) + n.getY(b), n.getZ(a) + n.getZ(b)).normalize(); n.setXYZ(a, v.x, v.y, v.z); n.setXYZ(b, v.x, v.y, v.z); } return g;
+  }, [x, s]);
+  const mat = useMemo(() => { const q = m.revealMat.clone(); q.side = THREE.DoubleSide; return q; }, [m]);
+  return <mesh geometry={geo} material={mat} />;
+};
 const Windows: React.FC<{ s: -1 | 1; xa: number; xb: number; m: Mats; sky: string }> = ({ s, xa, xb, m, sky }) => {
   const { reveal, ring, disc, pane, shade } = useMemo(() => {
     // a short elliptical tunnel (the window reveal moulding) and a flat bezel ring on the lining
@@ -338,6 +350,7 @@ const Windows: React.FC<{ s: -1 | 1; xa: number; xb: number; m: Mats; sky: strin
       {windowXs()
         .filter((x) => x > xa && x < xb)
         .map((x, i) => {
+          if (sky === "open") return <OpenWindow key={i} x={x} s={s} m={m} />;
           const z = wallZ(CAB.winY, s);
           // face into the cabin: the left wall looks +z, the right wall -z; tip with the wall's curve
           const yaw = s < 0 ? 0 : Math.PI;

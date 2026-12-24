@@ -100,7 +100,7 @@ export const trStyle = (tr: Tr, side: "in" | "out", t: number, a: number): Layer
     // fly through: the old shot rushes past us, the new one settles in from slightly too close (24 Dec: from further back its edges showed as pale lines)
     if (side === "out") {
       const k = prog(u, 0, 0.7, Easing.in(Easing.quad));
-      return { opacity: 1 - prog(u, 0.35, 0.75, lin), dx: 0, dy: 0, scale: 1 + 2.6 * k, filter: k > 0.05 ? `blur(${(18 * k).toFixed(1)}px)` : undefined, visible: true };
+      return { opacity: 1, dx: 0, dy: 0, scale: 1 + 2.6 * k, /* stays solid under the new shot: when both faded, the grey page showed through (25 Dec) */ filter: k > 0.05 ? `blur(${(18 * k).toFixed(1)}px)` : undefined, visible: true };
     }
     const k = eOut(prog(u, 0.4, 1, lin));
     return { opacity: prog(u, 0.4, 0.75, lin), dx: 0, dy: 0, scale: 1.14 - 0.14 * k, filter: k < 0.9 ? `blur(${(8 * (1 - k)).toFixed(1)}px)` : undefined, visible: true };
@@ -145,7 +145,7 @@ export const CutScene = <W extends string>({ t, segs, render, flash = 0, bg = "#
       {glitch > 0 ? (
         <AbsoluteFill style={{ pointerEvents: "none", opacity: glitch, background: `repeating-linear-gradient(0deg, rgba(127,216,255,0.0) 0px, rgba(127,216,255,0.0) ${10 + Math.floor(t * 90) % 7}px, rgba(127,216,255,0.35) ${12 + Math.floor(t * 90) % 7}px, rgba(127,216,255,0.0) ${16 + Math.floor(t * 90) % 7}px)` }} />
       ) : null}
-      <AbsoluteFill style={{ backgroundColor: "#FFFBF2", opacity: Math.min(0.85, 0.85 * flash + 0.35 * pushFlash), pointerEvents: "none" }} />
+      <AbsoluteFill style={{ backgroundColor: "#FFFBF2", opacity: Math.min(0.85, 0.85 * flash + 0.10 * pushFlash), pointerEvents: "none" }} />
     </AbsoluteFill>
   );
 };
