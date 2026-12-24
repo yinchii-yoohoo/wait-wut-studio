@@ -323,7 +323,7 @@ const Windows: React.FC<{ s: -1 | 1; xa: number; xb: number; m: Mats; sky: strin
       map: sky === "cruise" ? cruiseView() : sky === "ground" ? groundView() : canvasTex(64, 128, (g) => {
         const gr = g.createLinearGradient(0, 0, 0, 128);
         gr.addColorStop(0, "#BFD9F5");
-        gr.addColorStop(0.55, sky);
+        gr.addColorStop(0.55, sky === "open" ? "#FFFFFF" : sky);
         gr.addColorStop(1, "#F3F6FA");
         g.fillStyle = gr;
         g.fillRect(0, 0, 64, 128);
@@ -341,14 +341,14 @@ const Windows: React.FC<{ s: -1 | 1; xa: number; xb: number; m: Mats; sky: strin
           const z = wallZ(CAB.winY, s);
           // face into the cabin: the left wall looks +z, the right wall -z; tip with the wall's curve
           const yaw = s < 0 ? 0 : Math.PI;
-          const tilt = -Math.atan2(CAB.winY - CAB.cy, Math.abs(z));
-          const shut = (i * 7) % 5 === 0 ? 0.55 : 0; // a few blinds half down
+          const tilt = (sky === "open" ? 1 : -1) * Math.atan2(CAB.winY - CAB.cy, Math.abs(z)); // open = you really look through it, so it has to follow the wall
+          const shut = sky !== "open" && (i * 7) % 5 === 0 ? 0.55 : 0; // a few blinds half down
           return (
             <group key={i} position={[x, CAB.winY, z]} rotation={[0, yaw, 0]}>
               <group rotation={[tilt, 0, 0]}>
                 <mesh geometry={ring} material={m.trim} position={[0, 0, 0.003]} />
                 <mesh geometry={reveal} material={m.revealMat} />
-                <mesh geometry={disc} material={pane} position={[0, 0, -0.07]} />
+                {sky !== "open" && <mesh geometry={disc} material={pane} position={[0, 0, -0.07]} />}
                 {shut > 0 && (
                   <mesh material={shade} position={[0, CAB.winH * 0.46 - (CAB.winH * 0.92 * shut) / 2, -0.03]}>
                     <planeGeometry args={[CAB.winW * 0.92, CAB.winH * 0.92 * shut]} />
@@ -641,10 +641,10 @@ const Front: React.FC<{ m: Mats }> = ({ m }) => {
   );
 };
 
-export type CabinProps = { sky?: string; rows?: number; recline?: number[]; /** the scene scale the cabin sits in (lights keep their reach) */ k?: number; /** 0..1 cabin light level (the lights dip when the door goes) */ dim?: number };
+export type CabinProps = { sky?: string; rows?: number; recline?: number[]; /** the scene scale the cabin sits in (lights keep their reach) */ k?: number; /** 0..1 cabin light level (the lights dip when the door goes) */ dim?: number; /** rows left out (the camera sits there) */ skip?: number[] };
 
 /** the forward cabin, for shots in the door bay and looking down the aisle */
-export const Cabin: React.FC<CabinProps> = ({ sky = "cruise", rows = CAB.rows, k = 1, dim = 1 }) => {
+export const Cabin: React.FC<CabinProps> = ({ sky = "cruise", rows = CAB.rows, k = 1, dim = 1, skip = [] }) => {
   const kI = Math.pow(k, 1.5) * dim;
   const m = useMemo(makeMats, []);
   const g = SeatGeo();
@@ -663,7 +663,7 @@ export const Cabin: React.FC<CabinProps> = ({ sky = "cruise", rows = CAB.rows, k
           {/* the door bay has no bins: the lining runs up to the ceiling there */}
           <Sidewall s={s} xa={CAB.door.x0 - 0.72} xb={xb} m={m} y0={CAB.binBottom + 0.04} y1={CAB.ceiling + 0.02} windows={false} />
           <DoorArea s={s} m={m} />
-          {Array.from({ length: rows }, (_, i) => (
+          {Array.from({ length: rows }, (_, i) => skip.includes(i) ? null : (
             <SeatRow key={i} x={CAB.row1 - i * CAB.rowPitch} s={s} m={m} g={g} />
           ))}
         </group>

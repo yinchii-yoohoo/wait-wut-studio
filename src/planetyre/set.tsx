@@ -5,20 +5,21 @@ import * as THREE from "three";
 import { useLoader } from "@react-three/fiber";
 import { staticFile } from "remotion";
 import { ATMO_DEFAULT, Atmo, Ground, PhotoSky, hdriSunDir, m2u, useHdri } from "../common/world";
-import { Apron, Terminal, Tower } from "../planedoor/airport";
+import { Apron } from "../planedoor/airport";
+import { Airfield } from "./airfield";
 
 export const r01 = (s: number) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-const seeded = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
-const tex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 12; return t; };
+export const seeded = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
+export const tex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 12; return t; };
 
 export const RW = { half: 22.5, len: 2600 };
 /** asphalt: fine stone texture up close, big patches, the dark rubber lanes under the wheels, centre line and edges */
-const Asphalt: React.FC<{ shift: number }> = ({ shift }) => {
+const Asphalt: React.FC<{ shift: number; blur?: number }> = ({ shift, blur = 0 }) => {
   const [d, n] = useLoader(THREE.TextureLoader, [staticFile("textures/concrete_floor_03_diff_2k.jpg"), staticFile("textures/concrete_floor_03_nor_gl_2k.jpg")]);
   const { mat, paint } = useMemo(() => {
     const L = 400; // the pattern repeats every 400 m
-    const dd = d.clone(), nn = n.clone(); for (const t of [dd, nn]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(L / 2.2, (RW.half * 2 + 15) / 2.2); t.anisotropy = 12; t.needsUpdate = true; } dd.colorSpace = THREE.SRGBColorSpace;
-    const mat = new THREE.MeshStandardMaterial({ map: dd, normalMap: nn, color: "#6F7278", roughness: 0.9, normalScale: new THREE.Vector2(0.9, 0.9) });
+    const dd = d.clone(), nn = n.clone(); for (const t of [dd, nn]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(Math.max(4, Math.round(L / 2.2 / (1 + 34 * blur))), (RW.half * 2 + 15) / 2.2); t.anisotropy = 12; t.needsUpdate = true; } dd.colorSpace = THREE.SRGBColorSpace;
+    const mat = new THREE.MeshStandardMaterial({ map: dd, normalMap: nn, color: "#6F7278", roughness: 0.9, normalScale: new THREE.Vector2(0.9 * (1 - 0.6 * blur), 0.9 * (1 - 0.6 * blur)) });
     const W = 4096, H = 600, rs = seeded(515), y = (z: number) => ((z + 30) / 60) * H, x = (m: number) => (m / L) * W;
     const paint = tex(W, H, (g) => {
       g.clearRect(0, 0, W, H);
@@ -29,7 +30,7 @@ const Asphalt: React.FC<{ shift: number }> = ({ shift }) => {
       g.globalCompositeOperation = "destination-out"; for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(0,0,0,${rs() * 0.35})`; g.fillRect(rs() * W, rs() * H, 2 + rs() * 26, 1 + rs() * 2); }
     }); paint.wrapS = THREE.RepeatWrapping;
     return { mat, paint: new THREE.MeshStandardMaterial({ map: paint, transparent: true, roughness: 0.8, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }) };
-  }, [d, n]);
+  }, [d, n, blur]);
   const s = ((shift % 400) + 400) % 400;
   return (<group>{[-2, -1, 0, 1, 2].map((i) => (<group key={i} position={[i * 400 + s - 200, 0, 0]} rotation={[-Math.PI / 2, 0, 0]}><mesh material={mat} receiveShadow><planeGeometry args={[400, 60]} /></mesh><mesh material={paint} position={[0, 0, 0.003]} receiveShadow><planeGeometry args={[400, 60]} /></mesh></group>))}</group>);
 };
@@ -37,10 +38,10 @@ const Asphalt: React.FC<{ shift: number }> = ({ shift }) => {
 let GLOW: THREE.Texture | null = null;
 export const glowTex = () => (GLOW = GLOW ?? tex(128, 128, (g) => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, "rgba(255,255,255,1)"); q.addColorStop(0.18, "rgba(255,255,255,0.55)"); q.addColorStop(0.5, "rgba(255,255,255,0.12)"); q.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = q; g.fillRect(0, 0, 128, 128); }));
 /** runway edge lamps every 50 m, each with a little halo */
-const EdgeLights: React.FC<{ shift: number }> = ({ shift }) => {
-  const m = useMemo(() => ({ body: new THREE.MeshStandardMaterial({ color: "#C9A227", roughness: 0.6 }), lens: new THREE.MeshBasicMaterial({ color: "#FFF3D2", toneMapped: false }), halo: new THREE.SpriteMaterial({ map: glowTex(), color: "#FFE2A6", transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }) }), []);
+const EdgeLights: React.FC<{ shift: number; blur?: number }> = ({ shift, blur = 0 }) => {
+  const m = useMemo(() => ({ body: new THREE.MeshStandardMaterial({ color: "#C9A227", roughness: 0.6 }), lens: new THREE.MeshBasicMaterial({ color: "#FFF3D2", toneMapped: false }), streak: new THREE.MeshBasicMaterial({ color: "#FFE2A6", toneMapped: false, transparent: true, opacity: 0.55 }), halo: new THREE.SpriteMaterial({ map: glowTex(), color: "#FFE2A6", transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }) }), []);
   const s = ((shift % 50) + 50) % 50;
-  return (<group>{Array.from({ length: 40 }, (_, i) => [-1, 1].map((sd) => (<group key={`${i}${sd}`} position={[(i - 20) * 50 + s, 0, sd * 24]}><mesh material={m.body} position={[0, 0.14, 0]}><cylinderGeometry args={[0.07, 0.1, 0.28, 12]} /></mesh><mesh material={m.lens} position={[0, 0.34, 0]}><sphereGeometry args={[0.09, 14, 10]} /></mesh><sprite material={m.halo} position={[0, 0.36, 0]} scale={[1.7, 1.7, 1]} /></group>)))}</group>);
+  return (<group>{Array.from({ length: 40 }, (_, i) => [-1, 1].map((sd) => (<group key={`${i}${sd}`} position={[(i - 20) * 50 + s, 0, sd * 24]}><mesh material={m.body} position={[0, 0.14, 0]}><cylinderGeometry args={[0.07, 0.1, 0.28, 12]} /></mesh><mesh material={m.lens} position={[0, 0.34, 0]}><sphereGeometry args={[0.09, 14, 10]} /></mesh><sprite material={m.halo} position={[0, 0.36, 0]} scale={[1.7, 1.7, 1]} />{blur > 0 && <mesh material={m.streak} position={[0, 0.36, 0]}><boxGeometry args={[2.8 * blur, 0.05, 0.05]} /></mesh>}</group>)))}</group>);
 };
 const Grass: React.FC<{ shift: number }> = ({ shift }) => {
   const [d, n] = useLoader(THREE.TextureLoader, [staticFile("textures/grass_ground_diff_2k.jpg"), staticFile("textures/grass_ground_nor_gl_2k.jpg")]);
@@ -50,12 +51,12 @@ const Grass: React.FC<{ shift: number }> = ({ shift }) => {
 /** a far tree line so the horizon is never a ruler-straight edge */
 const Trees: React.FC = () => {
   const m = useMemo(() => { const t = tex(2048, 128, (g) => { g.clearRect(0, 0, 2048, 128); const r = seeded(99); for (let i = 0; i < 900; i++) { const x = r() * 2048, h = 26 + r() * 50 * (0.5 + 0.5 * Math.sin(x * 0.009)); g.fillStyle = `rgb(${26 + r() * 14},${34 + r() * 14},${34 + r() * 10})`; g.beginPath(); g.ellipse(x, 128 - h * 0.45, 9 + r() * 13, h * 0.55, 0, 0, 7); g.fill(); } g.fillStyle = "#222B2C"; g.fillRect(0, 112, 2048, 16); }); t.wrapS = THREE.RepeatWrapping; t.repeat.x = 3; return new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.35 }); }, []);
-  return (<group>{[-1, 1].map((s) => <mesh key={s} material={m} position={[0, 9, s * 640]} rotation={[0, s > 0 ? Math.PI : 0, 0]}><planeGeometry args={[2600, 20]} /></mesh>)}{[-1, 1].map((s) => <mesh key={`e${s}`} material={m} position={[s * 1290, 9, 0]} rotation={[0, s > 0 ? -Math.PI / 2 : Math.PI / 2, 0]}><planeGeometry args={[1300, 20]} /></mesh>)}</group>);
+  return (<group>{[-1, 1].map((s) => <mesh key={s} material={m} position={[0, 7, s * 640]} rotation={[0, s > 0 ? Math.PI : 0, 0]}><planeGeometry args={[2600, 20]} /></mesh>)}{[-1, 1].map((s) => <mesh key={`e${s}`} material={m} position={[s * 1290, 9, 0]} rotation={[0, s > 0 ? -Math.PI / 2 : Math.PI / 2, 0]}><planeGeometry args={[1300, 20]} /></mesh>)}</group>);
 };
 
-export type DuskProps = { S: number; /** metres the world has slid past the plane */ shift?: number; sunAz?: number; look?: [number, number, number]; shadowR?: number; far?: boolean; terminal?: boolean; stand?: boolean; /** ground level (the gate looks down from the first floor) */ groundY?: number; exposure?: number; env?: number; sun?: number; dim?: number };
+export type DuskProps = { S: number; /** metres the world has slid past the plane */ shift?: number; sunAz?: number; look?: [number, number, number]; shadowR?: number; far?: boolean; /** seconds, for the lights and vehicles across the field */ t?: number; planes?: boolean; /** the terminal on the other side */ flip?: boolean; /** 0..1 speed blur on the ground */ blur?: number; stand?: boolean; /** ground level (the gate looks down from the first floor) */ groundY?: number; exposure?: number; env?: number; sun?: number; dim?: number };
 /** the whole place. The sun's direction turns with `sunAz`; shadows are sharp in a box of radius `shadowR` round `look` */
-export const Dusk: React.FC<DuskProps> = ({ S, shift = 0, sunAz = 3.85, look = [0, 0, 0], shadowR = 8, far = true, terminal = false, stand = false, groundY = 0, exposure = 0.66, env = 0.40, sun = 0.95, dim = 1 }) => {
+export const Dusk: React.FC<DuskProps> = ({ S, shift = 0, sunAz = 3.85, look = [0, 0, 0], shadowR = 8, far = true, t = 0, planes = true, flip = false, blur = 0, stand = false, groundY = 0, exposure = 0.66, env = 0.40, sun = 0.95, dim = 1 }) => {
   const info = useHdri("sunset"), yaw = sunAz - (info.sunU - 0.5) * Math.PI * 2, dir = hdriSunDir(info, yaw); const low = dir.clone(); low.y = Math.max(low.y, 0.2); low.normalize();
   const atmo: Atmo = { ...ATMO_DEFAULT, seaY: m2u(groundY - 0.05), sun: low, horizon: "#E7BFA6", haze: "#B79C9C", zenith: "#5B6EA8", rho: 1.6e-4, scaleH: m2u(1500) };
   const p = new THREE.Vector3(...look).addScaledVector(low, 60);
@@ -65,8 +66,8 @@ export const Dusk: React.FC<DuskProps> = ({ S, shift = 0, sunAz = 3.85, look = [
     <group scale={S}>
       <directionalLight position={p.toArray()} target-position={look} intensity={sun * dim} color="#FFC48C" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-shadowR} shadow-camera-right={shadowR} shadow-camera-top={shadowR} shadow-camera-bottom={-shadowR} shadow-camera-near={1} shadow-camera-far={140} shadow-bias={-0.0005} shadow-normalBias={0.02} onUpdate={(l) => { l.target.position.set(...look); l.parent?.add(l.target); l.target.updateMatrixWorld(); }} />
       <hemisphereLight args={["#AEBBDD", "#5A4A40", 0.42 * dim]} />
-      <group position={[0, groundY, 0]}>{stand ? <Apron center={[0, 0]} size={[420, 260]} /> : <><Asphalt shift={shift} /><EdgeLights shift={shift} /><Grass shift={shift} /></>}
-      {far && <group position={[shift * 0.0, 0, 0]}><Trees /><Tower position={[-190, 0, 380]} />{terminal && <group position={[120, 0, -420]}><Terminal position={[0, 0, 0]} length={420} /></group>}</group>}</group>
+      <group position={[0, groundY, 0]}>{stand ? <Apron center={[0, 0]} size={[420, 260]} /> : <><Asphalt shift={shift} blur={blur} /><EdgeLights shift={shift} blur={blur} /><Grass shift={shift} /></>}
+      {far && <><Trees />{!stand && <group rotation={[0, flip ? Math.PI : 0, 0]}><Airfield t={t} shift={flip ? -shift : shift} planes={planes} /></group>}</>}</group>
     </group>
   </>);
 };

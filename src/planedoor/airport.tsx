@@ -324,7 +324,7 @@ export const FireTruck: React.FC<{ position: [number, number, number]; heading?:
       </mesh>
       <mesh geometry={m.cab} material={m.body} position={[4.3, 2.3, 0]} castShadow />
       {/* wrap-round windscreen and side windows */}
-      <mesh material={m.glass} position={[5.79, 2.75, 0]}>
+      <mesh material={m.glass} position={[6.12, 2.75, 0]}>
         <boxGeometry args={[0.04, 1.0, 2.6]} />
       </mesh>
       {[-1, 1].map((s) => (
@@ -332,17 +332,17 @@ export const FireTruck: React.FC<{ position: [number, number, number]; heading?:
           <boxGeometry args={[1.8, 0.9, 0.02]} />
         </mesh>
       ))}
-      <mesh material={m.chrome} position={[5.85, 1.0, 0]}>
+      <mesh material={m.chrome} position={[6.16, 1.0, 0]}>
         <boxGeometry args={[0.12, 0.35, 2.8]} />
       </mesh>
       {[-1, 1].map((s) => (
-        <mesh key={`h${s}`} material={m.lamp} position={[5.86, 1.55, s * 1.05]}>
+        <mesh key={`h${s}`} material={m.lamp} position={[6.13, 1.75, s * 1.05]}>
           <boxGeometry args={[0.04, 0.18, 0.4]} />
         </mesh>
       ))}
       {/* light bars: cab roof and the back corner */}
       {[-0.6, 0.6].map((z, i) => (
-        <mesh key={`lb${z}`} material={(flash ? i === 0 : i === 1) ? (i === 0 ? m.blue : m.red) : m.off} position={[4.4, 3.4, z]}>
+        <mesh key={`lb${z}`} material={(flash ? i === 0 : i === 1) ? (i === 0 ? m.blue : m.red) : m.off} position={[4.4, 3.68, z]}>
           <boxGeometry args={[0.35, 0.16, 1.0]} />
         </mesh>
       ))}
