@@ -1,4 +1,4 @@
-# Wait Wut?! posting calendar · 7 Dec 2026 – 1 Jan 2027 (revised 23 Dec: pipeline to 5 Jan)
+# Wait Wut?! posting calendar · 7 Dec 2026 – 1 Jan 2027 (revised 25 Dec: train door dropped, reverse thrust added, pipeline to 5 Jan)
 
 Source of truth for every chat. The project doc `claude/content-calendar.md` is a copy for reading on the phone:
 change this file first, then the copy, in the same turn.
@@ -36,20 +36,20 @@ Shuffle (owner, 18 Dec): no aviation two days in a row; car clip on Sat 19 (tyre
 | Tue 22 Dec | Can you open a plane door in flight? | Aviation (`packages/plane-door.md`; posted 19:13) |
 | Thu 24 Dec | Train wheels are cones | Trains (`packages/train-wheels.md`) |
 
-## Coming up (owner picked these five, 23 Dec)
+## Coming up (owner's picks, 23-25 Dec)
 
 Picked against GUIDEBOOK section 26 ("X, yet Y" + clever engineering). **Moved two days earlier
-(owner, 23 Dec 01:51): a post every 2 days, next one Thu 24 Dec.** Lines below are the idea, not
+(owner, 23 Dec 01:51): a post every 2 days.** 25 Dec 16:52: train door dropped, ABS, runway and headrest each move up one slot, reverse thrust takes Tue 5 Jan. Lines below are the idea, not
 the script: the owner decides and fine-tunes every script in the video chat. Full fact check before each storyboard.
 
 | Date | Video | Transport | Idea line | Status |
 |---|---|---|---|---|
 | Sat 26 Dec | The seatbelt lock | Cars | Your seatbelt lets you lean forward, yet locks in a crash | script v2 passed 23 Dec 16:12; dummy with pink wig approved 24 Dec; storyboard APPROVED 24 Dec 11:31; finished video APPROVED 24 Dec 23:02 (`seatbelt-lock-final.mp4`), posting Sat 26 Dec; package `packages/seatbelt-lock.md` |
 | Mon 28 Dec | Plane tyres go flat on purpose | Aviation | These plane tyres went flat, yet nothing is broken | script APPROVED 24 Dec 23:11 without Denver, rewritten with no "so"/"but" (`drafts/plane-tyres-flat.json`); storyboard OK 25 Dec 00:42 with fixes (real wheel and plug, terminal, more than planes); finished video APPROVED 25 Dec 16:38, posting Mon 28 Dec (`packages/plane-tyres-flat.md`) |
-| Wed 30 Dec | The train door | Trains | This door just closed on a coat, yet the train thinks nothing's there | script v1 sent 25 Dec, waiting for the owner's OK |
-| Fri 1 Jan | ABS brakes | Cars | He's braking hard, yet the car keeps letting go | picked; script to do |
-| Sun 3 Jan | Runway grooves | Aviation | This runway is soaking wet, yet the plane doesn't slide | picked 24 Dec; script to do; A320neo ready, grooves to build |
-| Tue 5 Jan | The headrest | Cars | It's called a headrest, yet it isn't for resting | picked 24 Dec; script to do |
+| Wed 30 Dec | ABS brakes | Cars | He's braking hard, yet the car keeps letting go | picked; script to do, **next up** (moved from 1 Jan) |
+| Fri 1 Jan | Runway grooves | Aviation | This runway is soaking wet, yet the plane doesn't slide | picked 24 Dec; script to do; A320neo ready, grooves to build |
+| Sun 3 Jan | The headrest | Cars | It's called a headrest, yet it isn't for resting | picked 24 Dec; script to do |
+| Tue 5 Jan | Reverse thrust | Aviation | The engines never spin backwards, yet they push the plane backwards | picked 25 Dec; script to do; check what the A320neo model's engine can open |
 
 ### Notes for the scripts
 - **Train wheels:** facts in `research/2026-12-12-scan.md` #5. The cone shape steers; the flange is the backstop (never "the flange steers").
@@ -59,15 +59,15 @@ the script: the owner decides and fine-tunes every script in the video chat. Ful
   the weight. Section 26 wants one mechanism per clip: choose one, or use the other as the second twist. Only patents found so far
   (US 4027829, 7758074, 4337906): needs a maker or safety-body source.
 - **Plane tyres:** facts in `research/2026-12-19-scan.md` #2 (fusible plugs). Give no melting temperature.
-- **Train door:** tell it as how the door decides nothing is there, not as a warning. RAIB safety digest 09/2024 (Enfield Town):
-  class 710 doors reopen for an object at least 30 mm thick; RSSB T1102: 58% of passengers think train doors reopen like lift doors.
-  UK figures, so name the place. Nobody shown hurt.
 - **ABS:** facts in `research/2026-12-19-scan.md` #4. "Up to about 15 times a second, depending on the system".
 - **Runway grooves:** facts in `research/2026-12-19-scan.md` #1. "Most big runways", not all. Grooves help the water escape; deep standing
   water can still beat them, so never "can't slide".
 - **Headrest:** hit from behind, the seat pushes the body forward and the head lags behind; the headrest is there to catch it (cars.com 2014,
   citing NHTSA/IIHS). IIHS itself says it "is not meant for resting your head". Height: IIHS/NHTSA guidance to be checked at the source.
   Tell it as how it catches the head, not as a safety advert. Say "helps", never "prevents whiplash".
+- **Reverse thrust:** facts in `research/2026-12-24-hidden-engineering-ideas.md` #4. Doors block the bypass air's normal way out and send it forwards
+  through vanes; the fan keeps spinning the same way. Say it "helps the plane slow down": the wheel brakes do much of the work, and the push
+  is backwards on a plane still rolling forwards.
 - **All new clips (owner, 24 Dec): keep the mood and tone, but don't reuse everything; be creative.** See `docs/CONTENT.md`, "Tone and character".
 
 ## Cut (owner, 20 Dec)
@@ -76,6 +76,8 @@ Everything else in the old pipeline is cut. Not made unless the owner picks it a
 car engine explosions, round windows, 5 facts LEGO, hairs on new tyres, 5 facts 747 / Toyota / Concorde, pilots'
 meals, jet engine hotter than its melting point. Every fact is still checked against a primary source or two
 independent ones before the storyboard.
+
+Dropped 25 Dec: the train door (owner, after reading script v1: not as interesting as he thought; draft kept in `drafts/train-door.json`, don't render).
 
 Dropped 23 Dec: ships 399.9 m (doesn't fit section 26; facts and draft v1 kept in `research/2026-12-15-ship-scale.md` and
 `drafts/`). Oxygen masks was offered again on 23 Dec and not picked.

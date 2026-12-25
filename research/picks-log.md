@@ -98,3 +98,8 @@ hazard lights in rain. Lesson: the idea must be clear in one sentence, and the a
 
 **24 Dec 2026, picks for 3 and 5 Jan:** picked runway grooves and the headrest. Offered, not picked: crushed car front (crumple zone),
 rails stretched before they're laid. Backups mentioned: airbag vent holes, differential.
+
+**25 Dec 2026, pick for 5 Jan:** picked reverse thrust ("cool"). Not picked, "not relatable and might not be used in every country": fuel
+nozzle, night mirror tab, bus air brakes, train wire zigzag, traffic light loop, cat's eyes, dead key fob, plane toilet. Dropped the train
+door after reading its script: less interesting than the idea sounded. Lesson: the subject must work the same in every country, and the
+event must be big and cool to watch; a small everyday part is not enough. Test the full story, not only line 1, before offering an idea.

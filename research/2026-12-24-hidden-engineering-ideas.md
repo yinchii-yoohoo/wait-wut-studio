@@ -1,6 +1,6 @@
 # Topic ideas, 24 Dec 2026: clever things hidden in everyday vehicles
 For after 5 Jan. Judged against GUIDEBOOK 26 ("X, yet Y" + clever engineering + the viewer leaves with something). First check only:
-full fact check before a storyboard. Nothing here is picked until the owner says so.
+full fact check before a storyboard. **Owner, 25 Dec: only #4 reverse thrust picked; the rest not picked (not relatable, not the same in every country).**
 
 1. **Fuel nozzle (cars/petrol station).** "This pump has no sensor in your tank, yet it knows when it's full." Tiny hole near the spout tip; flowing
    fuel sucks air through it (venturi); rising fuel covers the hole, the suction snaps the valve shut. Mechanical. Check: look for the hole.
