@@ -40,7 +40,7 @@ def save(path):
         out['accessors'].append(e); return len(out['accessors']) - 1
     for n in [*P, *EX]:
         if n in EX: m, g = EX[n]; v, nn, t = fix(g)
-        else: f, lo, hi, h, m, keep = P[n]; v, nn, t = mesh_n(f, lo, hi, h, keep, 5) if n == 'rim' else mesh(f, lo, hi, h, keep); v, nn, t = (v, nn, t) if n in SMOOTH else creased(v, nn, t)
+        else: f, lo, hi, h, m, keep = P[n]; v, nn, t = mesh_n(f, lo, hi, h, keep, 5) if n.startswith('rim') else mesh(f, lo, hi, h, keep); v, nn, t = (v, nn, t) if n in SMOOTH else creased(v, nn, t)
         if n == 'bores': t = t[v[t][:, :, 2].min(1) < -1e-6]; v[:, 2] = np.minimum(v[:, 2], -.00001)
         tot += len(t); print(n, len(t), v.min(0).round(3), v.max(0).round(3), flush=True)
         if m not in mats: mats[m] = len(mats); out['materials'].append({'name': m})
@@ -72,7 +72,7 @@ hexbolt = lambda af, h, r: join(lathe([(-.0005, 0), (-.0005, r), (.0014, r), (.0
 
 def corner():
     # ---- wheel: 18 x 8, five twin spokes
-    @part('rim', (.027, -.115), (.250, .115), .0011, 'alloy', .93, True)
+    @part('rim', (.027, -.115), (.250, .115), .0011, 'alloy', .80, True)
     def f(p):
         r, z = R(p), p[..., 2]; q2 = np.stack([r, z], -1)
         def ln(a, b, t): a, b = V(*a), V(*b); ab = b - a; u = np.clip(((q2 - a) @ ab) / (ab @ ab), 0, 1); return np.linalg.norm(q2 - a - u[..., None] * ab, axis=-1) - t
@@ -83,6 +83,7 @@ def corner():
         s = s * .9; d = su(.010, d, s)
         d = su(.012, d, rz(p, -.1, .078, .040, .066, .006)); d = mx(d, .0395 - z - np.where(r < .080, 0, 9))
         b = polar(p, 5, np.pi / 2 + np.pi / 5); d = ss(.002, d, cyl(b, (.056, 0, .066), (0, 0, 1), .012, .0135, .001)); return mx(d, -cyl(p, (0, 0, .07), (0, 0, 1), .012, .031, .001))
+    r_ = P['rim']; P['rim_lo'] = (*r_[:5], .955); SMOOTH.add('rim_lo')
     EX['lug'] = ('steel', join(*[place(join(lathe([(.0535, 0), (.0535, .0118), (.0560, .0118), (.0565, .0100)]), hexp(.0170, .0560, .0690, .0012)), (.056 * np.cos(a), .056 * np.sin(a), 0), (0, 0, 1), turn=k) for k, a in enumerate(np.arange(5) * 2 * np.pi / 5 + np.pi / 2 + np.pi / 5)]))
     EX['cap'] = ('dark', lathe([(.058, .0305), (.0625, .0305), (.0650, .0285), (.0660, .0240), (.0664, .012), (.0665, 0)], 64, True))
     # ---- brake disc

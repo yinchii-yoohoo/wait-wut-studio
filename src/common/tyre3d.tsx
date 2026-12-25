@@ -120,7 +120,7 @@ const treadBump = () =>
     false,
   );
 /** sidewall: moulded lettering and ribs; returns colour-ish (raised = a touch lighter) and bump */
-const sidewallTex = (pts: THREE.Vector2[], from: number, to: number) => {
+const sidewallTex = (pts: THREE.Vector2[], from: number, to: number, words = false) => {
   const H = 1024, W = 8192;
   const n = pts.length - 1;
   const vOf = (r: number) => {
@@ -149,7 +149,7 @@ const sidewallTex = (pts: THREE.Vector2[], from: number, to: number) => {
       const x = (i / words.length) * W + 220;
       g.save();
       g.translate(x, y(vText));
-      g.scale(1, -1); // the lathe's v runs the other way round on the outboard side: un-mirror the letters
+      g.scale(words ? -1 : 1, -1); // the lathe's v runs the other way round on the outboard side: un-mirror the letters
       g.fillText(w, 0, 0);
       g.restore();
     });
@@ -338,16 +338,18 @@ export type TyreProps = {
   glowPart?: CodePart;
   /** 0..1 motion blur of the spinning rim (1 = about 100 km/h) */
   blur?: number;
+  /** side-wall words the right way round (found mirrored 25 Dec; older clips keep what they had) */
+  wordsRight?: boolean;
 };
 
-export const Tyre3D: React.FC<TyreProps> = ({ peel = 0, t = 0, xray = 0, cracks = 0, dateGlow = 0, simple = false, noRim = false, dust = 0, code = "4820", spin = 0, glowPart = "all", blur = 0 }) => {
+export const Tyre3D: React.FC<TyreProps> = ({ peel = 0, t = 0, xray = 0, cracks = 0, dateGlow = 0, simple = false, noRim = false, dust = 0, code = "4820", spin = 0, glowPart = "all", blur = 0, wordsRight = false }) => {
   const seg = simple ? 64 : 240;
   const base = useMemo(() => {
     const cp = carcassProfile();
     const carcass = lathe(cp, seg);
     const nIn = sidewall(-1).length;
     const outFrom = cp.length - sidewall(1).length, outTo = cp.length - 1;
-    const sw = simple ? null : sidewallTex(cp, outFrom, outTo);
+    const sw = simple ? null : sidewallTex(cp, outFrom, outTo, wordsRight);
     const tb = simple ? null : treadBump();
     if (tb) tb.repeat.set(1, 1);
     const rubber = new THREE.MeshStandardMaterial({
@@ -399,7 +401,7 @@ export const Tyre3D: React.FC<TyreProps> = ({ peel = 0, t = 0, xray = 0, cracks 
           polygonOffsetFactor: -2,
         });
     return { carcass, rubber, capMat, belt, beltG, beltG2, rim, dark, disc, caliper, dotPatch, dotMat, nIn };
-  }, [seg, simple, code]);
+  }, [seg, simple, code, wordsRight]);
 
   // the tread cap, minus the peeled arc
   const peelArc = peel * 2.0; // radians of bare belt at full peel (about 0.67 m)

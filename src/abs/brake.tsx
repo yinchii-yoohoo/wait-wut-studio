@@ -24,14 +24,14 @@ const discMaps = () => { // fine circular wear lines, in the disc's own (r, angl
   const N = 1024, map = tex(N, N, (g) => { g.fillStyle = "#9A9DA1"; g.fillRect(0, 0, N, N); const r = seeded(91); for (let i = 0; i < 900; i++) { const R = 280 + r() * 232; g.strokeStyle = `rgba(${r() < 0.5 ? "60,62,66" : "225,228,232"},${0.04 + r() * 0.16})`; g.lineWidth = 0.5 + r() * 1.6; g.beginPath(); g.arc(N / 2, N / 2, R, r() * 6.3, r() * 6.3 + 1 + r() * 5); g.stroke(); } }); return map;
 };
 const M = (color: string, roughness: number, metalness: number, x: object = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...x });
-export type CornerProps = { spin?: number; /** 0 = pads off the disc, 1 = clamped */ squeeze?: number; rim?: boolean; tyre?: boolean; upper?: boolean; hide?: string[]; blur?: number; /** world matrix of the corner: slices caliper, pads and bracket through the piston's middle (upper half removed) */ slice?: THREE.Matrix4 };
+export type CornerProps = { spin?: number; /** 0 = pads off the disc, 1 = clamped */ squeeze?: number; rim?: boolean; tyre?: boolean; /** the fine wheel, for close-ups */ fine?: boolean; upper?: boolean; hide?: string[]; blur?: number; /** world matrix of the corner: slices caliper, pads and bracket through the piston's middle (upper half removed) */ slice?: THREE.Matrix4 };
 const CTH = (20 * Math.PI) / 180;
 const TURN = ["rim", "lug", "cap", "disc", "hat", "hub", "tone", "joint", "boot", "clips", "shaft"], RIM = ["rim", "lug", "cap"], UPPER = ["strut", "spring", "arm", "ballboot", "tierod"];
-export const Corner: React.FC<CornerProps> = ({ spin = 0, squeeze = 0, rim = true, tyre = true, upper = true, hide = [], blur = 0, slice }) => {
+export const Corner: React.FC<CornerProps> = ({ spin = 0, squeeze = 0, rim = true, tyre = true, fine = true, upper = true, hide = [], blur = 0, slice }) => {
   const G = useGeo("models/abs/corner.glb");
   const mats = useMemo(() => {
     const disc = M("#C9CCD0", 0.34, 0.92, { map: discMaps() });
-    return { alloy: grime(M("#A9AEB5", 0.36, 0.72), 0.35, 14), hat: grime(M("#8B8E92", 0.5, 0.7), 0.7, 40, "#5A4030"), steel: grime(M("#8F9398", 0.36, 0.9), 0.45, 45, "#5B544C"), dark: grime(M("#2A2D31", 0.5, 0.45), 0.4, 30, "#4A4138"), disc, cast: grime(M("#74797F", 0.55, 0.55), 0.6, 45, "#3A322B"), iron: grime(M("#54504C", 0.72, 0.45), 0.6, 40, "#4B3427"), pad: M("#3B3633", 0.95, 0.05), black: grime(M("#17191C", 0.6, 0.3), 0.35), rubber: M("#1A1B1D", 0.75, 0), ring: M("#B9BEC4", 0.32, 0.95), plastic: M("#141517", 0.42, 0.05), spring: M("#23262B", 0.45, 0.4) } as Record<string, THREE.Material>;
+    return { alloy: grime(M("#A9AEB5", 0.36, 0.72), 0.22, 14), hat: grime(M("#8B8E92", 0.5, 0.7), 0.7, 40, "#5A4030"), steel: grime(M("#8F9398", 0.36, 0.9), 0.45, 45, "#5B544C"), dark: grime(M("#2A2D31", 0.5, 0.45), 0.4, 30, "#4A4138"), disc, cast: grime(M("#74797F", 0.55, 0.55), 0.6, 45, "#3A322B"), iron: grime(M("#54504C", 0.72, 0.45), 0.6, 40, "#4B3427"), pad: M("#3B3633", 0.95, 0.05), black: grime(M("#17191C", 0.6, 0.3), 0.35), rubber: M("#1A1B1D", 0.75, 0), ring: M("#B9BEC4", 0.32, 0.95), plastic: M("#141517", 0.42, 0.05), spring: M("#23262B", 0.45, 0.4) } as Record<string, THREE.Material>;
   }, []);
   useMemo(() => { const g = G.disc.g, p = g.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { uv[i * 2] = 0.5 + p.getX(i) / 0.33; uv[i * 2 + 1] = 0.5 + p.getY(i) / 0.33; } g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); }, [G]);
   const cutM = useMemo(() => { const mk = (c: string, cap: string, r = 0.5, k = 0.3) => { const m = M(c, r, k, { side: THREE.DoubleSide }), q = new THREE.Color(cap); m.customProgramCacheKey = () => `slice-${cap}`; m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>\n if (!gl_FrontFacing) diffuseColor.rgb = vec3(${q.r.toFixed(3)}, ${q.g.toFixed(3)}, ${q.b.toFixed(3)});`).replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n if (!gl_FrontFacing) normal = normalize((viewMatrix * vec4(${Math.sin(CTH).toFixed(4)}, ${Math.cos(CTH).toFixed(4)}, 0.0, 0.0)).xyz);`); }; return m; };
@@ -39,10 +39,10 @@ export const Corner: React.FC<CornerProps> = ({ spin = 0, squeeze = 0, rim = tru
   if (slice) { const pl = new THREE.Plane(new THREE.Vector3(Math.sin(CTH), -Math.cos(CTH), 0), 0.006).applyMatrix4(slice); Object.values(cutM).forEach((m) => { m.clippingPlanes = [pl]; }); }
   const off = 0.0011 * (1 - squeeze), dz: Record<string, number> = { pad_in: -off, back_in: -off - 0.0005, piston: -off - 0.001, pad_out: off, back_out: off + 0.0005, caliper: off * 0.5 };
   const skip = (n: string) => hide.includes(n) || (!rim && RIM.includes(n)) || (!upper && UPPER.includes(n));
-  const X = (n: string) => skip(n) ? null : <mesh key={n} geometry={G[n].g} material={(slice && cutM[n]) || (mats[G[n].m] ?? mats.steel)} position={[0, 0, dz[n] ?? 0]} castShadow={!slice} receiveShadow={!slice} />;
+  const X = (n: string) => skip(n) ? null : <mesh key={n} geometry={G[n === "rim" && !fine ? "rim_lo" : n].g} material={(slice && cutM[n]) || (mats[G[n].m] ?? mats.steel)} position={[0, 0, dz[n] ?? 0]} scale={RIM.includes(n) ? [1.045, 1.045, 1.02] : 1} castShadow={!slice} receiveShadow={!slice} />;
   return (<group>
-    <group rotation={[0, 0, spin]}>{TURN.map(X)}{tyre && <group scale={0.35 / 0.3353}><Tyre3D noRim blur={blur} spin={0} /></group>}</group>
-    {Object.keys(G).filter((n) => !TURN.includes(n)).map(X)}
+    <group rotation={[0, 0, spin]}>{TURN.map(X)}{tyre && <group scale={0.35 / 0.3353}><Tyre3D wordsRight noRim blur={blur} spin={0} /></group>}</group>
+    {Object.keys(G).filter((n) => !TURN.includes(n) && n !== "rim_lo").map(X)}
   </group>);
 };
 
@@ -66,6 +66,7 @@ export const Unit: React.FC<UnitProps> = ({ open = 0, shut = 0, fill = 0, crank 
     {names.map((n) => <mesh key={n} geometry={G[n].g} material={mats[G[n].m] ?? mats.steel} position={mv[n] ?? [0, 0, 0]} castShadow receiveShadow />)}
     {["fl_wheel", "fl_low", "fl_ret"].map((n) => <mesh key={n} geometry={G[n].g} material={mats.fluid} position={[0, 0, 0.00003]} renderOrder={2} />)}
     {front !== undefined && null}
+    <mesh material={mats.chrome} position={[0.0418, 0.0125, 0]}><sphereGeometry args={[0.0024, 28, 20]} /></mesh><mesh material={mats.steel} position={[0.0485, 0.0125, -0.0028]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.0052, 0.0052, 0.0105, 32, 1, false, Math.PI / 2, Math.PI]} /></mesh>
     <Bubbles t={t} flow={flow} pump={pump} />
   </group>);
 };
