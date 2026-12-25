@@ -539,7 +539,7 @@ Added 23 Dec from the train-wheels clip (owner: "sound effect will be really imp
     (450-5200 Hz) on every line; no steady whistle in the spectrogram; loudness done with one fixed gain and a limiter (one-pass
     `loudnorm` made the crash no louder than the quiet shots); nothing over full scale before the limiter.
 22. **Fix a few seconds without a full render:** workflow "Finish again" (`refinish.yml`): inputs job, run id of the earlier render, and the
-    pieces to redo (piece = frame / 54). Empty `parts` = new sound or text only, about 6 min. The voice timing must be unchanged.
+    pieces to redo (piece = frame / 27 since 26 Dec, 54 before). Empty `parts` = new sound or text only, about 6 min. The voice timing must be unchanged.
 23. **Look at the last second as closely as the first:** the train stood sunk in the ground in the run-up to the loop, which no storyboard
     still had shown. Contact sheets at 4 frames per second, not only one per half second.
 24. **The text on frame 1 is what the voice is saying** (owner, 23 Dec: "it doesn't align with the speech"). The hook title quotes the
@@ -575,6 +575,9 @@ Added 23 Dec from the train-wheels clip (owner: "sound effect will be really imp
 34. **Not only the vehicle** (owner, 25 Dec: "most of the scene is airplane... the airport environment is so lonely"). At least a third of the
     shots show something else that belongs to the line: a passenger's view, a real car for "your car's", a candle for "like wax", a board in
     the gate. Every outdoor place has life far behind it: lit buildings, parked vehicles, lamps, something moving (`src/planetyre/airfield.tsx`).
+35. **A moving test before every full render (26 Dec, ABS clip):** stills hid five faults that motion showed: cushions flying before the car hit
+    the sofa, a car that never got past the thing it steers around, wheels turning so fast they strobed (keep a turning wheel under about 25 degrees
+    a frame), a shake too small to see, and daylight inside the wheel arches. Check that the cause comes before the effect in every event.
 
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's
