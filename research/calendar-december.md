@@ -46,7 +46,7 @@ the script: the owner decides and fine-tunes every script in the video chat. Ful
 |---|---|---|---|---|
 | Sat 26 Dec | The seatbelt lock | Cars | Your seatbelt lets you lean forward, yet locks in a crash | script v2 passed 23 Dec 16:12; dummy with pink wig approved 24 Dec; storyboard APPROVED 24 Dec 11:31; finished video APPROVED 24 Dec 23:02 (`seatbelt-lock-final.mp4`), posting Sat 26 Dec; package `packages/seatbelt-lock.md` |
 | Mon 28 Dec | Plane tyres go flat on purpose | Aviation | These plane tyres went flat, yet nothing is broken | script APPROVED 24 Dec 23:11 without Denver, rewritten with no "so"/"but" (`drafts/plane-tyres-flat.json`); storyboard OK 25 Dec 00:42 with fixes (real wheel and plug, terminal, more than planes); finished video APPROVED 25 Dec 16:38, posting Mon 28 Dec (`packages/plane-tyres-flat.md`) |
-| Wed 30 Dec | The train door | Trains | Her hand was in the door, yet the train drove off | picked; script to do |
+| Wed 30 Dec | The train door | Trains | This door just closed on a coat, yet the train thinks nothing's there | script v1 sent 25 Dec, waiting for the owner's OK |
 | Fri 1 Jan | ABS brakes | Cars | He's braking hard, yet the car keeps letting go | picked; script to do |
 | Sun 3 Jan | Runway grooves | Aviation | This runway is soaking wet, yet the plane doesn't slide | picked 24 Dec; script to do; A320neo ready, grooves to build |
 | Tue 5 Jan | The headrest | Cars | It's called a headrest, yet it isn't for resting | picked 24 Dec; script to do |
