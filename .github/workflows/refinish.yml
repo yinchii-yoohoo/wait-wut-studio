@@ -13,7 +13,7 @@ on:
         description: "Run id of the earlier render (or of an earlier 'Finish again')"
         required: true
       parts:
-        description: "Piece numbers to render again, e.g. 3,7,8 (frames / 54); empty = none"
+        description: "Piece numbers to render again, e.g. 3,7,8 (frames / 27); empty = none"
         required: false
         default: ""
 
