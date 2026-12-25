@@ -56,9 +56,9 @@
   },
   {
    "id": "read",
-   "say": "You know it as ABS, anti-lock brakes. Bite, let go, bite again, as fast as a sewing machine.",
+   "say": "You know it as ABS, the anti-lock braking system. Bite, let go, bite again, as fast as a sewing machine.",
    "shot": "Pull out from the valve: the letters ABS cast into the metal unit. Then a sewing machine needle hammering through cloth, cut in rhythm with the brake pads.",
-   "speak": "You know it as A. B. S., anti-lock brakes. Bite, let go, bite again, as fast as a sewing machine.",
+   "speak": "You know it as A. B. S., the anti-lock braking system. Bite, let go, bite again, as fast as a sewing machine.",
    "emph": [
     "ABS,"
    ]
