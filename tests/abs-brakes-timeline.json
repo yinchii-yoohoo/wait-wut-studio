@@ -1,5 +1,5 @@
 {
- "seconds": 42.12,
+ "seconds": 42.74,
  "lines": [
   {
    "id": "hook",
@@ -28,11 +28,11 @@
     {
      "text": "stamping",
      "start": 0.84,
-     "end": 1.24
+     "end": 1.26
     },
     {
      "text": "on",
-     "start": 1.24,
+     "start": 1.26,
      "end": 1.34
     },
     {
@@ -47,7 +47,7 @@
     },
     {
      "text": "yet",
-     "start": 1.98,
+     "start": 2.0,
      "end": 2.16
     },
     {
@@ -58,11 +58,11 @@
     {
      "text": "car",
      "start": 2.28,
-     "end": 2.5
+     "end": 2.52
     },
     {
      "text": "keeps",
-     "start": 2.5,
+     "start": 2.52,
      "end": 2.78
     },
     {
@@ -104,7 +104,7 @@
     {
      "text": "on,",
      "start": 4.2,
-     "end": 4.48
+     "end": 4.46
     },
     {
      "text": "he'd",
@@ -114,16 +114,16 @@
     {
      "text": "slide",
      "start": 4.98,
-     "end": 5.16
+     "end": 5.14
     },
     {
      "text": "straight",
-     "start": 5.16,
-     "end": 5.56
+     "start": 5.14,
+     "end": 5.58
     },
     {
      "text": "into",
-     "start": 5.56,
+     "start": 5.58,
      "end": 5.8
     },
     {
@@ -138,7 +138,7 @@
     },
     {
      "text": "even",
-     "start": 6.74,
+     "start": 6.76,
      "end": 7.04
     },
     {
@@ -149,12 +149,12 @@
     {
      "text": "steering",
      "start": 7.22,
-     "end": 7.42
+     "end": 7.44
     },
     {
      "text": "away.",
-     "start": 7.42,
-     "end": 7.82
+     "start": 7.44,
+     "end": 7.8
     }
    ]
   },
@@ -210,17 +210,17 @@
     {
      "text": "skid",
      "start": 10.66,
-     "end": 10.96
+     "end": 10.94
     },
     {
      "text": "straight",
-     "start": 10.96,
+     "start": 10.94,
      "end": 11.16
     },
     {
      "text": "on.",
      "start": 11.16,
-     "end": 11.4
+     "end": 11.42
     }
    ]
   },
@@ -235,7 +235,7 @@
    "words": [
     {
      "text": "That's",
-     "start": 11.88,
+     "start": 11.9,
      "end": 12.18
     },
     {
@@ -246,36 +246,36 @@
     {
      "text": "a",
      "start": 12.3,
-     "end": 12.46
+     "end": 12.44
     },
     {
      "text": "sensor",
-     "start": 12.46,
-     "end": 12.74
+     "start": 12.44,
+     "end": 12.76
     },
     {
      "text": "at",
-     "start": 12.74,
-     "end": 13.0
+     "start": 12.76,
+     "end": 13.02
     },
     {
      "text": "each",
-     "start": 13.0,
-     "end": 13.14
+     "start": 13.02,
+     "end": 13.16
     },
     {
      "text": "wheel",
-     "start": 13.14,
+     "start": 13.16,
      "end": 13.38
     },
     {
      "text": "watches",
      "start": 13.38,
-     "end": 13.88
+     "end": 13.86
     },
     {
      "text": "how",
-     "start": 13.88,
+     "start": 13.86,
      "end": 14.18
     },
     {
@@ -291,7 +291,7 @@
     {
      "text": "spins.",
      "start": 14.68,
-     "end": 14.82
+     "end": 14.8
     }
    ]
   },
@@ -306,7 +306,7 @@
    "words": [
     {
      "text": "There,",
-     "start": 15.64,
+     "start": 15.56,
      "end": 15.72
     },
     {
@@ -352,7 +352,7 @@
     {
      "text": "quickly.",
      "start": 17.68,
-     "end": 17.94
+     "end": 17.92
     }
    ]
   },
@@ -372,7 +372,7 @@
     },
     {
      "text": "a",
-     "start": 18.98,
+     "start": 18.96,
      "end": 19.04
     },
     {
@@ -383,7 +383,7 @@
     {
      "text": "opens,",
      "start": 19.16,
-     "end": 19.62
+     "end": 19.64
     },
     {
      "text": "the",
@@ -393,11 +393,11 @@
     {
      "text": "brake",
      "start": 20.0,
-     "end": 20.18
+     "end": 20.16
     },
     {
      "text": "lets",
-     "start": 20.18,
+     "start": 20.16,
      "end": 20.44
     },
     {
@@ -407,7 +407,7 @@
     },
     {
      "text": "and",
-     "start": 21.12,
+     "start": 21.1,
      "end": 21.3
     },
     {
@@ -434,9 +434,9 @@
   },
   {
    "id": "read",
-   "say": "You know it as ABS, anti-lock brakes. Bite, let go, bite again, as fast as a sewing machine.",
+   "say": "You know it as ABS, the anti-lock braking system. Bite, let go, bite again, as fast as a sewing machine.",
    "start": 22.712,
-   "end": 29.006,
+   "end": 29.624,
    "pos": "top",
    "captions": true,
    "emph": [
@@ -445,7 +445,7 @@
    "words": [
     {
      "text": "You",
-     "start": 22.72,
+     "start": 22.74,
      "end": 22.78
     },
     {
@@ -461,320 +461,330 @@
     {
      "text": "as",
      "start": 23.04,
-     "end": 23.302
+     "end": 23.445
     },
     {
      "text": "ABS,",
-     "start": 23.302,
-     "end": 24.09
+     "start": 23.445,
+     "end": 24.66
+    },
+    {
+     "text": "the",
+     "start": 24.66,
+     "end": 24.78
     },
     {
      "text": "anti-lock",
-     "start": 24.09,
-     "end": 25.14
+     "start": 24.78,
+     "end": 25.3
     },
     {
-     "text": "brakes.",
-     "start": 25.14,
-     "end": 25.4
+     "text": "braking",
+     "start": 25.3,
+     "end": 25.56
+    },
+    {
+     "text": "system.",
+     "start": 25.56,
+     "end": 26.04
     },
     {
      "text": "Bite,",
-     "start": 25.4,
-     "end": 26.34
+     "start": 26.04,
+     "end": 26.92
     },
     {
      "text": "let",
-     "start": 26.34,
-     "end": 26.58
+     "start": 26.92,
+     "end": 27.14
     },
     {
      "text": "go,",
-     "start": 26.58,
-     "end": 26.76
+     "start": 27.14,
+     "end": 27.34
     },
     {
      "text": "bite",
-     "start": 26.92,
-     "end": 27.0
-    },
-    {
-     "text": "again,",
-     "start": 27.0,
-     "end": 27.3
-    },
-    {
-     "text": "as",
-     "start": 27.3,
+     "start": 27.5,
      "end": 27.58
     },
     {
-     "text": "fast",
+     "text": "again,",
      "start": 27.58,
-     "end": 27.76
+     "end": 27.84
     },
     {
      "text": "as",
-     "start": 27.76,
-     "end": 28.04
+     "start": 27.84,
+     "end": 28.16
+    },
+    {
+     "text": "fast",
+     "start": 28.16,
+     "end": 28.34
+    },
+    {
+     "text": "as",
+     "start": 28.34,
+     "end": 28.64
     },
     {
      "text": "a",
-     "start": 28.04,
-     "end": 28.12
+     "start": 28.64,
+     "end": 28.72
     },
     {
      "text": "sewing",
-     "start": 28.12,
-     "end": 28.32
+     "start": 28.72,
+     "end": 28.9
     },
     {
      "text": "machine.",
-     "start": 28.32,
-     "end": 28.66
+     "start": 28.9,
+     "end": 29.28
     }
    ]
   },
   {
    "id": "problem2",
    "say": "Each time, a pump shoves fluid back at the pedal. That's why it shakes under his foot.",
-   "start": 29.306,
-   "end": 34.106,
+   "start": 29.924,
+   "end": 34.724,
    "pos": "top",
    "captions": true,
    "emph": [],
    "words": [
     {
      "text": "Each",
-     "start": 29.2,
-     "end": 29.42
+     "start": 29.924,
+     "end": 30.174
     },
     {
      "text": "time,",
-     "start": 29.42,
-     "end": 29.8
+     "start": 30.174,
+     "end": 30.61
     },
     {
      "text": "a",
-     "start": 30.02,
-     "end": 30.12
+     "start": 30.61,
+     "end": 30.735
     },
     {
      "text": "pump",
-     "start": 30.12,
-     "end": 30.34
+     "start": 30.735,
+     "end": 30.984
     },
     {
      "text": "shoves",
-     "start": 30.34,
-     "end": 30.76
+     "start": 30.984,
+     "end": 31.358
     },
     {
      "text": "fluid",
-     "start": 30.76,
-     "end": 31.04
+     "start": 31.358,
+     "end": 31.67
     },
     {
      "text": "back",
-     "start": 31.04,
-     "end": 31.34
+     "start": 31.67,
+     "end": 31.919
     },
     {
      "text": "at",
-     "start": 31.34,
-     "end": 31.5
+     "start": 31.919,
+     "end": 32.044
     },
     {
      "text": "the",
-     "start": 31.5,
-     "end": 31.56
+     "start": 32.044,
+     "end": 32.231
     },
     {
      "text": "pedal.",
-     "start": 31.56,
-     "end": 31.78
+     "start": 32.231,
+     "end": 32.729
     },
     {
      "text": "That's",
-     "start": 32.4,
-     "end": 32.66
+     "start": 32.729,
+     "end": 33.103
     },
     {
      "text": "why",
-     "start": 32.66,
-     "end": 32.8
+     "start": 33.103,
+     "end": 33.29
     },
     {
      "text": "it",
-     "start": 32.8,
-     "end": 32.98
+     "start": 33.29,
+     "end": 33.415
     },
     {
      "text": "shakes",
-     "start": 32.98,
-     "end": 33.16
+     "start": 33.415,
+     "end": 33.789
     },
     {
      "text": "under",
-     "start": 33.16,
-     "end": 33.48
+     "start": 33.789,
+     "end": 34.101
     },
     {
      "text": "his",
-     "start": 33.48,
-     "end": 33.64
+     "start": 34.101,
+     "end": 34.288
     },
     {
      "text": "foot.",
-     "start": 33.64,
-     "end": 33.86
+     "start": 34.288,
+     "end": 34.724
     }
    ]
   },
   {
    "id": "problem3",
    "say": "It feels like something broke. This is exactly when not to lift off.",
-   "start": 34.406,
-   "end": 38.224,
+   "start": 35.024,
+   "end": 38.843,
    "pos": "top",
    "captions": true,
    "emph": [],
    "words": [
     {
      "text": "It",
-     "start": 34.38,
-     "end": 34.48
+     "start": 35.04,
+     "end": 35.1
     },
     {
      "text": "feels",
-     "start": 34.48,
-     "end": 34.68
+     "start": 35.1,
+     "end": 35.3
     },
     {
      "text": "like",
-     "start": 34.68,
-     "end": 34.92
+     "start": 35.3,
+     "end": 35.54
     },
     {
      "text": "something",
-     "start": 34.92,
-     "end": 35.2
+     "start": 35.54,
+     "end": 35.8
     },
     {
      "text": "broke.",
-     "start": 35.2,
-     "end": 35.52
+     "start": 35.8,
+     "end": 36.14
     },
     {
      "text": "This",
-     "start": 36.16,
-     "end": 36.3
+     "start": 36.76,
+     "end": 36.92
     },
     {
      "text": "is",
-     "start": 36.3,
-     "end": 36.42
+     "start": 36.92,
+     "end": 37.04
     },
     {
      "text": "exactly",
-     "start": 36.42,
-     "end": 36.84
+     "start": 37.04,
+     "end": 37.44
     },
     {
      "text": "when",
-     "start": 36.84,
-     "end": 37.2
+     "start": 37.44,
+     "end": 37.82
     },
     {
      "text": "not",
-     "start": 37.2,
-     "end": 37.36
+     "start": 37.82,
+     "end": 38.0
     },
     {
      "text": "to",
-     "start": 37.36,
-     "end": 37.54
+     "start": 38.0,
+     "end": 38.16
     },
     {
      "text": "lift",
-     "start": 37.54,
-     "end": 37.7
+     "start": 38.16,
+     "end": 38.3
     },
     {
      "text": "off.",
-     "start": 37.7,
-     "end": 37.92
+     "start": 38.3,
+     "end": 38.54
     }
    ]
   },
   {
    "id": "payoff",
    "say": "When your pedal shakes, keep pressing, and steer around it, just like\u2026",
-   "start": 38.524,
-   "end": 42.023,
+   "start": 39.143,
+   "end": 42.642,
    "pos": "top",
    "captions": true,
    "emph": [],
    "words": [
     {
      "text": "When",
-     "start": 38.52,
-     "end": 38.58
+     "start": 39.14,
+     "end": 39.2
     },
     {
      "text": "your",
-     "start": 38.58,
-     "end": 38.68
+     "start": 39.2,
+     "end": 39.3
     },
     {
      "text": "pedal",
-     "start": 38.68,
-     "end": 38.88
+     "start": 39.3,
+     "end": 39.52
     },
     {
      "text": "shakes,",
-     "start": 38.88,
-     "end": 39.24
+     "start": 39.52,
+     "end": 39.84
     },
     {
      "text": "keep",
-     "start": 39.76,
-     "end": 39.9
+     "start": 40.34,
+     "end": 40.52
     },
     {
      "text": "pressing,",
-     "start": 39.9,
-     "end": 40.18
+     "start": 40.52,
+     "end": 40.78
     },
     {
      "text": "and",
-     "start": 40.18,
-     "end": 40.54
+     "start": 40.78,
+     "end": 41.16
     },
     {
      "text": "steer",
-     "start": 40.54,
-     "end": 40.76
+     "start": 41.16,
+     "end": 41.38
     },
     {
      "text": "around",
-     "start": 40.76,
-     "end": 41.14
+     "start": 41.38,
+     "end": 41.78
     },
     {
      "text": "it,",
-     "start": 41.14,
-     "end": 41.32
+     "start": 41.78,
+     "end": 41.94
     },
     {
      "text": "just",
-     "start": 41.32,
-     "end": 41.52
+     "start": 41.94,
+     "end": 42.14
     },
     {
      "text": "like\u2026",
-     "start": 41.52,
-     "end": 41.78
+     "start": 42.14,
+     "end": 42.4
     }
    ]
   }
