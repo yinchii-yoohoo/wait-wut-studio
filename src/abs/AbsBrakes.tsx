@@ -73,7 +73,7 @@ const shots = (tl: Timeline, b: B): Record<Shot, Env> => {
   const op = (t: number) => sm(t, b.click, b.click + 0.10), fill = (t: number) => sm(t, b.click + 0.05, b.click + 0.9);
   const valvePose = path([key(b.valve, UN(-0.024, 0.050, 0.155), UN(-0.028, 0.034, 0), 36, lin), key(b.ease, UN(-0.036, 0.034, 0.096), UN(-0.0385, 0.0275, 0), 33, OUT)], FL * 0.004);
   const unitPose = path([key(b.unit, UN(-0.030, 0.040, 0.125), UN(-0.030, 0.030, 0), 34, lin), key(b.unit + 1.25, UN(0.090, 0.160, 0.420), UN(0.004, 0.022, 0.0), 46, E), key(b.sew, UN(0.070, 0.145, 0.360), UN(0.002, 0.028, 0.0), 45, lin)], FL * 0.008);
-  const gapU = (t: number) => 0.30 * (1 - sm(t, b.unit + 0.25, b.unit + 1.05));
+  const gapU = (t: number) => 0.045 * (1 - sm(t, b.unit + 0.82, b.unit + 1.03)), dropU = (t: number) => 0.34 * (1 - OUT(clamp((t - b.unit - 0.42) / 0.46))); // the cover comes down in front of the unit, then closes: it never crosses the camera
   const pumpPose = path([key(b.pump, UN(0.034, 0.036, 0.190), UN(0.024, 0.0165, 0), 36, lin), key(b.pedal, UN(0.036, 0.033, 0.142), UN(0.0305, 0.0185, 0), 34, Easing.inOut(Easing.sin))], FL * 0.004);
   const Bay = (children: React.ReactNode) => (<><StreetSky S={S} env={0.55} exposure={0.7} sun={0.0} /><group scale={S}><EngineBay />{children}<directionalLight position={[0.3, 0.8, 0.9]} intensity={0.62} color="#F2F5FF" /><pointLight position={[-0.22, 0.16, 0.25]} intensity={0.045} color="#FFC98A" distance={1.2} decay={2} /></group></>);
   // ---- pads (corner space of the left wheel, car at 0): looking down on the disc's edge
@@ -113,7 +113,7 @@ const shots = (tl: Timeline, b: B): Record<Shot, Env> => {
     valve: { pose: valvePose, node: (t) => canvas(valvePose, Bay(<><Unit open={op(t)} shut={sm(t, b.valve, b.valve + 0.15)} fill={fill(t)} coil={op(t)} flow={2.2 * fill(t)} t={t} /></>), 0.002) },
     ease: { pose: easePose, node: (t) => canvas(easePose, padNode(t, 1 - sm(t, b.go, b.go + 0.25), -0.35 * sm(t, b.go, b.go + 0.5) - Math.max(0, t - b.go) * 1.6, b.ease), 0.004) },
     roll: { pose: rollPose, node: (t) => canvas(rollPose, <Street S={S} t={t} shift={drive(t - b.roll, 9)} look={[1.5, 0, -1]} shadowR={5} behind={false}><HeroCar x={0} dive={0.018} spin={[-(t - b.roll) * 9 - 2 * (t - b.roll) ** 2, -t * 26, -t * 26, -t * 26]} squeeze={0} t={t} driver={false} /><pointLight position={[2.5, 1.1, -2.4]} intensity={1.1} color="#FFD7A6" distance={5} decay={2} />{spray(t, 0, 9)}</Street>) },
-    unit: { pose: unitPose, node: (t) => canvas(unitPose, Bay(<><Unit open={1 - sm(t, b.unit, b.unit + 0.2)} fill={1} coil={1 - sm(t, b.unit, b.unit + 0.3)} flow={2.2} t={t} /><UnitCover gap={gapU(t)} /></>), 0.002) },
+    unit: { pose: unitPose, node: (t) => canvas(unitPose, Bay(<><Unit open={1 - sm(t, b.unit, b.unit + 0.2)} fill={1} coil={1 - sm(t, b.unit, b.unit + 0.3)} flow={2.2} t={t} /><group position={[0, dropU(t), 0]}><UnitCover gap={gapU(t)} /></group></>), 0.002) },
     sew: { pose: sewPose, node: (t) => canvas(sewPose, Tailor({ t }), 0.002) },
     bite: { pose: bitePose, node: (t) => canvas(bitePose, padNode(t, grip(t - b.bite + 0.2, 5), stutter(t, 2.4, 5), b.bite), 0.004) },
     sew2: { pose: sew2Pose, node: (t) => canvas(sew2Pose, Tailor({ t }), 0.002) },
