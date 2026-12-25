@@ -25,7 +25,7 @@ concurrency:
 
 env:
   RENDER_FLAGS: "--license-key=free-license"
-  CHUNK_FRAMES: "54"
+  CHUNK_FRAMES: "27"
 
 jobs:
   prep:

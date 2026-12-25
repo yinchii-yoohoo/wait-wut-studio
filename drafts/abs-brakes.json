@@ -1,89 +1,92 @@
 {
- "id": "abs-brakes",
- "composition": "AbsBrakes",
- "style": "v3",
- "structure": "event-chain",
- "ending": "payoff",
- "tail": 0.1,
- "voice": "af_heart+af_bella:0.35",
- "speed": 1.05,
- "delivery": "expressive",
- "gap": 0.3,
- "music": {
-  "seed": 152,
-  "drop": {
-   "beat": "constraint"
+  "id": "abs-brakes",
+  "composition": "AbsBrakes",
+  "style": "v3",
+  "structure": "event-chain",
+  "ending": "payoff",
+  "tail": 0.1,
+  "voice": "af_heart+af_bella:0.35",
+  "speed": 1.05,
+  "delivery": "expressive",
+  "gap": 0.3,
+  "music": {
+    "seed": 152,
+    "drop": {
+      "beat": "constraint"
+    },
+    "volume": 0.35,
+    "style": "soft"
   },
-  "volume": 0.35,
-  "style": "soft"
- },
- "hook": [
-  "He's [stamping] on the brake,",
-  "yet his car keeps letting go"
- ],
- "notes": "Script v1, 25 Dec, owner 17:12: 'almost there', name the feature ABS: done in line 7 (the reveal, after the viewer has seen it work). Never show the lit ABS dashboard light: that light means a fault. No number for the speed: sources disagree (4-6, 5-10, 10-15, Bosch 'up to 40' a second); sewing machine at 600-1,000 stitches a minute = 10-17 a second. Never say ABS always stops shorter (gravel: 28% longer, NHTSA). The return pump sends fluid back towards the pedal: that is the shake; it does not press the brake on.",
- "lines": [
-  {
-   "id": "hook",
-   "say": "This driver is stamping on the brake, yet his car keeps letting go.",
-   "captions": false,
-   "shot": "Wet city road at dusk, traffic and shops around. A sofa has just tumbled off the pickup ahead. The car dives on its nose; low at the front wheel we see the brake grip and release."
-  },
-  {
-   "id": "disaster",
-   "say": "If it held on, he'd slide straight into that sofa, even while steering away.",
-   "shot": "The same second going wrong: front wheels frozen and turned to the side, the car still slides dead straight and ploughs into the sofa, cushions fly."
-  },
-  {
-   "id": "constraint",
-   "say": "Wheels that stop turning can't steer. They just skid straight on.",
-   "shot": "A supermarket trolley with its wheels jammed, shoved across a wet car park: wheels point sideways, it slides straight on."
-  },
-  {
-   "id": "fix1",
-   "say": "That's why a sensor at each wheel watches how fast it spins.",
-   "shot": "Into the front wheel: disc, caliper and the toothed ring turning past the little sensor."
-  },
-  {
-   "id": "problem1",
-   "say": "There, the front left is slowing down far too quickly.",
-   "shot": "Same view, one wheel out of four: the teeth crawl while the road underneath still races by."
-  },
-  {
-   "id": "fix2",
-   "say": "Click: a valve opens, the brake lets go, and the wheel rolls again.",
-   "shot": "Inside the metal ABS block under the bonnet: a tiny valve jumps, fluid runs out, the pads ease off the disc."
-  },
-  {
-   "id": "read",
-   "say": "You know it as ABS, the anti-lock braking system. Bite, let go, bite again, as fast as a sewing machine.",
-   "shot": "Pull out from the valve: the letters ABS cast into the metal unit. Then a sewing machine needle hammering through cloth, cut in rhythm with the brake pads.",
-   "speak": "You know it as A. B. S., the anti-lock braking system. Bite, let go, bite again, as fast as a sewing machine.",
-   "emph": [
-    "ABS,"
-   ]
-  },
-  {
-   "id": "problem2",
-   "say": "Each time, a pump shoves fluid back at the pedal. That's why it shakes under his foot.",
-   "shot": "Follow the brake pipe from the pump back to the pedal: a shoe on a shuddering pedal."
-  },
-  {
-   "id": "problem3",
-   "say": "It feels like something broke. This is exactly when not to lift off.",
-   "shot": "The shoe hesitates and starts to lift; through the windscreen the sofa rushes closer; the foot goes back down."
-  },
-  {
-   "id": "payoff",
-   "say": "When your pedal shakes, keep pressing, and steer around it, just like…",
-   "shot": "Front of the car swings past the sofa and stops beside it, one cushion on the bonnet. Back to frame 1."
+  "hook": [
+    "He's [stamping] on the brake,",
+    "yet his car keeps letting go"
+  ],
+  "notes": "Script v1, 25 Dec, owner 17:12: 'almost there', name the feature ABS: done in line 7 (the reveal, after the viewer has seen it work). Never show the lit ABS dashboard light: that light means a fault. No number for the speed: sources disagree (4-6, 5-10, 10-15, Bosch 'up to 40' a second); sewing machine at 600-1,000 stitches a minute = 10-17 a second. Never say ABS always stops shorter (gravel: 28% longer, NHTSA). The return pump sends fluid back towards the pedal: that is the shake; it does not press the brake on.",
+  "lines": [
+    {
+      "id": "hook",
+      "say": "This driver is stamping on the brake, yet his car keeps letting go.",
+      "captions": false,
+      "shot": "Wet city road at dusk, traffic and shops around. A sofa has just tumbled off the pickup ahead. The car dives on its nose; low at the front wheel we see the brake grip and release."
+    },
+    {
+      "id": "disaster",
+      "say": "If it held on, he'd slide straight into that sofa, even while steering away.",
+      "shot": "The same second going wrong: front wheels frozen and turned to the side, the car still slides dead straight and ploughs into the sofa, cushions fly."
+    },
+    {
+      "id": "constraint",
+      "say": "Wheels that stop turning can't steer. They just skid straight on.",
+      "shot": "A supermarket trolley with its wheels jammed, shoved across a wet car park: wheels point sideways, it slides straight on."
+    },
+    {
+      "id": "fix1",
+      "say": "That's why a sensor at each wheel watches how fast it spins.",
+      "shot": "Into the front wheel: disc, caliper and the toothed ring turning past the little sensor."
+    },
+    {
+      "id": "problem1",
+      "say": "There, the front left is slowing down far too quickly.",
+      "shot": "Same view, one wheel out of four: the teeth crawl while the road underneath still races by."
+    },
+    {
+      "id": "fix2",
+      "say": "Click: a valve opens, the brake lets go, and the wheel rolls again.",
+      "shot": "Inside the metal ABS block under the bonnet: a tiny valve jumps, fluid runs out, the pads ease off the disc."
+    },
+    {
+      "id": "read",
+      "say": "You know it as ABS, the anti-lock braking system. Bite, let go, bite again, as fast as a sewing machine.",
+      "shot": "Pull out from the valve: the letters ABS cast into the metal unit. Then a sewing machine needle hammering through cloth, cut in rhythm with the brake pads.",
+      "speak": "You know it as A. B. S., the anti-lock braking system. Bite, let go, bite again, as fast as a sewing machine.",
+      "emph": [
+        "ABS,"
+      ]
+    },
+    {
+      "id": "problem2",
+      "say": "Each time, a pump shoves fluid back at the pedal. That's why it shakes under his foot.",
+      "shot": "Follow the brake pipe from the pump back to the pedal: a shoe on a shuddering pedal."
+    },
+    {
+      "id": "problem3",
+      "say": "It feels like something broke. This is exactly when not to lift off.",
+      "shot": "The shoe hesitates and starts to lift; through the windscreen the sofa rushes closer; the foot goes back down."
+    },
+    {
+      "id": "payoff",
+      "say": "When your pedal shakes, keep pressing, and steer around it, just like…",
+      "shot": "Front of the car swings past the sofa and stops beside it, one cushion on the bonnet. Back to frame 1."
+    }
+  ],
+  "sources": [
+    "Front wheels lock: the car goes straight on and can't be steered; ABS releases a wheel about to lock, many times a second; the pedal can vibrate, don't lift or pump; gravel stops 28% longer: NHTSA DOT HS 811 182 https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/811182",
+    "Sensor on each wheel, valves and return pump in one hydraulic unit, pressure lowered at that wheel only, then raised again; pedal may pulsate: Bosch https://www.bosch-mobility.com/en/solutions/braking-systems/antilock-braking-system/",
+    "Pump returns fluid from the accumulator to the master cylinder (the pedal side): US patent 6095620; https://apextechnation.com/articles/abs-brake-system-detailed",
+    "5-10 control cycles a second: 'Fault Isolation in the Hydraulic Circuit of an ABS' https://www.researchgate.net/publication/2388717 ; 10-15 on one wheel: apextechnation above; Bosch says up to 40",
+    "Home sewing machine speed: Brother 70-850 stitches a minute https://support.brother.com/g/s/hf/htmldoc/hsm/om/888p5x/en/10_01.html ; Bernina 1,000 https://www.bernina.com/790-SE"
+  ],
+  "sfx": {
+    "script": "music/abs_sfx.py"
   }
- ],
- "sources": [
-  "Front wheels lock: the car goes straight on and can't be steered; ABS releases a wheel about to lock, many times a second; the pedal can vibrate, don't lift or pump; gravel stops 28% longer: NHTSA DOT HS 811 182 https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/811182",
-  "Sensor on each wheel, valves and return pump in one hydraulic unit, pressure lowered at that wheel only, then raised again; pedal may pulsate: Bosch https://www.bosch-mobility.com/en/solutions/braking-systems/antilock-braking-system/",
-  "Pump returns fluid from the accumulator to the master cylinder (the pedal side): US patent 6095620; https://apextechnation.com/articles/abs-brake-system-detailed",
-  "5-10 control cycles a second: 'Fault Isolation in the Hydraulic Circuit of an ABS' https://www.researchgate.net/publication/2388717 ; 10-15 on one wheel: apextechnation above; Bosch says up to 40",
-  "Home sewing machine speed: Brother 70-850 stitches a minute https://support.brother.com/g/s/hf/htmldoc/hsm/om/888p5x/en/10_01.html ; Bernina 1,000 https://www.bernina.com/790-SE"
- ]
 }

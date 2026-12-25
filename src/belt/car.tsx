@@ -25,9 +25,9 @@ float hh(vec3 p){ return fract(sin(dot(floor(p*9.0), vec3(12.99,78.23,37.72)))*4
 vec3 crumple(vec3 p){ float x0 = 1.18; float s = clamp((p.x - x0) / (2.47 - x0), 0.0, 1.0); float k = uCrush * s; vCr = clamp(uCrush * 3.0, 0.0, 1.0) * smoothstep(0.02, 0.35, s);
   p.x -= k * (0.92 + 0.16 * hh(p.yzz)); float fold = sin(p.x * 31.0 + p.z * 3.0) * 0.5 + sin(p.x * 53.0 + p.y * 9.0) * 0.3;
   p.y += k * fold * 0.11 * smoothstep(0.55, 0.95, p.y) + k * 0.16 * smoothstep(0.7, 1.0, p.y) * sin(3.1416 * s); p.z += k * fold * 0.07 * sign(p.z) * smoothstep(0.3, 0.8, abs(p.z)); return p; }`;
-const crushable = (m: THREE.Material, u: { value: number }) => { m.onBeforeCompile = (sh) => { sh.uniforms.uCrush = u; sh.vertexShader = CRUSH_GLSL + "\n" + sh.vertexShader.replace("#include <begin_vertex>", "vec3 transformed = crumple(position);"); sh.fragmentShader = "varying float vCr;\n" + sh.fragmentShader.replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n vec3 fN = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); normal = normalize(mix(normal, fN * sign(dot(fN, normal) + 1e-5), vCr * 0.75));"); }; m.customProgramCacheKey = () => "crush"; return m; };
+const crushable = (m: THREE.Material, u: { value: number }, well = 0) => { m.onBeforeCompile = (sh) => { sh.uniforms.uCrush = u; sh.uniforms.uWell = { value: well }; sh.vertexShader = CRUSH_GLSL + "\nvarying vec3 vCar;\n" + sh.vertexShader.replace("#include <begin_vertex>", "vCar = position; vec3 transformed = crumple(position);"); sh.fragmentShader = "varying float vCr; varying vec3 vCar; uniform float uWell;\n" + sh.fragmentShader.replace("void main() {", `void main() {\n if (uWell > 0.5 && abs(vCar.z) > 0.40 && min(distance(vCar.xy, vec2(${SEDAN.front}, 0.37)), distance(vCar.xy, vec2(${SEDAN.rear}, 0.37))) < 0.42) discard;`).replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n vec3 fN = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); normal = normalize(mix(normal, fN * sign(dot(fN, normal) + 1e-5), vCr * 0.75));"); }; m.customProgramCacheKey = () => "crush"; return m; };
 
-export const Sedan: React.FC<{ paint?: string; crush?: number; hide?: RegExp; roll?: number; wheels?: boolean; /** 0..1: the driver-side skin turns to glass */ xray?: number; /** how strongly the paint mirrors its surroundings */ shine?: number }> = ({ paint = "#8C1F28", crush = 0, hide, roll = 0, wheels = true, xray = 0, shine = 1 }) => {
+export const Sedan: React.FC<{ paint?: string; crush?: number; hide?: RegExp; roll?: number; wheels?: boolean; /** 0..1: the driver-side skin turns to glass */ xray?: number; /** how strongly the paint mirrors its surroundings */ shine?: number; /** keep the cabin parts out of the wheel arches */ wells?: boolean }> = ({ wells = false, paint = "#8C1F28", crush = 0, hide, roll = 0, wheels = true, xray = 0, shine = 1 }) => {
   const a = useLoader(GLTFLoader, staticFile("models/sedan-car.glb")), b = useLoader(GLTFLoader, staticFile("models/sedan-interior.glb"));
   const { parts, u } = useMemo(() => {
     const u = { value: 0 };
@@ -36,10 +36,10 @@ export const Sedan: React.FC<{ paint?: string; crush?: number; hide?: RegExp; ro
       if (/paint/i.test(src.name)) m = new THREE.MeshPhysicalMaterial({ map: src.map, color: paint, metalness: shine < 1 ? 0.25 : 0.5, roughness: shine < 1 ? 0.42 : 0.32, clearcoat: shine < 1 ? 0.4 : 1, clearcoatRoughness: 0.05 });
       else if (/glass ext/i.test(src.name)) m = new THREE.MeshPhysicalMaterial({ color: "#DCE6EA", metalness: 0, roughness: 0.03, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide });
       else { m = src.clone(); if (/interior/i.test(src.name)) { m.roughness = 1; m.metalness = 0; m.metalnessMap = null; m.color.multiplyScalar(1.5); m.envMapIntensity = 0.8; m.side = THREE.DoubleSide; } if (/glass/i.test(src.name)) { m.transparent = true; m.depthWrite = false; } }
-      return { ...p, m: crushable(m, u) };
+      return { ...p, m: crushable(m, u, wells && !/paint|glass|light/i.test(src.name) ? 1 : 0) };
     };
     return { u, parts: [...bake(a.scene, (n) => !SMOOTH.test(n)), ...bake(b.scene, (n) => SMOOTH.test(n))].map(mk) };
-  }, [a, b, paint, shine]);
+  }, [a, b, paint, shine, wells]);
   u.value = crush;
   if (xray > 0) parts.forEach((p) => { if (!/door-(front|rear)(-interior-panel)?-l|unibody|roof-pillars/.test(p.name)) return; const m = p.m as THREE.MeshPhysicalMaterial; if (!m.transparent) { m.transparent = true; m.needsUpdate = true; } m.opacity = 1 - xray * (/interior-panel|roof/.test(p.name) ? 0.97 : 0.86); m.depthWrite = xray < 0.4; });
   return (<group>
