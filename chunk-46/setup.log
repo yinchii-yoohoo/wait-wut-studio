@@ -1,0 +1,42 @@
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+
+added 361 packages, and audited 362 packages in 8s
+
+82 packages are looking for funding
+  run `npm fund` for details
+
+7 vulnerabilities (2 moderate, 5 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+Downloading from: https://remotion.media/chromium-headless-shell-linux-x64-158.0.8127.2.zip?clear
+[90mDownloading Chrome Headless Shell https://www.remotion.dev/chrome-headless-shell[39m
+Getting Headless Shell - 9.5 Mb/102.5 Mb
+Getting Headless Shell - 19.1 Mb/102.5 Mb
+Getting Headless Shell - 28.6 Mb/102.5 Mb
+Getting Headless Shell - 38.2 Mb/102.5 Mb
+Getting Headless Shell - 47.7 Mb/102.5 Mb
+Getting Headless Shell - 57.3 Mb/102.5 Mb
+Getting Headless Shell - 66.8 Mb/102.5 Mb
+Getting Headless Shell - 76.4 Mb/102.5 Mb
+Getting Headless Shell - 85.9 Mb/102.5 Mb
+Getting Headless Shell - 95.5 Mb/102.5 Mb
+Got Headless Shell
+Has browser at /home/runner/work/wait-wut-studio/wait-wut-studio/node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/linux64/chrome-headless-shell-linux64/chrome-headless-shell
