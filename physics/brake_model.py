@@ -119,7 +119,7 @@ def corner():
     bb = hexbolt(.0170, .0115, .0125); EX['mount'] = ('steel', join(*[rot(place(bb, (.090, s * .056, -.0785), (0, 0, -1), turn=s), TH) for s in (-1, 1)]))
     EX['banjo'] = ('steel', join(rot(place(join(lathe([(-.001, 0), (-.001, .0085), (.009, .0085), (.0092, .006)]), hexp(.0120, .0092, .0155, .0006)), (.166, .028, -.112), (0, 0, -1)), TH), rot(place(join(lathe([(0, .0052), (.004, .0052)]), hexp(.0100, .004, .011, .0005), lathe([(.011, .0034), (.0205, .0034), (.0206, 0)])), (.150, -.022, -.100), (.35, 0, -1)), TH)))
     for n, z0, z1 in (('pad_in', -.0462, -.0340), ('pad_out', -.0080, .0042)):
-        @part(n, CL, CH, .0011, 'pad', .85)
+        @part(n, CL, CH, .0008, 'pad', .88)
         def f(p, z0=z0, z1=z1): q = q_(p); d = ring_box(q, .1055, .1615, .052, z0, z1, .0012); ch = np.abs(q[..., 1]) * .55 + (np.abs(q[..., 2] - (-.021)) * -1) * .83 + (.0130 * .83 - .0465 * .55); return mx(d, -box(q, (.13, 0, z0 if n == 'x' else (-.034 if z0 < -.03 else -.008)), (.06, .0014, .0055), .0004), ch)
     for n, z0, z1 in (('back_in', -.0515, -.0462), ('back_out', .0042, .0095)):
         @part(n, CL, CH, .0011, 'black', .85)
@@ -141,12 +141,12 @@ def corner():
     @part('hub', (-.075, -.075, -.10), (.075, .075, .045), .0015, 'steel', .85)
     def f(p): b = polar(p, 5, np.pi / 2 + np.pi / 5); return su(.006, rz(p, -.1, .028, -.095, .04, .002), rz(p, -.1, .069, .018, .0300, .003), rz(p, -.1, .0305, .028, .0385, .001), rz(p, .030, .046, -.046, .004, .003))
     pr = [(-.090, .0), (-.090, .024), (-.0985, .026), (-.0990, .0400), (-.1050, .0440), (-.1180, .0452), (-.1500, .0445), (-.1620, .0420), (-.1650, .0395)]
-    EX['joint'] = ('steel', lathe(pr, 72))
+    EX['joint'] = ('steel', lathe(pr[::-1], 72))
     bo = []; z, r0, r1 = -.165, .0415, .0190; N = 6
     for i in range(N * 10 + 1): u = i / (N * 10); base = r0 + (r1 - r0) * u; bo.append((z - .083 * u, base + .0052 * (.5 - .5 * np.cos(2 * np.pi * u * N)) * (1 - .35 * u)))
-    EX['boot'] = ('rubber', join(lathe(bo, 64, True), lathe([(-.248, .0190), (-.262, .0175), (-.263, .0135)], 48)))
-    EX['clips'] = ('steel', join(lathe([(-.1605, .0425), (-.1605, .0438), (-.1665, .0438), (-.1665, .0420)], 72), lathe([(-.2520, .0185), (-.2520, .0196), (-.2580, .0196), (-.2580, .0180)], 48)))
-    EX['shaft'] = ('dark', lathe([(-.250, .0135), (-.66, .0135), (-.66, 0)], 40))
+    EX['boot'] = ('rubber', join(lathe(bo[::-1], 64, True), lathe([(-.263, .0135), (-.262, .0175), (-.248, .0190)], 48)))
+    EX['clips'] = ('steel', join(lathe([(-.1665, .0420), (-.1665, .0438), (-.1605, .0438), (-.1605, .0425)], 72), lathe([(-.2580, .0180), (-.2580, .0196), (-.2520, .0196), (-.2520, .0185)], 48)))
+    EX['shaft'] = ('dark', lathe([(-.66, 0), (-.66, .0135), (-.250, .0135)], 40))
     EX['tone'] = ('ring', gear(48, .0492, .0540, RZ - .0062, RZ + .0062, .5))
     e = V(np.cos(PS), np.sin(PS), 0); at = lambda r, y=0, z=0: e * r + V(-np.sin(PS), np.cos(PS), 0) * y + V(0, 0, RZ + z)
     EX['sensor'] = ('plastic', join(place(lathe([(.0552, 0), (.0552, .0060), (.0558, .0066), (.0640, .0066), (.0642, .0088), (.0785, .0088), (.0787, .0125), (.0860, .0125), (.0875, .0105), (.0920, .0095), (.0990, .0080), (.0992, .0042)], 40), at(0), e)))
@@ -282,19 +282,22 @@ def shoe():
     def f(p):
         d = upper(p); d = ss(.004, d, cap(p, (-.075, .16, 0), (-.075, .070, 0), .034, .028)); t = np.maximum(np.abs(p[..., 2]) - .0135, np.maximum(-.030 - p[..., 0], p[..., 0] - .070)); d = d + .0022 * (1 - np.clip(np.maximum(t, 0) / .003, 0, 1))
         return d + .0010 * (np.exp(-((p[..., 0] - .088 + np.abs(p[..., 2]) * .9) / .0014) ** 2) + np.exp(-((p[..., 0] + .098 - (p[..., 1] - .03) * .25) / .0014) ** 2))
-    @part('stripe', (-.10, .02, -.06), (.06, .10, .06), .0010, 'accent', .8, True)
-    def f(p): u = p[..., 0] * .83 + p[..., 1] * .55; return np.maximum.reduce([upper(p, .0011), -(upper(p, -.002)), np.abs((u - .028) ) - .007 if 0 else np.minimum(np.abs(u - .030) - .0065, np.abs(u - .008) - .0065), .036 - p[..., 1], p[..., 1] - .076, .012 - np.abs(p[..., 2])])
+    @part('stripe', (-.16, .02, -.06), (-.09, .11, .06), .0010, 'accent', .8, True)
+    def f(p): return np.maximum.reduce([ss(.004, upper(p, .0012), cap(p, (-.075, .16, 0), (-.075, .070, 0), .034, .028)), -(upper(p, -.002)), p[..., 0] + .112 - (p[..., 1] - .03) * .25, .034 - p[..., 1], p[..., 1] - .088])
     la = []
     for i in range(6):
         x = .062 - i * .0165; h = float(np.interp(x, [-.03, .03, .08], [.1015, .0855, .0665])) + .001; s = 1 if i % 2 else -1; la.append(sweep([(x + s * .002, h - .0085, -.0225), (x + s * .001, h + .0005, -.012), (x, h + .0022, 0), (x - s * .001, h + .0005, .012), (x - s * .002, h - .0085, .0225)], .0024, 10, 40))
     for s in (-1, 1): la.append(sweep([(-.022, .1045, 0), (-.018, .118, s * .016), (-.006, .120, s * .034), (.004, .108, s * .036), (-.006, .103, s * .016), (-.020, .1050, 0)], .0021, 10, 60)); la.append(sweep([(-.022, .1045, 0), (-.012, .107, s * .014), (.004, .092, s * .027), (.010, .074, s * .041)], .0021, 10, 50))
     EX['laces'] = ('lace', join(*la))
     @part('sock', (-.13, .06, -.05), (-.02, .17, .05), .0014, 'sock', .8, True)
-    def f(p): r = .0315 + .0008 * np.cos(np.arctan2(p[..., 2], p[..., 0] + .075) * 34); return cap(p, (-.075, .070, 0), (-.080, .160, 0), .0, .0) - r
-    @part('jean', (-.19, .09, -.11), (.05, .56, .11), .0024, 'denim', .75, True)
-    def f(p):
-        y = p[..., 1]; c = np.stack([-.082 - (y - .1) * .10, y, 0 * y], -1); q = p - c; a = np.arctan2(q[..., 2], q[..., 0]); r = np.hypot(q[..., 0], q[..., 2]); R0 = .056 + (y - .12) * .035
-        w = .0045 * np.sin(y * 95 + 1.6 * np.sin(a) + 2 * np.cos(a * 2)) * np.exp(-(y - .13) * 7) + .003 * np.sin(y * 41 + a * 2) + .0022 * np.sin(a * 5 + y * 30); d = np.abs(r - R0 - w) - .0016; hem = np.abs(r - R0 - w - .0008) - .0030
-        return np.maximum(np.minimum(np.maximum(d, .118 + .010 * np.cos(a) - y), np.maximum.reduce([hem, .116 + .010 * np.cos(a) - y, y - .138 - .010 * np.cos(a)])), y - .55) * .8
+    def f(p): r = .0262 + .0005 * np.cos(np.arctan2(p[..., 2], p[..., 0] + .075) * 34); return cap(p, (-.075, .070, 0), (-.080, .160, 0), .0, .0) - r
+    # the trouser leg: an exact folded tube, outside and inside, with a stitched hem
+    NA, NY = 160, 190; A = np.arange(NA + 1) * 2 * np.pi / NA; YY = np.linspace(0, 1, NY); a, u = np.meshgrid(A, YY); y0 = .110 + .012 * np.cos(a) + .004 * np.sin(2 * a); y = y0 + (.56 - y0) * u ** 1.15; h = y - y0
+    w = .0050 * np.sin(y * 92 + 1.7 * np.sin(a) + 2 * np.cos(2 * a)) * np.exp(-((h - .045) / .05) ** 2) + .0032 * np.sin(y * 43 + 2 * a) * np.clip(h / .05, 0, 1) + .0020 * np.sin(5 * a + y * 28) * np.clip(h / .04, 0, 1); r = .0555 + (y - .12) * .035 + w + .0012 * np.exp(-((h - .009) / .010) ** 4) - .0008 * np.exp(-((h - .0195) / .0016) ** 2)
+    def sheet(r, flip):
+        x = np.stack([r * np.cos(a) - .082 - (y - .1) * .10, y, r * np.sin(a) * .97], -1); ty = np.gradient(x, axis=0); ta = np.gradient(x, axis=1); ta[:, 0] = ta[:, -1] = x[:, 1] - x[:, -2]; n = np.cross(ty, ta) * flip; n /= np.linalg.norm(n, axis=-1)[..., None] + 1e-12
+        if (n[..., 0] * np.cos(a)).sum() * flip < 0: n = -n
+        I = (np.arange(NY - 1)[:, None] * (NA + 1) + np.arange(NA)[None]).reshape(-1); return x.reshape(-1, 3), n.reshape(-1, 3), np.concatenate([np.stack([I, I + 1, I + NA + 1], -1), np.stack([I + 1, I + NA + 2, I + NA + 1], -1)])
+    rim = tube(np.stack([(r[0] - .0012) * np.cos(A) - .082 - (y[0] - .1) * .10, y[0], (r[0] - .0012) * np.sin(A) * .97], -1), .0014, 8); EX['jean'] = ('denim', join(sheet(r, 1), sheet(r - .0024, -1), rim))
     save('public/models/abs/shoe.glb')
 if __name__ == '__main__': {'corner': corner, 'abs': absunit, 'shoe': shoe}[sys.argv[1]]()

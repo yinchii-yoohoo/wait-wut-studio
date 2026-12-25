@@ -1,4 +1,6 @@
-import { AbsTest, StreetTest } from "./abs/AbsTest";
+import { AbsBrakesClip } from "./abs/AbsBrakes";
+import absTimeline from "./abs/default-timeline.json";
+import { AbsTest, DriverTest as AbsDriverTest, StreetTest } from "./abs/AbsTest";
 import { PlaneTyresFlatClip } from "./planetyre/PlaneTyresFlat";
 import planeTyresTimeline from "./planetyre/default-timeline.json";
 import { JetTest, TyreTest } from "./planetyre/TyreTest";
@@ -148,7 +150,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="GlideTest" component={GlideTest} durationInFrames={4} fps={30} width={1080} height={1920} />
       <Composition id="WorldTest" component={WorldTest} durationInFrames={5} fps={30} width={1080} height={1920} />
       <Composition id="GameBoyFacts" component={GameBoyFacts} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: gameboyTimeline as Timeline, music: null, sfx: null, voice: null, style: "v2" }} />
+      <Composition id="AbsDriverTest" component={AbsDriverTest} durationInFrames={60} fps={30} width={1080} height={1920} />
       <Composition id="StreetTest" component={StreetTest} durationInFrames={60} fps={30} width={1080} height={1920} />
+      <Composition id="AbsBrakes" component={AbsBrakesClip} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: absTimeline as Timeline, music: null, sfx: null, voice: null, style: "v3" }} />
       <Composition id="AbsTest" component={AbsTest} durationInFrames={60} fps={30} width={1080} height={1920} />
       <Composition id="PlaneTyresFlat" component={PlaneTyresFlatClip} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: planeTyresTimeline as Timeline, music: null, sfx: null, voice: null, style: "v3" }} />
       <Composition id="SeatbeltLock" component={SeatbeltLockClip} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: seatbeltTimeline as Timeline, music: null, sfx: null, voice: null, style: "v3" }} />

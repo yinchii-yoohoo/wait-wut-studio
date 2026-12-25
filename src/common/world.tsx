@@ -170,6 +170,8 @@ export const SKIES = {
   clear: "env/kloofendal_43d_clear_puresky_2k.hdr",
   cumulus: "env/kloofendal_48d_partly_cloudy_puresky_4k.hdr",
   dusk: "env/qwantani_dusk_2_puresky_4k.hdr",
+  citySky: "env/city_sky_2k.hdr", // the same sky without the horizon
+  city: "env/city_bluehour_2k.hdr", // blue hour in a city: cloudy sky, warm lamps (ABS clip)
   sunset: "env/belfast_sunset_puresky_4k.hdr",
 } as const;
 export type SkyName = keyof typeof SKIES;
@@ -206,24 +208,24 @@ export const useHdri = (name: SkyName) => {
  * Photographed sky above the horizon (turned by `yaw`), fading into our haze at the horizon; also lights the plane
  * (scene.environment). `deepen` darkens and saturates the zenith for cruise altitude.
  */
-export const PhotoSky: React.FC<{ atmo: Atmo; name: SkyName; yaw: number; exposure?: number; env?: number; deepen?: number; procedural?: boolean }> = ({ atmo, name, yaw, exposure = 1, env = 0.9, deepen = 0, procedural = false }) => {
+export const PhotoSky: React.FC<{ atmo: Atmo; name: SkyName; yaw: number; exposure?: number; env?: number; deepen?: number; procedural?: boolean; /** light the scene with another photo than the one you see */ envName?: SkyName }> = ({ atmo, name, envName, yaw, exposure = 1, env = 0.9, deepen = 0, procedural = false }) => {
   const { camera, gl, scene } = useThree();
-  const info = useHdri(name);
+  const info = useHdri(name), lit = useHdri(envName ?? name);
   const pm = useMemo(() => {
     // one prefiltered map per WebGL context: every shot has its own canvas, and a map made in another canvas's
     // context renders black there (the plane went grey for part of a shot in the first v3 render)
     let perGl = PMREM_CACHE.get(gl);
     if (!perGl) PMREM_CACHE.set(gl, (perGl = new Map()));
-    const key = name;
+    const key = envName ?? name;
     const hit = perGl.get(key);
     if (hit) return hit;
-    info.tex.mapping = THREE.EquirectangularReflectionMapping;
+    lit.tex.mapping = THREE.EquirectangularReflectionMapping;
     const g = new THREE.PMREMGenerator(gl);
-    const rt = g.fromEquirectangular(info.tex).texture;
+    const rt = g.fromEquirectangular(lit.tex).texture;
     g.dispose();
     perGl.set(key, rt);
     return rt;
-  }, [gl, info, name]);
+  }, [gl, lit, name, envName]);
   scene.environment = pm;
   (scene as unknown as { environmentIntensity: number }).environmentIntensity = env;
   (scene as unknown as { environmentRotation: THREE.Euler }).environmentRotation = new THREE.Euler(0, -yaw, 0);

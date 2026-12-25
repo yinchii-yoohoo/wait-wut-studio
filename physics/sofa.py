@@ -29,7 +29,7 @@ def fall(v=11.0, spin=1.5, seed=0): # the back (y = -) faces the front of the lo
     return run(xml, ['sofa'], 4.0, init=init)['sofa']
 def crash(pose, v0=9.5, T=2.6):
     x, up, z, qx, qy, qz, qw = pose; p = np.array([x, -z, up]); q = np.array([qw, qx, -qz, qy]); R = np.zeros(9); mujoco.mju_quat2Mat(R, q); R = R.reshape(3, 3)
-    c = ''.join(CUSH.format(i=i, p=S(p + R @ np.array([o, .06, .50])), e=f'{-62 + i * 4} {8 * i} {np.degrees(np.arctan2(R[1, 0], R[0, 0])):.1f}') for i, o in enumerate((-.45, .02, .48)))
+    c = ''.join(CUSH.format(i=i, p=S(p + R @ np.array([o, .10, .60])), e=f'{-66} {5 * i - 5} {np.degrees(np.arctan2(R[1, 0], R[0, 0])):.1f}') for i, o in enumerate((-.45, .02, .48)))
     front = """<body name="car" pos="{x} 0 0" mocap="true"><geom type="box" size=".22 .86 .20" pos="-.22 0 .42" friction=".35 .01 .01"/><geom type="box" size=".55 .80 .08" pos="-.75 0 .76" euler="0 -7 0" friction=".3 .01 .01"/><geom type="box" size=".5 .72 .05" pos="-1.75 0 1.12" euler="0 -33 0" friction=".3 .01 .01"/></body>"""
     gap = 4.2; xml = HEAD + SOFA.format(p=S(p), q=S(q), m=M, legs=LEGS.format(m=M)) + c + front.format(x=p[0] - .55 - gap) + '</worldbody></mujoco>'; st = {'x': p[0] - .55 - gap, 'v': v0, 't': 0}; car = []
     def step(m, d):

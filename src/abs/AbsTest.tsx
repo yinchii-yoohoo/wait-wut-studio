@@ -25,3 +25,7 @@ const SV = [
 ];
 export const StreetTest: React.FC = () => { const v = SV[useCurrentFrame() % 3];
   return (<SceneCanvas pose={() => ({ pos: v.p.clone().multiplyScalar(S), target: v.t.clone().multiplyScalar(S), fov: v.f })} shadows env={0} near={0.02} far={4e5} logDepth><Street S={S} t={0}><Prop n="sofa_02" at={[7, 0, 0.4]} ry={-0.9} /><Prop n="sofa_03" at={[14, 0, 0]} ry={-1.7} /><Prop n="Sofa_01" at={[3.5, 0, -3]} /><Prop n="throw_pillows_01" at={[3.2, 0.3, -1.2]} /></Street></SceneCanvas>); };
+
+import { HeroCar } from "./props";
+export const DriverTest: React.FC = () => { const f = useCurrentFrame(), v = [{ p: V(2.6, 1.7, -0.7), t: V(0.35, 1.0, 0.3), f: 32 }, { p: V(0.4, 1.35, 2.6), t: V(0.3, 1.0, 0.3), f: 32 }, { p: V(4.8, 1.3, -2.6), t: V(0.8, 0.7, 0), f: 40 }][f % 3];
+  return (<SceneCanvas pose={() => ({ pos: v.p.clone().multiplyScalar(S), target: v.t.clone().multiplyScalar(S), fov: v.f })} shadows env={0} near={0.02} far={4e5} logDepth><Street S={S} t={0} traffic={false} people={false}><HeroCar x={0} spin={[0, 0, 0, 0]} t={1} steer={f % 3 === 2 ? 0.5 : 0} /></Street></SceneCanvas>); };
