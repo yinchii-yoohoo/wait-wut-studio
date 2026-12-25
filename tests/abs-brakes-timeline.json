@@ -1,0 +1,780 @@
+{
+ "seconds": 41.44,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "This driver is stamping on the brake, yet his car keeps letting go.",
+   "start": 0.2,
+   "end": 3.581,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "This",
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "text": "driver",
+     "start": 0.3,
+     "end": 0.56
+    },
+    {
+     "text": "is",
+     "start": 0.56,
+     "end": 0.84
+    },
+    {
+     "text": "stamping",
+     "start": 0.84,
+     "end": 1.24
+    },
+    {
+     "text": "on",
+     "start": 1.24,
+     "end": 1.34
+    },
+    {
+     "text": "the",
+     "start": 1.34,
+     "end": 1.44
+    },
+    {
+     "text": "brake,",
+     "start": 1.44,
+     "end": 1.62
+    },
+    {
+     "text": "yet",
+     "start": 1.96,
+     "end": 2.16
+    },
+    {
+     "text": "his",
+     "start": 2.16,
+     "end": 2.28
+    },
+    {
+     "text": "car",
+     "start": 2.28,
+     "end": 2.52
+    },
+    {
+     "text": "keeps",
+     "start": 2.52,
+     "end": 2.8
+    },
+    {
+     "text": "letting",
+     "start": 2.8,
+     "end": 3.06
+    },
+    {
+     "text": "go.",
+     "start": 3.06,
+     "end": 3.34
+    }
+   ]
+  },
+  {
+   "id": "disaster",
+   "say": "If it held on, he'd slide straight into that sofa, even while steering away.",
+   "start": 3.881,
+   "end": 8.092,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "If",
+     "start": 3.86,
+     "end": 3.98
+    },
+    {
+     "text": "it",
+     "start": 3.98,
+     "end": 4.04
+    },
+    {
+     "text": "held",
+     "start": 4.04,
+     "end": 4.2
+    },
+    {
+     "text": "on,",
+     "start": 4.2,
+     "end": 4.46
+    },
+    {
+     "text": "he'd",
+     "start": 4.82,
+     "end": 4.98
+    },
+    {
+     "text": "slide",
+     "start": 4.98,
+     "end": 5.16
+    },
+    {
+     "text": "straight",
+     "start": 5.16,
+     "end": 5.56
+    },
+    {
+     "text": "into",
+     "start": 5.56,
+     "end": 5.82
+    },
+    {
+     "text": "that",
+     "start": 5.82,
+     "end": 6.0
+    },
+    {
+     "text": "sofa,",
+     "start": 6.0,
+     "end": 6.24
+    },
+    {
+     "text": "even",
+     "start": 6.74,
+     "end": 7.04
+    },
+    {
+     "text": "while",
+     "start": 7.04,
+     "end": 7.22
+    },
+    {
+     "text": "steering",
+     "start": 7.22,
+     "end": 7.44
+    },
+    {
+     "text": "away.",
+     "start": 7.44,
+     "end": 7.76
+    }
+   ]
+  },
+  {
+   "id": "constraint",
+   "say": "A wheel that stops turning can't steer. It just skids wherever the car was going.",
+   "start": 8.392,
+   "end": 12.915,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "A",
+     "start": 8.32,
+     "end": 8.46
+    },
+    {
+     "text": "wheel",
+     "start": 8.46,
+     "end": 8.66
+    },
+    {
+     "text": "that",
+     "start": 8.66,
+     "end": 8.9
+    },
+    {
+     "text": "stops",
+     "start": 8.9,
+     "end": 9.18
+    },
+    {
+     "text": "turning",
+     "start": 9.18,
+     "end": 9.54
+    },
+    {
+     "text": "can't",
+     "start": 9.54,
+     "end": 9.94
+    },
+    {
+     "text": "steer.",
+     "start": 9.94,
+     "end": 10.16
+    },
+    {
+     "text": "It",
+     "start": 10.76,
+     "end": 10.88
+    },
+    {
+     "text": "just",
+     "start": 10.88,
+     "end": 11.0
+    },
+    {
+     "text": "skids",
+     "start": 11.0,
+     "end": 11.5
+    },
+    {
+     "text": "wherever",
+     "start": 11.5,
+     "end": 11.68
+    },
+    {
+     "text": "the",
+     "start": 11.68,
+     "end": 11.94
+    },
+    {
+     "text": "car",
+     "start": 11.94,
+     "end": 12.14
+    },
+    {
+     "text": "was",
+     "start": 12.14,
+     "end": 12.34
+    },
+    {
+     "text": "going.",
+     "start": 12.34,
+     "end": 12.6
+    }
+   ]
+  },
+  {
+   "id": "fix1",
+   "say": "That's why a sensor at each wheel watches how fast it spins.",
+   "start": 13.215,
+   "end": 16.5,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "That's",
+     "start": 13.18,
+     "end": 13.4
+    },
+    {
+     "text": "why",
+     "start": 13.4,
+     "end": 13.54
+    },
+    {
+     "text": "a",
+     "start": 13.54,
+     "end": 13.68
+    },
+    {
+     "text": "sensor",
+     "start": 13.68,
+     "end": 14.0
+    },
+    {
+     "text": "at",
+     "start": 14.0,
+     "end": 14.26
+    },
+    {
+     "text": "each",
+     "start": 14.26,
+     "end": 14.38
+    },
+    {
+     "text": "wheel",
+     "start": 14.38,
+     "end": 14.64
+    },
+    {
+     "text": "watches",
+     "start": 14.64,
+     "end": 15.14
+    },
+    {
+     "text": "how",
+     "start": 15.14,
+     "end": 15.42
+    },
+    {
+     "text": "fast",
+     "start": 15.42,
+     "end": 15.7
+    },
+    {
+     "text": "it",
+     "start": 15.7,
+     "end": 15.92
+    },
+    {
+     "text": "spins.",
+     "start": 15.92,
+     "end": 16.08
+    }
+   ]
+  },
+  {
+   "id": "problem1",
+   "say": "There, the front left is slowing down far too quickly.",
+   "start": 16.8,
+   "end": 19.488,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "There,",
+     "start": 16.82,
+     "end": 16.98
+    },
+    {
+     "text": "the",
+     "start": 17.14,
+     "end": 17.24
+    },
+    {
+     "text": "front",
+     "start": 17.24,
+     "end": 17.4
+    },
+    {
+     "text": "left",
+     "start": 17.4,
+     "end": 17.58
+    },
+    {
+     "text": "is",
+     "start": 17.58,
+     "end": 17.8
+    },
+    {
+     "text": "slowing",
+     "start": 17.8,
+     "end": 17.98
+    },
+    {
+     "text": "down",
+     "start": 17.98,
+     "end": 18.34
+    },
+    {
+     "text": "far",
+     "start": 18.34,
+     "end": 18.64
+    },
+    {
+     "text": "too",
+     "start": 18.64,
+     "end": 18.92
+    },
+    {
+     "text": "quickly.",
+     "start": 18.92,
+     "end": 19.16
+    }
+   ]
+  },
+  {
+   "id": "fix2",
+   "say": "A valve snaps open, the brake lets go, and the wheel rolls again.",
+   "start": 19.788,
+   "end": 23.564,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "A",
+     "start": 19.82,
+     "end": 19.86
+    },
+    {
+     "text": "valve",
+     "start": 19.86,
+     "end": 20.0
+    },
+    {
+     "text": "snaps",
+     "start": 20.0,
+     "end": 20.32
+    },
+    {
+     "text": "open,",
+     "start": 20.32,
+     "end": 20.72
+    },
+    {
+     "text": "the",
+     "start": 21.12,
+     "end": 21.22
+    },
+    {
+     "text": "brake",
+     "start": 21.22,
+     "end": 21.4
+    },
+    {
+     "text": "lets",
+     "start": 21.4,
+     "end": 21.66
+    },
+    {
+     "text": "go,",
+     "start": 21.66,
+     "end": 21.98
+    },
+    {
+     "text": "and",
+     "start": 22.28,
+     "end": 22.46
+    },
+    {
+     "text": "the",
+     "start": 22.46,
+     "end": 22.56
+    },
+    {
+     "text": "wheel",
+     "start": 22.56,
+     "end": 22.7
+    },
+    {
+     "text": "rolls",
+     "start": 22.7,
+     "end": 23.02
+    },
+    {
+     "text": "again.",
+     "start": 23.02,
+     "end": 23.3
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "say": "Then it bites. Lets go. Bites again, about as fast as a sewing machine.",
+   "start": 23.864,
+   "end": 28.28,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Then",
+     "start": 23.84,
+     "end": 23.96
+    },
+    {
+     "text": "it",
+     "start": 23.96,
+     "end": 24.04
+    },
+    {
+     "text": "bites.",
+     "start": 24.04,
+     "end": 24.18
+    },
+    {
+     "text": "Lets",
+     "start": 24.72,
+     "end": 24.92
+    },
+    {
+     "text": "go.",
+     "start": 24.92,
+     "end": 25.26
+    },
+    {
+     "text": "Bites",
+     "start": 25.82,
+     "end": 26.06
+    },
+    {
+     "text": "again,",
+     "start": 26.06,
+     "end": 26.34
+    },
+    {
+     "text": "about",
+     "start": 26.34,
+     "end": 26.7
+    },
+    {
+     "text": "as",
+     "start": 26.7,
+     "end": 26.88
+    },
+    {
+     "text": "fast",
+     "start": 26.88,
+     "end": 27.04
+    },
+    {
+     "text": "as",
+     "start": 27.04,
+     "end": 27.32
+    },
+    {
+     "text": "a",
+     "start": 27.32,
+     "end": 27.4
+    },
+    {
+     "text": "sewing",
+     "start": 27.4,
+     "end": 27.6
+    },
+    {
+     "text": "machine.",
+     "start": 27.6,
+     "end": 27.96
+    }
+   ]
+  },
+  {
+   "id": "problem2",
+   "say": "Each time, a pump pushes fluid back towards the pedal, and it shakes under his foot.",
+   "start": 28.58,
+   "end": 33.274,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Each",
+     "start": 28.44,
+     "end": 28.68
+    },
+    {
+     "text": "time,",
+     "start": 28.68,
+     "end": 29.06
+    },
+    {
+     "text": "a",
+     "start": 29.32,
+     "end": 29.42
+    },
+    {
+     "text": "pump",
+     "start": 29.42,
+     "end": 29.62
+    },
+    {
+     "text": "pushes",
+     "start": 29.62,
+     "end": 30.1
+    },
+    {
+     "text": "fluid",
+     "start": 30.1,
+     "end": 30.38
+    },
+    {
+     "text": "back",
+     "start": 30.38,
+     "end": 30.68
+    },
+    {
+     "text": "towards",
+     "start": 30.68,
+     "end": 31.0
+    },
+    {
+     "text": "the",
+     "start": 31.0,
+     "end": 31.2
+    },
+    {
+     "text": "pedal,",
+     "start": 31.2,
+     "end": 31.44
+    },
+    {
+     "text": "and",
+     "start": 31.86,
+     "end": 32.02
+    },
+    {
+     "text": "it",
+     "start": 32.02,
+     "end": 32.12
+    },
+    {
+     "text": "shakes",
+     "start": 32.12,
+     "end": 32.34
+    },
+    {
+     "text": "under",
+     "start": 32.34,
+     "end": 32.64
+    },
+    {
+     "text": "his",
+     "start": 32.64,
+     "end": 32.82
+    },
+    {
+     "text": "foot.",
+     "start": 32.82,
+     "end": 33.04
+    }
+   ]
+  },
+  {
+   "id": "problem3",
+   "say": "It feels like something broke. Lifting off is the worst thing he could do.",
+   "start": 33.574,
+   "end": 37.542,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "It",
+     "start": 33.58,
+     "end": 33.64
+    },
+    {
+     "text": "feels",
+     "start": 33.64,
+     "end": 33.82
+    },
+    {
+     "text": "like",
+     "start": 33.82,
+     "end": 34.06
+    },
+    {
+     "text": "something",
+     "start": 34.06,
+     "end": 34.34
+    },
+    {
+     "text": "broke.",
+     "start": 34.34,
+     "end": 34.66
+    },
+    {
+     "text": "Lifting",
+     "start": 35.42,
+     "end": 35.56
+    },
+    {
+     "text": "off",
+     "start": 35.56,
+     "end": 35.86
+    },
+    {
+     "text": "is",
+     "start": 35.86,
+     "end": 36.12
+    },
+    {
+     "text": "the",
+     "start": 36.12,
+     "end": 36.26
+    },
+    {
+     "text": "worst",
+     "start": 36.26,
+     "end": 36.46
+    },
+    {
+     "text": "thing",
+     "start": 36.46,
+     "end": 36.76
+    },
+    {
+     "text": "he",
+     "start": 36.76,
+     "end": 36.94
+    },
+    {
+     "text": "could",
+     "start": 36.94,
+     "end": 37.08
+    },
+    {
+     "text": "do.",
+     "start": 37.08,
+     "end": 37.28
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "When your pedal shakes, keep pressing, and steer around it, just like\u2026",
+   "start": 37.842,
+   "end": 41.34,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "When",
+     "start": 37.88,
+     "end": 37.9
+    },
+    {
+     "text": "your",
+     "start": 37.9,
+     "end": 38.0
+    },
+    {
+     "text": "pedal",
+     "start": 38.0,
+     "end": 38.22
+    },
+    {
+     "text": "shakes,",
+     "start": 38.22,
+     "end": 38.56
+    },
+    {
+     "text": "keep",
+     "start": 39.04,
+     "end": 39.22
+    },
+    {
+     "text": "pressing,",
+     "start": 39.22,
+     "end": 39.48
+    },
+    {
+     "text": "and",
+     "start": 39.48,
+     "end": 39.86
+    },
+    {
+     "text": "steer",
+     "start": 39.86,
+     "end": 40.06
+    },
+    {
+     "text": "around",
+     "start": 40.06,
+     "end": 40.46
+    },
+    {
+     "text": "it,",
+     "start": 40.46,
+     "end": 40.64
+    },
+    {
+     "text": "just",
+     "start": 40.64,
+     "end": 40.82
+    },
+    {
+     "text": "like\u2026",
+     "start": 40.82,
+     "end": 41.1
+    }
+   ]
+  }
+ ]
+}
