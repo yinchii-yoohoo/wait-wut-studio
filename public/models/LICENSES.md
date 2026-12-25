@@ -32,3 +32,9 @@ CC0 needs no credit; kept in the repo (not fetched at render time) so renders ne
 - `sedan-interior.glb`: seats, wheel, door cards and pillars of "Generic Sedan Car" by MMCWorks (CC BY 4.0), smoothed in Blender. Same credit line as the sedan.
 - `characters/kate-jacket.glb`: own work (blender/kate_jacket.py), fitted to the Mixamo character Kate; keep the repo private.
 - The belt reel (`src/belt/reel.tsx`): own work in code, layout from makers' patents.
+
+## ABS brakes (25 Dec 2026)
+- `abs/sofa_02`, `Sofa_01`, `modern_arm_chair_01`, `throw_pillows_01`, `cardboard_box_01`, `street_lamp_01`, `planter_box_01`, `CoffeeCart_01`, `facade` (from "Modular Urban Apartments Facade", thinned): Poly Haven, CC0. No credit needed.
+- Textures `asphalt_04`, `concrete_pavers`, `denim_fabric`: Poly Haven, CC0. Sky/light `env/city_bluehour_2k.hdr`, `env/city_sky_2k.hdr`: made from "Neuer Zollhof", Poly Haven, CC0.
+- `abs/corner.glb` (wheel, brake, sensor), `abs/unit.glb` (ABS unit), `abs/shoe.glb`: own work, `physics/brake_model.py`. Sofa movement: own simulation, `physics/sofa.py`.
+- Hero car: Generic Sedan Car by MMCWorks, CC BY 4.0 (credit in the post).

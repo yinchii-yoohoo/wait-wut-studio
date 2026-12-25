@@ -16,5 +16,5 @@ for k in range(2):
     im=Image.new('RGB',(4*(W+16)+16,2*(H+TH+16)+16),'#F6F1E7'); d=ImageDraw.Draw(im)
     for i,(t,n,x) in enumerate(S[k*8:k*8+8]):
         f=glob.glob(f'/tmp/ab-e*/AbsBrakes-{round(t*30)}.png')[0]; a=Image.open(f).convert('RGB').resize((W,H),Image.LANCZOS); X=16+(i%4)*(W+16); Y=16+(i//4)*(H+TH+16); im.paste(a,(X,Y)); d.text((X+4,Y+H+8),n,font=fb,fill='#D63A14')
-        for j,l in enumerate(wrap(d,x,W-60)): d.text((X+48,Y+H+10+j*36),l,font=ft,fill='#14213D')
+        for j,l in enumerate(wrap(d,x,W-60)): d.text((X+(48 if len(n)<2 else 60),Y+H+10+j*36),l,font=ft,fill='#14213D')
     im.save(f'out/abs-storyboard-{k+1}.jpg',quality=88); print(im.size)

@@ -43,8 +43,8 @@ const grip = (t: number, hz: number) => { const f = ((t * hz) % 1 + 1) % 1; retu
 
 const shots = (tl: Timeline, b: B): Record<Shot, Env> => {
   // ---- hook: 0 s = the sofa mid-tumble, the car already diving on its nose
-  const carX = (t: number) => -6 + 17 * (1 - (1 - t / 4.6) ** 2), spin4 = (t: number, v = 9, hz = 3.2): [number, number, number, number] => [stutter(t, v, hz), stutter(t + 0.13, v, hz), stutter(t + 0.21, v, hz * 0.9), stutter(t + 0.3, v, hz * 0.9)];
-  const hookPose = path([key(0, P(23.6, 0.85, -1.5), P(8, 1.35, -0.1), 38, lin), key(b.stutter, P(22.6, 0.75, -1.45), P(9, 1.05, -0.05), 36, Easing.inOut(Easing.sin))], FL);
+  const carX = (t: number) => -2.5 + 13.2 * (1 - (1 - t / 4.6) ** 2), spin4 = (t: number, v = 9, hz = 3.2): [number, number, number, number] => [stutter(t, v, hz), stutter(t + 0.13, v, hz), stutter(t + 0.21, v, hz * 0.9), stutter(t + 0.3, v, hz * 0.9)];
+  const hookPose = path([key(0, P(23.6, 0.95, -3.5), P(8, 1.30, -0.62), 37, lin), key(b.stutter, P(22.6, 0.75, -1.45), P(9, 1.05, -0.05), 36, Easing.inOut(Easing.sin))], FL);
   const cam = (t: number, p: [number, number, number], q: [number, number, number], fov: number): Pose => ({ pos: P(carX(t) + p[0], p[1], p[2]), target: P(carX(t) + q[0], q[1], q[2]), fov } as Pose);
   const W0: [number, number, number] = [SEDAN.front, 0.35, -SEDAN.halfTrack];
   const stutPose = (t: number) => { const u = sm(t, b.stutter, b.frozen); return cam(t, [W0[0] + 0.62 - 0.16 * u, 0.44 + 0.004 * Math.sin(t * 31), -2.05 + 0.20 * u], [W0[0] + 0.02, 0.36, W0[2]], 36); };
