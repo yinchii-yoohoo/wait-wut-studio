@@ -17,12 +17,13 @@ jobs:
       - env: { ID: "${{ inputs.id }}" }
         run: |
           pip install -q faster-whisper
+          ffmpeg -y -loglevel error -i "$ID/$ID.mp4" -ar 16000 -ac 1 -f s16le /tmp/a.raw || { sudo apt-get install -y -q ffmpeg && ffmpeg -y -loglevel error -i "$ID/$ID.mp4" -ar 16000 -ac 1 -f s16le /tmp/a.raw; }
           python - <<'P'
-          import json, os
+          import json, os, numpy as np
           from faster_whisper import WhisperModel
           i = os.environ["ID"]
           m = WhisperModel("small.en", device="cpu", compute_type="int8")
-          seg, _ = m.transcribe(f"{i}/{i}.mp4", word_timestamps=True, beam_size=5, condition_on_previous_text=False)
+          seg, _ = m.transcribe(np.fromfile("/tmp/a.raw", np.int16).astype(np.float32) / 32768, word_timestamps=True, beam_size=5, condition_on_previous_text=False)
           w = [{"w": x.word.strip(), "s": round(x.start, 2), "e": round(x.end, 2)} for s in seg for x in s.words]
           os.makedirs("tests", exist_ok=True); json.dump(w, open(f"tests/{i}-heard.json", "w"))
           print(" ".join(x["w"] for x in w))
