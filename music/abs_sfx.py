@@ -19,7 +19,7 @@ LEVELS = dict(hook=0.85, frozen=0.66, trolley=1.15, sensor=0.85, side=1.0, crawl
 hit_ = word("disaster", "sofa") + 0.12
 b = dict(hook=0, stutter=word("hook", "yet") - 0.05, frozen=L["disaster"]["start"] - 0.08, crash=hit_ - 0.62, hit=hit_, trolley=st("constraint"), sensor=st("fix1"), side=st("problem1"), crawl=word("problem1", "slowing") - 0.1,
          valve=st("fix2"), click=word("fix2", "click"), ease=word("fix2", "the") - 0.05, go=word("fix2", "let"), roll=word("fix2", "and") - 0.05, unit=st("read"), sew=word("read", "bite") - 0.05, bite=word("read", "let") - 0.05, sew2=word("read", "as", 1) - 0.05,
-         line=st("problem2"), pump=word("problem2", "each") - 0.05, pedal=word("problem2", "and") - 0.05, lift=st("problem3"), pov=word("problem3", "this") - 0.1, press=word("problem3", "not") - 0.05, swerve=st("payoff"), steer=word("payoff", "wheels") - 0.05, slip=word("payoff", "which") - 0.18)
+         line=st("problem2"), pump=word("problem2", "each") - 0.05, pedal=word("problem2", "and") - 0.05, lift=st("problem3"), pov=word("problem3", "this") - 0.1, press=word("problem3", "not") - 0.05, swerve=st("payoff"), steer=word("payoff", "wheels") - 0.55, slip=word("payoff", "which") - 0.18)
 rng = np.random.default_rng(28)
 out = np.zeros((N, 2))
 def load(n):
@@ -150,11 +150,12 @@ t, z = b["sew"], b["bite"]; needle(t, z, 0.72); motor(t, z, E(t, z, 0.02, 0.02),
 t, z = b["bite"], b["sew2"]; road(t, z, E(t, z, 0.02, 0.02), 0.28, 0, 0.8); pads(t, z, 5, 0.2, 1.0); skid(t, z, lambda q: slide(q - t + 0.2, 5), 0.34)
 t, z = b["sew2"], b["line"]; needle(t, z, 0.62); motor(t, z, E(t, z, 0.02, 0.06), 0.16, 72, 72)
 # ---------- 8. the pump shoves fluid back, the pedal shudders ----------
-t, z = b["line"], b["pump"]; whoosh(t, 0.3, pan0=-0.6, pan1=0.6); hit("soft-heavy-0", t + 0.30, 0.55, 0.7); hit("plate-heavy-1", t + 0.32, 0.26, 0.8); fluid(t + 0.28, t + 1.75, [(t + 0.28, 0), (t + 0.6, 1), (t + 1.3, 0.8), (t + 1.75, 0)], 0.85, 0.1, 0.55); creak(t + 1.25, 0.6, 0.22, 0.8); hit("plate-heavy-2", t + 1.35, 0.30, 0.9)
-t, z = b["pump"], b["pedal"]; hit("plate-heavy-1", t + 0.10, 0.30, 1.1); motor(t, z, [(t, 0), (word("problem2", "pump") - 0.1, 0.1), (word("problem2", "pump"), 1), (z, 1)], 0.40, 96, 112); q0 = word("problem2", "shoves") - 0.05
-for n in range(int((z - q0) * 2.4) + 1):   # each shove: out of the box, up the pipe, a kick at the pedal (as in the picture)
-    q = q0 + n / 2.4; k = q + 0.47 / 2.4
-    if q < z: hit("soft-heavy-4", q, 0.34, 1.3); thump(q, 0.34, 118, 64, 0.10); fluid(q, min(z, q + 0.22), [(q, 0), (q + 0.05, 1), (q + 0.17, 0.8), (q + 0.22, 0)], 0.75, -0.2, 0.85)
+t, z = b["line"], b["pump"]; W2 = lambda w, n=0: word("problem2", w, n); p0, a0, b1 = W2("pushes"), W2("fluid"), W2("brakes"); whoosh(t, 0.3, pan0=-0.6, pan1=0.6)
+hit("soft-heavy-0", p0 + 0.05, 0.55, 0.7); hit("plate-heavy-1", p0 + 0.07, 0.26, 0.8); fluid(a0 - 0.05, b1 + 0.05, [(a0 - 0.05, 0), (a0 + 0.2, 1), (b1 - 0.1, 0.9), (b1 + 0.05, 0)], 0.55, 0.1, 0.55); hit("plate-heavy-2", b1, 0.42, 0.9); hit("soft-heavy-3", b1, 0.55, 0.9); thump(b1, 0.55, 105, 58, 0.14); creak(b1 + 0.03, 0.45, 0.25, 0.8)
+t, z = b["pump"], b["pedal"]; g0, pm = W2("let"), W2("pump"); hit("plate-heavy-1", g0, 0.45, 1.15); gas(g0, [(g0, 0.7), (g0 + 0.08, 0.3), (g0 + 0.35, 0)], 0.20, 1800, 7000); fluid(g0, pm, [(g0, 0), (g0 + 0.1, 0.8), (pm - 0.05, 0.6), (pm, 0)], 0.75, 0.1, 0.65); motor(t, z, [(t, 0), (pm - 0.12, 0), (pm, 1), (z, 1)], 0.40, 96, 112); q0 = pm + 0.02
+for n in range(int((z - q0) * 1.9) + 1):   # each shove: out of the box, up the pipe, a kick at the pedal (as in the picture)
+    q = q0 + n / 1.9; k = q + 0.62 / 1.9
+    if q < z: hit("soft-heavy-4", q, 0.34, 1.3); thump(q, 0.34, 118, 64, 0.10); fluid(q, min(z, q + 0.32), [(q, 0), (q + 0.05, 1), (q + 0.27, 0.8), (q + 0.32, 0)], 0.75, -0.2, 0.85)
     if k < z: hit("plate-heavy-1", k, 0.42, 0.85, 0.2); hit("soft-heavy-3", k, 0.70, 0.8, 0.2); thump(k, 0.70, 92, 50, 0.13, 0.2)
 def shudder(t0, t1, gain, g):    # sin(t * 62): about ten kicks a second under the shoe
     for n in range(int(t0 * 62 / (2 * np.pi)), int(t1 * 62 / (2 * np.pi)) + 1):
@@ -166,7 +167,7 @@ t, z = b["lift"], b["pov"]; road(t, z, E(t, z, 0.05, 0.05), 0.26, 0, 0.7); shudd
 t, z = b["pov"], b["press"]; road(t, z, [(t, 0.6), (z, 1), (z + 0.001, 0)], 0.95); bed(bp(S("wind"), 120, 1400), t, z, [(t, 0.4), (z, 1)], 0.45); put(fade(lp(hn, 3000), 0.01, 0.1), t + 0.38, 0.17, 0.3)
 t, z = b["press"], b["swerve"]; road(t, z, E(t, z, 0.03, 0.05), 0.26, 0, 0.7); hit("soft-heavy-0", t + 0.22, 0.85, 0.7); hit("plate-heavy-1", t + 0.24, 0.40, 0.8); thump(t + 0.22, 0.75, 84, 42, 0.25); shudder(t + 0.32, z, lambda q: ss(q, t + 0.3, t + 0.45), 0.95)
 # ---------- 10. round the sofa, and to a stop ----------
-t, z = b["swerve"], b["steer"]; dur = z - t - 0.05; v = lambda q: np.clip(1 - (q - t) / dur, 0, 1); road(t, z, [(t, 1), (t + 0.6 * dur, 0.6), (t + dur, 0.02), (z, 0)], 0.90); skid(t, z, lambda q: slide(q, 5.0) * v(q) ** 0.6, 0.62, -0.1, 0.96); skid(t, t + 1.3, lambda q: 0.5 * np.sin(np.pi * np.clip((q - t) / 1.3, 0, 1)), 0.32, 0.2, 0.8)
+t, z = b["swerve"], b["steer"]; dur = z - t + 0.1; v = lambda q: np.clip(1 - (q - t) / dur, 0, 1); road(t, z, [(t, 1), (t + 0.6 * dur, 0.6), (t + dur, 0.02), (z, 0)], 0.90); skid(t, z, lambda q: slide(q, 5.0) * v(q) ** 0.6, 0.62, -0.1, 0.96); skid(t, t + 1.3, lambda q: 0.5 * np.sin(np.pi * np.clip((q - t) / 1.3, 0, 1)), 0.32, 0.2, 0.8)
 splash(t + 0.55, 0.30, 0.2, 1); s = t + dur; creak(s - 0.18, 0.35, 0.22, 0.7); hit("soft-heavy-2", s, 0.35, 0.6); thump(s, 0.3, 58, 34, 0.3)
 # ---------- 11. "just like...": the sofa slides off the lorry (= the start of the clip) ----------
 t, z = b["steer"], b["slip"]; road(t, z, E(t, z, 0.04, 0.05), 0.95); splash(t + 0.2, 0.22, -0.2, 1); splash(t + 0.9, 0.18, 0.2, 2); skid(t, z, lambda q: 0.25 * np.ones_like(q), 0.22, 0.1, 0.82)
