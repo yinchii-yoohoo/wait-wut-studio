@@ -58,15 +58,14 @@
       "id": "read",
       "say": "You know it as ABS, the anti-lock braking system. Bite, let go, bite again, as fast as a sewing machine.",
       "shot": "Pull out from the valve: the letters ABS cast into the metal unit. Then a sewing machine needle hammering through cloth, cut in rhythm with the brake pads.",
-      "speak": "You know it as A. B. S., the anti-lock braking system. Bite, let go, bite again, as fast as a sewing machine.",
       "emph": [
         "ABS,"
       ]
     },
     {
       "id": "problem2",
-      "say": "Each time, a pump shoves fluid back at the pedal. That's why it shakes under his foot.",
-      "shot": "Follow the brake pipe from the pump back to the pedal: a shoe on a shuddering pedal."
+      "say": "His pedal pushes fluid down a pipe, to squeeze the brakes. Each time they let go, a pump shoves it back up, and it kicks his foot.",
+      "shot": "Side cutaway, all in one picture: foot, pedal, one see-through pipe, the ABS box, the brake. Orange fluid runs down as he presses; then the box shoves it back up in pulses and the pedal kicks the shoe."
     },
     {
       "id": "problem3",
@@ -75,8 +74,8 @@
     },
     {
       "id": "payoff",
-      "say": "When your pedal shakes, keep pressing, and steer around it, just like…",
-      "shot": "Front of the car swings past the sofa and stops beside it, one cushion on the bonnet. Back to frame 1."
+      "say": "When your pedal shakes, keep pressing, and steer around it. Wheels that roll can steer, which is why…",
+      "shot": "The car swings past the sofa; close on the front wheel, turned and rolling; then the lorry rushes past the camera and the sofa tumbles off it, exactly into frame 1."
     }
   ],
   "sources": [
