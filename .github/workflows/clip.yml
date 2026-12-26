@@ -8,6 +8,7 @@ on:
       comp: { description: "Composition id", required: true }
       name: { description: "File name", required: true }
       frames: { description: "Total frames", required: true }
+      from: { description: "First frame", default: "0" }
       piece: { description: "Frames per piece", default: "15" }
       scale: { description: "Scale of 1080x1920", default: "0.75" }
 permissions:
@@ -19,7 +20,7 @@ jobs:
       m: ${{ steps.p.outputs.m }}
     steps:
       - id: p
-        run: python3 -c "import json;n=int('${{ inputs.frames }}');k=int('${{ inputs.piece }}');print('m='+json.dumps({'include':[{'i':'%03d'%(a//k),'f':'%d-%d'%(a,min(n,a+k)-1)} for a in range(0,n,k)]}))" >> "$GITHUB_OUTPUT"
+        run: python3 -c "import json;n=int('${{ inputs.frames }}');s=int('${{ inputs.from }}');k=int('${{ inputs.piece }}');print('m='+json.dumps({'include':[{'i':'%04d'%a,'f':'%d-%d'%(a,min(n,a+k)-1)} for a in range(s,n,k)]}))" >> "$GITHUB_OUTPUT"
   piece:
     needs: plan
     runs-on: ubuntu-latest
