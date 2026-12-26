@@ -341,7 +341,7 @@ def main():
                 "pos": l.get("pos", "top"),
                 "captions": False if l.get("silent") else l.get("captions", True),
                 "emph": l.get("emph", []),
-                "words": [] if l.get("silent") else out_of_silence(align(l["say"], start, end, heard, spoken(l) != l["say"]), buf),
+                "words": [] if l.get("silent") else align(l["say"], start, end, heard, spoken(l) != l["say"]) if estimate else out_of_silence(align(l["say"], start, end, heard, spoken(l) != l["say"]), buf),
                 **({"silent": True} if l.get("silent") else {}),
             }
         )

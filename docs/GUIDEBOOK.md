@@ -578,6 +578,13 @@ Added 23 Dec from the train-wheels clip (owner: "sound effect will be really imp
 35. **A moving test before every full render (26 Dec, ABS clip):** stills hid five faults that motion showed: cushions flying before the car hit
     the sofa, a car that never got past the thing it steers around, wheels turning so fast they strobed (keep a turning wheel under about 25 degrees
     a frame), a shake too small to see, and daylight inside the wheel arches. Check that the cause comes before the effect in every event.
+36. **The loop is one sentence with a reason in it** (owner, 26 Dec, on "just like...": "doesn't really loop"). End on a cause that line 1 answers:
+    "Wheels that roll can steer, which is why... / this driver is stamping on the brake, yet his car keeps letting go." The last shot is the second
+    BEFORE frame 1: same street, same clock, same camera path, ending on frame 1's exact picture (`slip` in `src/abs/AbsBrakes.tsx`).
+37. **Explain a system by its whole path, not the inside of one box** (owner, 26 Dec: "the fluid pump part is hard to understand"). Say what the
+    thing does before what goes wrong with it, show start, middle and end in ONE picture (foot, pipe, box, brake), and let one glowing thing travel it.
+38. **Abbreviations are written plainly for the voice** ("ABS", never "A. B. S.": the full stops put a pause before the S). `voice/tts.py` now also moves
+    a word that follows a pause to where the voice really starts, so captions and sounds land on it.
 
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's
