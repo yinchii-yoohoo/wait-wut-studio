@@ -9,6 +9,7 @@ by = {l["id"]: l for l in job["lines"]}
 for l in p["timeline"]["lines"]:
     j = by.get(l["id"], {})
     l["emph"] = j.get("emph", []); l["pos"] = j.get("pos", l["pos"])
+    if j.get("captionAt"): l["captionAt"] = j["captionAt"]
 p.update(textOnly=True, music=None, sfx=None, voice=None, style=job.get("style", "v3"))
 json.dump(p, open(f"{d}/{jid}-text-props.json", "w"))
 chrome = subprocess.check_output(["which", "google-chrome"]).decode().strip()

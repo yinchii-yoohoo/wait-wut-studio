@@ -140,7 +140,8 @@ export const Captions: React.FC<{ timeline: Timeline; size?: number; bright?: st
   const t = frame / fps;
   const line = timeline.lines.find((l) => l.captions && t >= l.start - 0.05 && t < l.end + 0.25);
   if (!line || !line.words.length) return null;
-  const pages = pagesOf(line.words);
+  const moved = line.captionAt;
+  const pages = pagesOf(moved ? line.words.map((w, i) => ({ ...w, start: moved[i] ?? w.start })) : line.words);
   let page = pages[0];
   for (const p of pages) if (t >= p[0].start - 0.05) page = p;
   return (

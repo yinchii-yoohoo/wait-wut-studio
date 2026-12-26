@@ -11,6 +11,8 @@ export type Line = {
   captions: boolean;
   emph: string[];
   words: Word[];
+  /** caption times moved by hand after listening (word index -> second); picture and sound keep `words` */
+  captionAt?: Record<string, number>;
   // true for a stamp with no voice (the "Wait… Wut?!" sting on new jobs, from 11 Dec 2026)
   silent?: boolean;
 };

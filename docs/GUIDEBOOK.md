@@ -585,6 +585,10 @@ Added 23 Dec from the train-wheels clip (owner: "sound effect will be really imp
     thing does before what goes wrong with it, show start, middle and end in ONE picture (foot, pipe, box, brake), and let one glowing thing travel it.
 38. **Abbreviations are written plainly for the voice** ("ABS", never "A. B. S.": the full stops put a pause before the S). `voice/tts.py` now also moves
     a word that follows a pause to where the voice really starts, so captions and sounds land on it.
+39. **Text and voice match, word for word and in time** (owner, 26 Dec: "the first frame, the voice and text doesn't match"). The hook title is the
+    spoken hook line itself, never a shorter version ("This driver is", not "He's"). Before sending: run the workflow "Listen" (`listen.yml`, input id), which
+    writes down what is really heard in the finished video, then `python3 scripts/heard_check.py <heard.json> <timeline.json>`: no different words, and look
+    into every word more than 0.25 s apart. Fix a late or early caption with the line's `"captionAt": {"<word index>": <second>}` (text only, no 3D).
 
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's

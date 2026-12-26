@@ -2,6 +2,7 @@
   "id": "abs-brakes",
   "composition": "AbsBrakes",
   "style": "v3",
+  "timing": 1,
   "structure": "event-chain",
   "ending": "payoff",
   "tail": 0.1,
@@ -60,7 +61,13 @@
       "shot": "Pull out from the valve: the letters ABS cast into the metal unit. Then a sewing machine needle hammering through cloth, cut in rhythm with the brake pads.",
       "emph": [
         "ABS,"
-      ]
+      ],
+      "captionAt": {
+        "1": 22.86,
+        "2": 23.02,
+        "3": 23.18,
+        "4": 23.35
+      }
     },
     {
       "id": "problem2",
@@ -75,7 +82,14 @@
     {
       "id": "payoff",
       "say": "When your pedal shakes, keep pressing, and steer around it. Wheels that roll can steer, which is why…",
-      "shot": "The car swings past the sofa; close on the front wheel, turned and rolling; then the lorry rushes past the camera and the sofa tumbles off it, exactly into frame 1."
+      "shot": "The car swings past the sofa; close on the front wheel, turned and rolling; then the lorry rushes past the camera and the sofa tumbles off it, exactly into frame 1.",
+      "captionAt": {
+        "5": 43.02,
+        "6": 43.44,
+        "7": 43.62,
+        "8": 43.88,
+        "9": 44.17
+      }
     }
   ],
   "sources": [

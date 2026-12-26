@@ -119,7 +119,7 @@ def layout(job, durations):
     return out, total
 
 
-def whisper_words(mono44k):
+def whisper_words(mono44k, model_name="small.en"):
     """Word times from faster-whisper. Takes the voice as a 44.1 kHz array
     (passed as 16 kHz float32, so no audio-file decoding is needed).
     Any problem here falls back to evenly spread word times."""
@@ -127,7 +127,7 @@ def whisper_words(mono44k):
         from faster_whisper import WhisperModel
 
         audio16 = resample(mono44k, SR_OUT, 16000).astype(np.float32)
-        model = WhisperModel("base.en", device="cpu", compute_type="int8")
+        model = WhisperModel(model_name, device="cpu", compute_type="int8")
         segs, _ = model.transcribe(audio16, word_timestamps=True, language="en", vad_filter=False)
         res = []
         for s in segs:
@@ -140,10 +140,11 @@ def whisper_words(mono44k):
         return None
 
 
-def out_of_silence(words, mono):
+def out_of_silence(words, mono, min_pause=0.10):
     """whisper often starts the first word after a pause inside (or before) that pause (26 Dec 2026: "Bite" 0.58 s early). Every word
     that follows a comma, a full stop or the start of the line is moved to where the voice really starts again, and the words up to the
-    next pause are stretched to fit, so captions, picture and sound effects land on the word."""
+    next pause are stretched to fit, so captions, picture and sound effects land on the word. A "p" or "t" closes the mouth for up to
+    80 ms: that is not a pause ("keep pressing, and" was 0.35 s early), so a pause is at least `min_pause`."""
     if not words:
         return words
     x = np.asarray(mono, dtype=np.float64); x = x.mean(1) if x.ndim > 1 else x
@@ -152,7 +153,7 @@ def out_of_silence(words, mono):
     for i, q in enumerate(quiet + [False]):
         if q and a is None: a = i
         elif not q and a is not None:
-            if i - a >= 7: gaps.append((a / 100, i / 100))
+            if i - a >= round(min_pause * 100): gaps.append((a / 100, i / 100))
             a = None
     first = [0] + [k for k in range(1, len(words)) if words[k - 1]["text"][-1] in ",.:;!?…"]
     old = [w["start"] for w in words]; end = words[-1]["end"]; cut, last = {}, -1.0
@@ -328,7 +329,8 @@ def main():
         buf *= 10 ** (-16 / 20) / max(rms, 1e-6)
         buf = np.tanh(buf * 1.1) / np.tanh(1.1)
         write_wav(wav_out, buf)
-        heard = whisper_words(buf)
+        old = job.get("timing") == 1  # finished before 26 Dec evening: keep the word times its picture was rendered with
+        heard = whisper_words(buf, "base.en" if old else "small.en")
 
     timeline = {"seconds": total, "lines": []}
     for l, (start, end) in zip(lines, spans):
@@ -341,8 +343,9 @@ def main():
                 "pos": l.get("pos", "top"),
                 "captions": False if l.get("silent") else l.get("captions", True),
                 "emph": l.get("emph", []),
-                "words": [] if l.get("silent") else align(l["say"], start, end, heard, spoken(l) != l["say"]) if estimate else out_of_silence(align(l["say"], start, end, heard, spoken(l) != l["say"]), buf),
+                "words": [] if l.get("silent") else align(l["say"], start, end, heard, spoken(l) != l["say"]) if estimate else out_of_silence(align(l["say"], start, end, heard, spoken(l) != l["say"]), buf, 0.07 if job.get("timing") == 1 else 0.10),
                 **({"silent": True} if l.get("silent") else {}),
+                **({"captionAt": l["captionAt"]} if l.get("captionAt") else {}),
             }
         )
     json.dump(timeline, open(timeline_out, "w"), indent=1)
