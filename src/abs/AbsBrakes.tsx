@@ -137,6 +137,6 @@ const shots = (tl: Timeline, b: B): Record<Shot, Env> => {
 export const AbsBrakesClip: React.FC<ExplainerProps> = (props) => {
   const f = useCurrentFrame(), { fps } = useVideoConfig(), t = f / fps, tl = props.timeline, b = beats(tl), sh = shots(tl, b), segs: Seg<Shot>[] = ORDER.map((w) => ({ w, a: w === "hook" ? -1 : b[w], tr: TRN[w] }));
   const shotOf = (q: number) => { let r: Shot = "hook"; for (const s of segs) if (q >= s.a) r = s.w; return r; }, yet = word(tl, "hook", "yet", 1.9);
-  const titles = [{ from: 0, to: yet, lines: ["He's [stamping]", "on the brake"] }, { from: yet - 0.02, to: tl.lines[1].start, lines: ["yet his car", "keeps [letting go]"] }];
-  return <Explainer {...props} scene={<CutScene t={t} segs={segs} render={(w) => sh[w].node(t)} bg="#2A2B36" />} pose={(q) => sh[shotOf(q)].pose(q)} hook={["He's [stamping]", "on the brake"]} titles={titles} question={["", ""]} labels={[]} brightLines={[]} />;
+  const titles = [{ from: 0, to: yet, lines: ["This driver is", "[stamping] on the brake"] }, { from: yet - 0.02, to: tl.lines[1].start, lines: ["yet his car", "keeps [letting go]"] }];
+  return <Explainer {...props} scene={<CutScene t={t} segs={segs} render={(w) => sh[w].node(t)} bg="#2A2B36" />} pose={(q) => sh[shotOf(q)].pose(q)} hook={["This driver is", "[stamping] on the brake"]} titles={titles} question={["", ""]} labels={[]} brightLines={[]} />;
 };

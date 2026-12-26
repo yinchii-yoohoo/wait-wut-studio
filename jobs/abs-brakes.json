@@ -18,8 +18,8 @@
     "style": "soft"
   },
   "hook": [
-    "He's [stamping] on the brake,",
-    "yet his car keeps letting go"
+    "This driver is [stamping] on the brake,",
+    "yet his car keeps letting go."
   ],
   "notes": "Script v1, 25 Dec, owner 17:12: 'almost there', name the feature ABS: done in line 7 (the reveal, after the viewer has seen it work). Never show the lit ABS dashboard light: that light means a fault. No number for the speed: sources disagree (4-6, 5-10, 10-15, Bosch 'up to 40' a second); sewing machine at 600-1,000 stitches a minute = 10-17 a second. Never say ABS always stops shorter (gravel: 28% longer, NHTSA). The return pump sends fluid back towards the pedal: that is the shake; it does not press the brake on.",
   "lines": [

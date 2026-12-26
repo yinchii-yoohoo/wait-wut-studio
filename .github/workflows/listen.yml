@@ -1,0 +1,31 @@
+name: Listen
+# Writes down what is really HEARD in a finished video (speech recognition), with word times, to compare with the text on screen.
+# Result: renders branch, tests/<id>-heard.json
+on:
+  workflow_dispatch:
+    inputs:
+      id: { description: "Video id (folder on the renders branch)", required: true }
+permissions:
+  contents: write
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: renders, fetch-depth: 1 }
+      - env: { ID: "${{ inputs.id }}" }
+        run: |
+          pip install -q faster-whisper
+          python - <<'P'
+          import json, os
+          from faster_whisper import WhisperModel
+          i = os.environ["ID"]
+          m = WhisperModel("small.en", device="cpu", compute_type="int8")
+          seg, _ = m.transcribe(f"{i}/{i}.mp4", word_timestamps=True, beam_size=5, condition_on_previous_text=False)
+          w = [{"w": x.word.strip(), "s": round(x.start, 2), "e": round(x.end, 2)} for s in seg for x in s.words]
+          os.makedirs("tests", exist_ok=True); json.dump(w, open(f"tests/{i}-heard.json", "w"))
+          print(" ".join(x["w"] for x in w))
+          P
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git add tests && (git diff --cached --quiet || git commit -qm "heard: $ID") && git pull -q --rebase origin renders && git push -q origin HEAD:renders
