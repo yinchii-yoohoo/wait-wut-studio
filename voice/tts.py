@@ -140,6 +140,37 @@ def whisper_words(mono44k):
         return None
 
 
+def out_of_silence(words, mono):
+    """whisper often starts the first word after a pause inside (or before) that pause (26 Dec 2026: "Bite" 0.58 s early). Every word
+    that follows a comma, a full stop or the start of the line is moved to where the voice really starts again, and the words up to the
+    next pause are stretched to fit, so captions, picture and sound effects land on the word."""
+    if not words:
+        return words
+    x = np.asarray(mono, dtype=np.float64); x = x.mean(1) if x.ndim > 1 else x
+    h = int(0.01 * SR_OUT); quiet = [np.sqrt((x[i:i + h] ** 2).mean()) < 0.008 for i in range(0, len(x) - h, h)]
+    gaps, a = [], None
+    for i, q in enumerate(quiet + [False]):
+        if q and a is None: a = i
+        elif not q and a is not None:
+            if i - a >= 7: gaps.append((a / 100, i / 100))
+            a = None
+    first = [0] + [k for k in range(1, len(words)) if words[k - 1]["text"][-1] in ",.:;!?…"]
+    old = [w["start"] for w in words]; end = words[-1]["end"]; cut, last = {}, -1.0
+    for k in first:
+        near = [g for g in gaps if g[1] > last + 0.12 and old[k] - 0.15 <= g[1] <= old[k] + 0.65]
+        if not near and k:
+            continue                          # no real pause here: the word stays part of the run before it
+        g = min(near, key=lambda g: abs(g[1] - old[k])) if near else (old[k], old[k])
+        cut[k] = g; last = g[1]
+    first = sorted(cut)
+    for n, k in enumerate(first):
+        nx = first[n + 1] if n + 1 < len(first) else None; stop = nx if nx is not None else len(words)
+        o0, o1 = old[k], old[nx] if nx is not None else end; n0, n1 = cut[k][1], max(cut[k][1] + 0.12, cut[nx][0]) if nx is not None else max(end, cut[k][1] + 0.12)
+        for m in range(k, stop): words[m]["start"] = round(n0 + (old[m] - o0) / max(o1 - o0, 1e-3) * (n1 - n0), 3)
+        for m in range(k, stop): words[m]["end"] = round(words[m + 1]["start"] if m + 1 < stop else n1, 3)
+    return words
+
+
 def match_words(script, inside, start, end):
     """Times for the script's words when whisper wrote some of them differently (a year as three words):
     matching words keep their heard times, the words between them share the gap."""
@@ -310,7 +341,7 @@ def main():
                 "pos": l.get("pos", "top"),
                 "captions": False if l.get("silent") else l.get("captions", True),
                 "emph": l.get("emph", []),
-                "words": [] if l.get("silent") else align(l["say"], start, end, heard, spoken(l) != l["say"]),
+                "words": [] if l.get("silent") else out_of_silence(align(l["say"], start, end, heard, spoken(l) != l["say"]), buf),
                 **({"silent": True} if l.get("silent") else {}),
             }
         )

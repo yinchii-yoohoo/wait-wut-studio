@@ -14,7 +14,7 @@ L = {l["id"]: l for l in tl["lines"]}
 clean = lambda s: "".join(c for c in s.lower() if c.isalpha() or c == "'")
 word = lambda i, w, n=0: [x["start"] for x in L[i]["words"] if clean(x["text"]).startswith(w)][n]
 st = lambda i: L[i]["start"] - 0.05
-LEVELS = dict(hook=0.85, frozen=0.8, trolley=1.15, sensor=0.85, side=1.0, crawl=1.0, valve=1.35, ease=1.35, unit=1.6, sew=0.8, bite=0.62, sew2=0.85, pump=0.72, pedal=0.46, lift=0.52, press=0.52, slip=1.7)                       # louder or softer per shot, measured on the mix
+LEVELS = dict(hook=0.85, frozen=0.66, trolley=1.15, sensor=0.85, side=1.0, crawl=1.0, valve=1.35, ease=1.35, unit=1.6, sew=0.8, bite=0.62, sew2=0.85, pump=0.72, pedal=0.46, lift=0.52, press=0.52, line=1.35, slip=1.05)                       # louder or softer per shot, measured on the mix
 # ---- the shots, as in AbsBrakes.tsx
 hit_ = word("disaster", "sofa") + 0.12
 b = dict(hook=0, stutter=word("hook", "yet") - 0.05, frozen=L["disaster"]["start"] - 0.08, crash=hit_ - 0.62, hit=hit_, trolley=st("constraint"), sensor=st("fix1"), side=st("problem1"), crawl=word("problem1", "slowing") - 0.1,
@@ -123,7 +123,7 @@ for n in range(12):              # the caliper letting go, close to the wheel in
 t, h = b["frozen"], b["hit"]; skid(t, h, lambda q: np.interp(q, [t, t + 0.05, h - 0.1, h], [0, 0.85, 1.0, 1.0]), 0.95, 0.0, 0.94); road(t, h, E(t, h, 0.02, 0.02), 0.5); skid(h, b["trolley"], lambda q: np.interp(q, [h, h + 0.5, h + 1.3, h + 1.6], [0.8, 0.7, 0.2, 0]), 0.60, 0.2, 0.80)
 hit("punch-heavy-1", h, 0.9, 0.7); hit("plate-heavy-3", h, 0.8, 0.62); hit("metal-heavy-2", h + 0.005, 0.45, 0.7); hit("wood-heavy-3", h, 0.9, 0.7); hit("wood-heavy-0", h + 0.05, 0.6, 0.85); thump(h, 1.0, 92, 34, 0.55); hit("tin-medium-2", h + 0.03, 0.35, 0.8); put(fade(lp(norm(S("glass")), 7000), 0.001, 0.2), h + 0.02, 0.10, 0.2) if os.path.exists("public/sfx/abs/glass.wav") else None
 for q, g, p in ((0.16, 0.5, 0.2), (0.34, 0.36, -0.2), (0.62, 0.42, 0.4), (0.95, 0.30, 0.0), (1.2, 0.2, 0.3)): hit("soft-heavy-4", h + q, g, 0.75, p); hit("wood-light-1", h + q + 0.02, 0.4 * g, 0.9, p)
-whoosh(h - 0.06, 0.35, 0.3)
+whoosh(h - 0.04, 0.22, 0.24)
 # ---------- 3. a trolley with locked wheels ----------
 t, z = b["trolley"], b["sensor"]; whoosh(t, 0.34, pan0=0.6, pan1=-0.6); road(t, z, E(t, z, 0.1, 0.06), 0.20); dy = lambda q: np.interp(q, [t, t + 0.15, z - 0.4, z], [0, 1, 0.65, 0.5]); rattle(t, z, 26, dy, 0.24, "metal-light", (0.75, 1.15)); rattle(t, z, 9, dy, 0.17, "tin-medium", (1.1, 1.5))
 n = int((z - t) * SR); u = np.arange(n) / SR; put(fade(norm(bp(loopnoise(pitch(sq, 1.12), n), 500, 5200), 0.07) * dy(t + u) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.7 * u) ** 2), 0.05, 0.06), t, 0.40, 0.1); put(fade(norm(bp(noise(n), 300, 2600), 0.08) * dy(t + u), 0.04, 0.05), t, 0.35)
@@ -166,7 +166,7 @@ t, z = b["lift"], b["pov"]; road(t, z, E(t, z, 0.05, 0.05), 0.26, 0, 0.7); shudd
 t, z = b["pov"], b["press"]; road(t, z, [(t, 0.6), (z, 1), (z + 0.001, 0)], 0.95); bed(bp(S("wind"), 120, 1400), t, z, [(t, 0.4), (z, 1)], 0.45); put(fade(lp(hn, 3000), 0.01, 0.1), t + 0.38, 0.17, 0.3)
 t, z = b["press"], b["swerve"]; road(t, z, E(t, z, 0.03, 0.05), 0.26, 0, 0.7); hit("soft-heavy-0", t + 0.22, 0.85, 0.7); hit("plate-heavy-1", t + 0.24, 0.40, 0.8); thump(t + 0.22, 0.75, 84, 42, 0.25); shudder(t + 0.32, z, lambda q: ss(q, t + 0.3, t + 0.45), 0.95)
 # ---------- 10. round the sofa, and to a stop ----------
-t, z = b["swerve"], b["steer"]; dur = z - t - 0.05; v = lambda q: np.clip(1 - (q - t) / dur, 0, 1); road(t, z, [(t, 1), (t + 0.6 * dur, 0.6), (t + dur, 0.02), (z, 0)], 0.90); skid(t, z, lambda q: slide(q, 5.0) * v(q) ** 0.6, 0.80, -0.1, 0.96); skid(t, t + 1.3, lambda q: 0.5 * np.sin(np.pi * np.clip((q - t) / 1.3, 0, 1)), 0.32, 0.2, 0.8)
+t, z = b["swerve"], b["steer"]; dur = z - t - 0.05; v = lambda q: np.clip(1 - (q - t) / dur, 0, 1); road(t, z, [(t, 1), (t + 0.6 * dur, 0.6), (t + dur, 0.02), (z, 0)], 0.90); skid(t, z, lambda q: slide(q, 5.0) * v(q) ** 0.6, 0.62, -0.1, 0.96); skid(t, t + 1.3, lambda q: 0.5 * np.sin(np.pi * np.clip((q - t) / 1.3, 0, 1)), 0.32, 0.2, 0.8)
 splash(t + 0.55, 0.30, 0.2, 1); s = t + dur; creak(s - 0.18, 0.35, 0.22, 0.7); hit("soft-heavy-2", s, 0.35, 0.6); thump(s, 0.3, 58, 34, 0.3)
 # ---------- 11. "just like...": the sofa slides off the lorry (= the start of the clip) ----------
 t, z = b["steer"], b["slip"]; road(t, z, E(t, z, 0.04, 0.05), 0.95); splash(t + 0.2, 0.22, -0.2, 1); splash(t + 0.9, 0.18, 0.2, 2); skid(t, z, lambda q: 0.25 * np.ones_like(q), 0.22, 0.1, 0.82)
