@@ -1,0 +1,88 @@
+{
+  "id": "runway-grooves",
+  "composition": "RunwayGrooves",
+  "style": "v3",
+  "structure": "event-chain",
+  "ending": "payoff",
+  "tail": 0.1,
+  "voice": "af_heart+af_bella:0.35",
+  "speed": 1.05,
+  "delivery": "expressive",
+  "gap": 0.3,
+  "music": {
+    "seed": 163,
+    "drop": {
+      "beat": "constraint"
+    },
+    "volume": 0.35,
+    "style": "soft"
+  },
+  "lines": [
+    {
+      "id": "hook",
+      "say": "This runway is brand new, yet someone's sawing thousands of cuts into it.",
+      "shot": "Bright morning, fresh black runway. A wide sawing machine rolls towards us, a row of spinning blades biting into the smooth surface, wet slurry streaming off, a comb of fresh lines behind it. Tower and terminal far behind."
+    },
+    {
+      "id": "disaster",
+      "say": "Leave it smooth, and a plane landing in heavy rain could slide right off the end.",
+      "shot": "The same runway uncut, in a downpour: an airliner touches down in a wall of spray and doesn't slow, the red end lights rush up, it runs off onto the grass."
+    },
+    {
+      "id": "constraint",
+      "say": "At that speed, water can't get out of the way. The tyres skip on top, like a stone across a lake.",
+      "shot": "Ground level: the tyre meets the water, a wedge builds under it and lifts it. Cut: a flat stone skips across a calm lake at sunrise."
+    },
+    {
+      "id": "problem1",
+      "say": "Now the wheels can stop turning, with nobody touching the brakes.",
+      "shot": "Close on the main wheel: spinning fast, then slower, then still, while the runway keeps rushing past under a film of water."
+    },
+    {
+      "id": "fix1",
+      "say": "Car tyres have channels to let water out. Here, the ground gets them too.",
+      "shot": "A real car tyre rolls through a puddle, water squirting out of its tread. The tread's lines carry on, out of the tyre, as the fresh cuts in the runway."
+    },
+    {
+      "id": "read",
+      "say": "Each cut is about as wide as a pencil, and a long runway gets almost eighty thousand.",
+      "shot": "A pencil lies in one cut, fitting it. The camera lifts and the cuts run to the horizon."
+    },
+    {
+      "id": "fix2",
+      "say": "The water shoots out sideways, and rubber meets the ground.",
+      "shot": "The wheel again, in the rain, now on the cut runway, seen from the side at ground level: water jets out of every cut under the tyre, the wheel spins up and grips."
+    },
+    {
+      "id": "problem2",
+      "say": "But every landing smears rubber on top, and slowly, the cuts fill up.",
+      "shot": "Touchdown puff of smoke, black streaks; close: soft rubber packed into the cuts, one landing after another."
+    },
+    {
+      "id": "fix3",
+      "say": "What cleans them? More water, blasted hard enough to peel the rubber off.",
+      "shot": "Night: a truck with flashing lights crawls along, spinning jets under it; black surface goes in, clean lines come out."
+    },
+    {
+      "id": "problem3",
+      "say": "On some concrete roads, your car crosses similar cuts. That's the hum you hear.",
+      "shot": "From the driver's seat of a family car at dusk: the road surface changes to grooved concrete, the coffee in the cup holder trembles."
+    },
+    {
+      "id": "payoff",
+      "say": "A smooth runway only looks finished. In the rain, it's a slide, which is why…",
+      "shot": "The mirror-smooth new runway in the morning sun, the sawing machine lowering its blades: the second before frame 1."
+    }
+  ],
+  "sources": [
+    "Grooves 6 x 6 mm, 38 mm apart, across the full length; new asphalt is saw cut after curing (usually 30 days); they let rain water escape from beneath landing tyres; rubber covers the texture; high-pressure water removes it: FAA AC 150/5320-12C par. 1-3, 1-4, 2-19, 2-21, 4-2 https://www.faa.gov/documentLibrary/media/Advisory_Circular/150-5320-12C.pdf",
+    "Not every runway is grooved; grooves do not replace surface slope: Transport Canada AC 300-008 https://tc.canada.ca/en/aviation/reference-centre/advisory-circulars/advisory-circular-ac-no-300-008",
+    "A tyre on water stops rotating even without brakes: NACA/NASA treadmill tests https://ntrs.nasa.gov/api/citations/19930085259/downloads/19930085259.pdf ; 'spin-down of wheel': NASA TN D-2056 https://ntrs.nasa.gov/api/citations/19640000612/downloads/19640000612.pdf",
+    "Braking action lost, 3 mm of water: https://skybrary.aero/articles/aquaplaning",
+    "Flooded, 100 knots: grip about 0.4 grooved against 0.04 smooth: NASA, Horne and Brooks 1968 https://ntrs.nasa.gov/api/citations/19680012594/downloads/19680012594.pdf",
+    "Rubber fills the grooves: US patent 5228623; rubber deposits and water blasting: https://skybrary.aero/articles/removal-rubber-runway",
+    "Grooved (transversely tined) concrete roads against hydroplaning, and their whine: FHWA https://www.fhwa.dot.gov/pavement/pubs/013169.pdf",
+    "Almost eighty thousand: our arithmetic, 3,000 m / 0.038 m = 78,900"
+  ],
+  "notes": "v1, 27 Dec. Hook changed from the calendar idea ('soaking wet, yet the plane doesn't slide'): nothing happens in that picture, and ABS two days earlier already opens on a wet skid. Never 'can't slide', never 'every runway'; grooves are not the drainage (the slope is), they give water under the tyre a way out."
+}
