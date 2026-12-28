@@ -19,26 +19,28 @@
     "style": "soft"
   },
   "hook": [
-    "This driver is [stamping] on the brake,",
-    "yet his car keeps letting go."
+    "His brakes keep [letting go].",
+    "On [purpose]."
   ],
   "notes": "Script v1, 25 Dec, owner 17:12: 'almost there', name the feature ABS: done in line 7 (the reveal, after the viewer has seen it work). Never show the lit ABS dashboard light: that light means a fault. No number for the speed: sources disagree (4-6, 5-10, 10-15, Bosch 'up to 40' a second); sewing machine at 600-1,000 stitches a minute = 10-17 a second. Never say ABS always stops shorter (gravel: 28% longer, NHTSA). The return pump sends fluid back towards the pedal: that is the shake; it does not press the brake on.",
   "lines": [
     {
       "id": "hook",
-      "say": "This driver is stamping on the brake, yet his car keeps letting go.",
+      "say": "His brakes keep letting go. On purpose.",
       "captions": false,
       "shot": "Wet city road at dusk, traffic and shops around. A sofa has just tumbled off the pickup ahead. The car dives on its nose; low at the front wheel we see the brake grip and release."
     },
     {
       "id": "disaster",
-      "say": "If it held on, he'd slide straight into that sofa, even while steering away.",
-      "shot": "The same second going wrong: front wheels frozen and turned to the side, the car still slides dead straight and ploughs into the sofa, cushions fly."
+      "say": "If they held on, he'd slide straight into that sofa, even while steering away.",
+      "shot": "The same second going wrong: front wheels frozen and turned to the side, the car still slides dead straight and ploughs into the sofa, cushions fly.",
+      "at": 3.881
     },
     {
       "id": "constraint",
       "say": "Wheels that stop turning can't steer. They just skid straight on.",
-      "shot": "A supermarket trolley with its wheels jammed, shoved across a wet car park: wheels point sideways, it slides straight on."
+      "shot": "A supermarket trolley with its wheels jammed, shoved across a wet car park: wheels point sideways, it slides straight on.",
+      "at": 8.392
     },
     {
       "id": "fix1",

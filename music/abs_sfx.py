@@ -17,7 +17,7 @@ st = lambda i: L[i]["start"] - 0.05
 LEVELS = dict(hook=0.85, frozen=0.66, trolley=1.15, sensor=0.85, side=1.0, crawl=1.0, valve=1.35, ease=1.35, unit=1.6, sew=0.8, bite=0.62, sew2=0.85, pump=0.72, pedal=0.46, lift=0.52, press=0.52, line=1.35, slip=1.05)                       # louder or softer per shot, measured on the mix
 # ---- the shots, as in AbsBrakes.tsx
 hit_ = word("disaster", "sofa") + 0.12
-b = dict(hook=0, stutter=word("hook", "yet") - 0.05, frozen=L["disaster"]["start"] - 0.08, crash=hit_ - 0.62, hit=hit_, trolley=st("constraint"), sensor=st("fix1"), side=st("problem1"), crawl=word("problem1", "slowing") - 0.1,
+b = dict(hook=0, stutter=2.05, frozen=L["disaster"]["start"] - 0.08, crash=hit_ - 0.62, hit=hit_, trolley=st("constraint"), sensor=st("fix1"), side=st("problem1"), crawl=word("problem1", "slowing") - 0.1,
          valve=st("fix2"), click=word("fix2", "click"), ease=word("fix2", "the") - 0.05, go=word("fix2", "let"), roll=word("fix2", "and") - 0.05, unit=st("read"), sew=word("read", "bite") - 0.05, bite=word("read", "let") - 0.05, sew2=word("read", "as", 1) - 0.05,
          line=st("problem2"), pump=word("problem2", "each") - 0.05, pedal=word("problem2", "and") - 0.05, lift=st("problem3"), pov=word("problem3", "this") - 0.1, press=word("problem3", "not") - 0.05, swerve=st("payoff"), steer=word("payoff", "wheels") - 0.55, slip=word("payoff", "which") - 0.18)
 rng = np.random.default_rng(28)
