@@ -674,4 +674,10 @@ viral-hook skills we read: `research/2026-12-28-hook-study.md` (people who stay 
 4. **The first frame shows it with the sound off**, big and already happening.
 5. **Dramatic, and new:** a statement of the event beats a question; don't reuse an earlier clip's sentence shape ("Why do planes… to land?").
 6. **Hook first:** write eight, send the best three; the owner picks before the storyboard.
+7. **No metaphors and no comparison phrases** (owner, 29 Dec: "I don't like your metaphor or comparison phrases, it makes content look more childish"). Nothing
+   "is like" or "as wide as" something else ("a stone skipping across a lake", "as wide as a pencil", "your shoes do the same"). Say plainly what happens, or give one
+   real, sourced fact. This wins over the "one everyday comparison" in sections 19, 24.25, 24.28 and 26. The same thing happening in the viewer's own car is not a
+   comparison and stays welcome.
+8. **The answer comes late:** not before about 60 % of the script (owner, 29 Dec: "the answer came too early"). First the danger, then what it is, then its real name
+   (hydroplaning), then why the obvious fix fails.
 Engineering stays, after the hook: it is the answer, never the opening.

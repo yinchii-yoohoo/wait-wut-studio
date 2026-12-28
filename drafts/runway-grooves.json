@@ -40,8 +40,8 @@
     },
     {
       "id": "problem2",
-      "say": "Pilots call it hydroplaning. It's like a stone skipping across a lake.",
-      "shot": "A flat stone skips across a calm lake."
+      "say": "Pilots call it hydroplaning. The plane is riding on water, not on the runway.",
+      "shot": "Low side view along the plane: all the main wheels ride on a sheet of water, spray fanning out, runway lights streaking under it."
     },
     {
       "id": "problem3",
@@ -65,13 +65,13 @@
     },
     {
       "id": "read",
-      "say": "Each line is about as wide as a pencil. Your shoes use the same trick.",
-      "shot": "A pencil lies in one line; cut: a sneaker sole presses into a puddle, water squeezes out of its lines."
+      "say": "Each line is only six millimetres deep. In a NASA test, they gave ten times more grip on a flooded surface.",
+      "shot": "A saw machine cuts fresh lines into dry runway at dawn; then the same lines in the rain with a tyre rolling over them."
     },
     {
       "id": "payoff",
-      "say": "Take those lines away, and in heavy rain…",
-      "shot": "The lines fade under rising water, rain hammers down, wheels about to touch: the second before frame 1."
+      "say": "On a runway without them, in rain like this…",
+      "shot": "Rain hammers a runway with no lines, water standing on it, wheels about to touch: the second before frame 1."
     }
   ],
   "sources": [
@@ -85,7 +85,7 @@
     "Almost eighty thousand: our arithmetic, 3,000 m / 0.038 m = 78,900",
     "Shoe tread channels give water a way out and lower the risk of slipping: Applied Ergonomics (CDC) https://stacks.cdc.gov/view/cdc/214241/cdc_214241_DS1.pdf ; US patent 4777738"
   ],
-  "notes": "v3, 29 Dec (owner on v2: a bit weird, hook not strong enough, name hydroplaning, answer too early). Answer (the lines) now first appears at about two thirds. Rubber and cleaning trucks cut: one mechanism. Never 'every runway', never 'can't slide'. The hook shows what happens WITHOUT the lines; the last line says so. Lines help the water out from under the tyre; the slope does the draining.",
+  "notes": "v3, 29 Dec (owner on v2: a bit weird, hook not strong enough, name hydroplaning, answer too early). Answer (the lines) now first appears at about two thirds. Rubber and cleaning trucks cut: one mechanism. Never 'every runway', never 'can't slide'. The hook shows what happens WITHOUT the lines; the last line says so. Lines help the water out from under the tyre; the slope does the draining. v4 (owner 29 Dec 01:24): no metaphors or comparison phrases; lines 5, 10 and 11 rewritten. Ten times: Horne and Brooks 1968, aircraft tyre at 100 knots, about 0.4 grooved against 0.04 ungrooved, flooded.",
   "hooks": [
     "This plane has landed. It can't stop.",
     "The pilot hits the brakes. Nothing happens.",
@@ -95,5 +95,6 @@
     "Why do planes hate heavy rain on landing? 😳",
     "Ever landed in heavy rain? This is what could go wrong 😳",
     "What happens if a plane can't grip the runway? 😳"
-  ]
+  ],
+  "hook_picked": "This plane has landed. It can't stop. (owner said 'better' 29 Dec 01:24, no objection to A)"
 }

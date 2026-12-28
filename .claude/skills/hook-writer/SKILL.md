@@ -15,6 +15,7 @@ either show danger or show a fix that creates the next danger. The answer is the
 ## Before anything: the hook rules (28 Dec, GUIDEBOOK section 27; win over every hook line below)
 Write eight hooks, nine words or fewer each, about something the viewer has touched, sat in or seen; words a 10-year-old uses; no "yet" sentence; clear with
 the sound off; a new sentence shape. Send the best three.
+No metaphors or comparison phrases anywhere in the script (owner, 29 Dec: childish). The answer comes after about 60 % of the script.
 
 ## First: the owner's voice (23 Dec, GUIDEBOOK section 26; wins where this file disagrees)
 Read `jobs/tyre-birthday.json` before writing: its structure and storytelling lead. Line 1 holds a contradiction ("X, yet Y").
