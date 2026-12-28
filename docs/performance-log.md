@@ -36,3 +36,9 @@ TikTok tyre: almost nothing for two days, then took off. Holding attention does 
 TikTok tyre viewers (owner's screenshots, 29 Dec 00:29; organic, nothing paid on any platform): 198.2K viewers, +47.9K vs 1 day ago, 99% new, about 0% followers.
 Male 85%. Age 18-24 22%, 25-34 52%, 35-44 20%, 45-54 4%, 55+ 2%. Pakistan 63.9%, Saudi Arabia 7.7%, UAE 6.2%, Nepal 5.3%, Bangladesh 2.7%, Malaysia 1.7%,
 Qatar 1.6%, Kuwait 1.0%, Brazil 0.8%, US 0.7%, other 8.4%. Guess, not proven: the picture stopped them, the English voice held few (6.5 s average).
+
+Facebook audiences (owner's screenshots, 29 Dec 00:34-00:35), both about 100% non-followers:
+- Tyre: men 87%, women 11%. Age 65+ 38.4%, 55-64 20.0%, 45-54 15.5%, other 26.1%. US 46.2%, Philippines 11.8%, Canada 11.0%, other 31.0%. 192 likes, 12 loves, 14 wows, 2 comments.
+- Train: men 90%, women 10%. Age 35-44 26.6%, 25-34 26.6%, 45-54 17.2%, other 29.6%. India 40.8%, Bangladesh 14.2%, Pakistan 4.6%, other 40.4%. 341 likes, 4 loves, 4 wows, 1 comment.
+Reading: three hits, three different crowds (all 85-90% men). Two ideas to separate, neither proven: "a visible failure in frame 1" or "a vehicle that crowd lives with".
+Plane tyres (28 Dec) = visible failure, not an everyday vehicle; ABS (30 Dec) = everyday vehicle. Compare the two at 72 h on Facebook.
