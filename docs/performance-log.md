@@ -21,3 +21,14 @@ two formats the owner is testing: `question` (one contradiction question) or `5-
 
 Facebook, Instagram and TikTok as of 25 Dec 17:07 (train then about 20 h old); YouTube as of 29 Dec 00:16. Followers 25 Dec: Facebook 245, TikTok 54,
 YouTube 27, Instagram 8. Owner, 29 Dec: keep the same format for now. Use Studio's "Stayed to watch", not engaged/views: replays make that too low.
+
+### Facebook and TikTok detail (owner's screenshots, 29 Dec 00:21-00:23; Facebook curve values read off the chart, about +/-2 points)
+| Clip | FB views / viewers | FB at 10 s | FB halfway | FB at end | TikTok views | TT avg watch | TT full video | TT likes / saves / shares | TT new followers |
+|---|---|---|---|---|---|---|---|---|---|
+| Tyre (33 s) | 70,345 / 55K | 63% | 46% | 25% | 218.2K | 6.5 s (20%) | 2.62% | 1,226 / 94 / 9 | 87 |
+| Plane door (35 s) | 1,457 / 1.1K | 67% | 61% | 46% | 379 | 12.6 s (36%) | 24.36% | 9 / 1 / 0 | 1 |
+| Train wheels (45 s) | 62K / 48K | 69% | 53% | 30% | 3,662 | 20.2 s (45%) | 27.3% | 98 / 3 / 1 | 3 |
+| Seatbelt lock (46 s) | 3.3K / 3K | 66% | 54% | 11% (39% at 44 s) | - | - | - | - | - |
+
+Facebook follows: tyre 56, plane door 4. Both Facebook hits jumped once inside the first day (tyre about 13-17 h, train about 12-21 h after posting), then went flat near 60K.
+TikTok tyre: almost nothing for two days, then took off. Holding attention does not separate hits from non-hits here (4 clips, small sample).
