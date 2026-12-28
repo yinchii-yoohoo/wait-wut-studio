@@ -19,7 +19,7 @@ No metaphors or comparison phrases anywhere in the script (owner, 29 Dec: childi
 
 ## First: the owner's voice (23 Dec, GUIDEBOOK section 26; wins where this file disagrees)
 Read `jobs/tyre-birthday.json` before writing: its structure and storytelling lead. Line 1 holds a contradiction ("X, yet Y").
-The event may be strange rather than dangerous. A calm friend, plain short sentences, one everyday comparison, no hype.
+The event may be strange rather than dangerous. A calm friend, plain short sentences, no comparisons, no hype.
 
 **Repeated words (owner, 24 Dec: "there is a lot of so and but"):** "so" and "but" at most once each per script, no two lines starting
 with the same word. Join with the thing itself ("Even after it stops…", "That's why…", "Of course…") or nothing at all.
