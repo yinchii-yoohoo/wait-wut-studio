@@ -67,6 +67,10 @@ VISIBLE consequence) -> 5 `payoff` (the real answer = calm version of frame 1, l
 = one 2-3 s shot, events not diagrams, one mechanism, 25-48 s, numbers optional. Job `"structure": "event-chain"`.
 Unposted scripts were deleted 19 Dec; start fresh. Evidence: `research/2026-12-18-viral-structure.md`.
 
+## THE HOOK RULES from 28 Dec 2026 (owner): GUIDEBOOK section 27 wins over older hook rules
+Nine words or fewer, about something the viewer has touched, sat in or seen; words a 10-year-old uses in every line; no "yet" sentences; the first
+frame works with the sound off; send three hooks for the owner to pick. Engineering is the answer, never the opening.
+
 ## THE TYRE PATTERN from 23 Dec 2026 (owner: "follow that structure clearly"): GUIDEBOOK section 26
 The owner's four clips that feel most like him, all over 5K on Meta: tyre (best, ~68K), engines-out glide, windscreen dots,
 lightning. The tyre clip's structure, style and storytelling lead. Topic gate: a familiar vehicle, a contradiction in line 1

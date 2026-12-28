@@ -9,7 +9,8 @@ on Meta; the tyre clip is the best, so its structure, style and storytelling lea
 - A car and plane fan calmly telling a friend how something clever works. Not a road-safety advert, not a lecture.
 - **Relatable and useful** (owner: "people can relate and it actually provides some useful fact that they can use in daily
   life"): a familiar vehicle, and the viewer leaves with a check to do or finally knowing why.
-- **Line 1 holds a contradiction:** "X, yet Y". Useful alone isn't enough; never open as a how-to.
+- **Hook rules (28 Dec, GUIDEBOOK 27):** nine words or fewer, about something the viewer has touched, sat in or seen, words a 10-year-old uses.
+- **Line 1 holds a surprise** (not a "yet" sentence any more, 28 Dec). Useful alone isn't enough; never open as a how-to.
 - Scale, records and trivia need the same contradiction and a clever reason, or they don't fit.
 - **Same mood, fresh ideas (owner, 24 Dec):** "we keep the mood and tone for the content but we don't need to reuse everything so be
   creative." The voice, the story structure and the quality rules stay. The opening event, setting, camera, comparison and way of

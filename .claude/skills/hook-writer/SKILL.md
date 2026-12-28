@@ -12,6 +12,10 @@ plus the transcript study `research/2026-12-17-script-study.md`. Only the topic 
 **Why it works:** viewers stay while something is going wrong and they can't yet see how it ends. Every line must
 either show danger or show a fix that creates the next danger. The answer is the LAST fix, never the second line.
 
+## Before anything: the hook rules (28 Dec, GUIDEBOOK section 27; win over every hook line below)
+Write eight hooks, nine words or fewer each, about something the viewer has touched, sat in or seen; words a 10-year-old uses; no "yet" sentence; clear with
+the sound off; a new sentence shape. Send the best three.
+
 ## First: the owner's voice (23 Dec, GUIDEBOOK section 26; wins where this file disagrees)
 Read `jobs/tyre-birthday.json` before writing: its structure and storytelling lead. Line 1 holds a contradiction ("X, yet Y").
 The event may be strange rather than dangerous. A calm friend, plain short sentences, one everyday comparison, no hype.

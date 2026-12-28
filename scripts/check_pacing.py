@@ -63,8 +63,8 @@ else:
 if voiced and voiced[0]["id"] == "hook":
     hook_len = voiced[0]["end"] - voiced[0]["start"]
     words = len(voiced[0]["say"].split())
-    lvl = "PASS" if hook_len <= 3.2 and words <= 14 else "WARN"
-    note(lvl, f"hook line {hook_len:.1f} s, {words} words (aim: under about 3 s, 14 words, question clear by 2 s)")
+    lvl = "PASS" if hook_len <= 3.2 and words <= 9 else "WARN"
+    note(lvl, f"hook line {hook_len:.1f} s, {words} words (aim: under about 3 s, 9 words (GUIDEBOOK 27), question clear by 2 s)")
 if len(voiced) > 1:
     hint = voiced[1]
     note("PASS" if hint["start"] <= 4.0 else "WARN", f"first hint `{hint['id']}` starts at {hint['start']:.1f} s (aim: by about 3-4 s)")
