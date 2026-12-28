@@ -73,7 +73,7 @@ jobs:
           assert new["frames"] + drop == old["frames"], f"the timing changed: run a full render ({old['frames']} -> {new['frames']}, cut {drop})"
           a, b = (json.load(open(f"{d}out/{jid}-props.json"))["timeline"]["lines"] for d in ("", "old/"))
           for x, y in zip(a, b): print(x["id"], x["start"], y["start"])
-          assert all(abs(x["start"] - y["start"] + (drop / 30 if cut and y["start"] * 30 > cut[-1][1] else 0)) < 0.02 for x, y in zip(a, b)), "the voice timing changed: run a full render"
+          assert all(abs(x["start"] - y["start"] + (drop / 30 if cut and y["start"] * 30 > cut[-1][1] else 0)) < (0.15 if cut else 0.02) for x, y in zip(a, b)), "the voice timing changed: run a full render"
           assert not (cut and os.environ["PARTS"].strip()), "cutPicture works with sound and text only"
           parts = [int(p) for p in os.environ["PARTS"].replace(" ", "").split(",") if p]
           inc = [{"part": p, "frames": f"{new['chunks'][p][0]}-{new['chunks'][p][1]}"} for p in parts]

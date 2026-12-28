@@ -1,4 +1,4 @@
-# abs-brakes · post package (final file abs-brakes.mp4, v4 28 Dec, 47.5 s; for Wed 30 Dec, 19:30–21:00)
+# abs-brakes · post package (final file abs-brakes.mp4, v4 28 Dec, 46.4 s; for Wed 30 Dec, 19:30–21:00)
 
 **Hook sentence:** His Brakes Keep Letting Go. On Purpose 😳
 
