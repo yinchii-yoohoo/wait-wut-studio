@@ -20,58 +20,58 @@
   "lines": [
     {
       "id": "hook",
-      "say": "Your plane just landed on water.",
-      "shot": "Window-seat height beside the wing, heavy rain: the wheels hit and a wall of water explodes past the engine. It looks like the sea. (A320neo)"
+      "say": "This plane has landed. It can't stop.",
+      "shot": "Low chase shot: an airliner tears along a flooded runway in a wall of spray, red end lights ahead. (A320neo)"
     },
     {
       "id": "disaster",
-      "say": "Not the sea. A runway, in heavy rain, and it could slide right off the end.",
-      "shot": "The spray clears: runway lights and lines under a sheet of water. The plane keeps gliding, the red end lights rush up."
+      "say": "The brakes are on, and the end of the runway is coming fast.",
+      "shot": "From the cockpit: wipers beating, the red lights rushing closer."
     },
     {
       "id": "constraint",
-      "say": "At this speed, water can't move away in time. The tyres skip on top, like a stone on a lake.",
-      "shot": "Ground level: water piles up under the tyre and lifts it. Cut: a flat stone skips across a calm lake."
+      "say": "Look at the wheels. They've almost stopped turning, and the plane hasn't.",
+      "shot": "Close on the main wheels: nearly still, while the wet ground rushes past."
     },
     {
       "id": "problem1",
-      "say": "Press the brakes, and almost nothing happens. The wheels aren't touching the ground.",
-      "shot": "Close on the wheel: it slows and nearly stops turning while the runway rushes past below the water."
-    },
-    {
-      "id": "fix1",
-      "say": "That's why many runways are covered in thin lines, cut into the ground.",
-      "shot": "Low camera races along a dry runway at sunrise: thousands of fine lines from side to side, terminal behind."
-    },
-    {
-      "id": "read",
-      "say": "Each one is about as wide as a pencil. A long runway can have almost eighty thousand.",
-      "shot": "A pencil lies in one line, fitting it. The camera lifts and the lines run to the horizon."
-    },
-    {
-      "id": "fix2",
-      "say": "The tyre pushes down, water shoots out through the lines, and the wheels grip.",
-      "shot": "Side view at ground level in the rain: water jets out of the lines under the tyre, the wheel spins up."
-    },
-    {
-      "id": "fix3",
-      "say": "Turn your shoe over. Those lines do the same job.",
-      "shot": "A sneaker sole lands in a puddle on a street, water squeezes out of its lines."
+      "say": "In heavy rain, water gets trapped under the tyre and lifts it off the ground.",
+      "shot": "Ground level, side view: a wedge of water builds under the tyre, daylight under the rubber."
     },
     {
       "id": "problem2",
-      "say": "Every landing leaves a little rubber behind. Slowly, the lines fill up.",
-      "shot": "Touchdown smoke, black streaks; close: rubber packed into the lines."
+      "say": "Pilots call it hydroplaning. It's like a stone skipping across a lake.",
+      "shot": "A flat stone skips across a calm lake."
     },
     {
       "id": "problem3",
-      "say": "Trucks come and wash it out with more water, blasted really hard.",
-      "shot": "Night, flashing lights: a truck crawls by, black goes in, clean lines come out."
+      "say": "It can happen in your car too. You press the brake, and you just keep sliding.",
+      "shot": "Driver's view in a car in heavy rain: the red tail lights ahead get closer."
+    },
+    {
+      "id": "constraint2",
+      "say": "Stronger brakes won't help. The water needs somewhere to go.",
+      "shot": "Back to the plane: brake discs glowing behind a wheel that isn't gripping, water sealed under the tyre."
+    },
+    {
+      "id": "fix1",
+      "say": "So look down. Thin lines, cut across the runway, thousands of them.",
+      "shot": "The camera drops to the ground and the water clears: line after line runs under it to the horizon."
+    },
+    {
+      "id": "fix2",
+      "say": "Now the water has a way out. The tyre touches the ground, and the plane slows down.",
+      "shot": "Water jets out of the lines under the tyre, the wheel spins up, the plane stops well before the red lights."
+    },
+    {
+      "id": "read",
+      "say": "Each line is about as wide as a pencil. Your shoes use the same trick.",
+      "shot": "A pencil lies in one line; cut: a sneaker sole presses into a puddle, water squeezes out of its lines."
     },
     {
       "id": "payoff",
-      "say": "So next time it's raining, and you feel that first bump…",
-      "shot": "Inside the cabin, rain on the window, the ground coming up: the second before frame 1."
+      "say": "Take those lines away, and in heavy rain…",
+      "shot": "The lines fade under rising water, rain hammers down, wheels about to touch: the second before frame 1."
     }
   ],
   "sources": [
@@ -85,15 +85,15 @@
     "Almost eighty thousand: our arithmetic, 3,000 m / 0.038 m = 78,900",
     "Shoe tread channels give water a way out and lower the risk of slipping: Applied Ergonomics (CDC) https://stacks.cdc.gov/view/cdc/214241/cdc_214241_DS1.pdf ; US patent 4777738"
   ],
-  "notes": "v2, 29 Dec, under the hook rules (GUIDEBOOK 27). Topic kept by the owner. Never 'can't slide', never 'every runway' ('many'); the lines give water under the tyre a way out, the slope does the draining. 'Landed on water' = the tyres ride on a film of water in heavy rain; line 2 says at once it is a runway.",
+  "notes": "v3, 29 Dec (owner on v2: a bit weird, hook not strong enough, name hydroplaning, answer too early). Answer (the lines) now first appears at about two thirds. Rubber and cleaning trucks cut: one mechanism. Never 'every runway', never 'can't slide'. The hook shows what happens WITHOUT the lines; the last line says so. Lines help the water out from under the tyre; the slope does the draining.",
   "hooks": [
-    "Your plane just landed on water.",
-    "This plane has landed. Its wheels aren't touching anything.",
-    "Rain can make your plane skate."
+    "This plane has landed. It can't stop.",
+    "The pilot hits the brakes. Nothing happens.",
+    "The plane is landing. Its wheels just stopped spinning."
   ],
   "caption": [
-    "What stops your plane sliding in the rain? 😳",
-    "Ever landed in heavy rain? Look at the ground 😳",
-    "Your shoes and a runway share one trick 😳"
+    "Why do planes hate heavy rain on landing? 😳",
+    "Ever landed in heavy rain? This is what could go wrong 😳",
+    "What happens if a plane can't grip the runway? 😳"
   ]
 }
