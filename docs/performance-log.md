@@ -32,3 +32,7 @@ YouTube 27, Instagram 8. Owner, 29 Dec: keep the same format for now. Use Studio
 
 Facebook follows: tyre 56, plane door 4. Both Facebook hits jumped once inside the first day (tyre about 13-17 h, train about 12-21 h after posting), then went flat near 60K.
 TikTok tyre: almost nothing for two days, then took off. Holding attention does not separate hits from non-hits here (4 clips, small sample).
+
+TikTok tyre viewers (owner's screenshots, 29 Dec 00:29; organic, nothing paid on any platform): 198.2K viewers, +47.9K vs 1 day ago, 99% new, about 0% followers.
+Male 85%. Age 18-24 22%, 25-34 52%, 35-44 20%, 45-54 4%, 55+ 2%. Pakistan 63.9%, Saudi Arabia 7.7%, UAE 6.2%, Nepal 5.3%, Bangladesh 2.7%, Malaysia 1.7%,
+Qatar 1.6%, Kuwait 1.0%, Brazil 0.8%, US 0.7%, other 8.4%. Guess, not proven: the picture stopped them, the English voice held few (6.5 s average).
