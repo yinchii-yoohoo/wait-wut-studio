@@ -661,7 +661,8 @@ clever part working up close.
 | 79-89 % | `problem3` | a second twist that widens the danger | a brand-new tyre can already be years old |
 | 90-100 % | `payoff` | the action, running into line 1 | read the birthday before you buy, because one day… |
 
-Title = the event as a statement ("This Tyre Peeled Apart With Almost New Tread"), not a question.
+Title on screen = the event as a statement ("This tyre just peeled apart"), not a question. The post caption is different: a second, simple
+question (section 12, owner 29 Dec).
 Never twist facts to create fear: the danger must be real and sourced. Judge a clip at 72 h, not on the first evening.
 
 ## 27. THE HOOK RULES (owner, 28 Dec 2026: "I accept the new hook rules"): win over 14, 23 and 26 where they disagree
