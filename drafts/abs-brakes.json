@@ -32,15 +32,15 @@
     },
     {
       "id": "disaster",
-      "say": "If they held on, he'd slide straight into that sofa, even while steering away.",
+      "say": "If they held on, he'd slide into that sofa, even while steering away.",
       "shot": "The same second going wrong: front wheels frozen and turned to the side, the car still slides dead straight and ploughs into the sofa, cushions fly.",
-      "at": 3.881
+      "at": 2.748
     },
     {
       "id": "constraint",
       "say": "Wheels that stop turning can't steer. They just skid straight on.",
       "shot": "A supermarket trolley with its wheels jammed, shoved across a wet car park: wheels point sideways, it slides straight on.",
-      "at": 8.392
+      "at": 7.259
     },
     {
       "id": "fix1",
@@ -65,10 +65,10 @@
         "ABS,"
       ],
       "captionAt": {
-        "1": 22.86,
-        "2": 23.02,
-        "3": 23.18,
-        "4": 23.35
+        "1": 21.73,
+        "2": 21.89,
+        "3": 22.05,
+        "4": 22.22
       }
     },
     {
@@ -86,11 +86,11 @@
       "say": "When your pedal shakes, keep pressing, and steer around it. Wheels that roll can steer, which is why…",
       "shot": "The car swings past the sofa; close on the front wheel, turned and rolling; then the lorry rushes past the camera and the sofa tumbles off it, exactly into frame 1.",
       "captionAt": {
-        "5": 43.02,
-        "6": 43.44,
-        "7": 43.62,
-        "8": 43.88,
-        "9": 44.17
+        "5": 41.89,
+        "6": 42.31,
+        "7": 42.49,
+        "8": 42.75,
+        "9": 43.04
       }
     }
   ],
@@ -103,5 +103,15 @@
   ],
   "sfx": {
     "script": "music/abs_sfx.py"
-  }
+  },
+  "cutPicture": [
+    [
+      50,
+      61
+    ],
+    [
+      93,
+      114
+    ]
+  ]
 }

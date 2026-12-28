@@ -68,9 +68,13 @@ jobs:
           import json, os
           jid = json.load(open(os.environ["JOB"]))["id"]
           new, old = (json.load(open(f"{d}out/{jid}-meta.json")) for d in ("", "old/"))
-          assert new["chunks"] == old["chunks"], "the timing changed: run a full render"
+          cut = json.load(open(os.environ["JOB"])).get("cutPicture", [])  # [[first, last], ...] frames of the old picture to leave out (28 Dec)
+          drop = sum(b - a + 1 for a, b in cut)
+          assert new["frames"] + drop == old["frames"], f"the timing changed: run a full render ({old['frames']} -> {new['frames']}, cut {drop})"
           a, b = (json.load(open(f"{d}out/{jid}-props.json"))["timeline"]["lines"] for d in ("", "old/"))
-          assert all(abs(x["start"] - y["start"]) < 0.02 for x, y in zip(a, b)), "the voice timing changed: run a full render"
+          for x, y in zip(a, b): print(x["id"], x["start"], y["start"])
+          assert all(abs(x["start"] - y["start"] + (drop / 30 if cut and y["start"] * 30 > cut[-1][1] else 0)) < 0.02 for x, y in zip(a, b)), "the voice timing changed: run a full render"
+          assert not (cut and os.environ["PARTS"].strip()), "cutPicture works with sound and text only"
           parts = [int(p) for p in os.environ["PARTS"].replace(" ", "").split(",") if p]
           inc = [{"part": p, "frames": f"{new['chunks'][p][0]}-{new['chunks'][p][1]}"} for p in parts]
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:

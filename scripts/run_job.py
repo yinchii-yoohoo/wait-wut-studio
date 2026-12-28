@@ -214,13 +214,22 @@ if stage == "chunk":
 if stage == "finish":
     parts = sorted(glob.glob(f"out/{jid}-part-*.mp4"))
     meta = json.load(open(meta_path))
-    if len(parts) != len(meta["chunks"]):
+    cut = job.get("cutPicture", [])  # frames of an older, longer picture to leave out (28 Dec: a shorter hook without new 3D)
+    if len(parts) != len(meta["chunks"]) and not cut:
         sys.exit(f"expected {len(meta['chunks'])} pieces, found {len(parts)}")
     with open(f"out/{jid}-parts.txt", "w") as f:
         for p in parts:
             f.write(f"file '{os.path.abspath(p)}'\n")
     video = f"out/{jid}-video.mp4"
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"out/{jid}-parts.txt", "-c", "copy", video])
+    if cut:
+        count = lambda f: int(subprocess.check_output(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f]).decode().strip().strip(","))
+        if count(video) == meta["frames"] + sum(b - a + 1 for a, b in cut):  # a fresh full render is already the right length
+            keep = "*".join(f"not(between(n,{a},{b}))" for a, b in cut)
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-vf", f"select='{keep}',setpts=N/30/TB", "-r", "30", "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuv420p", "-an", video.replace("-video", "-cut")])
+            os.replace(video.replace("-video", "-cut"), video)
+        if count(video) != meta["frames"]:
+            sys.exit(f"the picture has {count(video)} frames, expected {meta['frames']}")
     if LAYERS:
         if os.path.getsize(video) < 90e6:
             shutil.copy(video, f"renders/{jid}-picture.mp4")
