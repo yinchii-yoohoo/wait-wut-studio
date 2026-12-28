@@ -20,58 +20,58 @@
   "lines": [
     {
       "id": "hook",
-      "say": "This runway is brand new, yet someone's sawing thousands of cuts into it.",
-      "shot": "Bright morning, fresh black runway. A wide sawing machine rolls towards us, a row of spinning blades biting into the smooth surface, wet slurry streaming off, a comb of fresh lines behind it. Tower and terminal far behind."
+      "say": "Your plane just landed on water.",
+      "shot": "Window-seat height beside the wing, heavy rain: the wheels hit and a wall of water explodes past the engine. It looks like the sea. (A320neo)"
     },
     {
       "id": "disaster",
-      "say": "Leave it smooth, and a plane landing in heavy rain could slide right off the end.",
-      "shot": "The same runway uncut, in a downpour: an airliner touches down in a wall of spray and doesn't slow, the red end lights rush up, it runs off onto the grass."
+      "say": "Not the sea. A runway, in heavy rain, and it could slide right off the end.",
+      "shot": "The spray clears: runway lights and lines under a sheet of water. The plane keeps gliding, the red end lights rush up."
     },
     {
       "id": "constraint",
-      "say": "At that speed, water can't get out of the way. The tyres skip on top, like a stone across a lake.",
-      "shot": "Ground level: the tyre meets the water, a wedge builds under it and lifts it. Cut: a flat stone skips across a calm lake at sunrise."
+      "say": "At this speed, water can't move away in time. The tyres skip on top, like a stone on a lake.",
+      "shot": "Ground level: water piles up under the tyre and lifts it. Cut: a flat stone skips across a calm lake."
     },
     {
       "id": "problem1",
-      "say": "Now the wheels can stop turning, with nobody touching the brakes.",
-      "shot": "Close on the main wheel: spinning fast, then slower, then still, while the runway keeps rushing past under a film of water."
+      "say": "Press the brakes, and almost nothing happens. The wheels aren't touching the ground.",
+      "shot": "Close on the wheel: it slows and nearly stops turning while the runway rushes past below the water."
     },
     {
       "id": "fix1",
-      "say": "Car tyres have channels to let water out. Here, the ground gets them too.",
-      "shot": "A real car tyre rolls through a puddle, water squirting out of its tread. The tread's lines carry on, out of the tyre, as the fresh cuts in the runway."
+      "say": "That's why many runways are covered in thin lines, cut into the ground.",
+      "shot": "Low camera races along a dry runway at sunrise: thousands of fine lines from side to side, terminal behind."
     },
     {
       "id": "read",
-      "say": "Each cut is about as wide as a pencil, and a long runway can have almost eighty thousand.",
-      "shot": "A pencil lies in one cut, fitting it. The camera lifts and the cuts run to the horizon."
+      "say": "Each one is about as wide as a pencil. A long runway can have almost eighty thousand.",
+      "shot": "A pencil lies in one line, fitting it. The camera lifts and the lines run to the horizon."
     },
     {
       "id": "fix2",
-      "say": "The water shoots out sideways, and rubber meets the ground.",
-      "shot": "The wheel again, in the rain, now on the cut runway, seen from the side at ground level: water jets out of every cut under the tyre, the wheel spins up and grips."
-    },
-    {
-      "id": "problem2",
-      "say": "But every landing smears rubber on top, and slowly, the cuts fill up.",
-      "shot": "Touchdown puff of smoke, black streaks; close: soft rubber packed into the cuts, one landing after another."
+      "say": "The tyre pushes down, water shoots out through the lines, and the wheels grip.",
+      "shot": "Side view at ground level in the rain: water jets out of the lines under the tyre, the wheel spins up."
     },
     {
       "id": "fix3",
-      "say": "What cleans them? More water, blasted hard enough to peel the rubber off.",
-      "shot": "Night: a truck with flashing lights crawls along, spinning jets under it; black surface goes in, clean lines come out."
+      "say": "Turn your shoe over. Those lines do the same job.",
+      "shot": "A sneaker sole lands in a puddle on a street, water squeezes out of its lines."
+    },
+    {
+      "id": "problem2",
+      "say": "Every landing rubs off a bit of tyre, though, and slowly the lines fill up.",
+      "shot": "Touchdown smoke, black streaks; close: rubber packed into the lines."
     },
     {
       "id": "problem3",
-      "say": "On some concrete roads, your car crosses similar cuts. That's the hum you hear.",
-      "shot": "From the driver's seat of a family car at dusk: the road surface changes to grooved concrete, the coffee in the cup holder trembles."
+      "say": "Trucks come and wash it out with more water, blasted really hard.",
+      "shot": "Night, flashing lights: a truck crawls by, black goes in, clean lines come out."
     },
     {
       "id": "payoff",
-      "say": "A smooth runway only looks finished. In the rain, it's a slide, which is why…",
-      "shot": "The mirror-smooth new runway in the morning sun, the sawing machine lowering its blades: the second before frame 1."
+      "say": "So next time it's raining, and you feel that first bump…",
+      "shot": "Inside the cabin, rain on the window, the ground coming up: the second before frame 1."
     }
   ],
   "sources": [
@@ -82,7 +82,18 @@
     "Flooded, 100 knots: grip about 0.4 grooved against 0.04 smooth: NASA, Horne and Brooks 1968 https://ntrs.nasa.gov/api/citations/19680012594/downloads/19680012594.pdf",
     "Rubber fills the grooves: US patent 5228623; rubber deposits and water blasting: https://skybrary.aero/articles/removal-rubber-runway",
     "Grooved (transversely tined) concrete roads against hydroplaning, and their whine: FHWA https://www.fhwa.dot.gov/pavement/pubs/013169.pdf",
-    "Almost eighty thousand: our arithmetic, 3,000 m / 0.038 m = 78,900"
+    "Almost eighty thousand: our arithmetic, 3,000 m / 0.038 m = 78,900",
+    "Shoe tread channels give water a way out and lower the risk of slipping: Applied Ergonomics (CDC) https://stacks.cdc.gov/view/cdc/214241/cdc_214241_DS1.pdf ; US patent 4777738"
   ],
-  "notes": "v1, 27 Dec. Hook changed from the calendar idea ('soaking wet, yet the plane doesn't slide'): nothing happens in that picture, and ABS two days earlier already opens on a wet skid. Never 'can't slide', never 'every runway'; grooves are not the drainage (the slope is), they give water under the tyre a way out."
+  "notes": "v2, 29 Dec, under the hook rules (GUIDEBOOK 27). Topic kept by the owner. Never 'can't slide', never 'every runway' ('many'); the lines give water under the tyre a way out, the slope does the draining. 'Landed on water' = the tyres ride on a film of water in heavy rain; line 2 says at once it is a runway.",
+  "hooks": [
+    "Your plane just landed on water.",
+    "This plane has landed. Its wheels aren't touching anything.",
+    "Rain can make your plane skate."
+  ],
+  "caption": [
+    "What stops your plane sliding in the rain? 😳",
+    "Ever landed in heavy rain? Look at the ground 😳",
+    "Your shoes and a runway share one trick 😳"
+  ]
 }

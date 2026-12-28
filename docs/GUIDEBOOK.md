@@ -668,7 +668,7 @@ Never twist facts to create fear: the danger must be real and sourced. Judge a c
 ## 27. THE HOOK RULES (owner, 28 Dec 2026: "I accept the new hook rules"): win over 14, 23 and 26 where they disagree
 Owner: "gear toward engineering… isn't user friendly. The word use in the script is hard… We need to stop audience in 3 second." Evidence and the three
 viral-hook skills we read: `research/2026-12-28-hook-study.md` (people who stay now watch 74 %, but no more people stay at the opening).
-1. **Start with something the viewer has touched, sat in or seen.** Not a part, a process or a place they never noticed (runway grooves failed this).
+1. **Start with something the viewer has touched, sat in or seen.** Not a part, a process or a place they never noticed (the first runway script opened on sawing a runway and failed this; it now opens on landing in the rain).
 2. **Nine words or fewer.** The surprise stays, never as a "yet / while / although" sentence. Two tiny sentences are fine ("Don't panic. Your engine just split open.").
 3. **Words a 10-year-old uses, in every line of the script**, not only the hook. Say it aloud to a friend.
 4. **The first frame shows it with the sound off**, big and already happening.

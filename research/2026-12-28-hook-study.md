@@ -34,3 +34,5 @@ under 12 words; picture, voice and text must each work alone; first frame works 
 ## Proposed rule (needs the owner's yes; changes GUIDEBOOK 23 and 26 "X, yet Y")
 1. Starts from a thing the viewer has touched, sat in or seen. 2. Nine words or fewer; the contradiction stays, never a "yet/while/although" sentence.
 3. Words a 10-year-old uses, in every line. 4. The first frame shows it with the sound off. 5. Eight written, the best three go to the owner BEFORE a script.
+
+Note 29 Dec: runway grooves was NOT dropped; the owner keeps the topic for 1 Jan. It opens on the landing in the rain (felt by every passenger), not on the grooves.

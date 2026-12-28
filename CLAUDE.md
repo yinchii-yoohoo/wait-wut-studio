@@ -20,6 +20,9 @@ the one place the rules live**. Every chat pulls `main` first and writes its cha
 | Ideas and picks | `research/YYYY-MM-DD-scan.md`, `research/picks-log.md`, `research/five-facts-series.md` | — | weekly scan |
 | Post captions | `packages/<id>.md` | — | video chat |
 
+**The video chat follows the calendar as it is** (owner, 29 Dec: "we won't drop anything yet… follow the calendar… no need to adjust"): it updates a
+clip's status only and never moves, swaps or drops a topic; it may say what it would change, the owner and the calendar chat decide.
+
 When a rule changes, change the repo file first, then its phone copy, in the same turn. If two files disagree,
 the newest dated owner decision wins; fix the other file.
 
