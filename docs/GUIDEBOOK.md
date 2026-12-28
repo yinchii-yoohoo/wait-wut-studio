@@ -236,12 +236,18 @@ sources disagree, say it softly ("one of the first", "credited to"). Every job c
 The owner only posts a hook, so the package is short (owner, 11 Dec: the old long packages went
 mostly unused). No long captions, numbered fact lists, accuracy notes or source lists in the post.
 
-- **One hook sentence** for every post: the contradiction as a question, under 60 characters, in the
-  style of the current titles (for example "Why Planes Dim the Cabin Lights to Land 🌙").
-- **YouTube Shorts:** title = the hook sentence plus `#shorts`. Description, every time = the same one
-  sentence. (None of the first 7 Shorts had a description.)
-- **TikTok and Instagram/Facebook Reels:** caption = the same one sentence plus 3–5 topic hashtags
-  (for example #aviation #planes #didyouknow).
+- **One caption line, NOT the video's first line** (owner, 29 Dec: "more catchy and clickbait… create curiosity in very
+  simple terms"). The title on screen already says the hook; the caption asks a second question that only the video answers.
+  1. Never repeat or reword the `hook` line.
+  2. About the viewer or something they have felt, heard or touched ("your pedal", "that roar after landing") where it fits.
+  3. Twelve words or fewer, under 60 characters if possible, words a 10-year-old uses, one emoji.
+  4. Open a gap, don't close it: never give the answer in the caption.
+  5. The tease must be true and the video must answer it. No "you won't believe", no "wait for the end", no invented danger.
+  Example: hook "His brakes keep letting go. On purpose." -> caption "Your brake pedal kicks back. Do you lift your foot? 😳"
+  Write three, mark the best one; the owner picks when he posts.
+- **YouTube Shorts:** title = the caption line plus `#shorts`. Description = one short line that adds something, plus required credits.
+- **TikTok and Instagram/Facebook Reels:** the caption line comes first and alone, then required credits, then 3-5 topic
+  hashtags (for example #aviation #planes #howitworks).
 - **Cover frame:** the time in seconds of the frame to use as the cover (usually the hook frame with
   the question on screen).
 - **Sources** stay in the job's `sources` list in the repo, not in the post.

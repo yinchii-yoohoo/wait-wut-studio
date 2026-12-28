@@ -156,10 +156,10 @@ Thin text and minimal labels (`src/common/look.ts`), exploded views (`src/common
 - Music: subtle background music in every video (`style: soft`, volume 0.35, ducked under the voice). Owner confirmed soft over bright, 13 Dec.
 - Cover: NOT needed (owner, 6 Dec: he uses a frame of the video as the cover). Don't add a `cover` key to
   new jobs; the post package names a good frame time instead. `src/common/Cover.tsx` stays for if he asks again.
-- Post package per video (`packages/<id>.md`): English only (no Thai post), short (owner, 11 Dec): one
-  hook sentence (the contradiction question) used as the YouTube title (+ `#shorts`) and description,
-  and as the TikTok/Reels caption with 3–5 hashtags, plus the cover frame time. No long captions or
-  source lists in the post; sources stay in the job (guidebook section 12).
+- Post package per video (`packages/<id>.md`): English only (no Thai post), short. The caption line is NOT the video's first
+  line (owner, 29 Dec): a second, very simple question that makes people curious and that the video answers (rules and example:
+  guidebook section 12). It is the YouTube title (+ `#shorts`) and the first line of the TikTok/Reels caption, then required
+  credits and 3-5 hashtags, plus the cover frame time. Offer three, mark the best. Sources stay in the job.
 - Facts: only facts checked against a primary source or two independent
   reliable sources. No leaks or rumours. Keep a source list per video.
 - Visuals: 3D motion graphics built in code (Remotion + three.js). No footage

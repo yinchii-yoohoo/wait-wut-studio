@@ -1,9 +1,10 @@
 # abs-brakes · post package (final file abs-brakes.mp4, v4 28 Dec, 46.4 s; for Wed 30 Dec, 19:30–21:00)
 
-**Hook sentence:** His Brakes Keep Letting Go. On Purpose 😳
+**Caption line (owner, 29 Dec: not the hook again):** Your brake pedal kicks back. Do you lift your foot? 😳
+Other options: `Why would a car let go of its own brakes? 😳` · `Ever felt your brake pedal shake? This is why 😳`
 
-- **YouTube Shorts:** title `His Brakes Keep Letting Go. On Purpose 😳 #shorts` · description: `If your brake pedal ever shakes, this is what it's doing. (3D animation) Car: Generic Sedan Car by MMCWorks (CC BY 4.0)`
-- **TikTok / Reels caption:** `His brakes keep letting go. On purpose 😳 (3D animation) Car: Generic Sedan Car by MMCWorks (CC BY 4.0) #cars #driving #abs #howitworks #waitwut`
+- **YouTube Shorts:** title `Your Brake Pedal Kicks Back. Do You Lift Your Foot? 😳 #shorts` · description: `If your car has ABS, this is what that shaking is. (3D animation) Car: Generic Sedan Car by MMCWorks (CC BY 4.0)`
+- **TikTok / Reels caption:** `Your brake pedal kicks back. Do you lift your foot? 😳 (3D animation) Car: Generic Sedan Car by MMCWorks (CC BY 4.0) #cars #driving #abs #howitworks #waitwut`
 - **Credits:** the car credit above must stay in every post. Every sound is CC0 or made in code; the other models are CC0 or our own.
 - **Cover frame:** 0.1 s (the sofa in the air, title on screen)
 - **If a mechanic or driver asks:**
