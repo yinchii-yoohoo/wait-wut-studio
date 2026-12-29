@@ -287,6 +287,8 @@ export const Explainer: React.FC<
     hook: string[];
     /** hook title in parts that follow the voice (owner, 23 Dec: the text on frame 1 must be what is being said); `lineAt` = when each line shows */
     titles?: { from: number; to: number; lines: string[]; lineAt?: number[] }[];
+    /** centre of the follow button, px from the top (default 1250) */
+    followY?: number;
     question: [string, string];
     labels?: PinnedLabel[];
     brightLines?: string[];
@@ -305,13 +307,15 @@ const ExplainerBody: React.FC<
     hook: string[];
     /** hook title in parts that follow the voice (owner, 23 Dec: the text on frame 1 must be what is being said); `lineAt` = when each line shows */
     titles?: { from: number; to: number; lines: string[]; lineAt?: number[] }[];
+    /** centre of the follow button, px from the top (default 1250) */
+    followY?: number;
     question: [string, string];
     labels?: PinnedLabel[];
     /** ids of lines spoken over near-white pictures (shiny metal): denser dark halo round the captions */
     brightLines?: string[];
     extras?: (t: number) => React.ReactNode;
   }
-> = ({ timeline, music, musicVolume = 0.35, sfx, voice, scene, pose, hook, titles, question, labels = [], brightLines, extras }) => {
+> = ({ timeline, music, musicVolume = 0.35, sfx, voice, scene, pose, hook, titles, question, labels = [], brightLines, extras, followY }) => {
   const [handle] = useState(() => delayRender("fonts"));
   useEffect(() => {
     fontsLoaded.then(() => continueRender(handle));
@@ -352,7 +356,7 @@ const ExplainerBody: React.FC<
           end={timeline.seconds}
         />
       ) : payLine ? (
-        <FollowOverlay t={t} from={payLine.start + 0.4} tapAt={payLine.start + 1.8} end={timeline.seconds} />
+        <FollowOverlay t={t} from={payLine.start + 0.4} tapAt={payLine.start + 1.8} end={timeline.seconds} y={followY} />
       ) : null}
       <Outro t={t} start={beatOf(timeline, "outro")} end={timeline.lines.find((l) => l.id === "outro")?.end ?? timeline.seconds} question={question} />
       {music ? <Audio src={staticFile(music)} volume={(f) => musicVolume * duckAt(timeline, f / fps)} /> : null}

@@ -15,7 +15,7 @@ const AV = 112; // avatar size
 export const FOLLOW_LEAD = 0.5; // seconds the button shows before the call to action starts
 export const FOLLOW_Y = 1250; // centre line of the button (inside SAFE: above 1480)
 
-export const FollowOverlay: React.FC<{ t: number; from: number; tapAt: number; end: number; handle?: string }> = ({ t, from, tapAt: tapWord, end, handle = "@WaitWut" }) => {
+export const FollowOverlay: React.FC<{ t: number; from: number; tapAt: number; end: number; handle?: string; /** centre of the button, px from the top */ y?: number }> = ({ t, from, tapAt: tapWord, end, handle = "@WaitWut", y = FOLLOW_Y }) => {
   const look = useLook();
   const { fps } = useVideoConfig();
   if (t < from - 0.05 || t > end) return null;
@@ -36,7 +36,7 @@ export const FollowOverlay: React.FC<{ t: number; from: number; tapAt: number; e
         position: "absolute",
         left: 0,
         right: 0,
-        top: FOLLOW_Y - AV / 2,
+        top: y - AV / 2,
         display: "flex",
         justifyContent: "center",
         opacity: o,
