@@ -1,0 +1,14 @@
+try 1: sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=10 -o DPkg::Lock::Timeout=20 update -qq
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
