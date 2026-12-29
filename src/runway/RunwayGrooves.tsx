@@ -89,7 +89,7 @@ const shots = (tl: Timeline, b: B): Record<Shot, Env> => {
     <Jet S={S} at={[x, 0.007, 0]} spin={x / LOADED} spoilers={0.85} /><Plumes t={t} from={[-0.15, -0.10, -0.05, 0, 0.05, 0.10, 0.15].map((d) => ({ at: [c + d, 0.012, WZ - 0.24] as [number, number, number], v: [0, 0.42, -2.3] as [number, number, number], spread: 0.09 }))} back={0} n={30} life={0.6} size={0.09} op={0.075} grow={2.4} color="#DCE7EC" /></World>); };
   // ---- the lines at work
   const touch = word(tl, "fix4", "ground", 1.4) - 0.22, drain = (t: number) => sm(t, b.jets + 0.45, touch); // 0 = riding on water, 1 = rubber on the ground
-  const jetsPose = path([key(b.jets, P(GEAR.x + 0.14, 0.135, ZC - 0.98), P(GEAR.x + 0.02, 0.000, WZ), 31, lin), key(touch, P(GEAR.x + 0.09, 0.098, ZC - 0.66), P(GEAR.x + 0.01, -0.012, WZ), 31, IOS), key(b.stop, P(GEAR.x + 0.06, 0.090, ZC - 0.60), P(GEAR.x, -0.014, WZ), 31, lin)], FL * 0.06);
+  const jetsPose = path([key(b.jets, P(GEAR.x + 0.14, 0.235, ZC - 0.98), P(GEAR.x + 0.02, -0.030, WZ), 31, lin), key(touch, P(GEAR.x + 0.09, 0.185, ZC - 0.66), P(GEAR.x + 0.01, -0.034, WZ), 31, IOS), key(b.stop, P(GEAR.x + 0.06, 0.175, ZC - 0.60), P(GEAR.x, -0.034, WZ), 31, lin)], FL * 0.06);
   const VJ = 0.42, jetsFrom = (s: number): Jetlet[] => { const ph = ((s % 0.038) + 0.038) % 0.038, l: Jetlet[] = []; for (let i = -5; i <= 5; i++) { const x = GEAR.x + i * 0.038 + ((ph - (GEAR.x % 0.038) + 0.076) % 0.038) + 0.003; if (Math.abs(x - GEAR.x) < 0.17) l.push({ at: [x, -0.0025, ZC - 0.002], v: [0, 0.05, -0.85] }); } return l; };
   const stX = (t: number) => { const D = b.split - b.stop + 0.25, u = clamp((t - b.stop) / D); return -52 - 15 * D * (1 - u) ** 2 * 0.62; }, stV = (t: number) => { const D = b.split - b.stop + 0.25; return 1 - clamp((t - b.stop) / D); };
   const stopPose = path([key(b.stop, P(8.4, 1.35, -15.5), P(-42, 3.0, -4.0), 38, lin), key(b.split, P(7.0, 1.15, -14.2), P(-40, 2.9, -3.4), 36, OUT)], FL);
@@ -105,7 +105,7 @@ const shots = (tl: Timeline, b: B): Record<Shot, Env> => {
       <div style={{ position: "absolute", left: 0, top: D, width: 1080, height: 1920 - D, overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: -D * 0.58, width: 1080, height: 1920 }}>{canvas(splitPose, world(false, y, 1), 0.02, lens)}</div></div>
       {D > 2 && <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: D, overflow: "hidden" }}><div style={{ position: "absolute", left: 0, top: D - 960 - 375, width: 1080, height: 1920 }}>{canvas(splitPose, world(true, x, v), 0.02, lens)}</div></div>}
       {D > 2 && <div style={{ position: "absolute", left: 0, top: D - 3, width: 1080, height: 6, background: "#fff" }} />}
-      {lab("With the lines", { left: 80, top: D - 96 }, on * clamp(D / 300))}{lab("Without the lines", { right: 120, top: D + 440 }, on * clamp((D - 780) / 150))}
+      {lab("With the lines", { left: 80, top: D - 96 }, on * clamp(D / 300))}{lab("Without the lines", { left: 80, top: D + 24 }, on * clamp((D - 780) / 150))}
     </AbsoluteFill>); };
   return {
     hook: { pose: hookPose, node: (t) => canvas(hookPose, HookWorld(t, hx(t)), 0.02, hookLens(30 - hx(t))) },
@@ -132,5 +132,5 @@ export const RunwayGroovesClip: React.FC<ExplainerProps> = (props) => {
   const f = useCurrentFrame(), { fps } = useVideoConfig(), t = f / fps, tl = props.timeline, b = beats(tl), sh = shots(tl, b), segs: Seg<Shot>[] = ORDER.map((w) => ({ w, a: w === "hook" ? -1 : b[w], tr: TRN[w] ?? "cut" }));
   const shotOf = (q: number) => { let r: Shot = "hook"; for (const s of segs) if (q >= s.a) r = s.w; return r; }, it = word(tl, "hook", "it", 1.2);
   const titles = [{ from: 0, to: it, lines: ["This plane", "has [landed]."] }, { from: it - 0.02, to: tl.lines[1].start, lines: ["It [can't stop]."] }];
-  return <Explainer {...props} scene={<CutScene t={t} segs={segs} render={(w) => sh[w].node(t)} bg="#39424F" />} pose={(q) => sh[shotOf(q)].pose(q)} hook={["This plane", "has [landed]."]} titles={titles} question={["", ""]} labels={[]} brightLines={[]} followY={1040} />;
+  return <Explainer {...props} scene={<CutScene t={t} segs={segs} render={(w) => sh[w].node(t)} bg="#39424F" />} pose={(q) => sh[shotOf(q)].pose(q)} hook={["This plane", "has [landed]."]} titles={titles} question={["", ""]} labels={[]} brightLines={[]} followY={1130} followEnd={word(tl, "payoff", "without", 3) - 0.02} />;
 };
