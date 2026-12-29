@@ -595,6 +595,8 @@ Added 23 Dec from the train-wheels clip (owner: "sound effect will be really imp
     spoken hook line itself, never a shorter version ("This driver is", not "He's"). Before sending: run the workflow "Listen" (`listen.yml`, input id), which
     writes down what is really heard in the finished video, then `python3 scripts/heard_check.py <heard.json> <timeline.json>`: no different words, and look
     into every word more than 0.25 s apart. Fix a late or early caption with the line's `"captionAt": {"<word index>": <second>}` (text only, no 3D).
+40. **After changing a shared shader, compare the picture before and after** (29 Dec): a shader that doesn't compile is silently left out, so the frame scan
+   still passes (the whole sea was missing from a render). `scripts/stills.mjs` now ends with FAIL when a shader breaks; look for it, and check one frame per place.
 
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's
