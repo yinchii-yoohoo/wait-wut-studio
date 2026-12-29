@@ -21,8 +21,10 @@ runs:
       run: |
         mkdir -p logs
         exec > >(tee -a logs/setup.log) 2>&1
-        sudo apt-get update -qq
-        sudo apt-get install -y -qq ffmpeg libnss3 libgbm1 libasound2t64 > /dev/null
-        npm ci
-        npx remotion browser ensure
+        # 30 Dec: apt-get sometimes hangs for good on a GitHub machine (normal: 11 s). Cut it off and try again.
+        again() { local s=$1 i; shift; for i in 1 2 3 4; do echo "try $i: $*"; timeout -k 5 "$s" "$@" && return 0; sudo dpkg --configure -a || true; sleep 3; done; echo "gave up: $*"; return 1; }
+        again 40 sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=10 -o DPkg::Lock::Timeout=20 update -qq || true
+        again 75 sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=10 -o DPkg::Lock::Timeout=20 install -y -qq ffmpeg libnss3 libgbm1 libasound2t64 > /dev/null
+        again 120 npm ci
+        again 90 npx remotion browser ensure
         if [ "${{ inputs.python }}" = "true" ]; then pip install -q -r requirements.txt; fi

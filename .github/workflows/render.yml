@@ -60,7 +60,7 @@ jobs:
 
       - uses: ./.github/actions/setup
 
-        timeout-minutes: 8   # a stuck machine fails fast; then: gh run rerun <id> --failed
+        timeout-minutes: 12   # a stuck machine fails fast; then: gh run rerun <id> --failed
         with:
           python: "true"
 
@@ -113,14 +113,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
-      fail-fast: true
+      fail-fast: false   # 30 Dec: one bad machine must not cancel the other pieces
       max-parallel: 20
       matrix: ${{ fromJson(needs.prep.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
         timeout-minutes: 8
       - uses: ./.github/actions/setup
-        timeout-minutes: 8   # a stuck machine fails fast; then: gh run rerun <id> --failed
+        timeout-minutes: 12   # a stuck machine fails fast; then: gh run rerun <id> --failed
       - uses: actions/download-artifact@v4
         with:
           name: prep
@@ -149,7 +149,7 @@ jobs:
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup
-        timeout-minutes: 8   # a stuck machine fails fast; then: gh run rerun <id> --failed
+        timeout-minutes: 12   # a stuck machine fails fast; then: gh run rerun <id> --failed
       - uses: actions/download-artifact@v4
         with:
           name: prep
