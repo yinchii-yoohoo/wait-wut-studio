@@ -14,7 +14,7 @@ clean = lambda s: "".join(c for c in s.lower() if c.isalpha() or c == "'")
 word = lambda i, w, n=0: [x["start"] for x in L[i]["words"] if clean(x["text"]).startswith(w)][n]
 st = lambda i: L[i]["start"] - 0.05
 KEYS = ["hook", "chase", "cockpit", "sock", "lift", "ride", "seat", "cartop", "tower", "bare", "saw", "across", "lines", "roll", "shoot", "jets", "stop", "split"]
-LEVELS = dict(hook=0.92, tower=1.1, bare=1.35, saw=1.5, across=1.25, lines=1.35, shoot=1.35, stop=1.4)                       # louder or softer per shot, measured on the mix
+LEVELS = dict(hook=0.92, tower=1.1, bare=1.35, saw=1.5, across=1.25, lines=1.0, shoot=1.35, stop=1.4)                       # louder or softer per shot, measured on the mix
 # ---- the shots, as in RunwayGrooves.tsx
 b = dict(hook=0, chase=word("hook", "it") - 0.05, cockpit=st("disaster"), sock=st("problem1"), lift=word("problem1", "water") + 0.1, ride=st("problem2"), seat=word("problem2", "the") - 0.05, cartop=st("problem3") + 0.1, tower=st("constraint2"),
          bare=word("constraint2", "the") - 0.05, saw=st("fix1"), across=word("fix1", "thousands") - 0.05, lines=st("fix2"), roll=st("fix3"), shoot=word("fix3", "and") - 0.05, jets=st("fix4") - 0.25, stop=word("fix4", "and") - 0.05, split=st("payoff"))
@@ -151,7 +151,8 @@ t, z = b["saw"], b["across"]; n, e = shape(t, z, [(t, 0), (t + 0.10, 1), (z - 0.
 put(fade((0.9 * norm(bp(noise(n), 1400, 8200), 0.1) + 0.55 * norm(bl, 0.1) + 0.5 * norm(bp(noise(n), 200, 900), 0.1)) * e, 0.01, 0.03), t, 1.0); motor(t, z, E(t, z, 0.03, 0.04), 0.70, 58, 58); fluid(t, z, E(t, z, 0.03, 0.03), 0.30); hit("metal-medium-2", t + 0.03, 0.40, 0.8)
 # ---------- 11. flying along the lines, then all of them ----------
 t, z = b["across"], b["lines"]; whoosh(t + 0.25, 0.9, 0.75, 180, 2400); bed(bp(S("wind"), 140, 2600), t, z, [(t, 0.5), (t + 0.8, 1.1), (z, 0.7)], 0.85); rain(t, z, E(t, z, 0.05, 0.05), 0.40); fluid(t, z, E(t, z, 0.08, 0.05), 0.50, 0.1, 1.05)
-t, z = b["lines"], b["roll"]; bed(bp(S("wind"), 100, 1400), t, z, E(t, z, 0.08, 0.05), 0.55); rain(t, z, E(t, z, 0.05, 0.05), 0.48); fluid(t, z, E(t, z, 0.08, 0.05), 0.55, 0.1, 1.05); jet(t, z, [(t, 0.05), (z, 0.40)], 0.55, 300, 285, -0.3)
+t, z = b["lines"], b["roll"]; bed(bp(S("wind"), 100, 1400), t, z, E(t, z, 0.08, 0.05), 0.55); rain(t, z, E(t, z, 0.05, 0.05), 0.48); fluid(t, z, E(t, z, 0.08, 0.05), 0.45, 0.1, 1.05)
+ov = b["roll"] - 0.75; jet(t, ov, [(t, 0.10), (ov - 0.9, 0.40), (ov - 0.15, 1.1), (ov, 1.2)], 1.05, 345, 330, -0.3); jet(ov, z, [(ov, 1.2), (ov + 0.3, 0.7), (z, 0.35)], 1.05, 262, 235, 0.1); rumble(ov - 0.8, z, [(ov - 0.8, 0), (ov, 1.2), (z, 0.3)], 1.1, 90); whoosh(ov, 0.6, 0.6, pan0=-0.4, pan1=0.3)   # the plane passes right over us
 # ---------- 12. the wheel comes over the lines: a pulse of water out of each one ----------
 def pulses(t0, t1, x0, v, g, lo, hi):
     """one short jet of water per line, at the moment the tyre reaches it (lines are 38 mm apart)"""

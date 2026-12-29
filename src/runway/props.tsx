@@ -120,3 +120,10 @@ export const LineJets: React.FC<{ t: number; x0: number; v: number; half: number
       P.set(xl + j(6.1) * 0.0022 + vx * k, y + j(8.3) * 0.0016, z + vz * k); if (cam && P.distanceTo(cam) < clear) { X.makeScale(0, 0, 0); im.setMatrixAt(id, X); continue; } D.set(vx, vy - g * k, vz).normalize(); Q.setFromUnitVectors(X1, D); const s = r * (0.5 + 0.8 * r01(i * 11.3)) * (1 + 0.5 * u); Z.set(s * (34 - 27 * u), s, s); X.compose(P, Q, Z); im.setMatrixAt(id, X); } }
   im.instanceMatrix.needsUpdate = true; return <><primitive object={im} />{o.ropes.map((g, i) => <mesh key={i} geometry={g} material={o.rm} frustumCulled={false} renderOrder={8} />)}</>;
 };
+
+/** white paint on a grooved runway: it sits on the strips between the lines, the lines cut through it. `bars` = [from z, to z] */
+export const PaintBars: React.FC<{ x: [number, number]; bars: [number, number][] }> = ({ x, bars }) => {
+  const g = useMemo(() => { const n = Math.ceil((x[1] - x[0]) / PITCH), k = Math.ceil(x[0] / PITCH), q: THREE.BufferGeometry[] = []; for (const [a, b] of bars) for (let i = 0; i < n; i++) { const p = new THREE.PlaneGeometry(PITCH - GROOVE - 0.0016, b - a); p.rotateX(-Math.PI / 2); p.translate((k + i) * PITCH + GROOVE + (PITCH - GROOVE) / 2, 0.0004, (a + b) / 2); q.push(p); } return mergeGeometries(q)!; }, [x.join(), JSON.stringify(bars)]);
+  const m = useMemo(() => { const w = tex(512, 512, (c) => { const r = seeded(77); c.fillStyle = "#D9DBDC"; c.fillRect(0, 0, 512, 512); for (let i = 0; i < 2600; i++) { c.fillStyle = `rgba(${r() < 0.6 ? "70,74,80" : "255,255,255"},${0.05 + r() * 0.22})`; c.beginPath(); c.ellipse(r() * 512, r() * 512, 1 + r() * 5, 1 + r() * 9, 0, 0, 7); c.fill(); } }); return new THREE.MeshPhysicalMaterial({ map: w, color: "#C9CDD0", roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.25 }); }, []);
+  return <mesh geometry={g} material={m} receiveShadow />;
+};
