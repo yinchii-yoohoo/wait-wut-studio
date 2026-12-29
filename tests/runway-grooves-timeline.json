@@ -1,0 +1,856 @@
+{
+ "seconds": 45.99,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "This plane has landed. It can't stop.",
+   "start": 0.2,
+   "end": 2.217,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "This",
+     "start": 0.22,
+     "end": 0.475
+    },
+    {
+     "text": "plane",
+     "start": 0.475,
+     "end": 0.645
+    },
+    {
+     "text": "has",
+     "start": 0.645,
+     "end": 0.758
+    },
+    {
+     "text": "landed.",
+     "start": 0.758,
+     "end": 1.24
+    },
+    {
+     "text": "It",
+     "start": 1.45,
+     "end": 1.548
+    },
+    {
+     "text": "can't",
+     "start": 1.548,
+     "end": 1.765
+    },
+    {
+     "text": "stop.",
+     "start": 1.765,
+     "end": 2.06
+    }
+   ]
+  },
+  {
+   "id": "disaster",
+   "say": "The brakes are on, and the end of the runway is coming fast.",
+   "start": 2.517,
+   "end": 5.644,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "The",
+     "start": 2.54,
+     "end": 2.6
+    },
+    {
+     "text": "brakes",
+     "start": 2.6,
+     "end": 2.765
+    },
+    {
+     "text": "are",
+     "start": 2.765,
+     "end": 2.915
+    },
+    {
+     "text": "on,",
+     "start": 2.915,
+     "end": 3.38
+    },
+    {
+     "text": "and",
+     "start": 3.7,
+     "end": 3.837
+    },
+    {
+     "text": "the",
+     "start": 3.837,
+     "end": 3.935
+    },
+    {
+     "text": "end",
+     "start": 3.935,
+     "end": 4.091
+    },
+    {
+     "text": "of",
+     "start": 4.091,
+     "end": 4.208
+    },
+    {
+     "text": "the",
+     "start": 4.208,
+     "end": 4.286
+    },
+    {
+     "text": "runway",
+     "start": 4.286,
+     "end": 4.521
+    },
+    {
+     "text": "is",
+     "start": 4.521,
+     "end": 4.814
+    },
+    {
+     "text": "coming",
+     "start": 4.814,
+     "end": 5.029
+    },
+    {
+     "text": "fast.",
+     "start": 5.029,
+     "end": 5.42
+    }
+   ]
+  },
+  {
+   "id": "constraint",
+   "say": "Look at the wheels. They've almost stopped turning, and the plane hasn't.",
+   "start": 5.944,
+   "end": 9.25,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Look",
+     "start": 5.98,
+     "end": 6.04
+    },
+    {
+     "text": "at",
+     "start": 6.04,
+     "end": 6.131
+    },
+    {
+     "text": "the",
+     "start": 6.131,
+     "end": 6.206
+    },
+    {
+     "text": "wheels.",
+     "start": 6.206,
+     "end": 6.75
+    },
+    {
+     "text": "They've",
+     "start": 7.09,
+     "end": 7.303
+    },
+    {
+     "text": "almost",
+     "start": 7.303,
+     "end": 7.497
+    },
+    {
+     "text": "stopped",
+     "start": 7.497,
+     "end": 7.768
+    },
+    {
+     "text": "turning,",
+     "start": 7.768,
+     "end": 8.135
+    },
+    {
+     "text": "and",
+     "start": 8.135,
+     "end": 8.368
+    },
+    {
+     "text": "the",
+     "start": 8.368,
+     "end": 8.464
+    },
+    {
+     "text": "plane",
+     "start": 8.464,
+     "end": 8.697
+    },
+    {
+     "text": "hasn't.",
+     "start": 8.697,
+     "end": 9.2
+    }
+   ]
+  },
+  {
+   "id": "problem1",
+   "say": "In heavy rain, water gets trapped under the tyre and lifts it off the ground.",
+   "start": 9.55,
+   "end": 13.582,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "In",
+     "start": 9.59,
+     "end": 9.652
+    },
+    {
+     "text": "heavy",
+     "start": 9.652,
+     "end": 9.815
+    },
+    {
+     "text": "rain,",
+     "start": 9.815,
+     "end": 10.39
+    },
+    {
+     "text": "water",
+     "start": 10.71,
+     "end": 10.774
+    },
+    {
+     "text": "gets",
+     "start": 10.774,
+     "end": 11.049
+    },
+    {
+     "text": "trapped",
+     "start": 11.049,
+     "end": 11.409
+    },
+    {
+     "text": "under",
+     "start": 11.409,
+     "end": 11.642
+    },
+    {
+     "text": "the",
+     "start": 11.642,
+     "end": 11.747
+    },
+    {
+     "text": "tyre",
+     "start": 11.747,
+     "end": 12.065
+    },
+    {
+     "text": "and",
+     "start": 12.065,
+     "end": 12.425
+    },
+    {
+     "text": "lifts",
+     "start": 12.425,
+     "end": 12.615
+    },
+    {
+     "text": "it",
+     "start": 12.615,
+     "end": 12.764
+    },
+    {
+     "text": "off",
+     "start": 12.764,
+     "end": 12.891
+    },
+    {
+     "text": "the",
+     "start": 12.891,
+     "end": 13.06
+    },
+    {
+     "text": "ground.",
+     "start": 13.06,
+     "end": 13.42
+    }
+   ]
+  },
+  {
+   "id": "problem2",
+   "say": "Pilots call it hydroplaning. The plane is riding on water, not on the runway.",
+   "start": 13.882,
+   "end": 18.64,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Pilots",
+     "start": 14.06,
+     "end": 14.235
+    },
+    {
+     "text": "call",
+     "start": 14.235,
+     "end": 14.41
+    },
+    {
+     "text": "it",
+     "start": 14.41,
+     "end": 14.585
+    },
+    {
+     "text": "hydroplaning.",
+     "start": 14.585,
+     "end": 15.54
+    },
+    {
+     "text": "The",
+     "start": 16.0,
+     "end": 16.154
+    },
+    {
+     "text": "plane",
+     "start": 16.154,
+     "end": 16.359
+    },
+    {
+     "text": "is",
+     "start": 16.359,
+     "end": 16.529
+    },
+    {
+     "text": "riding",
+     "start": 16.529,
+     "end": 16.82
+    },
+    {
+     "text": "on",
+     "start": 16.82,
+     "end": 17.008
+    },
+    {
+     "text": "water,",
+     "start": 17.008,
+     "end": 17.52
+    },
+    {
+     "text": "not",
+     "start": 17.69,
+     "end": 17.832
+    },
+    {
+     "text": "on",
+     "start": 17.832,
+     "end": 17.974
+    },
+    {
+     "text": "the",
+     "start": 17.974,
+     "end": 18.096
+    },
+    {
+     "text": "runway.",
+     "start": 18.096,
+     "end": 18.42
+    }
+   ]
+  },
+  {
+   "id": "problem3",
+   "say": "It can happen in your car too. You press the brake, and you just keep sliding.",
+   "start": 18.94,
+   "end": 22.822,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "It",
+     "start": 18.98,
+     "end": 19.089
+    },
+    {
+     "text": "can",
+     "start": 19.089,
+     "end": 19.183
+    },
+    {
+     "text": "happen",
+     "start": 19.183,
+     "end": 19.386
+    },
+    {
+     "text": "in",
+     "start": 19.386,
+     "end": 19.496
+    },
+    {
+     "text": "your",
+     "start": 19.496,
+     "end": 19.605
+    },
+    {
+     "text": "car",
+     "start": 19.605,
+     "end": 19.746
+    },
+    {
+     "text": "too.",
+     "start": 19.746,
+     "end": 20.34
+    },
+    {
+     "text": "You",
+     "start": 20.7,
+     "end": 20.837
+    },
+    {
+     "text": "press",
+     "start": 20.837,
+     "end": 21.013
+    },
+    {
+     "text": "the",
+     "start": 21.013,
+     "end": 21.229
+    },
+    {
+     "text": "brake,",
+     "start": 21.229,
+     "end": 21.464
+    },
+    {
+     "text": "and",
+     "start": 21.464,
+     "end": 21.718
+    },
+    {
+     "text": "you",
+     "start": 21.718,
+     "end": 21.836
+    },
+    {
+     "text": "just",
+     "start": 21.836,
+     "end": 22.012
+    },
+    {
+     "text": "keep",
+     "start": 22.012,
+     "end": 22.188
+    },
+    {
+     "text": "sliding.",
+     "start": 22.188,
+     "end": 22.56
+    }
+   ]
+  },
+  {
+   "id": "constraint2",
+   "say": "Stronger brakes won't help. The water needs somewhere to go.",
+   "start": 23.122,
+   "end": 26.301,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Stronger",
+     "start": 23.3,
+     "end": 23.542
+    },
+    {
+     "text": "brakes",
+     "start": 23.542,
+     "end": 23.704
+    },
+    {
+     "text": "won't",
+     "start": 23.704,
+     "end": 23.962
+    },
+    {
+     "text": "help.",
+     "start": 23.962,
+     "end": 24.43
+    },
+    {
+     "text": "The",
+     "start": 24.77,
+     "end": 24.922
+    },
+    {
+     "text": "water",
+     "start": 24.922,
+     "end": 25.131
+    },
+    {
+     "text": "needs",
+     "start": 25.131,
+     "end": 25.378
+    },
+    {
+     "text": "somewhere",
+     "start": 25.378,
+     "end": 25.682
+    },
+    {
+     "text": "to",
+     "start": 25.682,
+     "end": 25.891
+    },
+    {
+     "text": "go.",
+     "start": 25.891,
+     "end": 26.1
+    }
+   ]
+  },
+  {
+   "id": "fix1",
+   "say": "So look down. Thin lines, cut across the runway, thousands of them.",
+   "start": 26.601,
+   "end": 30.569,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "So",
+     "start": 26.62,
+     "end": 26.737
+    },
+    {
+     "text": "look",
+     "start": 26.737,
+     "end": 26.971
+    },
+    {
+     "text": "down.",
+     "start": 26.971,
+     "end": 27.38
+    },
+    {
+     "text": "Thin",
+     "start": 27.84,
+     "end": 28.057
+    },
+    {
+     "text": "lines,",
+     "start": 28.057,
+     "end": 28.491
+    },
+    {
+     "text": "cut",
+     "start": 28.491,
+     "end": 28.654
+    },
+    {
+     "text": "across",
+     "start": 28.654,
+     "end": 28.979
+    },
+    {
+     "text": "the",
+     "start": 28.979,
+     "end": 29.142
+    },
+    {
+     "text": "runway,",
+     "start": 29.142,
+     "end": 29.63
+    },
+    {
+     "text": "thousands",
+     "start": 29.73,
+     "end": 30.15
+    },
+    {
+     "text": "of",
+     "start": 30.15,
+     "end": 30.243
+    },
+    {
+     "text": "them.",
+     "start": 30.243,
+     "end": 30.569
+    }
+   ]
+  },
+  {
+   "id": "fix2",
+   "say": "Now the water has a way out. The tyre touches the ground, and the plane slows down.",
+   "start": 30.869,
+   "end": 35.775,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Now",
+     "start": 30.9,
+     "end": 31.042
+    },
+    {
+     "text": "the",
+     "start": 31.042,
+     "end": 31.185
+    },
+    {
+     "text": "water",
+     "start": 31.185,
+     "end": 31.358
+    },
+    {
+     "text": "has",
+     "start": 31.358,
+     "end": 31.532
+    },
+    {
+     "text": "a",
+     "start": 31.532,
+     "end": 31.627
+    },
+    {
+     "text": "way",
+     "start": 31.627,
+     "end": 31.722
+    },
+    {
+     "text": "out.",
+     "start": 31.722,
+     "end": 32.37
+    },
+    {
+     "text": "The",
+     "start": 32.82,
+     "end": 32.93
+    },
+    {
+     "text": "tyre",
+     "start": 32.93,
+     "end": 33.193
+    },
+    {
+     "text": "touches",
+     "start": 33.193,
+     "end": 33.589
+    },
+    {
+     "text": "the",
+     "start": 33.589,
+     "end": 33.852
+    },
+    {
+     "text": "ground,",
+     "start": 33.852,
+     "end": 34.16
+    },
+    {
+     "text": "and",
+     "start": 34.35,
+     "end": 34.666
+    },
+    {
+     "text": "the",
+     "start": 34.666,
+     "end": 34.746
+    },
+    {
+     "text": "plane",
+     "start": 34.746,
+     "end": 34.935
+    },
+    {
+     "text": "slows",
+     "start": 34.935,
+     "end": 35.22
+    },
+    {
+     "text": "down.",
+     "start": 35.22,
+     "end": 35.6
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "say": "Each one is just six millimetres deep. In NASA tests, they gave tyres about ten times more grip on flooded concrete.",
+   "start": 36.075,
+   "end": 43.201,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Each",
+     "start": 36.1,
+     "end": 36.32
+    },
+    {
+     "text": "one",
+     "start": 36.32,
+     "end": 36.485
+    },
+    {
+     "text": "is",
+     "start": 36.485,
+     "end": 36.595
+    },
+    {
+     "text": "just",
+     "start": 36.595,
+     "end": 36.815
+    },
+    {
+     "text": "six",
+     "start": 36.815,
+     "end": 36.98
+    },
+    {
+     "text": "millimetres",
+     "start": 36.98,
+     "end": 37.585
+    },
+    {
+     "text": "deep.",
+     "start": 37.585,
+     "end": 37.97
+    },
+    {
+     "text": "In",
+     "start": 38.48,
+     "end": 38.612
+    },
+    {
+     "text": "NASA",
+     "start": 38.612,
+     "end": 38.878
+    },
+    {
+     "text": "tests,",
+     "start": 38.878,
+     "end": 39.41
+    },
+    {
+     "text": "they",
+     "start": 39.67,
+     "end": 39.931
+    },
+    {
+     "text": "gave",
+     "start": 39.931,
+     "end": 40.192
+    },
+    {
+     "text": "tyres",
+     "start": 40.192,
+     "end": 40.52
+    },
+    {
+     "text": "about",
+     "start": 40.52,
+     "end": 40.847
+    },
+    {
+     "text": "ten",
+     "start": 40.847,
+     "end": 41.043
+    },
+    {
+     "text": "times",
+     "start": 41.043,
+     "end": 41.37
+    },
+    {
+     "text": "more",
+     "start": 41.37,
+     "end": 41.631
+    },
+    {
+     "text": "grip",
+     "start": 41.631,
+     "end": 41.893
+    },
+    {
+     "text": "on",
+     "start": 41.893,
+     "end": 42.023
+    },
+    {
+     "text": "flooded",
+     "start": 42.023,
+     "end": 42.481
+    },
+    {
+     "text": "concrete.",
+     "start": 42.481,
+     "end": 43.201
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "On a runway without them, in rain like this\u2026",
+   "start": 43.501,
+   "end": 45.89,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "On",
+     "start": 43.54,
+     "end": 43.623
+    },
+    {
+     "text": "a",
+     "start": 43.623,
+     "end": 43.705
+    },
+    {
+     "text": "runway",
+     "start": 43.705,
+     "end": 43.903
+    },
+    {
+     "text": "without",
+     "start": 43.903,
+     "end": 44.184
+    },
+    {
+     "text": "them,",
+     "start": 44.184,
+     "end": 44.63
+    },
+    {
+     "text": "in",
+     "start": 44.88,
+     "end": 45.013
+    },
+    {
+     "text": "rain",
+     "start": 45.013,
+     "end": 45.223
+    },
+    {
+     "text": "like",
+     "start": 45.223,
+     "end": 45.452
+    },
+    {
+     "text": "this\u2026",
+     "start": 45.452,
+     "end": 45.7
+    }
+   ]
+  }
+ ]
+}
