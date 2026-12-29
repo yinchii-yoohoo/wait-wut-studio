@@ -1,4 +1,6 @@
 import { AbsBrakesClip } from "./abs/AbsBrakes";
+import { RunwayGroovesClip } from "./runway/RunwayGrooves";
+import runwayTimeline from "./runway/default-timeline.json";
 import absTimeline from "./abs/default-timeline.json";
 import { AbsTest, DriverTest as AbsDriverTest, StreetTest } from "./abs/AbsTest";
 import { PlaneTyresFlatClip } from "./planetyre/PlaneTyresFlat";
@@ -152,6 +154,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="GameBoyFacts" component={GameBoyFacts} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: gameboyTimeline as Timeline, music: null, sfx: null, voice: null, style: "v2" }} />
       <Composition id="AbsDriverTest" component={AbsDriverTest} durationInFrames={60} fps={30} width={1080} height={1920} />
       <Composition id="StreetTest" component={StreetTest} durationInFrames={60} fps={30} width={1080} height={1920} />
+      <Composition id="RunwayGrooves" component={RunwayGroovesClip} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: runwayTimeline as Timeline, music: null, sfx: null, voice: null, style: "v3" }} />
       <Composition id="AbsBrakes" component={AbsBrakesClip} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: absTimeline as Timeline, music: null, sfx: null, voice: null, style: "v3" }} />
       <Composition id="AbsTest" component={AbsTest} durationInFrames={60} fps={30} width={1080} height={1920} />
       <Composition id="PlaneTyresFlat" component={PlaneTyresFlatClip} calculateMetadata={metadataFromTimeline} fps={30} width={1080} height={1920} defaultProps={{ timeline: planeTyresTimeline as Timeline, music: null, sfx: null, voice: null, style: "v3" }} />

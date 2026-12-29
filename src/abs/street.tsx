@@ -16,7 +16,7 @@ const FACADE = "models/abs/facade.glb";
 
 // ---------------- wet asphalt ----------------
 /** a flat mirror pass drawn for every camera, fed into a normal lit material: sharp in puddles, smeared on damp asphalt */
-const mirrorPass = (hideMe: THREE.Mesh) => {
+export const mirrorPass = (hideMe: THREE.Mesh) => {
   const rt = new THREE.WebGLRenderTarget(540, 960, { type: THREE.HalfFloatType, samples: 2 }), cam = new THREE.PerspectiveCamera(), mtx = new THREE.Matrix4(); let busy = false;
   const run = (r: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera) => {
     if (busy) return; const wp = new THREE.Vector3().setFromMatrixPosition(hideMe.matrixWorld), n = new THREE.Vector3(0, 1, 0), cp = new THREE.Vector3().setFromMatrixPosition(camera.matrixWorld);
