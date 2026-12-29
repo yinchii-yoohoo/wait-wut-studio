@@ -600,6 +600,10 @@ Added 23 Dec from the train-wheels clip (owner: "sound effect will be really imp
 41. **No flicker (30 Dec):** large areas must not swing bright and dark again and again. Causes found: white runway paint rushing past the camera
     every 0.4 s, and spray puffs drifting right in front of the lens (use `clear` on `Plumes`/`Wash`). One pass is fine, three is a flicker.
     `qa_scan.py` now lists such seconds as LOOK: watch them frame by frame. Anything added after the moving test gets its own moving test.
+42. **Look at EVERY frame, not samples (30 Dec):** single-frame faults (a dark band across the ground, water lines blinking off) hid between samples 0.2 s
+    apart. Before sending: `ffmpeg -i F -vf "select='between(n,A,B)',scale=125:-1,tile=16x8" -vsync 0 -frames:v 1 sheet.jpg`, 120 frames a sheet, all of them.
+    Cause here: GitHub's software graphics gets the depth of kilometre-long triangles slightly wrong (the same frames are fine locally). Anything lying
+    millimetres above the runway needs `mid={x}` on `World`/`Coast` (a fine ground mesh there).
 
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's

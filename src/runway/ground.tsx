@@ -22,8 +22,18 @@ const paintTex = () => tex(2048, 2048, (g) => {
   g.globalCompositeOperation = "destination-out"; for (let i = 0; i < 7000; i++) { g.fillStyle = `rgba(0,0,0,${r() * 0.4})`; g.fillRect(r() * 2048, r() * 2048, 2 + r() * 14, 1 + r() * 2); }
 });
 let PAINT: THREE.Texture | null = null;
-export type WetProps = { S: number; t: number; size?: [number, number]; at?: [number, number, number]; shift?: number; /** 0..1 speed blur along x */ blur?: number; /** lines cut across */ groove?: boolean; /** 0 = just wet, 1 = standing water everywhere */ flood?: number; paint?: boolean; color?: string; gloss?: number; concrete?: boolean; rain?: number; mirror?: boolean; /** lines only from this x on (ground metres, moves with shift) */ from?: number };
-export const Wet: React.FC<WetProps> = ({ S, t, size = [2600, 60], at = [-1300, 0, 0], shift = 0, blur = 0, groove = false, flood = 1, paint = true, color = "#63666C", gloss = 1, concrete = false, rain = 1, mirror = true, from = -1e6 }) => {
+export type WetProps = { S: number; t: number; size?: [number, number]; at?: [number, number, number]; shift?: number; /** 0..1 speed blur along x */ blur?: number; /** lines cut across */ groove?: boolean; /** 0 = just wet, 1 = standing water everywhere */ flood?: number; paint?: boolean; color?: string; gloss?: number; concrete?: boolean; rain?: number; mirror?: boolean; /** fine ground mesh around this x: needed as soon as something lies only millimetres above the ground */ mid?: number; /** lines only from this x on (ground metres, moves with shift) */ from?: number };
+/** The ground as a grid that is fine around x = mid. One rectangle of 2.6 km gets its depth slightly wrong in GitHub's software graphics, and then the
+ *  ground covers things that lie a few millimetres above it, in single frames (30 Dec: the water in the lines blinked off, a dark band crossed the lines). */
+const groundMesh = (size: [number, number], at: [number, number, number], mid?: number) => {
+  if (mid === undefined) { const g = new THREE.PlaneGeometry(size[0], size[1], 1, 1); g.rotateX(-Math.PI / 2); return g; }
+  const cut = (lo: number, hi: number, c: number, first: number, k: number) => { const v = new Set<number>([lo, hi]); for (const s of [-1, 1]) for (let d = 0, st = first; d < hi - lo; d += st, st *= k) { const x = c + s * d; if (x > lo + 1e-3 && x < hi - 1e-3) v.add(x); } return [...v].sort((a, b) => a - b); };
+  const xs = cut(-size[0] / 2, size[0] / 2, mid - at[0], 0.5, 1.12), zs = cut(-size[1] / 2, size[1] / 2, -at[2], 0.5, 1.12), pos: number[] = [], nor: number[] = [], uv: number[] = [], ix: number[] = [], w = xs.length;
+  for (const z of zs) for (const x of xs) { pos.push(x, 0, z); nor.push(0, 1, 0); uv.push(x / size[0] + 0.5, 0.5 - z / size[1]); }
+  for (let j = 0; j < zs.length - 1; j++) for (let i = 0; i < w - 1; i++) { const a = j * w + i; ix.push(a, a + w, a + 1, a + 1, a + w, a + w + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); return g;
+};
+export const Wet: React.FC<WetProps> = ({ S, t, size = [2600, 60], at = [-1300, 0, 0], shift = 0, blur = 0, groove = false, flood = 1, paint = true, color = "#63666C", gloss = 1, concrete = false, rain = 1, mirror = true, from = -1e6, mid }) => {
   const [d, n] = useLoader(THREE.TextureLoader, concrete ? [staticFile("textures/concrete_floor_03_diff_2k.jpg"), staticFile("textures/concrete_floor_03_nor_gl_2k.jpg")] : [staticFile("textures/asphalt_04_diff_1k.jpg"), staticFile("textures/asphalt_04_nor_gl_1k.jpg")]);
   const { mesh, u } = useMemo(() => {
     PAINT = PAINT ?? paintTex(); PAINT.wrapS = THREE.RepeatWrapping;
@@ -48,10 +58,10 @@ export const Wet: React.FC<WetProps> = ({ S, t, size = [2600, 60], at = [-1300, 
   for (int i = 0; i < 9; i++) { float k = (float(i) - 4.0 + jt) / 4.0; float w = exp(-k * k * 1.6); mc += w * texture2D(tMir, mu + rip + vec2(k * sp * 0.10, k * sp)).rgb; tw += w; } mc = min(mc / tw, vec3(2.2));
   float am = clamp(fr * mix(0.60, 1.0, pudK) * 1.35 * uGloss * (1.0 - 0.8 * grC), 0.0, 0.92); outgoingLight = outgoingLight * (1.0 - 0.75 * am) + mc * am; }\n#include <opaque_fragment>`);
     };
-    const g = new THREE.PlaneGeometry(size[0], size[1], 1, 1); g.rotateX(-Math.PI / 2); const mesh = new THREE.Mesh(g, mat); mesh.receiveShadow = true; mesh.position.set(...at);
+    const g = groundMesh(size, at, mid); const mesh = new THREE.Mesh(g, mat); mesh.receiveShadow = true; mesh.position.set(...at);
     if (mirror) { const p = mirrorPass(mesh); u.tMir.value = p.rt.texture; u.uMir.value = p.mtx; mesh.onBeforeRender = (r, sc, c) => p.run(r as THREE.WebGLRenderer, sc as THREE.Scene, c); } else u.uGloss.value = 0;
     return { mesh, u };
-  }, [d, n, size.join(), at.join(), color, paint, mirror]);
+  }, [d, n, size.join(), at.join(), color, paint, mirror, mid]);
   u.uShift.value = shift; u.uT.value = t; u.uBlur.value = blur; u.uGr.value = groove ? 1 : 0; u.uFl.value = flood; u.uRain.value = rain; u.uG0.value = from; if (mirror) u.uGloss.value = gloss; return <primitive object={mesh} />;
 };
 
@@ -98,11 +108,11 @@ const Rocks: React.FC<{ x: number }> = ({ x }) => {
 };
 export type CoastProps = SkyProps & Omit<WetProps, "S" | "t" | "size" | "at"> & { t: number; /** the sea starts this far after the red bar; null = endless runway with no sea */ sea?: number | null; lights?: boolean; field?: boolean; children?: React.ReactNode; rainN?: number; wind?: [number, number, number]; rel?: [number, number, number]; rainNear?: number; /** the ground is cut away in front of this z (section shots) */ zcut?: number; splash?: number };
 /** the whole wet runway. Endless (shift, blur) for shots that ride with the plane, or ending in the sea at x = 0 + `sea` */
-export const Coast: React.FC<CoastProps> = ({ S, t, sea = 15, lights = true, field = true, children, rainN = 1500, wind = [-1.2, -9.5, 0.6], rel, rainNear, zcut, splash, shift = 0, blur = 0, groove, flood, paint, color, gloss, rain = 1, ...sky }) => {
+export const Coast: React.FC<CoastProps> = ({ S, t, sea = 15, lights = true, field = true, children, rainN = 1500, wind = [-1.2, -9.5, 0.6], rel, rainNear, zcut, splash, shift = 0, blur = 0, groove, flood, paint, color, gloss, rain = 1, mid, ...sky }) => {
   const L = sea === null ? 1300 : 0;
   return (<><StormSky S={S} t={t} {...sky} />
     {sea !== null && <Ocean atmo={stormAtmo()} time={t * 1.5} deep="#0A1C26" shallow="#24454F" />}
-    <group scale={S}><Wet S={S} t={t} size={[2600, zcut === undefined ? 60 : 30 - zcut]} at={[-1300 + L, 0, zcut === undefined ? 0 : (30 + zcut) / 2]} shift={shift} blur={blur} groove={groove} flood={flood} paint={paint} color={color} gloss={gloss} rain={rain} />
+    <group scale={S}><Wet S={S} t={t} size={[2600, zcut === undefined ? 60 : 30 - zcut]} at={[-1300 + L, 0, zcut === undefined ? 0 : (30 + zcut) / 2]} shift={shift} blur={blur} groove={groove} flood={flood} paint={paint} color={color} gloss={gloss} rain={rain} mid={mid} />
       <Grass x0={-2600 + L} x1={sea === null ? 1300 : sea} shift={shift} gap={sea ?? 0} cut={zcut !== undefined} />{sea !== null && <Rocks x={sea} />}
       {lights && <Lights shift={shift} blur={blur} end={sea === null ? null : 0} from={sea === null ? -420 : -900} to={sea === null ? 540 : -30} />}
       {field && <group position={[sea === null ? 0 : -420, 0, 0]}><Airfield t={t} shift={shift} planes={false} /></group>}
