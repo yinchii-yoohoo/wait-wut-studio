@@ -17,61 +17,66 @@
     "volume": 0.35,
     "style": "soft"
   },
+  "hook": [
+    "This plane has [landed].",
+    "It [can't stop]."
+  ],
   "lines": [
     {
       "id": "hook",
       "say": "This plane has landed. It can't stop.",
-      "shot": "Low chase shot: an airliner tears along a flooded runway in a wall of spray, red end lights ahead. (A320neo)"
+      "shot": "Head-on, low: an airliner tears towards us through a wall of spray on a flooded coastal runway; then from behind, racing at the red end lights.",
+      "captions": false
     },
     {
       "id": "disaster",
       "say": "The brakes are on, and the end of the runway is coming fast.",
-      "shot": "From the cockpit: wipers beating, the red lights rushing closer."
+      "shot": "The cockpit: wipers flat out, the red lights at the end rushing closer."
     },
     {
       "id": "constraint",
       "say": "Look at the wheels. They've almost stopped turning, and the plane hasn't.",
-      "shot": "Close on the main wheels: nearly still, while the wet ground rushes past."
+      "shot": "Low beside the main wheels: the ground rushes by and the wheels barely turn."
     },
     {
       "id": "problem1",
       "say": "In heavy rain, water gets trapped under the tyre and lifts it off the ground.",
-      "shot": "Ground level, side view: a wedge of water builds under the tyre, daylight under the rubber."
+      "shot": "A windsock whipped flat in the storm; then the tyre and the runway cut open: water wedges under the rubber and lifts it."
     },
     {
       "id": "problem2",
       "say": "Pilots call it hydroplaning. The plane is riding on water, not on the runway.",
-      "shot": "Low side view along the plane: all the main wheels ride on a sheet of water, spray fanning out, runway lights streaking under it."
+      "shot": "The whole plane riding on its own spray; then the same from a window seat over the wing."
     },
     {
       "id": "problem3",
       "say": "It can happen in your car too. You press the brake, and you just keep sliding.",
-      "shot": "Driver's view in a car in heavy rain: the red tail lights ahead get closer."
+      "shot": "Driver's view on a motorway in the rain, brake lights ahead; then beside the car, sliding."
     },
     {
       "id": "constraint2",
       "say": "Stronger brakes won't help. The water needs somewhere to go.",
-      "shot": "Back to the plane: brake discs glowing behind a wheel that isn't gripping, water sealed under the tyre."
+      "shot": "The control tower watches it go past; then face-on to a tyre pushing its wall of water."
     },
     {
       "id": "fix1",
       "say": "So look down. Thin lines, cut across the runway, thousands of them.",
-      "shot": "The camera drops to the ground and the water clears: line after line runs under it to the horizon."
+      "shot": "The camera drops to the wet runway; a saw cuts the lines on a dry morning; the lines run away into the distance."
     },
     {
       "id": "fix2",
       "say": "Now the water has a way out. The tyre touches the ground, and the plane slows down.",
-      "shot": "Water jets out of the lines under the tyre, the wheel spins up, the plane stops well before the red lights."
+      "shot": "Cut open, one shot: the water shoots out through the lines, the tyre comes down and rolls; then the plane slows well before the red lights."
     },
     {
       "id": "read",
       "say": "Each one is just six millimetres deep. In NASA tests, they gave tyres about ten times more grip on flooded concrete.",
-      "shot": "A saw machine cuts fresh lines into dry runway at dawn; then the same lines in the rain with a tyre rolling over them."
+      "shot": "A depth gauge pushes its pin into one line: 6 mm; NASA's test wheel races down its flooded track and bites."
     },
     {
       "id": "payoff",
       "say": "On a runway without them, in rain like this…",
-      "shot": "Rain hammers a runway with no lines, water standing on it, wheels about to touch: the second before frame 1."
+      "shot": "A runway with no lines, rain standing on it; the plane comes at us out of the rain, exactly into frame 1."
     }
   ],
   "sources": [
@@ -79,22 +84,10 @@
     "Not every runway is grooved; grooves do not replace surface slope: Transport Canada AC 300-008 https://tc.canada.ca/en/aviation/reference-centre/advisory-circulars/advisory-circular-ac-no-300-008",
     "A tyre on water stops rotating even without brakes: NACA/NASA treadmill tests https://ntrs.nasa.gov/api/citations/19930085259/downloads/19930085259.pdf ; 'spin-down of wheel': NASA TN D-2056 https://ntrs.nasa.gov/api/citations/19640000612/downloads/19640000612.pdf",
     "Braking action lost, 3 mm of water: https://skybrary.aero/articles/aquaplaning",
-    "Flooded, 100 knots: grip about 0.4 grooved against 0.04 smooth: NASA, Horne and Brooks 1968 https://ntrs.nasa.gov/api/citations/19680012594/downloads/19680012594.pdf",
-    "Rubber fills the grooves: US patent 5228623; rubber deposits and water blasting: https://skybrary.aero/articles/removal-rubber-runway",
-    "Grooved (transversely tined) concrete roads against hydroplaning, and their whine: FHWA https://www.fhwa.dot.gov/pavement/pubs/013169.pdf",
-    "Almost eighty thousand: our arithmetic, 3,000 m / 0.038 m = 78,900",
-    "Shoe tread channels give water a way out and lower the risk of slipping: Applied Ergonomics (CDC) https://stacks.cdc.gov/view/cdc/214241/cdc_214241_DS1.pdf ; US patent 4777738"
+    "Flooded, 100 knots: grip about 0.4 grooved against 0.04 smooth: NASA, Horne and Brooks 1968 https://ntrs.nasa.gov/api/citations/19680012594/downloads/19680012594.pdf"
   ],
-  "notes": "v3, 29 Dec (owner on v2: a bit weird, hook not strong enough, name hydroplaning, answer too early). Answer (the lines) now first appears at about two thirds. Rubber and cleaning trucks cut: one mechanism. Never 'every runway', never 'can't slide'. The hook shows what happens WITHOUT the lines; the last line says so. Lines help the water out from under the tyre; the slope does the draining. v4 (owner 29 Dec 01:24): no metaphors or comparison phrases; lines 5, 10 and 11 rewritten. Ten times: Horne and Brooks 1968, aircraft tyre at 100 knots, about 0.4 grooved against 0.04 ungrooved, flooded.",
-  "hooks": [
-    "This plane has landed. It can't stop.",
-    "The pilot hits the brakes. Nothing happens.",
-    "The plane is landing. Its wheels just stopped spinning."
-  ],
-  "caption": [
-    "Why do planes hate heavy rain on landing? 😳",
-    "Ever landed in heavy rain? This is what could go wrong 😳",
-    "What happens if a plane can't grip the runway? 😳"
-  ],
-  "hook_picked": "This plane has landed. It can't stop. (owner said 'better' 29 Dec 01:24, no objection to A)"
+  "notes": "v3, 29 Dec (owner on v2: a bit weird, hook not strong enough, name hydroplaning, answer too early). Answer (the lines) now first appears at about two thirds. Rubber and cleaning trucks cut: one mechanism. Never 'every runway', never 'can't slide'. The hook shows what happens WITHOUT the lines; the last line says so. Lines help the water out from under the tyre; the slope does the draining. v4 (owner 29 Dec 01:24): no metaphors or comparison phrases; lines 5, 10 and 11 rewritten. Ten times: Horne and Brooks 1968, aircraft tyre at 100 knots, about 0.4 grooved against 0.04 ungrooved, flooded. Storyboard v3 approved 29 Dec 14:46 (three wheel shots replaced; cinematic finish src/common/film.tsx).",
+  "sfx": {
+    "script": "music/runway_sfx.py"
+  }
 }

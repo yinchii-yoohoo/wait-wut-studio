@@ -292,6 +292,7 @@ export const Ocean: React.FC<{ atmo: Atmo; time: number; shift?: [number, number
           uShoals: { value: new Array(4).fill(0).map(() => new THREE.Vector4(0, 0, 0, 0)) },
           uU: { value: U },
           uShift: { value: new THREE.Vector2() },
+          uVp: { value: new THREE.Vector4(0, 0, 1, 1) }, uPr: { value: new THREE.Vector4(1, 1, 0, 0) }, uCw: { value: new THREE.Matrix4() }, uCp: { value: new THREE.Vector3() }, uSeaY: { value: 0 },
         },
         vertexShader: HEAD_V + `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w;
 #include <logdepthbuf_vertex>
@@ -299,7 +300,7 @@ export const Ocean: React.FC<{ atmo: Atmo; time: number; shift?: [number, number
         fragmentShader:
           HEAD_F + ATMO_GLSL +
           /* glsl */ `
-varying vec3 vW; uniform vec2 uShift; uniform float uTime; uniform vec3 uDeep; uniform vec3 uShallow; uniform vec4 uShoals[4]; uniform float uU;
+varying vec3 vW; uniform vec2 uShift; uniform float uTime; uniform vec3 uDeep; uniform vec3 uShallow; uniform vec4 uShoals[4]; uniform float uU; uniform vec4 uVp, uPr; uniform mat4 uCw; uniform vec3 uCp; uniform float uSeaY;
 float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
   return mix(mix(h21(i), h21(i+vec2(1,0)), u.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), u.x), u.y); }
@@ -325,12 +326,16 @@ vec2 waves(vec2 p, float foot){
   return vec2(seaH(p + vec2(e, 0.0), foot) - h0, seaH(p + vec2(0.0, e), foot) - h0) / e;
 }
 void main(){
-  vec2 lp = vW.xz - uShift; // env-local position (units)
+  // where this pixel's ray meets the sea, worked out here: the plane is only two enormous triangles, and rounding across them put the
+  // whole sea in front of everything for single frames on some machines (29 Dec)
+  vec2 nd = (gl_FragCoord.xy - uVp.xy) / uVp.zw * 2.0 - 1.0; vec3 dv = vec3((nd + uPr.zw) / uPr.xy, -1.0), dw = mat3(uCw) * dv;
+  float far = (uSeaY - uCp.y) / (abs(dw.y) < 1e-6 ? -1e-6 : dw.y); far = far < 0.0 ? 1e7 : min(far, 1e7); vec3 pW = uCp + dw * far;
+  vec2 lp = pW.xz - uShift; // env-local position (units)
   vec2 pm = lp * uU; // metres
   float foot = length(fwidth(pm));
   vec2 g = waves(pm, foot);
   vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
-  vec3 v = normalize(uCam - vW);
+  vec3 v = normalize(uCam - pW);
   float fres = 0.02 + 0.98 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
   vec3 r = reflect(-v, n);
   r.y = abs(r.y);
@@ -354,9 +359,13 @@ void main(){
   float sp = max(dot(r, uSun), 0.0);
   col += vec3(1.0, 0.95, 0.85) * (pow(sp, 900.0) * 14.0 + pow(sp, 120.0) * 0.6);
   col = mix(col, vec3(0.92, 0.95, 0.97), surf * 0.85);
-  col = hazed(col, vW);
+  col = hazed(col, pW);
   gl_FragColor = vec4(graded(col), 1.0);
-` + TAIL_F + `}`,
+` + TAIL_F + `
+#ifdef USE_LOGDEPTHBUF
+  gl_FragDepth = log2(1.0 + min(far, 3.9e5)) * logDepthBufFC * 0.5;
+#endif
+}`,
       }),
     [],
   );
@@ -373,7 +382,8 @@ void main(){
   // follow the camera in x/z so the plane never ends (the waves are in world space, so they don't slide)
   const cx = Math.round(camera.position.x / 200) * 200, cz = Math.round(camera.position.z / 200) * 200;
   return (
-    <mesh position={[cx, atmo.seaY, cz]} rotation={[-Math.PI / 2, 0, 0]} material={mat} frustumCulled={false} renderOrder={-5}>
+    <mesh position={[cx, atmo.seaY, cz]} rotation={[-Math.PI / 2, 0, 0]} material={mat} frustumCulled={false} renderOrder={-5}
+      onBeforeRender={(r, _s, c) => { const P = c.projectionMatrix.elements; (r as THREE.WebGLRenderer).getCurrentViewport(u.uVp.value); u.uPr.value.set(P[0], P[5], P[8], P[9]); u.uCw.value.copy(c.matrixWorld); u.uCp.value.setFromMatrixPosition(c.matrixWorld); u.uSeaY.value = atmo.seaY; mat.uniformsNeedUpdate = true; }}>
       <planeGeometry args={[4e5, 4e5, 1, 1]} />
     </mesh>
   );
