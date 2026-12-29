@@ -21,8 +21,8 @@ import { CarInside, Motorway } from "./motorway";
 import { Tower, WindowSeat, Windsock } from "./scenes";
 import { DepthGauge, Morning, Saw, TestTrack } from "./machines";
 
-const S = 1 / U, FL = 0.004 * S, E = Easing.inOut(Easing.cubic), OUT = Easing.out(Easing.cubic), IOS = Easing.inOut(Easing.sin);
-const P = (x: number, y: number, z: number) => new THREE.Vector3(x * S, y * S, z * S);
+export const S = 1 / U, FL = 0.004 * S, E = Easing.inOut(Easing.cubic), OUT = Easing.out(Easing.cubic), IOS = Easing.inOut(Easing.sin);
+export const P = (x: number, y: number, z: number) => new THREE.Vector3(x * S, y * S, z * S);
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = (t: number, a: number, b: number) => { const u = clamp((t - a) / (b - a)); return u * u * (3 - 2 * u); };
 type Shot = "hook" | "chase" | "cockpit" | "wheels" | "still" | "sock" | "lift" | "ride" | "seat" | "carpov" | "cartop" | "tower" | "wall" | "drop" | "saw" | "lines" | "jets" | "stop" | "gauge" | "track" | "bite" | "bare" | "slip";
 const ORDER: Shot[] = ["hook", "chase", "cockpit", "wheels", "still", "sock", "lift", "ride", "seat", "carpov", "cartop", "tower", "wall", "drop", "saw", "lines", "jets", "stop", "gauge", "track", "bite", "bare", "slip"];
@@ -35,22 +35,22 @@ const beats = (tl: Timeline): B => { const a = (id: string) => beatOf(tl, id) - 
 const Fill: React.FC<{ at: [number, number, number]; k?: number }> = ({ at, k = 1 }) => <pointLight position={at} intensity={k} color="#EAF1FA" distance={7} decay={2} />;
 type Env = { node: (t: number) => React.ReactNode; pose: (t: number) => Pose };
 type Opt = Partial<FilmLook> & { /** what is sharp, metres from the lens (default: what the camera looks at) */ fm?: number }; // the lens and the film of one shot
-const STORM: Opt = { exposure: 1.25, glow: 0.42, streak: 0.22, vignette: 0.55, sat: 1.05, shadow: "#15303F", high: "#FFD9B0" }, DAY: Opt = { exposure: 1.15, glow: 0.22, streak: 0.05, vignette: 0.45, sat: 0.95, shadow: "#24404A", high: "#FFE0B8" };
+export const STORM: Opt = { exposure: 1.25, glow: 0.42, streak: 0.22, vignette: 0.55, sat: 1.05, shadow: "#15303F", high: "#FFD9B0" }, DAY: Opt = { exposure: 1.15, glow: 0.22, streak: 0.05, vignette: 0.45, sat: 0.95, shadow: "#24404A", high: "#FFE0B8" };
 const Lens: React.FC<{ pose: (t: number) => Pose; o: Opt }> = ({ pose, o }) => { const f = useCurrentFrame(), { fps } = useVideoConfig(), p = pose(f / fps); return <Film {...o} focus={o.fm ? o.fm * S : p.pos.distanceTo(p.target)} />; };
-const canvas = (pose: (t: number) => Pose, kids: React.ReactNode, near = 0.02, o: Opt = {}, mood: Opt = STORM) => <AbsoluteFill><SceneCanvas pose={pose} shadows env={0} near={near} far={4e5} logDepth>{kids}<Lens pose={pose} o={{ ...mood, ...o }} /></SceneCanvas></AbsoluteFill>;
+export const canvas = (pose: (t: number) => Pose, kids: React.ReactNode, near = 0.02, o: Opt = {}, mood: Opt = STORM) => <AbsoluteFill><SceneCanvas pose={pose} shadows env={0} near={near} far={4e5} logDepth>{kids}<Lens pose={pose} o={{ ...mood, ...o }} /></SceneCanvas></AbsoluteFill>;
 const key = (t: number, pos: THREE.Vector3, tgt: THREE.Vector3, fov: number, ease = E): K => ({ t, pos, tgt, fov, ease });
-const World: React.FC<Partial<CoastProps> & { t: number; children?: React.ReactNode }> = (p) => <Coast S={S} {...p} />;
+export const World: React.FC<Partial<CoastProps> & { t: number; children?: React.ReactNode }> = (p) => <Coast S={S} {...p} />;
 const NOSE = 13.77;
 /** the water the plane throws up: fans off the outer wheels, a rooster tail between them, the nose wheel's own fan, mist behind */
-const Wash: React.FC<{ t: number; v?: number; op?: number; k?: number; x?: number; n?: number }> = ({ t, v = 24, op = 1, k = 1, x = 0, n = 44 }) => {
+export const Wash: React.FC<{ t: number; v?: number; op?: number; k?: number; x?: number; n?: number }> = ({ t, v = 24, op = 1, k = 1, x = 0, n = 44 }) => {
   const side: Jetlet[] = [-1, 1].flatMap((s) => [{ at: [GEAR.x + 0.4, 0.05, s * 4.6] as [number, number, number], v: [3, 5.0, s * 9.5] as [number, number, number], spread: 0.20 }, { at: [GEAR.x + 0.4, 0.05, s * 4.6] as [number, number, number], v: [3, 2.2, s * 11] as [number, number, number], spread: 0.16 }]), mid: Jetlet[] = [-1, 1].map((s) => ({ at: [GEAR.x - 0.1, 0.1, s * 3.6], v: [2, 7.0, -s * 2.2], spread: 0.28 })), nose: Jetlet[] = [-1, 1].map((s) => ({ at: [NOSE, 0.05, s * 0.4], v: [3, 3.0, s * 5.2], spread: 0.22 }));
   return (<group position={[x, 0, 0]}><Plumes t={t} from={side} back={v} n={n} life={1.0} size={1.7 * k} op={0.62 * op} grow={1.6} /><Plumes t={t + 3} from={mid} back={v} n={n} life={1.25} size={1.9 * k} op={0.55 * op} grow={1.8} /><Plumes t={t + 5} from={nose} back={v} n={30} life={0.75} size={0.9 * k} op={0.55 * op} grow={1.3} /></group>);
 };
 /** landing lights on the wings, taxi light on the nose leg, beacon under the belly */
-const Beams: React.FC<{ t: number; k?: number }> = ({ t, k = 1 }) => (<group>{[-1, 1].map((q) => <Hot key={q} at={[6.2, 2.75, q * 3.0]} size={4.0 * k} k={3.4} />)}<Hot at={[14.3, 1.75, 0]} size={2.6 * k} k={3} /><Lamp at={[3, 1.75, 0]} size={2.6} color="#FF3020" op={(t * 1.1) % 1 < 0.18 ? 0.9 : 0} />{[-1, 1].map((q) => <Lamp key={`n${q}`} at={[-3.2, 3.6, q * 17.6]} size={1.3} color={q < 0 ? "#FF3A2A" : "#3BE07A"} op={0.8} />)}</group>);
+export const Beams: React.FC<{ t: number; k?: number }> = ({ t, k = 1 }) => (<group>{[-1, 1].map((q) => <Hot key={q} at={[6.2, 2.75, q * 3.0]} size={4.0 * k} k={3.4} />)}<Hot at={[14.3, 1.75, 0]} size={2.6 * k} k={3} /><Lamp at={[3, 1.75, 0]} size={2.6} color="#FF3020" op={(t * 1.1) % 1 < 0.18 ? 0.9 : 0} />{[-1, 1].map((q) => <Lamp key={`n${q}`} at={[-3.2, 3.6, q * 17.6]} size={1.3} color={q < 0 ? "#FF3A2A" : "#3BE07A"} op={0.8} />)}</group>);
 /** the sheet of water thrown forward and sideways off each main wheel */
 const Bows: React.FC<{ t: number; h?: number; w?: number; which?: number[] }> = ({ t, h = 0.16, w = 0.6, which = [0, 1, 2, 3] }) => (<group>{which.map((i) => <group key={i} position={[GEAR.x + 0.10, 0, WHEELS[i][0] * (GEAR.z + WHEELS[i][1] * GEAR.d)]}><BowWave t={t + i * 0.4} h={h} w={w} /></group>)}</group>);
-const A1 = WHEELS[0], WZ = A1[0] * (GEAR.z + A1[1] * GEAR.d); // the outer left wheel
+export const A1 = WHEELS[0], WZ = A1[0] * (GEAR.z + A1[1] * GEAR.d); // the outer left wheel
 
 const shots = (tl: Timeline, b: B): Record<Shot, Env> => {
   // ---- the hook: from over the sea, looking back at the end of the runway. x(t) = where the plane is

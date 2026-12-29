@@ -682,4 +682,9 @@ viral-hook skills we read: `research/2026-12-28-hook-study.md` (people who stay 
    comparison and stays welcome.
 8. **The answer comes late:** not before about 60 % of the script (owner, 29 Dec: "the answer came too early"). First the danger, then what it is, then its real name
    (hydroplaning), then why the obvious fix fails.
+9. **The star gets the screen time** (owner, 29 Dec, runway lines: "mentioned very little… not so clear and not attractive"): the thing the clip is about gets about
+   half the clip and its own beautiful pictures, close, big and lit from behind. Check it in seconds before the storyboard. A long problem half is what steals it.
+10. **No test or number the viewer can't picture** (owner, 29 Dec: "I still don't really understand the NASA test part"). Show the difference instead: the same event
+   side by side, with and without. No long close-up of a part that only sits there ("the wheel closeup shot is boring").
+11. The cinematic finish (`src/common/film.tsx`) has his OK ("good animation style", 29 Dec): use it in new clips.
 Engineering stays, after the hook: it is the answer, never the opening.
