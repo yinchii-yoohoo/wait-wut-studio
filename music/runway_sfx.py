@@ -152,7 +152,7 @@ put(fade((0.9 * norm(bp(noise(n), 1400, 8200), 0.1) + 0.55 * norm(bl, 0.1) + 0.5
 # ---------- 11. flying along the lines, then all of them ----------
 t, z = b["across"], b["lines"]; whoosh(t + 0.25, 0.9, 0.75, 180, 2400); bed(bp(S("wind"), 140, 2600), t, z, [(t, 0.5), (t + 0.8, 1.1), (z, 0.7)], 0.85); rain(t, z, E(t, z, 0.05, 0.05), 0.40); fluid(t, z, E(t, z, 0.08, 0.05), 0.50, 0.1, 1.05)
 t, z = b["lines"], b["roll"]; bed(bp(S("wind"), 100, 1400), t, z, E(t, z, 0.08, 0.05), 0.55); rain(t, z, E(t, z, 0.05, 0.05), 0.48); fluid(t, z, E(t, z, 0.08, 0.05), 0.45, 0.1, 1.05)
-ov = b["roll"] - 0.75; jet(t, ov, [(t, 0.10), (ov - 0.9, 0.40), (ov - 0.15, 1.1), (ov, 1.2)], 1.05, 345, 330, -0.3); jet(ov, z, [(ov, 1.2), (ov + 0.3, 0.7), (z, 0.35)], 1.05, 262, 235, 0.1); rumble(ov - 0.8, z, [(ov - 0.8, 0), (ov, 1.2), (z, 0.3)], 1.1, 90); whoosh(ov, 0.6, 0.6, pan0=-0.4, pan1=0.3)   # the plane passes right over us
+ov = b["roll"] - 0.75; jet(t, ov, [(t, 0.10), (ov - 0.9, 0.40), (ov - 0.15, 1.1), (ov, 1.2)], 1.05, 345, 330, 0.3); jet(ov, z, [(ov, 1.2), (ov + 0.3, 0.7), (z, 0.35)], 1.05, 262, 235, 0.4); rumble(ov - 0.8, z, [(ov - 0.8, 0), (ov, 1.2), (z, 0.3)], 1.1, 90); whoosh(ov, 0.6, 0.6, pan0=0.1, pan1=0.6)   # the plane passes over us on the right
 # ---------- 12. the wheel comes over the lines: a pulse of water out of each one ----------
 def pulses(t0, t1, x0, v, g, lo, hi):
     """one short jet of water per line, at the moment the tyre reaches it (lines are 38 mm apart)"""
