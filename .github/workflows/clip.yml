@@ -30,7 +30,9 @@ jobs:
       matrix: ${{ fromJson(needs.plan.outputs.m) }}
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 8
       - uses: ./.github/actions/setup
+        timeout-minutes: 8   # a stuck machine fails fast; then: gh run rerun <id> --failed
       - run: npx remotion render ${{ inputs.comp }} out/p-${{ matrix.i }}.mp4 --frames=${{ matrix.f }} --scale=${{ inputs.scale }} --muted --gl=swangle --crf=16 --concurrency=1 --timeout=240000 --license-key=free-license
       - uses: actions/upload-artifact@v4
         with: { name: "p-${{ matrix.i }}", path: "out/p-*.mp4", retention-days: 2 }
@@ -39,6 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 8
         with: { ref: renders, fetch-depth: 1 }
       - uses: actions/download-artifact@v4
         with: { pattern: "p-*", path: /tmp/p, merge-multiple: true }

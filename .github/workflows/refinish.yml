@@ -35,7 +35,9 @@ jobs:
       id: ${{ steps.plan.outputs.id }}
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 8
       - uses: ./.github/actions/setup
+        timeout-minutes: 8   # a stuck machine fails fast; then: gh run rerun <id> --failed
         with:
           python: "true"
       - name: Voice model (Kokoro, Apache-2.0)
@@ -102,7 +104,9 @@ jobs:
       matrix: ${{ fromJson(needs.prep.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 8
       - uses: ./.github/actions/setup
+        timeout-minutes: 8   # a stuck machine fails fast; then: gh run rerun <id> --failed
       - uses: actions/download-artifact@v4
         with:
           name: prep
@@ -121,9 +125,11 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 8
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup
+        timeout-minutes: 8   # a stuck machine fails fast; then: gh run rerun <id> --failed
       - uses: actions/download-artifact@v4
         with:
           name: prep

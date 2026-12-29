@@ -13,12 +13,11 @@ L = {l["id"]: l for l in tl["lines"]}
 clean = lambda s: "".join(c for c in s.lower() if c.isalpha() or c == "'")
 word = lambda i, w, n=0: [x["start"] for x in L[i]["words"] if clean(x["text"]).startswith(w)][n]
 st = lambda i: L[i]["start"] - 0.05
-KEYS = ["hook", "chase", "cockpit", "wheels", "still", "sock", "lift", "ride", "seat", "carpov", "cartop", "tower", "wall", "drop", "saw", "lines", "jets", "stop", "gauge", "track", "bite", "bare", "slip"]
-LEVELS = dict(hook=0.92, sock=1.05, seat=1.05, carpov=1.1, tower=1.1, drop=1.4, saw=1.5, lines=1.5, stop=1.4, gauge=1.75, bare=1.05, slip=1.25)                       # louder or softer per shot, measured on the mix
+KEYS = ["hook", "chase", "cockpit", "sock", "lift", "ride", "seat", "cartop", "tower", "bare", "saw", "across", "lines", "roll", "shoot", "jets", "stop", "split"]
+LEVELS = dict(hook=0.92, tower=1.1, bare=1.35, saw=1.5, across=1.25, lines=1.35, shoot=1.35, stop=1.4)                       # louder or softer per shot, measured on the mix
 # ---- the shots, as in RunwayGrooves.tsx
-b = dict(hook=0, chase=word("hook", "it") - 0.05, cockpit=st("disaster"), wheels=st("constraint"), still=word("constraint", "they") + 0.35, sock=st("problem1"), lift=word("problem1", "water") + 0.2, ride=st("problem2"), seat=word("problem2", "the") - 0.05,
-         carpov=st("problem3"), cartop=word("problem3", "and") - 0.25, tower=st("constraint2"), wall=word("constraint2", "the") - 0.05, drop=st("fix1"), saw=word("fix1", "thin") - 0.1, lines=word("fix1", "thousands") - 0.35, jets=st("fix2"), stop=word("fix2", "and") - 0.05,
-         gauge=st("read"), track=word("read", "in") - 0.1, bite=word("read", "about") - 0.35, bare=st("payoff"), slip=word("payoff", "in") - 0.1)
+b = dict(hook=0, chase=word("hook", "it") - 0.05, cockpit=st("disaster"), sock=st("problem1"), lift=word("problem1", "water") + 0.1, ride=st("problem2"), seat=word("problem2", "the") - 0.05, cartop=st("problem3") + 0.1, tower=st("constraint2"),
+         bare=word("constraint2", "the") - 0.05, saw=st("fix1"), across=word("fix1", "thousands") - 0.05, lines=st("fix2"), roll=st("fix3"), shoot=word("fix3", "and") - 0.05, jets=st("fix4") - 0.25, stop=word("fix4", "and") - 0.05, split=st("payoff"))
 rng = np.random.default_rng(28)
 out = np.zeros((N, 2))
 def load(n):
@@ -131,42 +130,41 @@ def jet(t0, t1, pts, g, f0=300, f1=280, pan=0.0): engine(t0, t1, pts, g, f0, f1,
 t, z = 0.0, b["chase"]; rain(0, z, [(0, 1), (z, 1)], 0.42); spray(0, z, [(0, 0.85), (z - 0.1, 1.15), (z, 0.9)], 0.95); jet(0, z, [(0, 0.8), (z, 1.1)], 0.85, 330, 320, 0.1); rumble(0, z, [(0, 1), (z, 1.2)], 1.0, 120)
 t, z = b["chase"], b["cockpit"]; whoosh(t + 0.06, 0.55, 0.40, pan0=0.7, pan1=-0.7); rain(t, z, E(t, z, 0.03, 0.03), 0.42); spray(t, z, [(t, 1.1), (z, 0.8)], 1.0, 180, 5200); jet(t, z, [(t, 1.0), (z, 0.8)], 0.85, 270, 235); rumble(t, z, E(t, z, 0.02, 0.04), 0.9, 110)
 # ---------- 2. the cockpit: wipers flat out, the end rushing closer ----------
-t, z = b["cockpit"], b["wheels"]; cabin(t, z, [(t, 0.7), (z - 0.3, 1.15), (z, 1.0)], 1.25); glass(t, z, [(t, 0.8), (z, 1.15)], 0.62); wiper(t, z, 0.42, 0.42); rattle(t, z, 11, lambda q: np.interp(q, [t, z], [0.5, 1.2]), 0.10, "tin-medium", (0.8, 1.1)); rattle(t, z, 7, lambda q: np.interp(q, [t, z], [0.4, 1.0]), 0.10, "plate-heavy", (1.2, 1.6))
+t, z = b["cockpit"], b["sock"]; cabin(t, z, [(t, 0.7), (z - 0.3, 1.15), (z, 1.0)], 1.25); glass(t, z, [(t, 0.8), (z, 1.15)], 0.62); wiper(t, z, 0.42, 0.42); rattle(t, z, 11, lambda q: np.interp(q, [t, z], [0.5, 1.2]), 0.10, "tin-medium", (0.8, 1.1)); rattle(t, z, 7, lambda q: np.interp(q, [t, z], [0.4, 1.0]), 0.10, "plate-heavy", (1.2, 1.6))
 hit("plate-heavy-2", W("disaster", "brakes") + 0.05, 0.35, 0.7); hit("soft-heavy-0", W("disaster", "brakes") + 0.05, 0.5, 0.7)
-# ---------- 3. the wheels, almost still in the rush ----------
-t, z = b["wheels"], b["still"]; whoosh(t, 0.3, 0.3); spray(t, z, E(t, z, 0.02, 0.03), 1.0); jet(t, z, E(t, z, 0.03, 0.03), 0.50, 260, 250); rumble(t, z, E(t, z, 0.02, 0.03), 0.9, 120)
-t, z = b["still"], b["sock"]; spray(t, z, [(t, 0.9), (t + 0.25, 0.55), (z - 0.05, 0.6), (z, 0)], 0.9, 200, 3800); rumble(t, z, E(t, z, 0.02, 0.04), 0.9, 100); creak(t + 0.35, 0.9, 0.55, 0.42); creak(t + 1.15, 0.7, 0.40, 0.38)
 # ---------- 4. a windsock in the storm ----------
 t, z = b["sock"], b["lift"]; bed(bp(S("wind"), 90, 2400), t, z, E(t, z, 0.06, 0.05), 0.85); rain(t, z, E(t, z, 0.04, 0.04), 0.60); flap(t, z, 9, 0.55, 0.2); creak(t + 0.3, 0.5, 0.20, 1.1, 0.3)
 # ---------- 5. under the tyre: the water takes it, and the rolling stops ----------
 t, z, up = b["lift"], b["ride"], W("problem1", "lifts"); fluid(t, z, [(t, 0.4), (up, 1.0), (z - 0.05, 0.8), (z, 0)], 0.75, 0.0, 0.45); rail(t, up + 0.45, [(t, 1), (up, 0.8), (up + 0.45, 0)], 0.95); rumble(up - 0.3, z, [(up - 0.3, 0), (up + 0.2, 1), (z - 0.05, 0.7), (z, 0)], 1.1, 90); thump(up + 0.05, 0.75, 88, 30, 0.7); splash(up + 0.10, 0.35, 0.1, 1)
 # ---------- 6. riding on water; from a window seat ----------
 t, z = b["ride"], b["seat"]; whoosh(t + 0.02, 0.38, 0.4); spray(t, z, [(t, 0.9), (t + 0.8, 1.1), (z, 0.9)], 1.0); jet(t, z, E(t, z, 0.04, 0.03), 0.70, 290, 270); rain(t, z, E(t, z), 0.35); rumble(t, z, E(t, z, 0.02, 0.03), 0.8, 110)
-t, z = b["seat"], b["carpov"]; cabin(t, z, E(t, z, 0.03, 0.05), 1.10, 380); glass(t, z, E(t, z, 0.03, 0.05), 0.42); spray(t, z, E(t, z, 0.03, 0.05), 0.30, 200, 1500); rattle(t, z, 12, lambda q: 1, 0.11, "wood-light", (0.8, 1.2)); rattle(t, z, 5, lambda q: 1, 0.08, "tin-medium", (0.8, 1.1))
+t, z = b["seat"], b["cartop"]; cabin(t, z, E(t, z, 0.03, 0.05), 1.10, 380); glass(t, z, E(t, z, 0.03, 0.05), 0.42); spray(t, z, E(t, z, 0.03, 0.05), 0.30, 200, 1500); rattle(t, z, 12, lambda q: 1, 0.11, "wood-light", (0.8, 1.2)); rattle(t, z, 5, lambda q: 1, 0.08, "tin-medium", (0.8, 1.1))
 # ---------- 7. the same in a car ----------
-t, z, pr = b["carpov"], b["cartop"], W("problem3", "press"); road(t, z, E(t, z, 0.04, 0.03), 0.75); glass(t, z, E(t, z, 0.04, 0.03), 0.45); wiper(t, z, 0.55, 0.36); bed(lp(S("engine"), 700), t, z, [(t, 0.9), (pr, 0.8), (pr + 0.2, 0.35), (z, 0.3)], 0.45, 0, 0.75); hit("soft-heavy-0", pr + 0.03, 0.75, 0.7); hit("plate-heavy-1", pr + 0.05, 0.30, 0.8); rattle(pr + 0.05, z, 10, lambda q: 1, 0.22, "plate-heavy", (0.8, 0.95))
-t, z = b["cartop"], b["tower"]; spray(t, z, E(t, z, 0.02, 0.05), 0.95, 300, 6000); road(t, z, E(t, z, 0.02, 0.05), 0.7); skid(t, z, lambda q: 0.35 + 0.35 * ss((q * 3.1) % 1, 0.1, 0.4) * (1 - ss((q * 3.1) % 1, 0.55, 0.7)), 0.55, 0.0, 0.9); hn = norm(S("horn-2")[int(1.0 * SR):int(1.75 * SR)]); put(fade(lp(hn, 2600), 0.01, 0.2), t + 0.35, 0.22, 0.4)
+t, z = b["cartop"], b["tower"]; whoosh(t + 0.02, 0.3, 0.45, pan0=-0.6, pan1=0.6); spray(t, z, E(t, z, 0.02, 0.05), 0.95, 300, 6000); road(t, z, E(t, z, 0.02, 0.05), 0.7); skid(t, z, lambda q: 0.35 + 0.35 * ss((q * 3.1) % 1, 0.1, 0.4) * (1 - ss((q * 3.1) % 1, 0.55, 0.7)), 0.55, 0.0, 0.9); hn = norm(S("horn-2")[int(1.0 * SR):int(1.75 * SR)]); put(fade(lp(hn, 2600), 0.01, 0.2), t + 0.75, 0.22, 0.4)
 # ---------- 8. the tower: nothing they can do from up here ----------
-t, z = b["tower"], b["wall"]; glass(t, z, E(t, z, 0.06, 0.05), 0.42); cabin(t, z, [(t, 0.3), (t + 0.9, 1.0), (z - 0.05, 0.8), (z, 0)], 0.90, 260); bed(bp(S("wind"), 120, 900), t, z, E(t, z, 0.06, 0.05), 0.35)
+t, z = b["tower"], b["bare"]; glass(t, z, E(t, z, 0.06, 0.05), 0.42); cabin(t, z, [(t, 0.3), (t + 0.9, 1.0), (z - 0.05, 0.8), (z, 0)], 0.90, 260); bed(bp(S("wind"), 120, 900), t, z, E(t, z, 0.06, 0.05), 0.35)
 for q in (0.10, 0.22): k = np.arange(int(0.07 * SR)) / SR; put(fade(np.sin(2 * np.pi * 1480 * k), 0.004, 0.01), t + q, 0.05, 0.3)
-t, z = b["wall"], b["drop"]; whoosh(t, 0.28, 0.3); spray(t, z, [(t, 0.8), (z, 1.1)], 0.85, 220, 5200); creak(t + 0.1, 0.8, 0.70, 0.36); rumble(t, z, E(t, z, 0.02, 0.03), 0.9, 110); fluid(t, z, E(t, z, 0.03, 0.03), 0.55, 0.1, 0.6)
-# ---------- 9. down to the ground: the lines ----------
-t, z = b["drop"], b["saw"]; whoosh(t + 0.45, 0.55, 0.9, 200, 2600); rain(t, z, E(t, z, 0.05, 0.04), 0.60); bed(bp(S("wind"), 100, 1600), t, z, E(t, z, 0.05, 0.05), 0.35); fluid(t + 0.5, z, [(t + 0.5, 0), (t + 1.0, 1), (z, 0.9)], 0.45, 0.2, 0.9)
-t, z = b["saw"], b["lines"]; n, e = shape(t, z, E(t, z, 0.03, 0.03)); k = np.arange(n) / SR; bl = sum(np.sin(2 * np.pi * f * k * (1 + 0.002 * np.sin(2 * np.pi * 5.3 * k)) + f) * a for f, a in ((742, 0.5), (1484, 0.8), (2226, 0.7), (3710, 0.45), (5190, 0.3))) * (0.75 + 0.25 * lp(noise(n), 30) / 0.03)
-put(fade((0.9 * norm(bp(noise(n), 1400, 8200), 0.1) + 0.55 * norm(bl, 0.1) + 0.5 * norm(bp(noise(n), 200, 900), 0.1)) * e, 0.01, 0.03), t, 0.80); motor(t, z, E(t, z, 0.03, 0.04), 0.60, 58, 58); fluid(t, z, E(t, z, 0.03, 0.03), 0.30)
-t, z = b["lines"], b["jets"]; rain(t, z, E(t, z, 0.04, 0.05), 0.48); fluid(t, z, E(t, z, 0.05, 0.05), 0.65, 0.1, 1.05); bed(bp(S("wind"), 100, 1400), t, z, E(t, z, 0.05, 0.05), 0.30)
-# ---------- 10. the water shoots out, the tyre comes down and rolls ----------
-t, z, tc = b["jets"], b["stop"], W("fix2", "touches") + 0.05; gas(t + 0.12, [(t + 0.12, 0), (t + 0.5, 0.9), (tc, 1.0), (tc + 0.5, 0.35), (z, 0.25)], 0.42, 1500, 7500, 0.0, 0.8); fluid(t, z, [(t, 0.4), (t + 0.5, 1), (tc, 1), (tc + 0.5, 0.45), (z, 0.3)], 0.95, 0.0, 0.75); rumble(t, tc, [(t, 0.8), (tc, 0.4)], 0.8, 90)
-hit("soft-heavy-0", tc, 1.0, 0.5); thump(tc, 0.95, 96, 40, 0.35); hit("gravel-1", tc + 0.02, 0.0); rail(tc, z, [(tc, 1), (z - 0.05, 0.9), (z, 0)], 1.15, 34); skid(tc, tc + 0.28, lambda q: 1 - ss(q, tc + 0.05, tc + 0.28), 0.35, 0.0, 0.7)
-t, z = b["stop"], b["gauge"]; whoosh(t, 0.3, 0.35); jet(t, z, [(t, 1.0), (z - 0.6, 0.35), (z, 0.18)], 0.75, 300, 190); spray(t, z, [(t, 0.9), (t + 0.8, 0.35), (z - 0.2, 0.05), (z, 0)], 0.75); rail(t, z, [(t, 1), (z - 0.4, 0.2), (z - 0.15, 0)], 0.9, 40); rain(t, z, E(t, z, 0.04, 0.05), 0.34); creak(z - 0.62, 0.45, 0.50, 0.45)
-# ---------- 11. six millimetres; NASA's test wheel ----------
-t, z, dp = b["gauge"], b["track"], W("read", "six") + 0.25; rain(t, z, E(t, z, 0.04, 0.05), 0.40); fluid(t, z, E(t, z, 0.05, 0.05), 0.32, 0.2, 1.15); skid(t + 0.25, dp, lambda q: 0.0 * q + 0.35, 0.0); n = int((dp - t - 0.25) * SR); put(fade(norm(bp(noise(n), 1800, 6500), 0.08) * (0.6 + 0.4 * np.sin(2 * np.pi * 26 * np.arange(n) / SR)), 0.03, 0.02), t + 0.25, 0.30)
-click(dp - onset("click-firm-1"), 0.9); hit("metal-light-1", dp, 0.35, 1.5); k = np.arange(int(0.12 * SR)) / SR; put(fade(np.sin(2 * np.pi * 1975 * k), 0.003, 0.03), dp + 0.12, 0.12)
-t, z, on = b["track"], b["bite"], b["bite"]; whoosh(t, 0.4, 0.4); rail(t, z, E(t, z, 0.03, 0.02), 1.0, 28); spray(t, z, [(t, 0.6), (t + 0.5, 1), (z, 1.1)], 0.85); motor(t, z, E(t, z, 0.05, 0.03), 0.22, 74, 80); rattle(t, z, 13, lambda q: 1, 0.20, "metal-medium", (0.7, 1.0))
-t, z, ten = b["bite"], b["bare"], W("read", "ten"); rail(t, z, [(t, 1.1), (ten + 0.8, 0.8), (z - 0.05, 0.4), (z, 0)], 1.1, 46); spray(t, z, [(t, 0.9), (ten, 0.6), (z - 0.05, 0.3), (z, 0)], 0.75); hit("metal-heavy-2", ten - 0.02, 0.50, 0.7); hit("plate-heavy-3", ten - 0.02, 0.55, 0.7); thump(ten - 0.02, 0.85, 90, 38, 0.4); skid(ten - 0.05, z, lambda q: np.interp(q, [ten - 0.05, ten + 0.12, ten + 1.2, z], [0, 1.0, 0.7, 0.1]), 0.62, 0.0, 0.72); rattle(ten, z, 16, lambda q: np.interp(q, [ten, z], [1.0, 0.3]), 0.24, "metal-medium", (0.65, 0.95))
-# ---------- 12. no lines, rain like this: and here it comes again (the second before frame 1) ----------
-t, z = b["bare"], b["slip"]; rain(t, z, E(t, z, 0.05, 0.02), 0.85, 350, 9500); bed(bp(S("wind"), 90, 1200), t, z, E(t, z, 0.05, 0.02), 0.45); put(fade(lp(norm(S("boom")), 420)[: int(1.8 * SR)], 0.02, 0.8), t + 0.10, 0.50); jet(t + 0.5, z, [(t + 0.5, 0), (z, 0.3)], 0.6, 330, 330)
-t, z = b["slip"], END; rain(t, z, [(t, 1), (z, 1)], 0.42); spray(t, z, [(t, 0.25), (z, 0.85)], 0.95); jet(t, z, [(t, 0.3), (z, 0.8)], 0.85, 330, 330, 0.1); rumble(t, z, [(t, 0.4), (z, 1)], 1.0, 120)
+# ---------- 9. rain on a flooded runway, and it is coming ----------
+t, z = b["bare"], b["saw"]; rain(t, z, E(t, z, 0.05, 0.03), 0.95, 350, 9500); fluid(t, z, E(t, z, 0.06, 0.03), 0.30, 0.2, 1.1); jet(t, z, [(t, 0.10), (z, 0.55)], 0.75, 320, 330); rumble(t, z, [(t, 0.1), (z, 0.9)], 0.9, 100)
+# ---------- 10. the saw ----------
+t, z = b["saw"], b["across"]; n, e = shape(t, z, [(t, 0), (t + 0.10, 1), (z - 0.12, 1), (z, 0)]); k = np.arange(n) / SR; bl = sum(np.sin(2 * np.pi * f * k * (1 + 0.002 * np.sin(2 * np.pi * 5.3 * k)) + f) * a for f, a in ((742, 0.5), (1484, 0.8), (2226, 0.7), (3710, 0.45), (5190, 0.3))) * (0.75 + 0.25 * lp(noise(n), 30) / 0.03)
+put(fade((0.9 * norm(bp(noise(n), 1400, 8200), 0.1) + 0.55 * norm(bl, 0.1) + 0.5 * norm(bp(noise(n), 200, 900), 0.1)) * e, 0.01, 0.03), t, 1.0); motor(t, z, E(t, z, 0.03, 0.04), 0.70, 58, 58); fluid(t, z, E(t, z, 0.03, 0.03), 0.30); hit("metal-medium-2", t + 0.03, 0.40, 0.8)
+# ---------- 11. flying along the lines, then all of them ----------
+t, z = b["across"], b["lines"]; whoosh(t + 0.25, 0.9, 0.75, 180, 2400); bed(bp(S("wind"), 140, 2600), t, z, [(t, 0.5), (t + 0.8, 1.1), (z, 0.7)], 0.85); rain(t, z, E(t, z, 0.05, 0.05), 0.40); fluid(t, z, E(t, z, 0.08, 0.05), 0.50, 0.1, 1.05)
+t, z = b["lines"], b["roll"]; bed(bp(S("wind"), 100, 1400), t, z, E(t, z, 0.08, 0.05), 0.55); rain(t, z, E(t, z, 0.05, 0.05), 0.48); fluid(t, z, E(t, z, 0.08, 0.05), 0.55, 0.1, 1.05); jet(t, z, [(t, 0.05), (z, 0.40)], 0.55, 300, 285, -0.3)
+# ---------- 12. the wheel comes over the lines: a pulse of water out of each one ----------
+def pulses(t0, t1, x0, v, g, lo, hi):
+    """one short jet of water per line, at the moment the tyre reaches it (lines are 38 mm apart)"""
+    for m in range(int(np.ceil(x0 / 0.038)), int((x0 + v * (t1 - t0)) / 0.038) + 1): q = t0 + (m * 0.038 - x0) / v; n = int(0.16 * SR); k = np.arange(n) / SR; put(fade(norm(bp(noise(n), lo, hi * (0.8 + 0.4 * rng.random()))) * np.minimum(1, k * 160) * np.exp(-k * 20), 0.002, 0.03), q, g * (0.7 + 0.5 * rng.random()), 0.3 * (rng.random() - 0.5))
+t, z = b["roll"], b["shoot"]; rail(t, z, [(t, 0.6), (z, 1.1)], 1.15, 30); rumble(t, z, [(t, 0.6), (z, 1)], 1.0, 90); jet(t, z, E(t, z, 0.05, 0.03), 0.40, 240, 230); pulses(t, z, -1.45, 0.62, 0.42, 900, 5200); fluid(t, z, [(t, 0.4), (z, 1)], 0.55, 0.0, 0.8); creak(t + 0.5, 0.7, 0.30, 0.42)
+t, z = b["shoot"], b["jets"]; whoosh(t + 0.05, 0.3, 0.45); gas(t, [(t, 0.6), (t + 0.25, 1.0), (z - 0.05, 0.8), (z, 0)], 0.55, 1200, 6500, 0.0, 0.8); pulses(t, z, -0.30, 0.34, 0.55, 700, 4600); fluid(t, z, E(t, z, 0.03, 0.04), 0.95, 0.0, 0.72); rail(t, z, E(t, z, 0.02, 0.04), 0.9, 22); splash(t + 0.12, 0.45, -0.2, 1)
+# ---------- 13. cut open: the water runs out, the tyre comes down ----------
+t, z, tc = b["jets"], b["stop"], W("fix4", "ground") - 0.22; gas(t + 0.05, [(t + 0.05, 0), (t + 0.4, 0.9), (tc, 1.0), (tc + 0.4, 0.35), (z, 0.25)], 0.42, 1500, 7500, 0.0, 0.8); fluid(t, z, [(t, 0.5), (t + 0.4, 1), (tc, 1), (tc + 0.4, 0.45), (z, 0.3)], 0.95, 0.0, 0.75); rumble(t, tc, [(t, 0.8), (tc, 0.4)], 0.8, 90)
+hit("soft-heavy-0", tc, 1.0, 0.5); thump(tc, 0.95, 96, 40, 0.35); rail(tc, z, [(tc, 1), (z - 0.05, 0.9), (z, 0)], 1.15, 34); skid(tc, tc + 0.28, lambda q: 1 - ss(q, tc + 0.05, tc + 0.28), 0.35, 0.0, 0.7)
+t, z = b["stop"], b["split"]; whoosh(t, 0.3, 0.35); jet(t, z, [(t, 1.0), (z - 0.6, 0.45), (z, 0.3)], 0.80, 300, 200); spray(t, z, [(t, 0.9), (t + 0.8, 0.4), (z - 0.2, 0.1), (z, 0)], 0.75); rail(t, z, [(t, 1), (z - 0.4, 0.3), (z - 0.1, 0)], 1.0, 40); rain(t, z, E(t, z, 0.04, 0.05), 0.34); skid(t + 0.35, t + 1.1, lambda q: 0.5 * ss(q, t + 0.35, t + 0.5) * (1 - ss(q, t + 0.7, t + 1.1)), 0.35, 0.0, 0.75); creak(z - 0.62, 0.45, 0.50, 0.45)
+# ---------- 14. two planes: one stops, the other goes by us and on ----------
+t, z, hv, op = b["split"], END, W("payoff", "stops") + 0.12, W("payoff", "without") - 0.08
+rain(t, z, [(t, 1), (z, 1)], 0.42); jet(t, z, [(t, 0.35), (hv, 0.85), (op + 0.2, 1.1), (z, 0.85)], 0.85, 330, 320, -0.1); spray(t, z, [(t, 0.35), (hv, 0.7), (op, 0.9), (op + 0.25, 1.15), (z, 0.9)], 0.95); rumble(t, z, [(t, 0.4), (op, 0.9), (z, 1.0)], 1.0, 120); creak(hv - 0.45, 0.42, 0.75, 0.45, -0.3); rail(t, hv, [(t, 0.6), (hv - 0.1, 0.3), (hv, 0)], 0.6, 40, -0.3); thump(hv, 0.55, 80, 45, 0.25); whoosh(op + 0.15, 0.5, 0.6, pan0=0.5, pan1=-0.6)
 
 # ---------- mix: make room for the voice ----------
 v_ = np.zeros(N)
@@ -176,7 +174,7 @@ for l in tl["lines"]:
 v_ = np.clip(sosfiltfilt(butter(1, 7 / (SR / 2), output="sos"), v_), 0, 1)[:, None]
 mid = sosfiltfilt(butter(2, [450 / (SR / 2), 5200 / (SR / 2)], "band", output="sos"), out, axis=0)
 T = np.arange(N) / SR; win = lambda a, z, r=0.02: np.clip((T - a) / r, 0, 1) * np.clip((z - T) / 0.06, 0, 1)
-duck = 0.68 - 0.40 * np.maximum(win(dp - 0.01, dp + 0.12), win(tc - 0.01, tc + 0.18))   # the tyre landing and the gauge clicking are the point of their words
+duck = 0.68 - 0.40 * win(tc - 0.01, tc + 0.18)   # the tyre landing is the point of its word
 out = (out - mid * v_ * duck[:, None]) * (1 - v_ * 0.16)
 LV = dict(zip(KEYS, [1.0] * len(KEYS))); LV.update(LEVELS)
 pts, val = [], []
@@ -186,7 +184,7 @@ out = np.tanh(out * np.interp(T, pts, val)[:, None] * 1.25 / 0.82) * 0.82
 wavfile.write(sys.argv[2], SR, (np.clip(out, -1, 1) * 32767).astype(np.int16))
 if "--music" in sys.argv:        # the music steps back for the storm and for the tyre coming down
     p = sys.argv[sys.argv.index("--music") + 1]; sr, m = wavfile.read(p); t = np.arange(len(m)) / sr
-    e = np.interp(t, [0, b["cockpit"], b["wheels"], b["sock"], b["ride"], b["carpov"], b["drop"] - 0.2, b["drop"] + 0.6, b["jets"], tc - 0.15, tc, tc + 0.7, b["stop"], b["gauge"], b["bite"], b["bare"], b["slip"], END], [0.4, 0.5, 0.75, 0.9, 0.8, 0.9, 0.8, 1, 1, 0.8, 0.45, 0.9, 0.8, 1, 0.8, 0.7, 0.45, 0.4]); wavfile.write(p, sr, (m * (e[:, None] if m.ndim == 2 else e)).astype(m.dtype))
+    e = np.interp(t, [0, b["cockpit"], b["sock"], b["ride"], b["cartop"], b["bare"], b["saw"], b["across"], b["across"] + 0.8, b["roll"], b["shoot"], tc - 0.15, tc, tc + 0.7, b["stop"], b["split"], W("payoff", "without"), END], [0.4, 0.5, 0.9, 0.8, 0.85, 0.7, 0.6, 0.9, 1.1, 1.0, 0.85, 0.8, 0.45, 0.9, 0.9, 0.8, 0.45, 0.4]); wavfile.write(p, sr, (m * (e[:, None] if m.ndim == 2 else e)).astype(m.dtype))
 if __name__ == "__main__":
     for k_, nx in zip(KEYS, KEYS[1:] + [None]):
         a, z = int(b[k_] * SR), int((b[nx] if nx else END) * SR); s = out[a:z]; print(f"{k_:8s} {b[k_]:6.2f}  rms {20 * np.log10(np.sqrt((s ** 2).mean()) + 1e-6):6.1f}  peak {np.abs(s).max():.2f}")
