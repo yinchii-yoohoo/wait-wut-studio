@@ -597,6 +597,9 @@ Added 23 Dec from the train-wheels clip (owner: "sound effect will be really imp
     into every word more than 0.25 s apart. Fix a late or early caption with the line's `"captionAt": {"<word index>": <second>}` (text only, no 3D).
 40. **After changing a shared shader, compare the picture before and after** (29 Dec): a shader that doesn't compile is silently left out, so the frame scan
    still passes (the whole sea was missing from a render). `scripts/stills.mjs` now ends with FAIL when a shader breaks; look for it, and check one frame per place.
+41. **No flicker (30 Dec):** large areas must not swing bright and dark again and again. Causes found: white runway paint rushing past the camera
+    every 0.4 s, and spray puffs drifting right in front of the lens (use `clear` on `Plumes`/`Wash`). One pass is fine, three is a flicker.
+    `qa_scan.py` now lists such seconds as LOOK: watch them frame by frame. Anything added after the moving test gets its own moving test.
 
 ## 25. PREMIUM LOOK (owner, 20 Dec 2026, after the tyre clip): one consistent world, documentary type, a hook you SEE
 Feedback the owner received on the tyre clip: "Consistent visual style maintains immersion and prevents the viewer's

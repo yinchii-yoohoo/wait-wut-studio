@@ -5,6 +5,7 @@
 
 1. Every frame is scanned: a frame that differs a lot from BOTH neighbours while the neighbours match each other
    is a flash (a one-off broken frame). Any flash = FAIL, with its frame number and time.
+   Flicker = big areas swinging bright-dark-bright-dark within 1.2 s: LOOK at those seconds at full speed.
 2. Frames that are nearly one flat colour, or very dark/bright, are listed.
 3. Contact sheets, one frame every 0.5 s with its time, go to <outdir>/sheet-N.png. They must be looked at,
    every one, at phone size, before the video is sent: sky and ground complete, nothing cut in half, people and
@@ -45,11 +46,26 @@ for i in range(1, n - 2):
         flashes += [i, i + 1]
 flashes = sorted(set(flashes))
 
+# flicker (30 Dec, runway paint at 23 s): big areas (18 x 16 px blocks, a sixth of the height) going bright-dark-bright-dark
+# within 1.2 s. Block averages, so moving detail does not count.
+blk = ((a / 255) ** 2.2).mean(3).reshape(n, 6, 16, 3, 18).mean((2, 4))
+turns = np.zeros((n, 6, 3), bool)
+ext, way = blk[0].copy(), np.zeros((6, 3), np.int8)
+for i in range(1, n):
+    up, down = blk[i] - ext > 0.07, ext - blk[i] > 0.07
+    turns[i] = (up & (way != 1)) | (down & (way != -1))
+    way = np.where(up, 1, np.where(down, -1, way)).astype(np.int8)
+    ext = np.where(up | down | ((way == 1) & (blk[i] > ext)) | ((way == -1) & (blk[i] < ext)), blk[i], ext)
+win = int(1.2 * fps)
+flicker = [(i, float((turns[i:i + win].sum(0) >= 4).mean())) for i in range(0, max(1, n - win), 3)]
+flicker = [(i, share) for i, share in flicker if share >= 0.15]
+
 flat = [i for i in range(n) if a[i].std() < 6]
 dark = [i for i in range(n) if a[i].mean() < 20]
 
 print(f"{src}: {n} frames, {n / fps:.2f} s")
 print(f"flash frames: {len(flashes)}", [f"{i} ({i / fps:.2f}s)" for i in flashes][:60])
+print(f"flicker: {len(flicker)}", [f"{i / fps:.1f}-{i / fps + 1.2:.1f}s ({share:.0%} of the picture)" for i, share in flicker][:12])
 print(f"flat frames: {len(flat)}", [f"{i / fps:.2f}s" for i in flat][:20])
 print(f"dark frames: {len(dark)}", [f"{i / fps:.2f}s" for i in dark][:20])
 
@@ -75,6 +91,8 @@ for i in flashes[:16]:
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vf", f"select=eq(n\\,{i}),scale=270:480", "-frames:v", "1",
                     os.path.join(out, f"flash-{i}.png")])
 print("sheets:", " ".join(sheets))
+if flicker:
+    print("LOOK: flicker? Watch these seconds frame by frame; fix it unless it is the story (e.g. a blinking lamp)")
 if flashes:
     print("FAIL: broken frames (see flash-*.png)")
     sys.exit(1)
