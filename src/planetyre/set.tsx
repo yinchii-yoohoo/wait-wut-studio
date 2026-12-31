@@ -14,7 +14,7 @@ export const tex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) =>
 
 export const RW = { half: 22.5, len: 2600 };
 /** asphalt: fine stone texture up close, big patches, the dark rubber lanes under the wheels, centre line and edges */
-const Asphalt: React.FC<{ shift: number; blur?: number }> = ({ shift, blur = 0 }) => {
+export const Asphalt: React.FC<{ shift: number; blur?: number }> = ({ shift, blur = 0 }) => {
   const [d, n] = useLoader(THREE.TextureLoader, [staticFile("textures/concrete_floor_03_diff_2k.jpg"), staticFile("textures/concrete_floor_03_nor_gl_2k.jpg")]);
   const { mat, paint } = useMemo(() => {
     const L = 400; // the pattern repeats every 400 m
@@ -38,18 +38,18 @@ const Asphalt: React.FC<{ shift: number; blur?: number }> = ({ shift, blur = 0 }
 let GLOW: THREE.Texture | null = null;
 export const glowTex = () => (GLOW = GLOW ?? tex(128, 128, (g) => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, "rgba(255,255,255,1)"); q.addColorStop(0.18, "rgba(255,255,255,0.55)"); q.addColorStop(0.5, "rgba(255,255,255,0.12)"); q.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = q; g.fillRect(0, 0, 128, 128); }));
 /** runway edge lamps every 50 m, each with a little halo */
-const EdgeLights: React.FC<{ shift: number; blur?: number }> = ({ shift, blur = 0 }) => {
+export const EdgeLights: React.FC<{ shift: number; blur?: number }> = ({ shift, blur = 0 }) => {
   const m = useMemo(() => ({ body: new THREE.MeshStandardMaterial({ color: "#C9A227", roughness: 0.6 }), lens: new THREE.MeshBasicMaterial({ color: "#FFF3D2", toneMapped: false }), streak: new THREE.MeshBasicMaterial({ color: "#FFE2A6", toneMapped: false, transparent: true, opacity: 0.55 }), halo: new THREE.SpriteMaterial({ map: glowTex(), color: "#FFE2A6", transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }) }), []);
   const s = ((shift % 50) + 50) % 50;
   return (<group>{Array.from({ length: 40 }, (_, i) => [-1, 1].map((sd) => (<group key={`${i}${sd}`} position={[(i - 20) * 50 + s, 0, sd * 24]}><mesh material={m.body} position={[0, 0.14, 0]}><cylinderGeometry args={[0.07, 0.1, 0.28, 12]} /></mesh><mesh material={m.lens} position={[0, 0.34, 0]}><sphereGeometry args={[0.09, 14, 10]} /></mesh><sprite material={m.halo} position={[0, 0.36, 0]} scale={[1.7, 1.7, 1]} />{blur > 0 && <mesh material={m.streak} position={[0, 0.36, 0]}><boxGeometry args={[2.8 * blur, 0.05, 0.05]} /></mesh>}</group>)))}</group>);
 };
-const Grass: React.FC<{ shift: number }> = ({ shift }) => {
+export const Grass: React.FC<{ shift: number }> = ({ shift }) => {
   const [d, n] = useLoader(THREE.TextureLoader, [staticFile("textures/grass_ground_diff_2k.jpg"), staticFile("textures/grass_ground_nor_gl_2k.jpg")]);
   const mat = useMemo(() => { const dd = d.clone(), nn = n.clone(); for (const t of [dd, nn]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2600 / 4, 460 / 4); t.anisotropy = 8; t.needsUpdate = true; } dd.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshStandardMaterial({ map: dd, normalMap: nn, color: "#8E9A66", roughness: 1 }); }, [d, n]);
   const s = ((shift % 4) + 4) % 4; return (<group>{[-1, 1].map((sd) => <mesh key={sd} material={mat} position={[s, -0.02, sd * 259]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[2600, 460]} /></mesh>)}</group>);
 };
 /** a far tree line so the horizon is never a ruler-straight edge */
-const Trees: React.FC = () => {
+export const Trees: React.FC = () => {
   const m = useMemo(() => { const t = tex(2048, 128, (g) => { g.clearRect(0, 0, 2048, 128); const r = seeded(99); for (let i = 0; i < 900; i++) { const x = r() * 2048, h = 26 + r() * 50 * (0.5 + 0.5 * Math.sin(x * 0.009)); g.fillStyle = `rgb(${26 + r() * 14},${34 + r() * 14},${34 + r() * 10})`; g.beginPath(); g.ellipse(x, 128 - h * 0.45, 9 + r() * 13, h * 0.55, 0, 0, 7); g.fill(); } g.fillStyle = "#222B2C"; g.fillRect(0, 112, 2048, 16); }); t.wrapS = THREE.RepeatWrapping; t.repeat.x = 3; return new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.35 }); }, []);
   return (<group>{[-1, 1].map((s) => <mesh key={s} material={m} position={[0, 7, s * 640]} rotation={[0, s > 0 ? Math.PI : 0, 0]}><planeGeometry args={[2600, 20]} /></mesh>)}{[-1, 1].map((s) => <mesh key={`e${s}`} material={m} position={[s * 1290, 9, 0]} rotation={[0, s > 0 ? -Math.PI / 2 : Math.PI / 2, 0]}><planeGeometry args={[1300, 20]} /></mesh>)}</group>);
 };

@@ -26,7 +26,7 @@
   {
    "id": "disaster",
    "say": "High in the sky, that could bring a plane down.",
-   "shot": "The same engine opens high above the clouds: the plane shudders and rolls hard onto its side."
+   "shot": "High above the clouds the same engine springs open; the plane rolls over and drops out of the sky, its white trail bending down behind it, clouds rushing up past it. No crash (owner, 31 Dec)."
   },
   {
    "id": "constraint",
@@ -36,7 +36,7 @@
   {
    "id": "problem1",
    "say": "This time, you've landed, and it was the pilot who opened it.",
-   "shot": "In the cockpit, a hand on the levers pulls the two small ones up; the runway ahead."
+   "shot": "Wheels touch, a puff of smoke; then behind the two pilots: the runway rushing in, a green REV lights up on their screen (real Airbus engine display)."
   },
   {
    "id": "problem2",
@@ -95,7 +95,8 @@
   "737NG can open it below 10 ft (3 m), NOT only after the wheels touch, so never say 'until the wheels touch the ground': https://assets.noviams.com/novi-file-uploads/amc/Thrust_Reverser_System_Description_and_Operation.pdf",
   "Extra locks (sync-locks) ordered by the FAA: https://www.govinfo.gov/content/pkg/FR-1994-10-25/html/94-25294.htm",
   "Certified dry landing distance uses brakes only, no credit for reverse thrust: FAA SAFO 19001, AC 121.195(d)-1A",
-  "Speed: A320 about 130-145 kt on final, touchdown a little slower = about 230-260 km/h: https://flyawaysimulation.com/ask/answers/airbus-a320-landing-speed-simulator/ (check against an Airbus source before the render)"
+  "Speed: A320 about 130-145 kt on final, touchdown a little slower = about 230-260 km/h: https://flyawaysimulation.com/ask/answers/airbus-a320-landing-speed-simulator/ (check against an Airbus source before the render)",
+  "Hook locks that hold the cover shut are real: US 6604355 (hook latch), US 6293489 (hook holds a locking pin), US 9850849 (third lock)"
  ],
  "notes": "v2, 31 Dec: no comparisons, no dummy, dry sunny day (wet runway belongs to the 1 Jan clip), answer from line 9 of 13 (58 % of the words). The cover opens, not the engine itself. Wing spoilers add to the roar too. Older A320s and A340s open four doors: never 'every plane'."
 }

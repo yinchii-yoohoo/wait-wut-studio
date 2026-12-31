@@ -26,6 +26,7 @@ type Rig = {
   ratDoors: THREE.Mesh[];
   gear: THREE.Object3D[];
   surfaces: Record<string, { g: THREE.Group; axis: THREE.Vector3 }>; // aileronL/R, elevatorL/R, rudder: hinge pivots
+  sleeves: THREE.Group[]; // thrust-reverser covers (outer skin + inner wall), left and right, slide along x
   skin: THREE.Mesh[]; // everything that fades in the x-ray view (all but the control surfaces)
   boxes: Record<string, THREE.Box3>;
 };
@@ -150,6 +151,7 @@ const build = (scene: THREE.Object3D): Rig => {
   hinge("elevatorR", "ElevatorR", (v) => v.z);
   hinge("rudder", "A320-216Rudder", (v) => v.y);
   for (const n of [1, 2, 3, 4, 5]) { hinge(`spoilerL${n}`, `SpoilerL${n}`, (v) => -v.z); hinge(`spoilerR${n}`, `SpoilerR${n}`, (v) => v.z); }
+  const sleeves = ["L", "R"].map((q) => pivot(root, find(`Reverser${q}DoorLEAP`), new THREE.Vector3()));
   const surf = new Set<THREE.Object3D>();
   for (const k of Object.keys(surfaces)) surfaces[k].g.traverse((o) => surf.add(o));
   const skin = meshes.filter((m) => !surf.has(m));
@@ -157,7 +159,7 @@ const build = (scene: THREE.Object3D): Rig => {
   const gear = meshes.filter((m) => GEAR.some((k) => has(m, k)));
   boxes.all = box([s]);
   console.log('A320BOXES ' + JSON.stringify(Object.fromEntries(Object.entries(boxes).map(([k, v]) => [k, [v.min.toArray().map((x) => +x.toFixed(2)), v.max.toArray().map((x) => +x.toFixed(2))]]))));
-  return { root, fans, blur, rat, ratSpin, ratDoors, gear, surfaces, skin, boxes };
+  return { root, fans, blur, rat, ratSpin, ratDoors, gear, surfaces, sleeves, skin, boxes };
 };
 
 export type A320Controls = {
@@ -171,6 +173,7 @@ export type A320Controls = {
   elevator?: number; // radians; + = trailing edges up (nose up)
   rudder?: number; // radians; + = trailing edge to the left
   spoilers?: number; // radians; + = the panels on top of the wing stand up (braking)
+  reverse?: number | [number, number]; // metres the thrust-reverser covers have slid back (0.6 = open), both or [left, right]
   ghost?: number; // 0..1: x-ray view, the skin fades to a faint shell (control surfaces stay solid)
   surfaceTint?: string; // colour the control surfaces (e.g. when they're powered)
   hide?: string[]; // mesh-name keys to hide (e.g. ["DoorL1"] when a scene brings its own moving door)
@@ -178,7 +181,7 @@ export type A320Controls = {
   doorL1?: { pivot: [number, number, number]; position: [number, number, number]; rotation: [number, number, number] };
 };
 
-export const A320neo: React.FC<A320Controls & { onRig?: (r: Rig) => void }> = ({ fanSpin = 0, fanBlur = 0, rat = 1, ratSpin = 0, gear = false, ratAngle = 1.45, aileron = 0, elevator = 0, rudder = 0, spoilers = 0, ghost = 0, surfaceTint, hide, doorL1 }) => {
+export const A320neo: React.FC<A320Controls & { onRig?: (r: Rig) => void }> = ({ fanSpin = 0, fanBlur = 0, rat = 1, ratSpin = 0, gear = false, ratAngle = 1.45, aileron = 0, elevator = 0, rudder = 0, spoilers = 0, ghost = 0, surfaceTint, hide, doorL1, reverse = 0 }) => {
   const { scene } = useLoader(GLTFLoader, URL);
   const rig = useMemo(() => build(scene), [scene]);
   const set = (k: string, a: number) => {
@@ -228,6 +231,7 @@ export const A320neo: React.FC<A320Controls & { onRig?: (r: Rig) => void }> = ({
   if (rig.ratSpin) rig.ratSpin.rotation.x = ratSpin;
   for (const d of rig.ratDoors) d.visible = rat > 0.02;
   for (const g of rig.gear) g.visible = gear;
+  rig.sleeves.forEach((g, i) => { g.position.x = -(Array.isArray(reverse) ? reverse[i] : reverse); });
   if (doorL1) {
     const r = rig as Rig & { door1?: THREE.Group };
     if (!r.door1) {
