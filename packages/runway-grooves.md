@@ -2,6 +2,7 @@
 
 **Caption line (not the hook again):** What stops your plane sliding in the rain? 😳
 Other options: `What happens if a plane can't grip the runway? 😳` · `Ever landed in heavy rain? 😳`
+**First comment (pin it):** What's the scariest landing you've ever had?
 
 - **YouTube Shorts:** title `What Stops Your Plane Sliding in the Rain? 😳 #shorts` · description: `The thin lines you never notice on a runway. (3D animation) Aircraft: FlightGear A320-family by Josh Davidson, Jonathan Redpath and contributors (GPL-2.0). Car: Generic Sedan Car by MMCWorks (CC BY 4.0)`
 - **TikTok / Reels caption:** `What stops your plane sliding in the rain? 😳 (3D animation) Aircraft: FlightGear A320-family by Josh Davidson, Jonathan Redpath and contributors (GPL-2.0). Car: Generic Sedan Car by MMCWorks (CC BY 4.0) #aviation #planes #airport #howitworks #waitwut`

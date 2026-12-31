@@ -164,7 +164,9 @@ Thin text and minimal labels (`src/common/look.ts`), exploded views (`src/common
 - Post package per video (`packages/<id>.md`): English only (no Thai post), short. The caption line is NOT the video's first
   line (owner, 29 Dec): a second, very simple question that makes people curious and that the video answers (rules and example:
   guidebook section 12). It is the YouTube title (+ `#shorts`) and the first line of the TikTok/Reels caption, then required
-  credits and 3-5 hashtags, plus the cover frame time. Offer three, mark the best. Sources stay in the job.
+  credits and 3-5 hashtags, plus the cover frame time. Offer three, mark the best.
+  Right under it, always a ready **first comment** to pin (owner, 31 Dec): one easy question about the viewer's own experience (section 12).
+  Send the title and the first comment together. Sources stay in the job.
 - Facts: only facts checked against a primary source or two independent
   reliable sources. No leaks or rumours. Keep a source list per video.
 - Visuals: 3D motion graphics built in code (Remotion + three.js). No footage

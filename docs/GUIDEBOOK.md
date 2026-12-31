@@ -248,6 +248,12 @@ mostly unused). No long captions, numbered fact lists, accuracy notes or source 
 - **YouTube Shorts:** title = the caption line plus `#shorts`. Description = one short line that adds something, plus required credits.
 - **TikTok and Instagram/Facebook Reels:** the caption line comes first and alone, then required credits, then 3-5 topic
   hashtags (for example #aviation #planes #howitworks).
+- **First comment** (owner, 31 Dec: "give it along side the title"), on every clip, written right under the title/caption line: one short question
+  the owner posts as the channel's first comment, pinned where the app allows. Why: 2-3 comments on our biggest hits.
+  1. Ask about the viewer's own experience, or a check they can do and answer in five seconds. Drivers and passengers, not experts.
+  2. Different from the caption line, answerable without watching again, 15 words or fewer, words a 10-year-old uses.
+  3. No fights or divisive takes, no "comment YES", no made-up story from us, nothing that makes someone check a thing while driving.
+  Examples: "Has your brake pedal ever kicked back? What did you do?" / "Go check yours. Too low, or just right?"
 - **Cover frame:** the time in seconds of the frame to use as the cover (usually the hook frame with
   the question on screen).
 - **Sources** stay in the job's `sources` list in the repo, not in the post.

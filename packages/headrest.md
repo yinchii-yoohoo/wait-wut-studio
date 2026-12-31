@@ -2,6 +2,7 @@
 
 **Caption line (not the hook again):** How high is your headrest right now? 😳
 Other options: `What does your headrest do in a crash? 😳` · `Is your headrest too low? Check before you drive 😳`
+**First comment (pin it):** Go check yours. Too low, or just right?
 
 - **YouTube Shorts:** title `How High Is Your Headrest Right Now? 😳 #shorts` · description: `Set it level with the top of your head. (3D animation)` + the credit line
 - **TikTok / Reels caption:** `How high is your headrest right now? 😳 (3D animation)` + the credit line + `#cars #driving #carsafety #howitworks #waitwut`

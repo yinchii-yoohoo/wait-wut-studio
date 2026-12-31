@@ -2,6 +2,7 @@
 
 **Caption line (owner, 29 Dec: not the hook again):** Your brake pedal kicks back. Do you lift your foot? 😳
 Other options: `Why would a car let go of its own brakes? 😳` · `Ever felt your brake pedal shake? This is why 😳`
+**First comment (pin it):** Has your brake pedal ever kicked back? What did you do?
 
 - **YouTube Shorts:** title `Your Brake Pedal Kicks Back. Do You Lift Your Foot? 😳 #shorts` · description: `If your car has ABS, this is what that shaking is. (3D animation) Car: Generic Sedan Car by MMCWorks (CC BY 4.0)`
 - **TikTok / Reels caption:** `Your brake pedal kicks back. Do you lift your foot? 😳 (3D animation) Car: Generic Sedan Car by MMCWorks (CC BY 4.0) #cars #driving #abs #howitworks #waitwut`
