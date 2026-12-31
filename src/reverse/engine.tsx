@@ -4,7 +4,6 @@
 // METRES, engine space: x as on the plane (nose +x), the engine's axis is y = 0, z = 0. phi = 0 up, PI/2 outboard (-z on the left engine), PI down.
 import React, { useMemo } from "react";
 import * as THREE from "three";
-import { useFrame } from "@react-three/fiber";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { r01, seeded, tex } from "../planetyre/set";
 import { rb, rod } from "../runway/props";
@@ -37,6 +36,9 @@ const cascade = (a: number, b: number, n: number, vanes = 13) => {
     for (let i = 1; i < vanes; i++) { const x = x0 + 0.022 + ((x1 - x0 - 0.044) * i) / vanes, c: XR[] = [], m = 6; for (let j = 0; j <= m; j++) { const u = j / m; c.push([x + 0.030 * u * u - 0.012 * u, r0 + 0.004 + (r1 - r0 - 0.008) * u]); } const t = 0.0022, back = c.map(([X, R], j) => [X - t * (1 + Math.sin((j / m) * Math.PI)), R] as XR).reverse(); out.push(lathe([...c, ...back], p, q, { closed: true, crease: 60 })); } }
   const g = mergeGeometries(out.map((h) => { h.clearGroups(); return h; }))!; out.forEach((h) => h.dispose()); return g;
 };
+
+/** the ring of vanes on its own, for another engine */
+export const Vanes: React.FC = () => { const m = useMats(), g = useMemo(() => mergeGeometries([cascade(14 * D, 176 * D, 6, 9), cascade(184 * D, 346 * D, 6, 9)])!, []); return <mesh geometry={g} material={m.vane} castShadow receiveShadow />; };
 
 // ---------------- the doors and their links ----------------
 const HX = 5.10, HR = 1.070, DL = 0.365, PK = 0.22, A0: XR = [4.826, 0.64], LK = Math.hypot(A0[0] - (HX - PK), A0[1] - HR);
@@ -79,12 +81,19 @@ export const Reverser: React.FC<RevProps> = ({ s, cut = false, add = false, side
 };
 
 // ---------------- air ----------------
-const lerpPath = (p: XR[], u: number): XR => { const L = [0]; for (let i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); const d = clamp(u) * L[L.length - 1]; let i = 1; while (i < p.length - 1 && L[i] < d) i++; const k = (d - L[i - 1]) / (L[i] - L[i - 1]); return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * k, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * k]; };
-const smooth = (p: XR[], n = 60) => new THREE.CatmullRomCurve3(p.map(([x, y]) => new THREE.Vector3(x, y, 0)), false, "centripetal").getPoints(n).map((v) => [v.x, v.y] as XR);
-/** thin threads of air through the fan duct. turn = 0 straight out of the back, 1 = out through the vanes. phi range in degrees */
-export const Air: React.FC<{ t: number; turn: number; n?: number; phi?: [number, number]; speed?: number; op?: number; w?: number; only?: "duct" | "out" }> = ({ t, turn, n = 700, phi = [10, 350], speed = 1, op = 0.5, w = 0.0042 }) => {
-  const o = useMemo(() => { const g = new THREE.CylinderGeometry(1, 0.15, 1, 6, 1), im = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color("#CFEBFF").multiplyScalar(1.5), transparent: true, opacity: op, depthWrite: false, toneMapped: false }), n); im.frustumCulled = false; im.renderOrder = 8; const back = [0, 0.5, 1].map((v) => smooth([[7.9, 0.72 + 0.30 * v], [7.1, 0.66 + 0.28 * v], [6.2, 0.62 + 0.34 * v], [5.6, 0.66 + 0.36 * v], [4.9, 0.71 + 0.30 * v], [4.3, 0.76 + 0.24 * v], [3.7, 0.74 + 0.19 * v], [2.9, 0.68 + 0.22 * v], [1.6, 0.66 + 0.30 * v]])), out = [0, 0.5, 1].map((v) => smooth([[7.9, 0.72 + 0.30 * v], [7.1, 0.66 + 0.28 * v], [6.2, 0.62 + 0.34 * v], [5.6, 0.66 + 0.34 * v], [5.05 - 0.1 * (1 - v), 0.74 + 0.26 * v], [4.66 + 0.30 * v, 0.90 + 0.14 * v], [4.66 + 0.40 * v, 1.09], [4.72 + 0.42 * v, 1.17], [5.15 + 0.40 * v, 1.42], [5.9 + 0.35 * v, 1.72], [6.9 + 0.3 * v, 2.0]])); return { im, back, out }; }, [n, op]);
-  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), Z = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
-  for (let i = 0; i < n; i++) { const v = Math.floor(r01(i * 3.1) * 3), isOut = r01(i * 5.7) < turn, path = (isOut ? o.out : o.back)[v], f = (phi[0] + (phi[1] - phi[0]) * r01(i * 1.9)) * D, u = (((t * speed * (0.42 + 0.10 * r01(i * 7.7)) + r01(i * 2.3)) % 1) + 1) % 1, du0 = 0.022 + 0.018 * r01(i * 4.4), c0 = lerpPath(path, u - du0), c1 = lerpPath(path, u), c2 = lerpPath(path, u + du0), bendK = ((c1[0] - c0[0]) * (c2[0] - c1[0]) + (c1[1] - c0[1]) * (c2[1] - c1[1])) / (Math.hypot(c1[0] - c0[0], c1[1] - c0[1]) * Math.hypot(c2[0] - c1[0], c2[1] - c1[1]) || 1), du = du0 * (0.22 + 0.78 * Math.pow(clamp(bendK), 6)), a = lerpPath(path, u - du), b = lerpPath(path, u + du), j = (r01(i * 9.1) - 0.5) * 0.10, A = new THREE.Vector3(...at(a[0], a[1] + j * 0.6, f)), B = new THREE.Vector3(...at(b[0], b[1] + j * 0.6, f)), L = A.distanceTo(B), k = Math.min(1, u * 8, (1 - u) * 5); P.copy(A).add(B).multiplyScalar(0.5); Q.setFromUnitVectors(Y, B.sub(A).normalize()); Z.set(w * k * (0.6 + 0.8 * r01(i)), L, w * k); M.compose(P, Q, Z); o.im.setMatrixAt(i, M); }
-  o.im.instanceMatrix.needsUpdate = true; void useFrame; return <primitive object={o.im} />;
+/** The wind, drawn as smooth streams that follow the real way of the air (owner, 31 Dec: "make sure the wind visual is clear"). Each stream is one tube with bright
+ *  pulses running along it. way: "back" = through the engine and out behind (the doors are open), "turn" = stopped by the doors, out through the vanes, forwards,
+ *  "out" = only what you see from outside. grow 0..1 = how far the wind has got */
+export const Wind: React.FC<{ t: number; way: "back" | "turn" | "out"; grow?: number; n?: number; r?: number; phi?: [number, number]; op?: number; color?: string; speed?: number; reach?: number }> = ({ t, way, grow = 1, n = 30, r = 0.026, phi = [0, 360], op = 1, color = "#3FB9F5", speed = 1, reach = 1 }) => {
+  const o = useMemo(() => {
+    const path = (v: number): XR[] => way === "back" ? [[8.6, 0.70 + 0.42 * v], [7.5, 0.64 + 0.30 * v], [6.2, 0.64 + 0.31 * v], [5.5, 0.69 + 0.31 * v], [4.8, 0.76 + 0.25 * v], [4.2, 0.80 + 0.19 * v], [3.6, 0.75 + 0.16 * v], [2.6, 0.72 + 0.20 * v], [0, 0.78 + 0.30 * v], [-4, 0.95 + 0.45 * v], [-10 * reach, 1.15 + 0.75 * v]]
+      : way === "turn" ? [[8.6, 0.70 + 0.42 * v], [7.5, 0.64 + 0.30 * v], [6.2, 0.64 + 0.31 * v], [5.6, 0.68 + 0.30 * v], [5.15 + 0.06 * v, 0.76 + 0.22 * v], [4.78 + 0.20 * v, 0.88 + 0.13 * v], [4.68 + 0.32 * v, 1.06], [4.76 + 0.34 * v, 1.22], [5.10 + 0.34 * v, 1.42], [5.9 + 0.3 * v, 1.70], [7.2, 2.02 + 0.10 * v], [9.4 * reach, 2.45 + 0.2 * v]]
+      : [[4.72 + 0.34 * v, 1.10], [4.80 + 0.34 * v, 1.24], [5.14 + 0.34 * v, 1.44], [5.9 + 0.3 * v, 1.72], [7.2, 2.05 + 0.10 * v], [9.6 * reach, 2.5 + 0.25 * v]];
+    const seg = way === "out" ? 60 : 150, gs: THREE.BufferGeometry[] = []; for (let i = 0; i < n; i++) { const f = (phi[0] + ((phi[1] - phi[0]) * (i + 0.5)) / n) * D, v = [0.15, 0.85, 0.5][i % 3], c = new THREE.CatmullRomCurve3(path(v).map(([x, q]) => new THREE.Vector3(...at(x, q, f + 0.0))), false, "centripetal"), g = new THREE.TubeGeometry(c, seg, r, 8, false), ph = new Float32Array(g.attributes.position.count).fill(r01(i * 3.7)); g.setAttribute("ph", new THREE.BufferAttribute(ph, 1)); gs.push(g); }
+    const g = mergeGeometries(gs)!, m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uT: { value: 0 }, uG: { value: 1 }, uO: { value: 1 }, uN: { value: way === "out" ? 1.6 : 3.2 }, uW: { value: way === "turn" ? 1 : 0 }, uC: { value: new THREE.Color(color) } },
+      vertexShader: `#include <common>\n#include <logdepthbuf_pars_vertex>\nattribute float ph; varying float vU, vP, vF; void main(){ vU = uv.x; vP = ph; vec4 mv = modelViewMatrix * vec4(position, 1.0); vec3 nn = normalize(normalMatrix * normal); vF = abs(dot(nn, normalize(-mv.xyz))); gl_Position = projectionMatrix * mv;\n#include <logdepthbuf_vertex>\n}`,
+      fragmentShader: `#include <common>\n#include <logdepthbuf_pars_fragment>\nvarying float vU, vP, vF; uniform float uT, uG, uO, uN, uW; uniform vec3 uC; void main(){\n#include <logdepthbuf_fragment>\n float q = fract(vU * uN - uT + vP); float pulse = smoothstep(0.0, 0.62, q) * (1.0 - smoothstep(0.90, 1.0, q)); float ends = smoothstep(0.0, 0.05, vU) * (1.0 - smoothstep(0.72, 1.0, vU)); float front = 1.0 - smoothstep(uG - 0.05, uG, vU); float a = (0.16 + 0.84 * pulse) * ends * front * uO * mix(0.55, 1.0, smoothstep(0.05, 0.75, vF)); float past = mix(1.0, smoothstep(0.33, 0.46, vU), uW); a *= mix(0.62, 1.0, past); vec3 c = mix(mix(vec3(0.93, 0.97, 1.0), uC, past), vec3(1.0), 0.40 * pulse * pulse * vF); gl_FragColor = vec4(c * 1.15, a);\n}` });
+    const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = 9; return { mesh, m };
+  }, [way, n, r, phi[0], phi[1], color, reach]);
+  o.m.uniforms.uT.value = t * speed * 1.7; o.m.uniforms.uG.value = grow * 1.06; o.m.uniforms.uO.value = op; return <primitive object={o.mesh} />;
 };

@@ -15,6 +15,7 @@ hatchback-car-meta.json / hatchback-car-parts.json: dimensions, fuel door + gaug
 
 Mixamo people are an owner-approved exception (13 Dec) to "stylised only": semi-realistic, painted textures, no scans of real people.
 | airliner-a320neo.glb | FlightGear A320-family (github.com/legoboyvdlp/A320-family), exported 17 Dec 2026 from Airliner A320neo.blend; our white paint, no livery | GPL-2.0 · Josh Davidson, Jonathan Redpath, merspieler, Matthew Maring, Thorsten Herrmann, Semir Gebran (credit in the post) |
+| airliner-777.glb | FlightGear 777-300ER (github.com/FGMEMBERS/777), converted 31 Dec 2026 with scripts/ac2glb.py; its blank 777-300 paint kit, no livery; engine covers slide | GPL-2.0 · Syd Adams, Karla and team (credit in the post) |
 
 ## Sky HDRIs (public/env/), added 17 Dec 2026
 - `kloofendal_43d_clear_puresky_2k.hdr`: "Kloofendal 43d Clear (Pure Sky)" by Greg Zaal, Poly Haven, CC0. https://polyhaven.com/a/kloofendal_43d_clear_puresky

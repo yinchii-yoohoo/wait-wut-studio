@@ -15,7 +15,9 @@ import { GEAR, Jet, JetProps } from "../planetyre/jet";
 import { Plume } from "../planetyre/set";
 import { Cockpit } from "../runway/cockpit";
 import { WindowSeat } from "../runway/scenes";
-import { AXIS, Air, Reverser, TRAVEL } from "./engine";
+import { AXIS, Reverser, TRAVEL, Wind } from "./engine";
+import { Boeing777 } from "./boeing";
+import { Asphalt } from "../planetyre/set";
 import { Blast, Day, DayProps, Dust, High, S, Trail, Tufts } from "./set";
 import { CupTray, Pilots } from "./props";
 
@@ -71,22 +73,23 @@ const shots = (tl: Timeline, b: B): Record<Shot, Env> => {
   const lockPose = path([key(b.lock, P(4.30, 2.98, -8.15), P(5.20, 2.44, -6.66), 40, lin), key(b.touch, P(4.52, 2.74, -7.78), P(5.20, 2.42, -6.72), 33, IOS)], FL * 0.4);
   // ---- the landing
   const td = b.touch + 0.42, touchY = (t: number) => 0.55 * Math.pow(clamp((td - t) / 0.55), 1.2), touchPose = path([key(b.touch, P(-13.5, 0.95, -24.0), P(2.5, 3.9, -1.5), 44, lin), key(b.pilot, P(-11.5, 0.85, -22.5), P(2.8, 3.6, -1.5), 42, lin)], FL);
-  const pilotPose = (t: number) => shake(path([key(b.pilot, P(15.02, 5.42, 0.16), P(16.62, 4.70, -0.04), 47, lin), key(b.fast, P(15.42, 5.22, 0.10), P(16.60, 4.58, -0.07), 42, IOS)], FL * 0.2)(t), t, 0.0025), revAt = b.pilot + 0.55, revG = word(tl, "problem1", "opened", 2.4);
+  const pilotPose = (t: number) => shake(path([key(b.pilot, P(14.72, 5.34, 0.46), P(16.50, 4.80, -0.28), 58, lin), key(b.fast, P(14.92, 5.24, 0.42), P(16.50, 4.70, -0.24), 54, IOS)], FL * 0.2)(t), t, 0.0025), revAt = b.pilot + 0.55, revG = word(tl, "problem1", "opened", 2.4);
   const fastX = (t: number) => -52 + 66 * (t - b.fast), fastPose = (t: number): Pose => { const x = fastX(t); return shake({ pos: P(0, 1.0, -41), target: P(x * 0.92 + 3, 3.4, 0), fov: 54 }, t, 0.03); };
   const hotPose = path([key(b.hot, P(-3.1, 0.72, -7.3), P(1.05, 0.70, -4.0), 33, lin), key(b.strong, P(-2.2, 0.62, -6.7), P(1.05, 0.66, -4.1), 31, lin)], FL * 0.6);
   const strongPose = (t: number) => shake(path([key(b.strong, P(44, 1.5, -5.0), P(6, 4.2, -0.1), 37, lin), key(b.fan, P(36, 1.3, -4.6), P(6, 4.0, -0.1), 37, lin)], FL)(t), t, 0.02);
-  const wrongPose = (t: number) => shake(path([key(b.wrong, P(-17.5, 0.75, -10.8), P(3, 2.7, -4.6), 42, lin), key(b.fan, P(-19.0, 0.85, -11.4), P(3, 2.7, -4.6), 42, lin)], FL)(t), t, 0.05);
+  const wrongPose = (t: number) => shake(path([key(b.wrong, P(-15.0, 1.25, -7.7), P(3, 2.95, -4.9), 44, lin), key(b.fan, P(-16.6, 1.30, -7.9), P(3, 2.95, -4.9), 44, lin)], FL)(t), t, 0.05);
   const fanPose = path([key(b.fan, P(12.2, 2.18, -6.3), P(6.4, 2.06, -5.63), 34, lin), key(b.doors, P(9.9, 2.12, -5.95), P(6.4, 2.06, -5.63), 38, IOS)], FL * 0.4);
   // ---- the engine cut open
   const drop = word(tl, "fix1", "drop", 1.3) - 0.15, shut = word(tl, "fix1", "out", 2.8), slide = (t: number) => TRAVEL * sm(t, drop - 0.45, shut - 0.2);
   const doorsPose = path([key(b.doors, P(7.0, 3.5, -16.0), P(4.75, 2.20, -5.7), 34, lin), key(drop, P(3.2, 3.3, -14.0), P(4.55, 2.15, -5.75), 31, IOS), key(b.turn, P(0.4, 3.1, -12.0), P(4.40, 2.10, -5.8), 27, OUT)], FL * 0.4);
-  const turnPose = path([key(b.turn, P(6.9, 3.4, -14.6), P(5.1, 2.12, -5.8), 32, lin), key(b.gap, P(8.0, 3.2, -14.2), P(5.3, 2.12, -5.9), 32, lin)], FL * 0.4);
+  const turnPose = path([key(b.turn, P(3.4, 3.2, -14.2), P(4.7, 2.10, -5.8), 34, lin), key(b.gap, P(9.4, 3.3, -16.2), P(6.4, 1.95, -5.9), 37, IOS)], FL * 0.4);
   const gapPose = (t: number) => shake(path([key(b.gap, P(8.6, 1.35, -11.4), P(5.2, 2.45, -5.8), 38, lin), key(b.hold, P(9.8, 1.15, -11.8), P(5.5, 2.40, -5.8), 38, lin)], FL)(t), t, 0.02);
   const holdPose = (t: number) => shake(path([key(b.hold, P(44, 9.0, -30), P(6.5, 3.2, -0.6), 40, lin), key(b.both, P(39, 7.6, -28), P(6.5, 3.2, -0.8), 40, lin)], FL)(t), t, 0.02);
-  const bothPose = path([key(b.both, P(46, 11, -40), P(3, 3.4, 4), 44, lin), key(b.cup, P(42, 9.8, -37), P(3, 3.4, 4), 44, lin)], FL);
+  const bothPose = path([key(b.both, P(84, 23, -36), P(-8, 4, 27), 44, lin), key(b.cup, P(79, 20, -35), P(-7, 4, 27), 44, lin)], FL);
   // ---- the cabin: a cup that trembles, then the second before frame 1
   const cupPose = (t: number) => shake(path([key(b.cup, P(6.26, 5.06, -0.98), P(6.93, 4.62, -1.68), 42, lin), key(b.seat, P(6.33, 5.02, -1.03), P(6.93, 4.62, -1.68), 40, lin)], FL * 0.1)(t), t, 0.0018), loopPose = (t: number) => { const u = 1 - clamp((b.end - t) / Math.max(0.1, b.end - b.seat)), a = seatPose(t - b.end, sm(t, b.end - 0.3, b.end)); const p = V3(7.02, 5.27, -1.30).lerp(eye0, IOS(u)); return { ...a, pos: P(p.x, p.y, p.z).add(a.pos.clone().sub(P(eye0.x, eye0.y, eye0.z))) }; };
-  const engine = (t: number, s: number, air: number) => <Run t={t} look={[4.6, 1.6, -5.6]} shadowR={9} blur={1} sunAz={-1.35}><Plane t={t} s={s} cut fanBlur={0.55} fanSpin={t * 9} />{air >= 0 && <group position={[0, AXIS.y, -AXIS.z]}><Air t={t} turn={air} speed={1.5} phi={[30, 330]} n={1100} /></group>}</Run>;
+  const Winds: React.FC<React.ComponentProps<typeof Wind>> = (p) => <>{[-1, 1].map((q) => <group key={q} position={[0, AXIS.y, q * AXIS.z]}><Wind {...p} t={p.t + q * 0.3} /></group>)}</>;
+  const engine = (t: number, s: number, air: number, straight = 0) => <Run t={t} look={[4.6, 1.6, -5.6]} shadowR={9} blur={1} sunAz={-1.35}><Plane t={t} s={s} cut fanBlur={0.55} fanSpin={t * 9} />{air >= 0 && <group position={[0, AXIS.y, -AXIS.z]}><Wind t={t} way="turn" grow={air} /></group>}{straight > 0 && <group position={[0, AXIS.y, -AXIS.z]}><Wind t={t} way="back" grow={straight} color="#CFEBFA" /></group>}</Run>;
   return {
     hook: { pose: hookPose, node: (t) => canvas(hookPose, Seat(t, gapAt(t)), 0.004, { fm: 5.4, ap: 3 }) },
     out: { pose: outPose, node: (t) => canvas(outPose, <Run t={t} look={[4, 1, -4]} shadowR={20}><Plane t={t} s={TRAVEL} blast={1.2} right fanBlur={0.7} fanSpin={t * 11} /></Run>, 0.02, { fm: 11, ap: 2.4 }) },
@@ -99,13 +102,13 @@ const shots = (tl: Timeline, b: B): Record<Shot, Env> => {
     fast: { pose: fastPose, node: (t) => canvas(fastPose, <Day t={t} signs={false} look={[fastX(t) + 3, 0, 0]} shadowR={27}><group position={[fastX(t), 0, 0]}><Plane t={t} s={TRAVEL} right blast={1} back={46} spin={150 * t} /></group><Tufts t={t} x={[-22, 22]} z={[-39.4, -30.5]} n={9000} h={0.26} lean={0.12 + 0.75 * Math.exp(-Math.pow((fastX(t) + 6) / 16, 2))} /></Day>, 0.02, { ap: 2.2, fm: 41 }) },
     hot: { pose: hotPose, node: (t) => { const h = 470 + 230 * sm(t, b.hot, b.strong - 0.4); return canvas(hotPose, <Run t={t} v={24} blur={0.4} look={[1, 0, -4]} shadowR={7} sunAz={-2.3} k={1.7}><Plane t={t} s={TRAVEL} spin={70 * t} discs={h} glow={clamp((h - 480) / 300)} /><Plume t={t} at={[GEAR.x - 0.2, 0.75, -3.9]} op={0.30 * sm(t, b.hot + 0.7, b.strong)} size={0.7} drift={[-2.2, 0.1]} n={34} /></Run>, 0.01, { ap: 3.2, exposure: 0.8, glow: 0.5 }); } },
     strong: { pose: strongPose, node: (t) => canvas(strongPose, <Run t={t} v={52} look={[4, 1, 0]} shadowR={24} sunAz={-0.75}><Plane t={t} spin={90 * t} fanBlur={0.75} fanSpin={t * 11} /></Run>, 0.02, { ap: 2.4 }) },
-    wrong: { pose: wrongPose, node: (t) => canvas(wrongPose, <Run t={t} v={30} blur={0.4} look={[0, 1, -4]} shadowR={22}><Plane t={t} spin={50 * t} /><Dust t={t} z={-AXIS.z} dir={-1} k={0.5} back={12} size={3.2} /><Dust t={t + 2} z={AXIS.z} dir={-1} k={0.4} back={12} size={3.2} /><Tufts t={t} shift={roll(t, 30)} x={[-20, -6]} z={[-26, -13]} n={0} /></Run>, 0.02, { ap: 2.2, fm: 21 }) },
+    wrong: { pose: wrongPose, node: (t) => canvas(wrongPose, <Run t={t} v={30} blur={0.4} look={[0, 1, -4]} shadowR={22}><Plane t={t} spin={50 * t} /><Dust t={t} z={-AXIS.z} dir={-1} k={0.22} back={12} size={3.2} /><Dust t={t + 2} z={AXIS.z} dir={-1} k={0.18} back={12} size={3.2} /><Winds t={t} way="back" n={18} phi={[58, 302]} r={0.040} color="#2BA7EA" reach={1.7} speed={1.2} /><Tufts t={t} shift={roll(t, 30)} x={[-20, -6]} z={[-26, -13]} n={0} /></Run>, 0.02, { ap: 2.2, fm: 21 }) },
     fan: { pose: fanPose, node: (t) => canvas(fanPose, <Run t={t} v={40} look={[6, 2, -5.6]} shadowR={7} sunAz={-0.45}><Plane t={t} cut fanBlur={0.35} fanSpin={-t * 8.5} /></Run>, 0.01, { ap: 3, glow: 0.3 }) },
-    doors: { pose: doorsPose, node: (t) => canvas(doorsPose, engine(t, slide(t), -1), 0.01, { ap: 2.2 }) },
-    turn: { pose: turnPose, node: (t) => canvas(turnPose, engine(t, TRAVEL, sm(t, b.turn - 0.4, b.turn + 0.7)), 0.01, { ap: 2.0 }) },
-    gap: { pose: gapPose, node: (t) => canvas(gapPose, <Run t={t} look={[4.6, 1.6, -5.6]} shadowR={9} sunAz={-2.35}><Plane t={t} s={TRAVEL} blast={1.3} back={14} /><Dust t={t} z={-AXIS.z} k={1} back={6} /></Run>, 0.01, { ap: 3, glow: 0.4 }) },
-    hold: { pose: holdPose, node: (t) => canvas(holdPose, <Run t={t} v={62 - 9 * (t - b.hold)} blur={0.7} look={[4, 1, 0]} shadowR={26}><Plane t={t} s={TRAVEL} right blast={1.3} back={10} pitch={-0.016 * sm(t, b.hold, b.hold + 0.8)} spin={60 * t} /><Dust t={t} z={-AXIS.z} k={0.6} back={4} size={3.0} /><Dust t={t + 3} z={AXIS.z} k={0.6} back={4} size={3.0} /></Run>, 0.02, { ap: 1.8 }) },
-    both: { pose: bothPose, node: (t) => canvas(bothPose, <Run t={t} v={52} look={[4, 1, 14]} shadowR={46} planes={false}><Plane t={t} s={TRAVEL} right blast={1.2} back={12} /></Run>, 0.02, { ap: 1.4 }) },
+    doors: { pose: doorsPose, node: (t) => canvas(doorsPose, engine(t, slide(t), -1, 1 - 0.79 * sm(slide(t), 0.30, 0.60)), 0.01, { ap: 2.2 }) },
+    turn: { pose: turnPose, node: (t) => canvas(turnPose, engine(t, TRAVEL, 0.22 + 0.78 * clamp((t - b.turn - 0.1) / 1.3)), 0.01, { ap: 2.0 }) },
+    gap: { pose: gapPose, node: (t) => canvas(gapPose, <Run t={t} look={[4.6, 1.6, -5.6]} shadowR={9} sunAz={-2.35}><Plane t={t} s={TRAVEL} blast={0.7} back={14} /><group position={[0, AXIS.y, -AXIS.z]}><Wind t={t} way="out" n={26} r={0.034} color="#2BA7EA" speed={1.3} grow={clamp(0.35 + (t - b.gap) / 0.5)} /></group><Dust t={t} z={-AXIS.z} k={1} back={6} /></Run>, 0.01, { ap: 3, glow: 0.4 }) },
+    hold: { pose: holdPose, node: (t) => canvas(holdPose, <Run t={t} v={62 - 9 * (t - b.hold)} blur={0.7} look={[4, 1, 0]} shadowR={26}><Plane t={t} s={TRAVEL} right blast={1.3} back={10} pitch={-0.016 * sm(t, b.hold, b.hold + 0.8)} spin={60 * t} /><Dust t={t} z={-AXIS.z} k={0.6} back={4} size={3.0} /><Dust t={t + 3} z={AXIS.z} k={0.6} back={4} size={3.0} /><Winds t={t} way="out" n={20} r={0.05} color="#2BA7EA" speed={1.2} reach={1.35} /></Run>, 0.02, { ap: 1.8 }) },
+    both: { pose: bothPose, node: (t) => canvas(bothPose, <Run t={t} v={52} look={[-6, 1, 28]} shadowR={64} planes={false}><group position={[18 + 2 * (t - b.both), 0, 0]}><Plane t={t} s={TRAVEL} right blast={0.8} back={12} /><Winds t={t} way="out" n={16} r={0.06} color="#2BA7EA" reach={1.4} /></group><group position={[0, 0, 60]}><Asphalt shift={roll(t, 52)} blur={1} /><group position={[-36 + 2.5 * (t - b.both), 0, 0]}><Boeing777 s={0.7} />{[-1, 1].map((q) => <group key={q} position={[-7.07, 2.78, q * 9.93]} scale={1.52}><Wind t={t + q} way="out" n={16} r={0.05} color="#2BA7EA" reach={1.4} /></group>)}</group></group></Run>, 0.02, { ap: 1.4 }) },
     cup: { pose: cupPose, node: (t) => canvas(cupPose, Seat(t, TRAVEL, <CupTray t={t} k={1} />, true), 0.004, { fm: 0.95, ap: 4.5, exposure: 1.15 }) },
     seat: { pose: loopPose, node: (t) => canvas(loopPose, Seat(t - b.end, TRAVEL * 0.34 * sm(t, b.end - 0.22, b.end)), 0.004, { fm: 5.4, ap: 3 }) },
   };
