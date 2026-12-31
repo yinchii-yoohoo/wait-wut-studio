@@ -1,0 +1,803 @@
+{
+ "seconds": 39.46,
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Don't panic. Your engine just split open.",
+   "start": 0.2,
+   "end": 2.318,
+   "pos": "top",
+   "captions": false,
+   "emph": [],
+   "words": [
+    {
+     "text": "Don't",
+     "start": 0.22,
+     "end": 0.453
+    },
+    {
+     "text": "panic.",
+     "start": 0.453,
+     "end": 0.79
+    },
+    {
+     "text": "Your",
+     "start": 0.99,
+     "end": 1.109
+    },
+    {
+     "text": "engine",
+     "start": 1.109,
+     "end": 1.387
+    },
+    {
+     "text": "just",
+     "start": 1.387,
+     "end": 1.585
+    },
+    {
+     "text": "split",
+     "start": 1.585,
+     "end": 1.843
+    },
+    {
+     "text": "open.",
+     "start": 1.843,
+     "end": 2.24
+    }
+   ]
+  },
+  {
+   "id": "disaster",
+   "say": "High in the sky, that could bring a plane down.",
+   "start": 2.618,
+   "end": 4.974,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "High",
+     "start": 2.65,
+     "end": 2.803
+    },
+    {
+     "text": "in",
+     "start": 2.803,
+     "end": 2.91
+    },
+    {
+     "text": "the",
+     "start": 2.91,
+     "end": 3.002
+    },
+    {
+     "text": "sky,",
+     "start": 3.002,
+     "end": 3.46
+    },
+    {
+     "text": "that",
+     "start": 3.71,
+     "end": 3.849
+    },
+    {
+     "text": "could",
+     "start": 3.849,
+     "end": 3.987
+    },
+    {
+     "text": "bring",
+     "start": 3.987,
+     "end": 4.106
+    },
+    {
+     "text": "a",
+     "start": 4.106,
+     "end": 4.225
+    },
+    {
+     "text": "plane",
+     "start": 4.225,
+     "end": 4.423
+    },
+    {
+     "text": "down.",
+     "start": 4.423,
+     "end": 4.76
+    }
+   ]
+  },
+  {
+   "id": "constraint",
+   "say": "Up there, strong locks keep it shut.",
+   "start": 5.274,
+   "end": 7.173,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Up",
+     "start": 5.31,
+     "end": 5.429
+    },
+    {
+     "text": "there,",
+     "start": 5.429,
+     "end": 6.026
+    },
+    {
+     "text": "strong",
+     "start": 6.026,
+     "end": 6.085
+    },
+    {
+     "text": "locks",
+     "start": 6.085,
+     "end": 6.364
+    },
+    {
+     "text": "keep",
+     "start": 6.364,
+     "end": 6.602
+    },
+    {
+     "text": "it",
+     "start": 6.602,
+     "end": 6.781
+    },
+    {
+     "text": "shut.",
+     "start": 6.781,
+     "end": 7.0
+    }
+   ]
+  },
+  {
+   "id": "problem1",
+   "say": "This time, you've landed, and it was the pilot who opened it.",
+   "start": 7.473,
+   "end": 10.822,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "This",
+     "start": 7.5,
+     "end": 7.617
+    },
+    {
+     "text": "time,",
+     "start": 7.617,
+     "end": 8.033
+    },
+    {
+     "text": "you've",
+     "start": 8.033,
+     "end": 8.25
+    },
+    {
+     "text": "landed,",
+     "start": 8.25,
+     "end": 8.85
+    },
+    {
+     "text": "and",
+     "start": 9.18,
+     "end": 9.315
+    },
+    {
+     "text": "it",
+     "start": 9.315,
+     "end": 9.411
+    },
+    {
+     "text": "was",
+     "start": 9.411,
+     "end": 9.508
+    },
+    {
+     "text": "the",
+     "start": 9.508,
+     "end": 9.643
+    },
+    {
+     "text": "pilot",
+     "start": 9.643,
+     "end": 9.932
+    },
+    {
+     "text": "who",
+     "start": 9.932,
+     "end": 10.221
+    },
+    {
+     "text": "opened",
+     "start": 10.221,
+     "end": 10.491
+    },
+    {
+     "text": "it.",
+     "start": 10.491,
+     "end": 10.78
+    }
+   ]
+  },
+  {
+   "id": "problem2",
+   "say": "You're still doing over two hundred kilometres an hour.",
+   "start": 11.122,
+   "end": 13.661,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "You're",
+     "start": 11.16,
+     "end": 11.466
+    },
+    {
+     "text": "still",
+     "start": 11.466,
+     "end": 11.721
+    },
+    {
+     "text": "doing",
+     "start": 11.721,
+     "end": 11.977
+    },
+    {
+     "text": "over",
+     "start": 11.977,
+     "end": 12.18
+    },
+    {
+     "text": "two",
+     "start": 12.18,
+     "end": 12.334
+    },
+    {
+     "text": "hundred",
+     "start": 12.334,
+     "end": 12.691
+    },
+    {
+     "text": "kilometres",
+     "start": 12.691,
+     "end": 13.201
+    },
+    {
+     "text": "an",
+     "start": 13.201,
+     "end": 13.303
+    },
+    {
+     "text": "hour.",
+     "start": 13.303,
+     "end": 13.661
+    }
+   ]
+  },
+  {
+   "id": "problem3",
+   "say": "Brakes can stop the plane alone, but they get very hot.",
+   "start": 13.961,
+   "end": 17.097,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Brakes",
+     "start": 14.0,
+     "end": 14.213
+    },
+    {
+     "text": "can",
+     "start": 14.213,
+     "end": 14.373
+    },
+    {
+     "text": "stop",
+     "start": 14.373,
+     "end": 14.604
+    },
+    {
+     "text": "the",
+     "start": 14.604,
+     "end": 14.763
+    },
+    {
+     "text": "plane",
+     "start": 14.763,
+     "end": 14.941
+    },
+    {
+     "text": "alone,",
+     "start": 14.941,
+     "end": 15.58
+    },
+    {
+     "text": "but",
+     "start": 15.9,
+     "end": 16.03
+    },
+    {
+     "text": "they",
+     "start": 16.03,
+     "end": 16.159
+    },
+    {
+     "text": "get",
+     "start": 16.159,
+     "end": 16.289
+    },
+    {
+     "text": "very",
+     "start": 16.289,
+     "end": 16.604
+    },
+    {
+     "text": "hot.",
+     "start": 16.604,
+     "end": 16.9
+    }
+   ]
+  },
+  {
+   "id": "problem4",
+   "say": "Both engines are strong enough to help. They just push the wrong way.",
+   "start": 17.397,
+   "end": 20.938,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Both",
+     "start": 17.43,
+     "end": 17.583
+    },
+    {
+     "text": "engines",
+     "start": 17.583,
+     "end": 17.939
+    },
+    {
+     "text": "are",
+     "start": 17.939,
+     "end": 18.109
+    },
+    {
+     "text": "strong",
+     "start": 18.109,
+     "end": 18.347
+    },
+    {
+     "text": "enough",
+     "start": 18.347,
+     "end": 18.517
+    },
+    {
+     "text": "to",
+     "start": 18.517,
+     "end": 18.687
+    },
+    {
+     "text": "help.",
+     "start": 18.687,
+     "end": 19.23
+    },
+    {
+     "text": "They",
+     "start": 19.58,
+     "end": 19.678
+    },
+    {
+     "text": "just",
+     "start": 19.678,
+     "end": 19.855
+    },
+    {
+     "text": "push",
+     "start": 19.855,
+     "end": 20.052
+    },
+    {
+     "text": "the",
+     "start": 20.052,
+     "end": 20.249
+    },
+    {
+     "text": "wrong",
+     "start": 20.249,
+     "end": 20.446
+    },
+    {
+     "text": "way.",
+     "start": 20.446,
+     "end": 20.8
+    }
+   ]
+  },
+  {
+   "id": "problem5",
+   "say": "And you can't spin a jet engine backwards.",
+   "start": 21.238,
+   "end": 23.201,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "And",
+     "start": 21.27,
+     "end": 21.386
+    },
+    {
+     "text": "you",
+     "start": 21.386,
+     "end": 21.483
+    },
+    {
+     "text": "can't",
+     "start": 21.483,
+     "end": 21.794
+    },
+    {
+     "text": "spin",
+     "start": 21.794,
+     "end": 21.91
+    },
+    {
+     "text": "a",
+     "start": 21.91,
+     "end": 22.046
+    },
+    {
+     "text": "jet",
+     "start": 22.046,
+     "end": 22.201
+    },
+    {
+     "text": "engine",
+     "start": 22.201,
+     "end": 22.472
+    },
+    {
+     "text": "backwards.",
+     "start": 22.472,
+     "end": 22.86
+    }
+   ]
+  },
+  {
+   "id": "fix1",
+   "say": "Inside, small doors drop down and block the way out.",
+   "start": 23.501,
+   "end": 26.573,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Inside,",
+     "start": 23.53,
+     "end": 24.04
+    },
+    {
+     "text": "small",
+     "start": 24.25,
+     "end": 24.477
+    },
+    {
+     "text": "doors",
+     "start": 24.477,
+     "end": 24.849
+    },
+    {
+     "text": "drop",
+     "start": 24.849,
+     "end": 25.097
+    },
+    {
+     "text": "down",
+     "start": 25.097,
+     "end": 25.407
+    },
+    {
+     "text": "and",
+     "start": 25.407,
+     "end": 25.593
+    },
+    {
+     "text": "block",
+     "start": 25.593,
+     "end": 25.82
+    },
+    {
+     "text": "the",
+     "start": 25.82,
+     "end": 25.985
+    },
+    {
+     "text": "way",
+     "start": 25.985,
+     "end": 26.13
+    },
+    {
+     "text": "out.",
+     "start": 26.13,
+     "end": 26.44
+    }
+   ]
+  },
+  {
+   "id": "fix2",
+   "say": "Now most of the air rushes out through the gap, towards the front.",
+   "start": 26.873,
+   "end": 30.286,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Now",
+     "start": 26.9,
+     "end": 27.066
+    },
+    {
+     "text": "most",
+     "start": 27.066,
+     "end": 27.289
+    },
+    {
+     "text": "of",
+     "start": 27.289,
+     "end": 27.399
+    },
+    {
+     "text": "the",
+     "start": 27.399,
+     "end": 27.566
+    },
+    {
+     "text": "air",
+     "start": 27.566,
+     "end": 27.732
+    },
+    {
+     "text": "rushes",
+     "start": 27.732,
+     "end": 28.065
+    },
+    {
+     "text": "out",
+     "start": 28.065,
+     "end": 28.232
+    },
+    {
+     "text": "through",
+     "start": 28.232,
+     "end": 28.62
+    },
+    {
+     "text": "the",
+     "start": 28.62,
+     "end": 28.787
+    },
+    {
+     "text": "gap,",
+     "start": 28.787,
+     "end": 29.12
+    },
+    {
+     "text": "towards",
+     "start": 29.4,
+     "end": 29.745
+    },
+    {
+     "text": "the",
+     "start": 29.745,
+     "end": 29.892
+    },
+    {
+     "text": "front.",
+     "start": 29.892,
+     "end": 30.286
+    }
+   ]
+  },
+  {
+   "id": "fix3",
+   "say": "The same engine that pushed you here is holding you back.",
+   "start": 30.586,
+   "end": 33.338,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "The",
+     "start": 30.61,
+     "end": 30.71
+    },
+    {
+     "text": "same",
+     "start": 30.71,
+     "end": 30.969
+    },
+    {
+     "text": "engine",
+     "start": 30.969,
+     "end": 31.347
+    },
+    {
+     "text": "that",
+     "start": 31.347,
+     "end": 31.546
+    },
+    {
+     "text": "pushed",
+     "start": 31.546,
+     "end": 31.706
+    },
+    {
+     "text": "you",
+     "start": 31.706,
+     "end": 31.885
+    },
+    {
+     "text": "here",
+     "start": 31.885,
+     "end": 32.124
+    },
+    {
+     "text": "is",
+     "start": 32.124,
+     "end": 32.463
+    },
+    {
+     "text": "holding",
+     "start": 32.463,
+     "end": 32.722
+    },
+    {
+     "text": "you",
+     "start": 32.722,
+     "end": 32.901
+    },
+    {
+     "text": "back.",
+     "start": 32.901,
+     "end": 33.18
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "say": "Airbus and Boeing both do it.",
+   "start": 33.638,
+   "end": 35.238,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Airbus",
+     "start": 33.66,
+     "end": 33.767
+    },
+    {
+     "text": "and",
+     "start": 33.767,
+     "end": 34.088
+    },
+    {
+     "text": "Boeing",
+     "start": 34.088,
+     "end": 34.344
+    },
+    {
+     "text": "both",
+     "start": 34.344,
+     "end": 34.665
+    },
+    {
+     "text": "do",
+     "start": 34.665,
+     "end": 34.943
+    },
+    {
+     "text": "it.",
+     "start": 34.943,
+     "end": 35.2
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "say": "Next time you land, listen for the loud roar, look under the wing, and…",
+   "start": 35.538,
+   "end": 39.357,
+   "pos": "top",
+   "captions": true,
+   "emph": [],
+   "words": [
+    {
+     "text": "Next",
+     "start": 35.57,
+     "end": 35.7
+    },
+    {
+     "text": "time",
+     "start": 35.7,
+     "end": 35.862
+    },
+    {
+     "text": "you",
+     "start": 35.862,
+     "end": 35.991
+    },
+    {
+     "text": "land,",
+     "start": 35.991,
+     "end": 36.51
+    },
+    {
+     "text": "listen",
+     "start": 36.75,
+     "end": 36.871
+    },
+    {
+     "text": "for",
+     "start": 36.871,
+     "end": 37.078
+    },
+    {
+     "text": "the",
+     "start": 37.078,
+     "end": 37.181
+    },
+    {
+     "text": "loud",
+     "start": 37.181,
+     "end": 37.388
+    },
+    {
+     "text": "roar,",
+     "start": 37.388,
+     "end": 37.94
+    },
+    {
+     "text": "look",
+     "start": 38.17,
+     "end": 38.34
+    },
+    {
+     "text": "under",
+     "start": 38.34,
+     "end": 38.511
+    },
+    {
+     "text": "the",
+     "start": 38.511,
+     "end": 38.681
+    },
+    {
+     "text": "wing,",
+     "start": 38.681,
+     "end": 39.29
+    },
+    {
+     "text": "and…",
+     "start": 39.45,
+     "end": 39.57
+    }
+   ]
+  }
+ ]
+}

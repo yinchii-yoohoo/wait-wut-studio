@@ -21,7 +21,8 @@
   {
    "id": "hook",
    "say": "Don't panic. Your engine just split open.",
-   "shot": "Window seat by the wing, bright day, wheels just down, runway rushing past: the back half of the engine cover slides away and a wide gap opens. (Airbus A320neo)"
+   "shot": "Window seat by the wing, bright day, wheels just down, runway rushing past: the back half of the engine cover slides away and a wide gap opens. (Airbus A320neo)",
+   "captions": false
   },
   {
    "id": "disaster",
