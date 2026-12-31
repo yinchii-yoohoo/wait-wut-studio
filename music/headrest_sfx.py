@@ -150,7 +150,7 @@ t, z = b["catch"], b["split"]; slowmo(t + 0.03, z, 0.55); thud(when(t, z - 0.25,
 # ---------- 9. twice the same crash ----------
 t, z, nk = b["split"], b["low"], W("fix2", "neck"); slowmo(t + 0.2, z - 0.4, 0.8); thud(when(t + 0.2, nk, 0.45 / 0.62), 0.9); leather(nk - 0.05, 0.8, 0.35, 0.38)
 # ---------- 10. too low ----------
-t, z, ov = b["low"], b["raise"], W("read", "bend"); street(t, ov - 0.55, 0.22); hit("soft-heavy-3", t + 0.08, 0.25, 1.0); slowmo(ov - 0.52, z, 0.9); leather(ov + 0.05, 0.9, 0.55, 0.36)
+t, z, ov = b["low"], b["raise"], W("read", "bend"); street(t, ov - 0.55, 0.22); lw = W("read", "low") + 0.05; n, e = shape(t + 0.12, lw, [(t + 0.12, 0), (t + 0.2, 1), (lw - 0.03, 0.8), (lw, 0)]); put(fade(norm(bp(noise(n), 1700, 5200), 0.1) * e, 0.01, 0.01), t + 0.12, 0.16); snap(lw - 0.03, 0.75); slowmo(ov - 0.52, z, 0.9); leather(ov + 0.05, 0.9, 0.55, 0.36)
 # ---------- 11. up it goes, one notch at a time; and round again ----------
 t, z = b["raise"], b["loop"]; street(t, z, 0.30); hit("click-soft-2", UP - 0.12, 0.7, 0.9)
 for i in range(5): q = UP + (i + 0.72) * (TP + 0.15 - UP) / 5; snap(q, 0.55 + 0.09 * i)
