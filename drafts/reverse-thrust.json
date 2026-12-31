@@ -1,28 +1,101 @@
 {
-  "id": "reverse-thrust", "composition": "ReverseThrust", "style": "v3", "structure": "event-chain", "ending": "payoff", "tail": 0.1,
-  "voice": "af_heart+af_bella:0.35", "speed": 1.05, "delivery": "expressive", "gap": 0.3,
-  "music": {"seed": 171, "drop": {"beat": "constraint"}, "volume": 0.35, "style": "soft"},
-  "lines": [
-    {"id": "hook", "say": "Don't panic. Your engine just split open.", "shot": "From a window seat by the wing, wheels just down, runway rushing past: the back of the engine slides away and a wide gap opens. (Airbus A320neo)"},
-    {"id": "disaster", "say": "In the sky, that could bring the whole plane down.", "shot": "The same engine opens up high above the clouds: the plane shakes and rolls hard onto its side."},
-    {"id": "constraint", "say": "You've just landed, still as fast as a racing car, and the runway is running out.", "shot": "Low chase shot along the runway, the end lights getting closer."},
-    {"id": "problem1", "say": "On a wet runway, brakes alone may not be enough.", "shot": "A main wheel in the rain, water spraying, slipping for a moment."},
-    {"id": "fix1", "say": "That's why the pilot opens the engine. The back part slides away and leaves a gap.", "shot": "A hand pulls the small levers in the cockpit; cut to the engine sleeve sliding back."},
-    {"id": "read", "say": "Inside, little doors drop down. Now most of the air can't get out the back.", "shot": "The whole engine cut open: the big fan still spinning the same way, small doors fold down behind it."},
-    {"id": "fix2", "say": "It blasts out of the gap instead, towards the front, and that slows you down.", "shot": "Spray on the wet runway is thrown forwards from the engine."},
-    {"id": "fix3", "say": "Like a leaf blower on a skateboard, pointed forwards.", "shot": "The dummy with the pink wig rolls along on a skateboard, leaf blower pointing ahead, and slows to a stop."},
-    {"id": "problem2", "say": "Airbus and Boeing both do it. Locks keep it shut until the wheels touch the ground.", "shot": "Two planes land side by side in the frame, both engines open; close on the lock letting go as the tyre touches."},
-    {"id": "problem3", "say": "Hear that loud roar right after you land? That's it.", "shot": "Inside the cabin: cups tremble, a passenger's hand grips the armrest, then lets go."},
-    {"id": "payoff", "say": "So next time you sit by the wing and see it…", "shot": "The window seat again, wheels about to touch: the second before frame 1."}
-  ],
-  "sources": [
-    "Sleeve slides back, doors block the fan air, vanes send it forward; photo of a Boeing 777 open: https://skybrary.aero/index.php/Cascade_Reverser",
-    "Airbus A320neo (LEAP-1A): cascade reversers: https://www.safran-group.com/products-services/airbus-a320neo-nacelles",
-    "Boeing 737: sleeves move back after touchdown, fan keeps its direction, weight-on-wheels logic and locks: https://flyawaysimulation.com/ask/answers/boeing-737-thrust-reversers-how-they-work/ ; Boeing 767 sleeve and locks: US patent 6554224",
-    "EXCEPTION: older A320s and A340s with CFM56 engines open four doors instead of splitting: https://migflug.com/afterburner/thrust-reversers-explained-cascade-clamshell-pivoting-door-reverse-thrust/ ; A330 with Trent 700 also pivot doors. Never show those as splitting; never say 'every plane'.",
-    "Opened in flight, loss of control: Lauda Air 004, 26 May 1991: https://www.faa.gov/lessons_learned/transport_airplane/accidents/OE-LAV . Not named in the video.",
-    "Several defences against opening in flight: https://skybrary.aero/articles/thrust-reversers-flight-crew-guidance",
-    "The roar: https://www.flightradar24.com/blog/reverse-thrust/"
-  ],
-  "notes": "v1, 28 Dec, first script under the hook rules (GUIDEBOOK 27). The sleeve, not the whole engine, opens: the shot must show the cover sliding back. Wheel brakes and spoilers do much of the work: 'brakes alone may not be enough' is only for a wet runway. Lauda anniversary etc. stays out."
+ "id": "reverse-thrust",
+ "composition": "ReverseThrust",
+ "style": "v3",
+ "structure": "event-chain",
+ "ending": "payoff",
+ "tail": 0.1,
+ "voice": "af_heart+af_bella:0.35",
+ "speed": 1.05,
+ "delivery": "expressive",
+ "gap": 0.3,
+ "music": {
+  "seed": 171,
+  "drop": {
+   "beat": "constraint"
+  },
+  "volume": 0.35,
+  "style": "soft"
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Don't panic. Your engine just split open.",
+   "shot": "Window seat by the wing, bright day, wheels just down, runway rushing past: the back half of the engine cover slides away and a wide gap opens. (Airbus A320neo)"
+  },
+  {
+   "id": "disaster",
+   "say": "High in the sky, that could bring a plane down.",
+   "shot": "The same engine opens high above the clouds: the plane shudders and rolls hard onto its side."
+  },
+  {
+   "id": "constraint",
+   "say": "This time, you've just landed, and it was the pilot who opened it.",
+   "shot": "In the cockpit, a hand on the levers pulls the two small ones up; the runway ahead."
+  },
+  {
+   "id": "problem1",
+   "say": "The plane is still doing more than two hundred kilometres an hour.",
+   "shot": "Low chase shot beside the plane, grass, signs and parked planes rushing past."
+  },
+  {
+   "id": "problem2",
+   "say": "Brakes can stop it alone, but they get very hot.",
+   "shot": "Main wheel rolling, the brake inside starts to glow."
+  },
+  {
+   "id": "problem3",
+   "say": "Both engines are strong enough to help. They just push the wrong way.",
+   "shot": "From behind: grass and dust blown back, the plane pushed on along the runway."
+  },
+  {
+   "id": "constraint2",
+   "say": "And you can't spin a jet engine backwards.",
+   "shot": "Nose-on, big: the fan, turning the same way, faster and faster."
+  },
+  {
+   "id": "fix1",
+   "say": "That's what the gap is for. Inside, small doors drop down and block the way out.",
+   "shot": "The engine cut open, whole engine in frame: cover slides back, the doors fold down one after another behind the fan."
+  },
+  {
+   "id": "fix2",
+   "say": "Now most of the air has to rush out through the gap, towards the front.",
+   "shot": "Close on the gap, lit from behind: the curved vanes, mist and dust pouring out forwards."
+  },
+  {
+   "id": "fix3",
+   "say": "The same engine that pushed you here is now holding you back.",
+   "shot": "Side view of the whole plane slowing down, dust rolling ahead of the engine."
+  },
+  {
+   "id": "read",
+   "say": "Airbus and Boeing both do it. In the air, locks keep it shut.",
+   "shot": "An Airbus and a Boeing 777 land on two runways side by side, both open; then a lock snaps shut in the sky."
+  },
+  {
+   "id": "roar",
+   "say": "Remember that loud roar after you land? You're hearing this.",
+   "shot": "Inside the cabin: cups tremble, a hand grips the armrest, then lets go."
+  },
+  {
+   "id": "payoff",
+   "say": "Next time, sit by the wing. When the wheels touch down…",
+   "shot": "The window seat again, wheels about to touch: the second before frame 1."
+  }
+ ],
+ "sources": [
+  "Sleeve slides back, doors block the fan air, vanes send it forward; photo of a Boeing 777 open: https://skybrary.aero/index.php/Cascade_Reverser",
+  "Airbus A320neo (LEAP-1A): cascade reversers: https://www.safran-group.com/products-services/airbus-a320neo-nacelles",
+  "EXCEPTION: older A320s and A340s with CFM56 engines open four doors instead of splitting: https://migflug.com/afterburner/thrust-reversers-explained-cascade-clamshell-pivoting-door-reverse-thrust/ ; A330 with Trent 700 also pivot doors. Never show those as splitting; never say 'every plane'.",
+  "Opened in flight, loss of control: Lauda Air 004, 26 May 1991: https://www.faa.gov/lessons_learned/transport_airplane/accidents/OE-LAV . Not named in the video.",
+  "Several defences against opening in flight: https://skybrary.aero/articles/thrust-reversers-flight-crew-guidance",
+  "The roar: https://www.flightradar24.com/blog/reverse-thrust/",
+  "Boeing 737 MAX crew manual: sleeves move aft, blocker doors turn the fan air forward through vanes, ground use only: https://manualshive.com/en/manual/gol/737-8/2239148?page=1046",
+  "737NG can open it below 10 ft (3 m), NOT only after the wheels touch, so never say 'until the wheels touch the ground': https://assets.noviams.com/novi-file-uploads/amc/Thrust_Reverser_System_Description_and_Operation.pdf",
+  "Extra locks (sync-locks) ordered by the FAA: https://www.govinfo.gov/content/pkg/FR-1994-10-25/html/94-25294.htm",
+  "Certified dry landing distance uses brakes only, no credit for reverse thrust: FAA SAFO 19001, AC 121.195(d)-1A",
+  "Speed: A320 about 130-145 kt on final, touchdown a little slower = about 230-260 km/h: https://flyawaysimulation.com/ask/answers/airbus-a320-landing-speed-simulator/ (check against an Airbus source before the render)"
+ ],
+ "notes": "v2, 31 Dec: no comparisons, no dummy, dry sunny day (wet runway belongs to the 1 Jan clip), answer from line 8 of 13. The cover opens, not the engine itself. Wing spoilers add to the roar too. Older A320s and A340s open four doors: never 'every plane'."
 }
