@@ -277,8 +277,8 @@ const PMREM_CACHE = new WeakMap<THREE.WebGLRenderer, Map<string, THREE.Texture>>
 // ---------------- ocean ----------------
 export type Shoal = { x: number; z: number; rx: number; rz: number }; // island footprint (units) for shallow water + surf
 /** `shift`: the env group's x/z offset (units), so the waves and shoals travel with the clouds and terrain */
-export const Ocean: React.FC<{ atmo: Atmo; time: number; shift?: [number, number]; shoals?: Shoal[]; deep?: string; shallow?: string }> = ({
-  atmo, time, shift = [0, 0], shoals = [], deep = "#04223D", shallow = "#1F8C98",
+export const Ocean: React.FC<{ atmo: Atmo; time: number; shift?: [number, number]; shoals?: Shoal[]; deep?: string; shallow?: string; /** draw the sea over the whole picture (below the horizon) instead of on one giant plane, which some GitHub machines drop for single frames (31 Dec) */ full?: boolean }> = ({
+  atmo, time, shift = [0, 0], shoals = [], deep = "#04223D", shallow = "#1F8C98", full = false,
 }) => {
   const { camera } = useThree();
   const mat = useMemo(
@@ -294,7 +294,7 @@ export const Ocean: React.FC<{ atmo: Atmo; time: number; shift?: [number, number
           uShift: { value: new THREE.Vector2() },
           uVp: { value: new THREE.Vector4(0, 0, 1, 1) }, uPr: { value: new THREE.Vector4(1, 1, 0, 0) }, uCw: { value: new THREE.Matrix4() }, uCp: { value: new THREE.Vector3() }, uPy: { value: 0 },
         },
-        vertexShader: HEAD_V + `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w;
+        vertexShader: HEAD_V + `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = ${full ? "vec4(sign(position.xy), 0.0, 1.0)" : "projectionMatrix * viewMatrix * w"};
 #include <logdepthbuf_vertex>
 }`,
         fragmentShader:
@@ -329,6 +329,7 @@ void main(){
   // where this pixel's ray meets the sea, worked out here: the plane is only two enormous triangles, and rounding across them put the
   // whole sea in front of everything for single frames on some machines (29 Dec)
   vec2 nd = (gl_FragCoord.xy - uVp.xy) / uVp.zw * 2.0 - 1.0; vec3 dv = vec3((nd + uPr.zw) / uPr.xy, -1.0), dw = mat3(uCw) * dv;
+  ${full ? "if (dw.y * sign(uPy - uCp.y) <= 0.0) discard;" : ""}
   float far = (uPy - uCp.y) / (abs(dw.y) < 1e-6 ? -1e-6 : dw.y); far = far < 0.0 ? 1e7 : min(far, 1e7); vec3 pW = uCp + dw * far;
   vec2 lp = pW.xz - uShift; // env-local position (units)
   vec2 pm = lp * uU; // metres
@@ -367,7 +368,7 @@ void main(){
 #endif
 }`,
       }),
-    [],
+    [full],
   );
   const u = mat.uniforms;
   setAtmo(u as unknown as ReturnType<typeof atmoUniforms>, atmo, camera.position);

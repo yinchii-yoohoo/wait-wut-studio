@@ -20,7 +20,7 @@ W = lambda i, w, n=0: word(i, w, n) - 0.05
 b = dict(hook=0, out=W("hook", "your"), pop=st("disaster"), fall=W("disaster", "that"), lock=st("constraint"), touch=st("problem1"), pilot=W("problem1", "and"), fast=st("problem2"), hot=st("problem3"), strong=st("problem4"), wrong=W("problem4", "they"),
          fan=st("problem5"), doors=st("fix1"), turn=st("fix2"), gap=W("fix2", "towards"), hold=st("fix3"), both=st("read"), cup=st("payoff"), seat=W("payoff", "look"))
 POP, CLICK, TD, REV, REVG = b["pop"] + 0.42, word("constraint", "keep") - 0.02, b["touch"] + 0.42, b["pilot"] + 0.55, word("problem1", "opened")
-DROP, SHUT, PASS = word("fix1", "drop") - 0.15, word("fix1", "out") - 0.2, b["fast"] + 0.79
+DROP, SHUT, PASS = word("fix1", "drop") - 0.15, word("fix1", "out") - 0.2, b["fast"] + 0.96
 rng = np.random.default_rng(28)
 out = np.zeros((N, 2))
 def load(n):
