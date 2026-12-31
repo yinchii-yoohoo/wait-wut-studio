@@ -17,62 +17,62 @@
    "beat": "fix1"
   }
  },
- "notes": "Hook C picked by the owner 31 Dec 10:35. Script v1 sent 31 Dec, waiting for his OK. 'made for' breaking windows: it CAN break one, it was not designed for that, so never say it can't. Say 'much less', never 'prevents'.",
+ "notes": "Hook C picked 31 Dec 10:35; script v1 OK 31 Dec 10:38; glass-figure look approved 31 Dec 11:02 (no crash-test dummy, no hands). 'made for' breaking windows: it CAN break one, it was not designed for that, so never say it can't. Say 'much less', never 'prevents'.",
  "lines": [
   {
    "id": "hook",
    "say": "Your headrest is not for resting your head.",
-   "shot": "Night, rain, red light. Through the side window: the dummy (pink wig) leans its head back on the headrest. Behind it, headlights in the rear window grow very fast."
+   "shot": "Seen from the dashboard at night in the rain, red traffic light on the glass figure, its head against the headrest. In the rear window two headlights grow fast into a glare."
   },
   {
    "id": "myth",
    "say": "Some people say it's made for breaking windows. That's not it either.",
-   "shot": "A headrest is pulled out of the seat, its two steel bars swing towards the side window and stop just before the glass."
+   "shot": "The headrest is out of the seat: its two steel bars hit a rainy side window and the whole pane crazes. On 'that's not it' everything runs backwards and the glass is whole again."
   },
   {
    "id": "disaster",
    "say": "You stop at a red light. The car behind you doesn't.",
-   "shot": "Whole event in frame from the side of the road: the waiting car, brake lights on wet asphalt, the second car slides in and hits it."
+   "shot": "The whole event in one shot from behind: the car waits under the red light, brake lights on the wet road; a second car rushes past the camera and hits it."
   },
   {
    "id": "problem1",
    "say": "In that moment, your seat pushes your body forward.",
-   "shot": "Slow motion, side view, a seat WITHOUT a headrest: the seat back shoves the dummy's back forward."
+   "shot": "Slow motion inside, no headrest: the seat back shoves the glass figure's body forward."
   },
   {
    "id": "problem2",
    "say": "Nothing pushes your head, so it stays behind, and your neck bends back.",
-   "shot": "Same slow motion, closer: the body leaves, the head stays in the same place, the neck bends. The wig swings."
+   "shot": "Side view: seat and body move, the head stays where it was. Then close on the neck: the bones fan open backwards and glow."
   },
   {
    "id": "problem3",
    "say": "It can hurt for months, even after a slow crash.",
-   "shot": "The two cars stand still with only a small dent. In the front car, the dummy holds its neck."
+   "shot": "Another day, dry street: the figure walks past the shops, its neck still glowing. Then the two bumpers: only a small dent, hazard lights blinking."
   },
   {
    "id": "constraint",
    "say": "A seatbelt can't stop that. It holds your body, not your head.",
-   "shot": "Front view: the belt sits tight over the chest, the head above it swings freely."
+   "shot": "Front view: the belt sits tight across the glass chest, above it the head tips back freely."
   },
   {
    "id": "fix1",
    "say": "That's the real job of this cushion. It catches your head.",
-   "shot": "The headrest slides down into the seat, click. Same hit again: the head lands in the cushion."
+   "shot": "The headrest slides down on its steel bars, click. Same hit again: the head lands in the cushion."
   },
   {
    "id": "fix2",
    "say": "Now your head and body move together, and your neck bends much less.",
-   "shot": "Side by side, same hit, same moment: left without the headrest, right with it."
+   "shot": "Same hit, same moment, two pictures: above without the headrest, below with it."
   },
   {
    "id": "read",
    "say": "But if it sits too low, your head can bend back right over it.",
-   "shot": "The headrest pushed all the way down: the cushion only reaches the neck, the head tips back over its top edge."
+   "shot": "The headrest pushed all the way down: the head tips back over its top edge."
   },
   {
    "id": "payoff",
    "say": "Pull it up, level with the top of your head, because…",
-   "shot": "Same car, same red light: a hand presses the button, the headrest rises to the top of the head, the head leans back. The headlights appear: frame 1."
+   "shot": "The button sinks, the headrest climbs click by click to the top of the head. Then the view from the dashboard, headlights appear far away: frame 1."
   }
  ],
  "sources": [
