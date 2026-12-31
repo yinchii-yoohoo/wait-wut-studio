@@ -66,7 +66,7 @@ const shots = (tl: Timeline, b: B): Record<Shot, Env> => {
   const catchPose = path([key(b.catch, P(0.98, 1.36, 1.30), P(-0.13, 1.290, 0.37), 29, lin), key(b.split, P(0.82, 1.34, 1.32), P(-0.10, 1.285, 0.37), 28, lin)], FL);
   const splitPose = path([key(b.split, P(0.20, 1.22, 2.34), P(-0.06, 1.19, 0.38), 28, lin), key(b.low, P(0.18, 1.22, 2.28), P(-0.02, 1.19, 0.38), 27.5, lin)], FL);
   const BENDS = word(tl, "fix2", "neck", 2.5), sq = (t: number) => 0.62 * sm(t, b.split + 0.2, BENDS) + 0.38 * sm(t, BENDS - 0.1, b.low - 0.35);
-  const lowPose = path([key(b.low, P(-1.02, 1.44, 1.42), P(-0.16, 1.255, 0.38), 33, lin), key(b.raise, P(-0.80, 1.40, 1.52), P(-0.13, 1.250, 0.38), 32, lin)], FL), OVER = word(tl, "read", "bend", 1.95), lowH = (t: number) => { const q = 0.12 + 0.86 * sm(t, OVER - 0.55, OVER + 0.85), h = hit(q, false); return { ...h, dent: 0.001 }; };
+  const lowPose = path([key(b.low, P(-1.02, 1.44, 1.42), P(-0.16, 1.290, 0.38), 33.5, lin), key(b.raise, P(-0.80, 1.40, 1.52), P(-0.13, 1.275, 0.38), 32.5, lin)], FL), OVER = word(tl, "read", "bend", 1.95), lowH = (t: number) => { const q = 0.12 + 0.86 * sm(t, OVER - 0.55, OVER + 0.85), h = hit(q, false); return { ...h, dent: 0.001 }; };
   const raisePose = path([key(b.raise, P(0.60, 1.33, 1.42), P(-0.17, 1.250, 0.375), 34, lin), key(b.loop, P(0.56, 1.36, 1.40), P(-0.215, 1.255, 0.375), 34, IOS)], FL * 0.6), UP = word(tl, "payoff", "up", 0.2), TP = word(tl, "payoff", "top", 1.2), notch = (t: number) => { const u = clamp((t - UP) / (TP + 0.15 - UP)) * 5, i = Math.floor(u), f = u - i; return LEVEL * Math.min(1, (i + sm(f, 0.15, 0.75)) / 5); };
   const inside = { ap: 7 };
   return {
