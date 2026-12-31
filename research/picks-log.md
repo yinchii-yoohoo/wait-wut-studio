@@ -103,3 +103,15 @@ rails stretched before they're laid. Backups mentioned: airbag vent holes, diffe
 nozzle, night mirror tab, bus air brakes, train wire zigzag, traffic light loop, cat's eyes, dead key fob, plane toilet. Dropped the train
 door after reading its script: less interesting than the idea sounded. Lesson: the subject must work the same in every country, and the
 event must be big and cool to watch; a small everyday part is not enough. Test the full story, not only line 1, before offering an idea.
+
+## Parked: the "build-up" format (owner, 31 Dec 2026; NOT a rule yet, decide after reverse thrust's results)
+Owner saw a viral clip that adds parts one by one: a train wheel runs straight, fails at the bend, gets a lip, squeaks, gets the next part... the cone is the
+last answer, and every change shows its effect on screen. Owner, 31 Dec 21:52: the channel is starting to stall again, so he may change how the content runs from
+reverse thrust onward; finish reverse thrust (5 Jan) first, look at its result, then decide. Until then nothing changes in scripts, rules or calendar.
+- **How it would work here:** 2 s of the failure first (a calm start is risky), then the simplest version, then one new part at a time in the SAME place and camera
+  angle; each part fixes one thing and shows the next failure; the real answer comes last. Follows on mute. Only for things built from parts.
+- **Be honest:** "let's add a lip", never "engineers then added" unless the history is sourced.
+- **Closest we have:** train wheels (74 % average viewed on YouTube, 62K Facebook), but it opens on the crash and gives the answer at 20 of 45 s.
+- **First test idea (our suggestion, not picked):** the car differential (scan 19 Dec). Hook idea "This car is fighting its own wheels." One solid bar -> the bend
+  drags a tyre -> cut the bar, the engine drives only one wheel -> small gears between the halves. Still needs a detailed licensed gear model and a full fact check.
+- **To decide with:** Facebook, TikTok and YouTube at 72 h for plane tyres, ABS, runway grooves, headrest and reverse thrust; the link to the clip he saw.
