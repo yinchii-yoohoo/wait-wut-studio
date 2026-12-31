@@ -42,3 +42,7 @@ Facebook audiences (owner's screenshots, 29 Dec 00:34-00:35), both about 100% no
 - Train: men 90%, women 10%. Age 35-44 26.6%, 25-34 26.6%, 45-54 17.2%, other 29.6%. India 40.8%, Bangladesh 14.2%, Pakistan 4.6%, other 40.4%. 341 likes, 4 loves, 4 wows, 1 comment.
 Reading: three hits, three different crowds (all 85-90% men). Two ideas to separate, neither proven: "a visible failure in frame 1" or "a vehicle that crowd lives with".
 Plane tyres (28 Dec) = visible failure, not an everyday vehicle; ABS (30 Dec) = everyday vehicle. Compare the two at 72 h on Facebook.
+
+YouTube, vidIQ, 31 Dec (views / average viewed): train wheels 1,760 / 74 %, plane tyres 1,422 / 64 %, plane door 1,342 / 75 %, tyre birthday 1,307 / 50 %,
+engines-out glide 1,255 / 50 %, seatbelt lock (crash-test dummy) 1,247 / 42 %. Seatbelt lock: biggest drop about 23 points at 4.2-6.6 s, while the dummy flies
+at the windscreen; about half left by 12 s against about 84 % on the train clip. Owner, 31 Dec: no dummy in the headrest clip.

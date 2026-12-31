@@ -38,3 +38,9 @@ CC0 needs no credit; kept in the repo (not fetched at render time) so renders ne
 - Textures `asphalt_04`, `concrete_pavers`, `denim_fabric`: Poly Haven, CC0. Sky/light `env/city_bluehour_2k.hdr`, `env/city_sky_2k.hdr`: made from "Neuer Zollhof", Poly Haven, CC0.
 - `abs/corner.glb` (wheel, brake, sensor), `abs/unit.glb` (ABS unit), `abs/shoe.glb`: own work, `physics/brake_model.py`. Sofa movement: own simulation, `physics/sofa.py`.
 - Hero car: Generic Sedan Car by MMCWorks, CC BY 4.0 (credit in the post).
+
+## Headrest (31 Dec 2026)
+- `headrest/glass.glb` (glass figure: skin, spine, neck discs, ribs, skull; built by `blender/headrest_glass_body.py`): adapted from Ecorche (github.com/Charleeh/ecorche),
+  CC BY-SA 4.0, which builds on BodyParts3D (c) The Database Center for Life Science and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0. Our adapted file stays CC BY-SA 4.0.
+  **Credit in the post:** "Anatomy: Ecorche / BodyParts3D (c) DBCLS / Z-Anatomy, CC BY-SA 4.0, modified".
+- `headrest/seat.glb` (seat, headrest, bars): own work, `blender/headrest_seat.py`.

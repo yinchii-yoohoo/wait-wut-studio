@@ -27,6 +27,7 @@ import { CabinLights2 } from "./cabin/CabinLights2";
 import { CabinLights3 } from "./cabin/CabinLights3";
 import { FirstCamera } from "./camera/FirstCamera";
 import { VolvoBelt } from "./volvo/VolvoBelt";
+import { HeadrestTest } from "./headrest/HeadrestTest";
 import { OxygenMasks } from "./oxygen/OxygenMasks";
 import { GlideTest } from "./glide/GlideTest";
 import { WorldTest } from "./glide/WorldTest";
@@ -294,6 +295,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="VictorianTest" component={VictorianTest} durationInFrames={64} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />
       <Composition id="DoorTest" component={DoorTest} durationInFrames={60} fps={30} width={1080} height={1920} />
       <Composition id="ReelTest" component={ReelTest} durationInFrames={8} fps={30} width={1080} height={1920} />
+      <Composition id="HeadrestTest" component={HeadrestTest} durationInFrames={12} fps={30} width={1080} height={1920} />
       <Composition id="BeltSet" component={SetTest} durationInFrames={9} fps={30} width={1080} height={1920} />
       <Composition id="DummyTest" component={DummyTest} durationInFrames={30} fps={30} width={1080} height={1920} />
       <Composition id="DriverTest" component={DriverTest} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{ view: 0 }} />

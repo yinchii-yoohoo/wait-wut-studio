@@ -14,7 +14,7 @@ on Meta; the tyre clip is the best, so its structure, style and storytelling lea
 - Scale, records and trivia need the same contradiction and a clever reason, or they don't fit.
 - **Same mood, fresh ideas (owner, 24 Dec):** "we keep the mood and tone for the content but we don't need to reuse everything so be
   creative." The voice, the story structure and the quality rules stay. The opening event, setting, camera, comparison and way of
-  explaining should be new for each clip; reuse a model or the dummy only when it suits the story. Scripts still follow GUIDEBOOK 23, 24 and 26.
+  explaining should be new for each clip; reuse a model only when it suits the story, and leave the crash-test dummy out (owner, 31 Dec, GUIDEBOOK 24.29). Scripts still follow GUIDEBOOK 23, 24 and 26.
 
 ## Scope: transportation only
 Everything people actually use to get around: cars, planes, trains, buses, bicycles, scooters (kick and

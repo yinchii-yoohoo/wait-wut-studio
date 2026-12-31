@@ -566,6 +566,9 @@ Added 23 Dec from the train-wheels clip (owner: "sound effect will be really imp
     (approved 24 Dec): `src/belt/driver.tsx`, moved only by simulation (`physics/run_all.sh`), then `physics/check_through.py`
     measures every part against the car (nothing deeper than about 1 cm). New movement: a short moving test
     (`.github/workflows/clip.yml`) goes to the owner before a full render.
+    **Not the dummy by default any more** (owner, 31 Dec: "The clip with dummy crash doesn't perform well so we need to use something else"). The seatbelt
+    lock clip had the lowest average viewed of our six December YouTube Shorts (42 %) and its biggest drop, about 23 points, fell on the seconds
+    the dummy flies forward (that fits his view, it doesn't prove the cause). Use the dummy again only if he asks for it. The rule against hand-posed people stays.
 30. **Every shot shows its subject from its first frame** (24 Dec, seatbelt): the crash shot opened on an empty road for a second before the
     car came in. Start the camera on the subject and move with it. And **what the voice asks for happens on that word**: "one quick yank" needs
     a yank, also in the last shot.
