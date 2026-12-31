@@ -17,7 +17,7 @@
    "beat": "fix1"
   }
  },
- "notes": "Hook C picked 31 Dec 10:35; script v1 OK 31 Dec 10:38; glass-figure look approved 31 Dec 11:02 (no crash-test dummy, no hands). 'made for' breaking windows: it CAN break one, it was not designed for that, so never say it can't. Say 'much less', never 'prevents'. Owner, 31 Dec 14:03: no dark scenes, make it daytime. All shots are now a sunny day; the yellow car is the threat instead of headlights.",
+ "notes": "Hook C picked 31 Dec 10:35; script v1 OK 31 Dec 10:38; glass-figure look approved 31 Dec 11:02 (no crash-test dummy, no hands). 'made for' breaking windows: it CAN break one, it was not designed for that, so never say it can't. Say 'much less', never 'prevents'. Owner, 31 Dec 14:03: no dark scenes, make it daytime. All shots are now a sunny day; the yellow car is the threat instead of headlights. Storyboard v2 (daylight) approved 31 Dec 17:02.",
  "lines": [
   {
    "id": "hook",
@@ -85,5 +85,8 @@
   "Hurts for months: NHS whiplash (usually better within 2-3 months, longer for some); nidirect. Slow crash: RCAR protocol 'moderate and low-speed'; Consumer Reports 2014 (from about 10 mph)",
   "Too low, head bends over it: PMC1839938 (fulcrum); height: Cars.com 2014 (even with the top of the head), Edmunds citing NHTSA (top of ears to top of head). Checked 31 Dec: RoSPA head restraints factsheet July 2023 and ICBC (top level with the top of the head)",
   "Half of the adjustable ones were left at the lowest position: NHTSA survey 1995, 282 vehicles (not used in the script)"
- ]
+ ],
+ "sfx": {
+  "script": "music/headrest_sfx.py"
+ }
 }

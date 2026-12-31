@@ -131,10 +131,10 @@ t, z = b["poke"], b["stop"]; street(t, z, 0.22); whoosh(HITW - 0.05, 0.75, 0.85,
 put(crack(1.0), HITW, 1.0); hit("metal-light-2", HITW, 0.75, 1.3); hit("tick-1", HITW, 0.7, 0.8); thump(HITW, 0.6, 150, 70, 0.14); tinkle(HITW + 0.01, HITW + 0.85, 260, 0.75)
 m = BACK + (BACK - HITW) / 1.6; tinkle(m - 0.55, m, 200, 0.55, True); put(crack(0.8)[::-1], m - 0.16, 0.8); x = norm(S("whoosh-1")); put(fade(x[::-1]), m - 0.02, 0.35)
 # ---------- 3. the crash: too late on the brakes ----------
-t, z = b["stop"], b["push"]; street(t, z, 0.40); birds(t, t + 1.0, 0.05); car(t, HIT, [(t, 0.10), (HIT - 0.9, 0.6), (HIT - 0.45, 1.3), (HIT, 1.0)], 0.95, 0.95, 1.35, 0.35); skid(HIT - 0.55, HIT, lambda q: ss(q, HIT - 0.55, HIT - 0.38), 0.85, 0.25, 1.0)
+t, z = b["stop"], b["push"]; car(t, t + 1.2, [(t, 0.9), (t + 0.9, 0.35), (t + 1.2, 0)], 0.45, 1.1, 0.7); creak(t + 0.75, 0.4, 0.16, 1.5); street(t, z, 0.40); birds(t, t + 1.0, 0.05); car(t, HIT, [(t, 0.10), (HIT - 0.9, 0.6), (HIT - 0.45, 1.3), (HIT, 1.0)], 0.95, 0.95, 1.35, 0.35); skid(HIT - 0.55, HIT, lambda q: ss(q, HIT - 0.55, HIT - 0.38), 0.85, 0.25, 1.0)
 hit("metal-heavy-1", HIT, 1.0, 0.72); hit("plate-heavy-1", HIT, 0.95, 0.8); hit("punch-heavy-1", HIT, 0.8, 0.7); hit("tin-medium-2", HIT + 0.02, 0.55, 0.8); thump(HIT, 1.1, 90, 34, 0.5); tinkle(HIT + 0.05, HIT + 0.55, 60, 0.28); skid(HIT + 0.03, HIT + 0.5, lambda q: 0.6 * (1 - ss(q, HIT + 0.05, HIT + 0.5)), 0.4, 0.2, 0.8)
 # ---------- 4-5. the same moment, slowed down ----------
-t, z = b["push"], b["stay"]; slowmo(t + 0.35, z, 1.0); leather(t + 0.75, 0.9, 0.5, 0.42); leather(t + 1.7, 0.8, 0.35, 0.5)
+t, z = b["push"], b["stay"]; sp = W("problem1", "seat") - 0.10; street(t, sp, 0.25); slowmo(sp, z, 1.0); leather(sp + 0.15, 0.9, 0.55, 0.42); leather(sp + 0.9, 0.7, 0.35, 0.5)
 t, z = b["stay"], b["neck"]; slowmo(t + 0.08, z, 0.7); bed(lp(S("wind"), 500), t, z, [(t, 0.2), (z, 0.9)], 0.6)
 t, z = b["neck"], b["months"]; n, e = shape(t, z, [(t, 0.2), (z - 0.25, 1), (z, 0)]); k = np.arange(n) / SR; put(fade(sum(np.sin(2 * np.pi * f * k * (1 + 0.05 * k)) / (h + 1) for h, f in enumerate((92, 138.5, 185, 277))) * e, 0.02, 0.05), t, 0.30); leather(t + 0.15, 1.0, 0.55, 0.36); rumble(t, z, [(t, 0.5), (z, 1)], 0.7, 90)
 # ---------- 6. another day; the small dent ----------
