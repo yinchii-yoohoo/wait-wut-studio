@@ -22,7 +22,8 @@
   {
    "id": "hook",
    "say": "Your headrest is not for resting your head.",
-   "shot": "Seen from the dashboard at night in the rain, red traffic light on the glass figure, its head against the headrest. In the rear window two headlights grow fast into a glare."
+   "shot": "Seen from the dashboard at night in the rain, red traffic light on the glass figure, its head against the headrest. In the rear window two headlights grow fast into a glare.",
+   "captions": false
   },
   {
    "id": "myth",
@@ -62,7 +63,8 @@
   {
    "id": "fix2",
    "say": "Now your head and body move together, and your neck bends much less.",
-   "shot": "Same hit, same moment, two pictures: above without the headrest, below with it."
+   "shot": "Same hit, same moment, two pictures: above without the headrest, below with it.",
+   "pos": "center"
   },
   {
    "id": "read",
