@@ -26,6 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
+      fail-fast: false   # one stuck machine must not cancel the others
       max-parallel: 20
       matrix: ${{ fromJson(needs.plan.outputs.m) }}
     steps:
