@@ -32,7 +32,7 @@ export const REST = bend(0.07, -0.02), READY = bend(...(START as [number, number
 
 // ---------------- the belt on the glass chest ----------------
 // the belt comes out of the shoulder of the seat itself, as in many open cars: nothing hangs in front of the neck or the headrest
-const seatP = (x: number, y: number, z: number) => V(x, y, z).applyAxisAngle(V(0, 0, 1), LEAN).add(HIP), OUTLET = seatP(-0.014, 0.632, 0.150), INSIDE = seatP(-0.030, 0.590, 0.152);
+const seatP = (x: number, y: number, z: number) => V(x, y, z).applyAxisAngle(V(0, 0, 1), LEAN).add(HIP), OUTLET = seatP(-0.012, 0.633, 0.118), INSIDE = seatP(-0.024, 0.575, 0.118);
 const Belt: React.FC = React.memo(() => { const skin = useSkin(); const o = useMemo(() => { const m = new THREE.Matrix4().makeTranslation(HIP.x, HIP.y, HIP.z).multiply(new THREE.Matrix4().makeRotationZ(LEAN)).multiply(new THREE.Matrix4().makeTranslation(SIT.x, SIT.y, SIT.z)); return { body: skin.filter((p) => p.y < 1.43 && p.y > 0.96 && Math.abs(p.z) < 0.21).map((p) => p.clone().applyMatrix4(m)), a: INSIDE.clone(), b: BUCKLE.clone(), g: V(0.9, 1.0, 0.4) }; }, [skin]);
   return <group><Strap a={o.a} b={o.b} guide={o.g} body={o.body} /><group position={OUTLET} rotation={[0, 0, LEAN]}><mesh castShadow><boxGeometry args={[0.030, 0.016, 0.074]} /><meshPhysicalMaterial color="#1B1C1F" roughness={0.5} /></mesh></group><Tongue at={o.b} dir={V(-0.02, -1, 0)} /></group>; });
 void ANCHOR;
