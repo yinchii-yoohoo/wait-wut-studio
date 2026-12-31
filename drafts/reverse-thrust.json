@@ -30,58 +30,58 @@
   },
   {
    "id": "constraint",
-   "say": "This time, you've just landed, and it was the pilot who opened it.",
-   "shot": "In the cockpit, a hand on the levers pulls the two small ones up; the runway ahead."
+   "say": "Up there, strong locks keep it shut.",
+   "shot": "High in the sky: the engine cover snaps shut and thick metal hooks lock it; the plane flies level again."
   },
   {
    "id": "problem1",
-   "say": "The plane is still doing more than two hundred kilometres an hour.",
-   "shot": "Low chase shot beside the plane, grass, signs and parked planes rushing past."
+   "say": "This time, you've landed, and it was the pilot who opened it.",
+   "shot": "In the cockpit, a hand on the levers pulls the two small ones up; the runway ahead."
   },
   {
    "id": "problem2",
-   "say": "Brakes can stop it alone, but they get very hot.",
-   "shot": "Main wheel rolling, the brake inside starts to glow."
+   "say": "You're still doing over two hundred kilometres an hour.",
+   "shot": "Low chase shot beside the plane, grass, signs and parked planes rushing past."
   },
   {
    "id": "problem3",
+   "say": "Brakes can stop the plane alone, but they get very hot.",
+   "shot": "Main wheel rolling, the brake inside starts to glow."
+  },
+  {
+   "id": "problem4",
    "say": "Both engines are strong enough to help. They just push the wrong way.",
    "shot": "From behind: grass and dust blown back, the plane pushed on along the runway."
   },
   {
-   "id": "constraint2",
+   "id": "problem5",
    "say": "And you can't spin a jet engine backwards.",
    "shot": "Nose-on, big: the fan, turning the same way, faster and faster."
   },
   {
    "id": "fix1",
-   "say": "That's what the gap is for. Inside, small doors drop down and block the way out.",
+   "say": "Inside, small doors drop down and block the way out.",
    "shot": "The engine cut open, whole engine in frame: cover slides back, the doors fold down one after another behind the fan."
   },
   {
    "id": "fix2",
-   "say": "Now most of the air has to rush out through the gap, towards the front.",
+   "say": "Now most of the air rushes out through the gap, towards the front.",
    "shot": "Close on the gap, lit from behind: the curved vanes, mist and dust pouring out forwards."
   },
   {
    "id": "fix3",
-   "say": "The same engine that pushed you here is now holding you back.",
+   "say": "The same engine that pushed you here is holding you back.",
    "shot": "Side view of the whole plane slowing down, dust rolling ahead of the engine."
   },
   {
    "id": "read",
-   "say": "Airbus and Boeing both do it. In the air, locks keep it shut.",
-   "shot": "An Airbus and a Boeing 777 land on two runways side by side, both open; then a lock snaps shut in the sky."
-  },
-  {
-   "id": "roar",
-   "say": "Remember that loud roar after you land? You're hearing this.",
-   "shot": "Inside the cabin: cups tremble, a hand grips the armrest, then lets go."
+   "say": "Airbus and Boeing both do it.",
+   "shot": "An Airbus and a Boeing 777 roll out on two runways side by side, both engines open."
   },
   {
    "id": "payoff",
-   "say": "Next time, sit by the wing. When the wheels touch down…",
-   "shot": "The window seat again, wheels about to touch: the second before frame 1."
+   "say": "Next time you land, listen for the loud roar, look under the wing, and…",
+   "shot": "Inside the cabin a cup trembles, then the window seat again: the second before frame 1."
   }
  ],
  "sources": [
@@ -97,5 +97,5 @@
   "Certified dry landing distance uses brakes only, no credit for reverse thrust: FAA SAFO 19001, AC 121.195(d)-1A",
   "Speed: A320 about 130-145 kt on final, touchdown a little slower = about 230-260 km/h: https://flyawaysimulation.com/ask/answers/airbus-a320-landing-speed-simulator/ (check against an Airbus source before the render)"
  ],
- "notes": "v2, 31 Dec: no comparisons, no dummy, dry sunny day (wet runway belongs to the 1 Jan clip), answer from line 8 of 13. The cover opens, not the engine itself. Wing spoilers add to the roar too. Older A320s and A340s open four doors: never 'every plane'."
+ "notes": "v2, 31 Dec: no comparisons, no dummy, dry sunny day (wet runway belongs to the 1 Jan clip), answer from line 9 of 13 (58 % of the words). The cover opens, not the engine itself. Wing spoilers add to the roar too. Older A320s and A340s open four doors: never 'every plane'."
 }
