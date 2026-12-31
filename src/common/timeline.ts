@@ -1,7 +1,7 @@
 import { Easing, interpolate } from "remotion";
 
 export type Word = { text: string; start: number; end: number };
-export type CaptionPos = "top" | "upper" | "center" | "lower";
+export type CaptionPos = "top" | "upper" | "center" | "seam" | "lower";
 export type Line = {
   id: string;
   say: string;

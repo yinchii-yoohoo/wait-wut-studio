@@ -21,7 +21,7 @@ export const SEDAN = {
   bonnet: new THREE.Vector3(1.45, 1.033, 0.0),
 };
 
-export const BlenderSedan: React.FC<{ paint?: string; hide?: (name: string) => boolean }> = ({ paint, hide }) => {
+export const BlenderSedan: React.FC<{ paint?: string; hide?: (name: string) => boolean; solid?: boolean }> = ({ paint, hide, solid }) => {
   const gltf = useLoader(GLTFLoader, staticFile("models/sedan-car.glb"));
   const scene = useMemo(() => {
     const s = gltf.scene.clone(true);
@@ -37,6 +37,7 @@ export const BlenderSedan: React.FC<{ paint?: string; hide?: (name: string) => b
           // the paint's metal/rough map came through the WebP pass blocky (square patches in the reflections):
           // use even values and a clear coat instead, like real car paint
           const p = new THREE.MeshPhysicalMaterial({ name: c.name, map: c.map, color: paint ? new THREE.Color(paint) : c.color, metalness: 0.55, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.06 });
+          if (solid) { p.metalness = 0.05; p.color.multiplyScalar(2.1); }
           c = p as unknown as THREE.MeshStandardMaterial;
         }
         if (/glass|window|windshield|lens|cover/i.test(m.name) || c.transparent) {
@@ -49,7 +50,7 @@ export const BlenderSedan: React.FC<{ paint?: string; hide?: (name: string) => b
       m.material = Array.isArray(m.material) ? mats : mats[0];
     });
     return s;
-  }, [gltf, paint, hide]);
+  }, [gltf, paint, hide, solid]);
   // glTF: nose +Z, left side +X (left-hand drive). Turn the nose to +X, then mirror across the long axis for RHD.
   return (
     <group scale={[1, 1, -1]}>

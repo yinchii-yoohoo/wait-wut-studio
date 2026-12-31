@@ -17,23 +17,23 @@
    "beat": "fix1"
   }
  },
- "notes": "Hook C picked 31 Dec 10:35; script v1 OK 31 Dec 10:38; glass-figure look approved 31 Dec 11:02 (no crash-test dummy, no hands). 'made for' breaking windows: it CAN break one, it was not designed for that, so never say it can't. Say 'much less', never 'prevents'.",
+ "notes": "Hook C picked 31 Dec 10:35; script v1 OK 31 Dec 10:38; glass-figure look approved 31 Dec 11:02 (no crash-test dummy, no hands). 'made for' breaking windows: it CAN break one, it was not designed for that, so never say it can't. Say 'much less', never 'prevents'. Owner, 31 Dec 14:03: no dark scenes, make it daytime. All shots are now a sunny day; the yellow car is the threat instead of headlights.",
  "lines": [
   {
    "id": "hook",
    "say": "Your headrest is not for resting your head.",
-   "shot": "Seen from the dashboard at night in the rain, red traffic light on the glass figure, its head against the headrest. In the rear window two headlights grow fast into a glare.",
+   "shot": "Seen from the front of an opened-up car on a sunny day: the glass figure's head against the headrest, a yellow car coming up fast behind.",
    "captions": false
   },
   {
    "id": "myth",
    "say": "Some people say it's made for breaking windows. That's not it either.",
-   "shot": "The headrest is out of the seat: its two steel bars hit a rainy side window and the whole pane crazes. On 'that's not it' everything runs backwards and the glass is whole again."
+   "shot": "The headrest is out of the seat: its two steel bars hit a side window and the whole pane crazes. On 'that's not it' everything runs backwards and the glass is whole again."
   },
   {
    "id": "disaster",
    "say": "You stop at a red light. The car behind you doesn't.",
-   "shot": "The whole event in one shot from behind: the car waits under the red light, brake lights on the wet road; a second car rushes past the camera and hits it."
+   "shot": "The whole event in one shot from behind, in daylight: the car waits at the red light; a yellow car rushes past the camera and hits it."
   },
   {
    "id": "problem1",
@@ -64,7 +64,7 @@
    "id": "fix2",
    "say": "Now your head and body move together, and your neck bends much less.",
    "shot": "Same hit, same moment, two pictures: above without the headrest, below with it.",
-   "pos": "center"
+   "pos": "seam"
   },
   {
    "id": "read",
@@ -74,7 +74,7 @@
   {
    "id": "payoff",
    "say": "Pull it up, level with the top of your head, because…",
-   "shot": "The button sinks, the headrest climbs click by click to the top of the head. Then the view from the dashboard, headlights appear far away: frame 1."
+   "shot": "The button sinks, the headrest climbs click by click to the top of the head. Then the view from the dashboard, the yellow car appears far away: frame 1."
   }
  ],
  "sources": [

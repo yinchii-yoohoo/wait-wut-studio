@@ -13,6 +13,7 @@ const POS_Y: Record<CaptionPos, number> = {
   top: SAFE.top,
   upper: 580,
   center: 860,
+  seam: 992, // just under the middle line of a split picture
   lower: 1290,
 };
 

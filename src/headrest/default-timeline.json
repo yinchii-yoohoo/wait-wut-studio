@@ -524,7 +524,7 @@
    "say": "Now your head and body move together, and your neck bends much less.",
    "start": 26.952,
    "end": 30.493,
-   "pos": "center",
+   "pos": "seam",
    "captions": true,
    "emph": [],
    "words": [
